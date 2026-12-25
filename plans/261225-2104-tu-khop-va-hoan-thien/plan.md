@@ -55,6 +55,8 @@ Bước 1 và 2 làm trọn vẹn trước, trên sói và hổ. Từ bước 3,
 
 Xem [danh sách đầy đủ và giấy phép](reuse.md). Tóm tắt: Mesh2Motion cho thú, Quaternius cho người, AutoRemesher cho lưới, Poly Haven và ambientCG cho vật liệu, Blender Rigify, Godot có sẵn xương nảy và IK. **Tải file nào cũng hỏi người dùng trước**, kèm tên, nguồn và dung lượng.
 
+**Mốc chất lượng.** Xem [model mẫu](benchmarks.md): lấy số đo từ model có giấy phép rõ, không chép hình.
+
 ## Rủi ro chính
 
 | Rủi ro | Dấu hiệu | Xử lý |
