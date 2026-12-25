@@ -14,6 +14,7 @@ Mỗi nhân vật là một thư mục trong `characters/<ten>/`. Phần dùng c
 ```bash
 python props/make.py jade_tiger              # khớp, dựng, chụp Godot, chấm; nhận nhiều tên cùng lúc
 python props/make.py jade_tiger --keep-fit   # dùng lại fit.json khi chỉ đổi màu hoặc khâu hoàn thiện
+python props/make.py jade_tiger --review     # như trên, thêm một AI riêng xem ảnh; tốn hai lượt gọi mỗi con
 python props/make.py jade_tiger --accept     # thay bản đã giao, chỉ sau khi người dùng đã xem trước và sau
 ```
 
@@ -54,6 +55,10 @@ Tọa độ tính bằng mét trên thiết kế gốc, chưa khớp. Nét đi t
 ```
 
 `kind` là `raise`, `groove`, `crease` hoặc `flatten` (thêm `normal`). Ngoài bán kính, bề mặt không đổi.
+
+## Người duyệt ảnh
+
+Câu hỏi chung ở `props/judge/questions.json`, câu riêng ở `characters/<ten>/review.json`. Mỗi câu hỏi về một điều đếm được hoặc thấy được, trả lời có hoặc không. Không hỏi đẹp hay xấu. Hai lần đọc khác nhau thì chỉ thành `note`. Người duyệt không thấy được mắt lệch 5 cm, nên vị trí và tỉ lệ phải do phép đo quyết định. Sau khi đổi câu hỏi, chạy `python props/tests/damage.py THU_MUC` để chắc nó vẫn bắt được bốn bản hỏng.
 
 ## Kiểm tra
 

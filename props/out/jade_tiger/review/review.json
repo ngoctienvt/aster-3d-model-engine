@@ -1,0 +1,157 @@
+{
+ "verdict": {
+  "passed": true,
+  "block": 0,
+  "fix": 0,
+  "note": 0
+ },
+ "agreement": 1.0,
+ "cards": [],
+ "answers": [
+  {
+   "holes": {
+    "id": "holes",
+    "seen": "Body surface continuous; only pointed fur cards at ruff and chest, no background showing through",
+    "answer": "no",
+    "picture": "F",
+    "cell": "middle-centre"
+   },
+   "loose-parts": {
+    "id": "loose-parts",
+    "seen": "Crest leaves, ruff cards and tail tuft all read as attached; no clear gap to body",
+    "answer": "no",
+    "picture": "H",
+    "cell": "top-centre"
+   },
+   "eyes-open": {
+    "id": "eyes-open",
+    "seen": "Both forward-facing eyes fully visible with green iris and dark pupil, unobstructed",
+    "answer": "yes",
+    "picture": "C",
+    "cell": "middle-right"
+   },
+   "main-colours": {
+    "id": "main-colours",
+    "seen": "Orange body, dark stripes, cream/white ruff and belly, green crest, tuft and eyes, same as drawing",
+    "answer": "yes",
+    "picture": "B",
+    "cell": "middle-right"
+   },
+   "stray-marks": {
+    "id": "stray-marks",
+    "seen": "Stripes and face markings match drawing placement; no extra smear or added stripe spotted",
+    "answer": "no",
+    "picture": "G",
+    "cell": "middle-centre"
+   },
+   "feet-down": {
+    "id": "feet-down",
+    "seen": "All four paws rest on ground plane with contact shadow in side view",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "bottom-centre"
+   },
+   "tail-tuft": {
+    "id": "tail-tuft",
+    "seen": "Drawing tuft has about two points; model tuft shows three distinct points",
+    "answer": "yes",
+    "picture": "E",
+    "cell": "middle-centre"
+   },
+   "crest": {
+    "id": "crest",
+    "seen": "Row of green pointed leaves runs from forehead back along neck to shoulders",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "top-centre"
+   },
+   "cheek-points": {
+    "id": "cheek-points",
+    "seen": "White cheek ruff ends in several sharp points on both left and right",
+    "answer": "yes",
+    "picture": "F",
+    "cell": "middle-centre"
+   },
+   "stripes": {
+    "id": "stripes",
+    "seen": "Dark stripes present on back, flanks, legs and banded tail",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "middle-centre"
+   }
+  },
+  {
+   "stripes": {
+    "id": "stripes",
+    "seen": "Dark stripes cover back, flanks, legs and ringed tail in side view",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "middle-centre"
+   },
+   "cheek-points": {
+    "id": "cheek-points",
+    "seen": "White cheek ruff forms several sharp points on both sides of face",
+    "answer": "yes",
+    "picture": "C",
+    "cell": "middle-right"
+   },
+   "crest": {
+    "id": "crest",
+    "seen": "Row of green pointed leaf tufts from forehead along neck onto back",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "top-centre"
+   },
+   "tail-tuft": {
+    "id": "tail-tuft",
+    "seen": "Model tuft shows three clear points; drawing tuft shows two to three",
+    "answer": "yes",
+    "picture": "E",
+    "cell": "middle-centre"
+   },
+   "feet-down": {
+    "id": "feet-down",
+    "seen": "All four paws rest on ground plane, shadow contacts under each",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "bottom-centre"
+   },
+   "stray-marks": {
+    "id": "stray-marks",
+    "seen": "Only soft painterly shading streaks on orange fur; no foreign dark smear",
+    "answer": "no",
+    "picture": "G",
+    "cell": "middle-centre"
+   },
+   "main-colours": {
+    "id": "main-colours",
+    "seen": "Orange body, dark stripes, cream/white ruff and belly, green crest, tail tuft, eyes",
+    "answer": "yes",
+    "picture": "B",
+    "cell": "middle-right"
+   },
+   "eyes-open": {
+    "id": "eyes-open",
+    "seen": "Both eyes fully visible with green iris and dark pupil, unobstructed",
+    "answer": "yes",
+    "picture": "C",
+    "cell": "middle-right"
+   },
+   "loose-parts": {
+    "id": "loose-parts",
+    "seen": "Crest leaves and ruff cards overlap body; no clear background gap behind them",
+    "answer": "no",
+    "picture": "H",
+    "cell": "top-centre"
+   },
+   "holes": {
+    "id": "holes",
+    "seen": "No background or dark interior visible through body; chest fur cards layered",
+    "answer": "no",
+    "picture": "F",
+    "cell": "middle-centre"
+   }
+  }
+ ],
+ "model": "opus"
+}

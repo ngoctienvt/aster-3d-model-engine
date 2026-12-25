@@ -54,7 +54,7 @@ Ngưỡng là điểm xuất phát. Hiệu chỉnh một lần bằng sói, hổ
 - [x] `props/judge/measure.py`: dựng hình bóng, vùng màu, mốc, đếm chỏm, khối rời. Dùng lại `peek.raster`.
 - [ ] `props/judge/cards.py`: kiểm mẫu phiếu, xếp theo mức chặn, xuất `report.json` và một ảnh ghép tối đa 1024 px.
 - [ ] `props/judge/benchmark.py`: đo GLB mẫu theo [danh sách](benchmarks.md), xuất JSON. Hỏi người dùng trước khi tải từng mẫu, bắt đầu với Snow.
-- [ ] `props/judge/review.md`: lời nhắc cho người duyệt riêng, từng câu một, bắt buộc chỉ vùng ảnh.
+- [x] `props/judge/review.py` và `questions.json` (thay cho `review.md`): lời nhắc cho người duyệt riêng, từng câu một, bắt buộc chỉ vùng ảnh.
 - [ ] `props/judge/anchors/`: cặp ảnh đã được người dùng chọn, kèm lý do bằng thuộc tính có tên.
 - [ ] `props/tests/test_judge.py`: sói, hổ và ba bản hỏng (mất chỏm, lệch mắt 5%, sai màu một vùng).
 - [ ] Tạo `characters/`, chuyển sói và hổ vào, thêm phép thử luật phụ thuộc và phép đo độc bản trong [lộ trình nhân vật](characters.md).

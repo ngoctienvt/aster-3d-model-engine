@@ -1,0 +1,6 @@
+[
+ {"id": "tail-flame", "view": "side", "where": "tail tip", "ask": "Is the end of the tail red-orange and split into pointed locks, as in the drawing?", "pass": "yes", "severity": "block", "lever": "tail rows and paint() in creature.py"},
+ {"id": "chest-ruff", "view": "front", "where": "chest", "ask": "Is there a pale chest ruff made of several overlapping pointed locks?", "pass": "yes", "severity": "block", "lever": "ruff rows in creature.py"},
+ {"id": "moon", "view": "front", "where": "forehead", "ask": "Is there one crescent mark on the forehead?", "pass": "yes", "severity": "fix", "lever": "paint() in creature.py"},
+ {"id": "socks", "view": "side", "where": "lower legs", "ask": "Are the lower legs darker than the upper legs, with a zigzag border?", "pass": "yes", "severity": "fix", "lever": "paint() in creature.py"}
+]

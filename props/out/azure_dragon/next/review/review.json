@@ -1,0 +1,285 @@
+{
+ "verdict": {
+  "passed": true,
+  "block": 0,
+  "fix": 2,
+  "note": 3
+ },
+ "agreement": 0.769,
+ "cards": [
+  {
+   "id": "review-stray-marks",
+   "where": "skin",
+   "view": "every",
+   "expect": "\"no\" to: Is there a dark smear or a coloured stripe on the model that is clearly absent from the drawing?",
+   "seen": "Brown smear on upper yellow neck; flat yellow rectangular patch on back flank in H",
+   "measure": {
+    "answers": [
+     "yes",
+     "yes"
+    ],
+    "picture": "F",
+    "cell": "middle-centre"
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "review-tail-spines",
+   "where": "tail spines",
+   "view": "hero",
+   "expect": "\"no\" to: On the raised tail, do the red spines look like a row of separate round beads instead of one continuous jagged fin?",
+   "seen": "Raised tail shows a column of separate round beads under the red tuft, not a jagged fin",
+   "measure": {
+    "answers": [
+     "yes",
+     "yes"
+    ],
+    "picture": "I",
+    "cell": "middle-left"
+   },
+   "severity": "fix",
+   "lever": "tail rows of the red fin in creature.py"
+  },
+  {
+   "id": "review-beard",
+   "where": "chin beard",
+   "view": "face",
+   "expect": "\"yes\" to: Does the chin beard taper to clear pointed strands as in the drawing, instead of rounded lumps?",
+   "seen": "two readings differ: no (Chin beard reads as rounded white lumps and flat flaps, not sharp tapered strands) / yes (Chin beard is flat white shards with sharp angular tips, not rounded blobs.)",
+   "measure": {
+    "answers": [
+     "no",
+     "yes"
+    ],
+    "picture": "J",
+    "cell": "middle-right"
+   },
+   "severity": "note",
+   "lever": "look at the picture yourself"
+  },
+  {
+   "id": "review-holes",
+   "where": "skin",
+   "view": "every",
+   "expect": "\"no\" to: Is part of the body surface missing, so that you can see the background or a dark hollow inside through the body? Pointed fur and shadows do not count.",
+   "seen": "two readings differ: no (Dark red sliver by the jaw is mouth interior with teeth; no background shows through body) / unsure (Dark red slit at jaw line could be mouth interior or a gap; cannot tell.)",
+   "measure": {
+    "answers": [
+     "no",
+     "unsure"
+    ],
+    "picture": "J",
+    "cell": "middle-right"
+   },
+   "severity": "note",
+   "lever": "look at the picture yourself"
+  },
+  {
+   "id": "review-mane-flames",
+   "where": "mane",
+   "view": "side",
+   "expect": "\"yes\" to: Is the red mane behind the head made of long swept-back flame points of clearly different lengths, as in the drawing?",
+   "seen": "two readings differ: yes (Red neck mane has swept-back points of varying length, slightly blunter than drawing) / no (Model mane is short, fairly even rounded lobes; drawing has long varied swept flames.)",
+   "measure": {
+    "answers": [
+     "yes",
+     "no"
+    ],
+    "picture": "D",
+    "cell": "top-right"
+   },
+   "severity": "note",
+   "lever": "look at the picture yourself"
+  }
+ ],
+ "answers": [
+  {
+   "holes": {
+    "id": "holes",
+    "seen": "Dark red sliver by the jaw is mouth interior with teeth; no background shows through body",
+    "answer": "no",
+    "picture": "J",
+    "cell": "middle-right"
+   },
+   "loose-parts": {
+    "id": "loose-parts",
+    "seen": "Mane spikes, beard, whiskers and tail beads all meet the body; no clear gaps",
+    "answer": "no",
+    "picture": "G",
+    "cell": "middle-centre"
+   },
+   "eyes-open": {
+    "id": "eyes-open",
+    "seen": "Both purple eyes fully exposed with iris and pupil, fur does not cover them",
+    "answer": "yes",
+    "picture": "C",
+    "cell": "middle-right"
+   },
+   "main-colours": {
+    "id": "main-colours",
+    "seen": "Teal body, yellow-orange belly, red crest/mane, cream fur, golden antlers, as in drawing",
+    "answer": "yes",
+    "picture": "B",
+    "cell": "middle-right"
+   },
+   "stray-marks": {
+    "id": "stray-marks",
+    "seen": "Brown smear on upper yellow neck; flat yellow rectangular patch on back flank in H",
+    "answer": "yes",
+    "picture": "F",
+    "cell": "middle-centre"
+   },
+   "feet-down": {
+    "id": "feet-down",
+    "seen": "All four feet rest on the ground plane with contact shadows",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "bottom-centre"
+   },
+   "antlers": {
+    "id": "antlers",
+    "seen": "Two golden antlers with forked tines, one each side of the head",
+    "answer": "yes",
+    "picture": "F",
+    "cell": "top-centre"
+   },
+   "whiskers": {
+    "id": "whiskers",
+    "seen": "One long thin golden whisker curving in an S from each side of the muzzle",
+    "answer": "yes",
+    "picture": "C",
+    "cell": "middle-right"
+   },
+   "tail-spines": {
+    "id": "tail-spines",
+    "seen": "Raised tail shows a column of separate round beads under the red tuft, not a jagged fin",
+    "answer": "yes",
+    "picture": "I",
+    "cell": "middle-left"
+   },
+   "mane-flames": {
+    "id": "mane-flames",
+    "seen": "Red neck mane has swept-back points of varying length, slightly blunter than drawing",
+    "answer": "yes",
+    "picture": "D",
+    "cell": "top-right"
+   },
+   "beard": {
+    "id": "beard",
+    "seen": "Chin beard reads as rounded white lumps and flat flaps, not sharp tapered strands",
+    "answer": "no",
+    "picture": "J",
+    "cell": "middle-right"
+   },
+   "belly-plates": {
+    "id": "belly-plates",
+    "seen": "Yellow belly with regular chevron cross lines running from throat downward",
+    "answer": "yes",
+    "picture": "F",
+    "cell": "middle-centre"
+   },
+   "scale-groups": {
+    "id": "scale-groups",
+    "seen": "Small scalloped scale clusters on neck, shoulder, flank, thigh and tail",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "middle-centre"
+   }
+  },
+  {
+   "scale-groups": {
+    "id": "scale-groups",
+    "seen": "Side view shows small dark scale-cluster marks on neck, shoulder, flank and legs.",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "middle-centre"
+   },
+   "belly-plates": {
+    "id": "belly-plates",
+    "seen": "Yellow belly runs from throat down with regular chevron cross lines.",
+    "answer": "yes",
+    "picture": "F",
+    "cell": "middle-centre"
+   },
+   "beard": {
+    "id": "beard",
+    "seen": "Chin beard is flat white shards with sharp angular tips, not rounded blobs.",
+    "answer": "yes",
+    "picture": "J",
+    "cell": "middle-right"
+   },
+   "mane-flames": {
+    "id": "mane-flames",
+    "seen": "Model mane is short, fairly even rounded lobes; drawing has long varied swept flames.",
+    "answer": "no",
+    "picture": "D",
+    "cell": "middle-left"
+   },
+   "tail-spines": {
+    "id": "tail-spines",
+    "seen": "Raised tail carries a row of separate rounded red beads under the flame tip.",
+    "answer": "yes",
+    "picture": "I",
+    "cell": "middle-left"
+   },
+   "whiskers": {
+    "id": "whiskers",
+    "seen": "One thin golden whisker leaves each side of the muzzle in a long S curve.",
+    "answer": "yes",
+    "picture": "F",
+    "cell": "middle-centre"
+   },
+   "antlers": {
+    "id": "antlers",
+    "seen": "Two golden branched antlers rise, one on each side of the head.",
+    "answer": "yes",
+    "picture": "F",
+    "cell": "top-centre"
+   },
+   "feet-down": {
+    "id": "feet-down",
+    "seen": "All four feet rest on ground plane with matching contact shadows.",
+    "answer": "yes",
+    "picture": "G",
+    "cell": "bottom-centre"
+   },
+   "stray-marks": {
+    "id": "stray-marks",
+    "seen": "Flat orange-yellow rectangular patch on flank and dark smear on throat, absent in drawing.",
+    "answer": "yes",
+    "picture": "H",
+    "cell": "middle-centre"
+   },
+   "main-colours": {
+    "id": "main-colours",
+    "seen": "Teal body, yellow belly, red mane/tail, cream face fur, gold horns, purple eyes; same families.",
+    "answer": "yes",
+    "picture": "B",
+    "cell": "middle-right"
+   },
+   "eyes-open": {
+    "id": "eyes-open",
+    "seen": "Both forward-facing eyes fully visible with purple iris and pupil, unobstructed.",
+    "answer": "yes",
+    "picture": "C",
+    "cell": "middle-right"
+   },
+   "loose-parts": {
+    "id": "loose-parts",
+    "seen": "All elements appear attached; whiskers, mane and beard join the head without gaps.",
+    "answer": "no",
+    "picture": "G",
+    "cell": "middle-centre"
+   },
+   "holes": {
+    "id": "holes",
+    "seen": "Dark red slit at jaw line could be mouth interior or a gap; cannot tell.",
+    "answer": "unsure",
+    "picture": "J",
+    "cell": "middle-right"
+   }
+  }
+ ],
+ "model": "opus"
+}

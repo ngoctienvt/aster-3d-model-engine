@@ -41,9 +41,10 @@ def build(name, refit, threads):
     step(name, 'model', [BASH, 'props/creature/make.sh', name, folder.as_posix(), str(getattr(design(name), 'TRIANGLES', 11000))], folder / 'model.log', STAGE='model', **env)
 
 
-def finish(name):
+def finish(name, look=False):
     import compare
     import judge
+    import review
     folder = OUT / name / 'next'
     step(name, 'pictures', [BASH, 'props/creature/make.sh', name, folder.as_posix()], folder / 'view.log', STAGE='view')
     r = judge.report(name, folder / f'{name}.glb')
@@ -52,7 +53,16 @@ def finish(name):
     print('JUDGE', name, json.dumps(r['verdict']), 'outline', r['facts']['outline'], 'own design', r['own_design']['own_design'])
     for c in r['cards']:
         print(f'  {c["severity"]:5} {c["id"]}: expect {c["expect"]}, seen {c["seen"]}')
-    return r['verdict']['passed'] and r['own_design']['own_design']
+    good = r['verdict']['passed'] and r['own_design']['own_design']
+    if look and good:                          # Pictures cost AI quota, so measured faults come first.
+        seen, pictures = review.creature(name, folder / 'shots')
+        review.evidence(seen, pictures, folder / 'review')
+        (folder / 'review' / 'review.json').write_text(json.dumps(seen, indent=1, ensure_ascii=False) + '\n', encoding='utf8')
+        print('REVIEW', name, json.dumps(seen['verdict']), 'agreement', seen['agreement'])
+        for c in seen['cards']:
+            print(f'  {c["severity"]:5} {c["id"]}: {c["seen"]}')
+        good = seen['verdict']['passed']
+    return good
 
 
 def accept(name):
@@ -73,6 +83,7 @@ def main():
     args = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     args.add_argument('names', nargs='+')
     args.add_argument('--keep-fit', action='store_true', help='skip fitting and use the saved fit.json')
+    args.add_argument('--review', action='store_true', help='also let a separate AI look at the pictures (two short calls per character)')
     args.add_argument('--accept', action='store_true', help='deliver the build that is waiting in next/')
     a = args.parse_args()
     if a.accept:
@@ -81,7 +92,7 @@ def main():
         return
     with ThreadPoolExecutor(2) as pool:        # Two at once: more would run out of memory during remeshing.
         list(pool.map(lambda n: build(n, not a.keep_fit, 5 if len(a.names) > 1 else 10), a.names))
-    results = [finish(n) for n in a.names]     # Godot shares one viewer project, so pictures go one by one.
+    results = [finish(n, a.review) for n in a.names]     # Godot shares one viewer project, so pictures go one by one.
     sys.exit(0 if all(results) else 1)
 
 

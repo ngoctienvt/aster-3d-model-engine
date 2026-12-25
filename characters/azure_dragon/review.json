@@ -1,0 +1,9 @@
+[
+ {"id": "antlers", "view": "front", "where": "antlers", "ask": "Are there two branched golden antlers, one on each side of the head?", "pass": "yes", "severity": "block", "lever": "PARTS in creature.py"},
+ {"id": "whiskers", "view": "front", "where": "whiskers", "ask": "Does one long thin golden whisker leave each side of the muzzle in an S curve?", "pass": "yes", "severity": "block", "lever": "PARTS in creature.py"},
+ {"id": "tail-spines", "view": "hero", "where": "tail spines", "ask": "On the raised tail, do the red spines look like a row of separate round beads instead of one continuous jagged fin?", "pass": "no", "severity": "fix", "lever": "tail rows of the red fin in creature.py"},
+ {"id": "mane-flames", "view": "side", "where": "mane", "ask": "Is the red mane behind the head made of long swept-back flame points of clearly different lengths, as in the drawing?", "pass": "yes", "severity": "fix", "lever": "mane rows in creature.py"},
+ {"id": "beard", "view": "face", "where": "chin beard", "ask": "Does the chin beard taper to clear pointed strands as in the drawing, instead of rounded lumps?", "pass": "yes", "severity": "fix", "lever": "beard rows in creature.py"},
+ {"id": "belly-plates", "view": "front", "where": "belly", "ask": "Is the belly yellow with a regular series of cross lines from the throat down?", "pass": "yes", "severity": "fix", "lever": "paint() in creature.py"},
+ {"id": "scale-groups", "view": "side", "where": "flank", "ask": "Are there small groups of scale marks scattered on the neck, flank and legs?", "pass": "yes", "severity": "fix", "lever": "paint() in creature.py"}
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "tail-tuft",
+  "view": "tail end pair",
+  "where": "tail tip",
+  "ask": "Count the separate points of the green tuft at the end of the tail. Does the model show at least as many as the drawing?",
+  "pass": "yes",
+  "severity": "block",
+  "lever": "tail tuft rows in creature.py"
+ },
+ {
+  "id": "crest",
+  "view": "side",
+  "where": "crest",
+  "ask": "Does a row of green pointed tufts run from the forehead down the back of the neck?",
+  "pass": "yes",
+  "severity": "block",
+  "lever": "crest rows in creature.py"
+ },
+ {
+  "id": "cheek-points",
+  "view": "front",
+  "where": "cheeks",
+  "ask": "Do the white cheeks end in several sharp points on both sides?",
+  "pass": "yes",
+  "severity": "fix",
+  "lever": "cheek rows in creature.py"
+ },
+ {
+  "id": "stripes",
+  "view": "side",
+  "where": "body stripes",
+  "ask": "Are there dark stripes on the back, the legs and the tail?",
+  "pass": "yes",
+  "severity": "fix",
+  "lever": "paint() in creature.py"
+ }
+]

@@ -1,0 +1,157 @@
+{
+ "verdict": {
+  "passed": true,
+  "block": 0,
+  "fix": 0,
+  "note": 0
+ },
+ "agreement": 1.0,
+ "cards": [],
+ "answers": [
+  {
+   "holes": {
+    "id": "holes",
+    "seen": "Body surface continuous in all views; no background or hollow visible through it",
+    "answer": "no",
+    "picture": "F",
+    "cell": "middle-centre"
+   },
+   "loose-parts": {
+    "id": "loose-parts",
+    "seen": "Ruff, ears and tail all read as attached; no clear gap seen",
+    "answer": "no",
+    "picture": "E",
+    "cell": "middle-centre"
+   },
+   "eyes-open": {
+    "id": "eyes-open",
+    "seen": "Both eyes fully exposed with orange iris and dark pupil, unobstructed",
+    "answer": "yes",
+    "picture": "C",
+    "cell": "middle-right"
+   },
+   "main-colours": {
+    "id": "main-colours",
+    "seen": "Blue body, red-orange ears and tail tip, white ruff, dark blue feet, orange eyes",
+    "answer": "yes",
+    "picture": "B",
+    "cell": "middle-right"
+   },
+   "stray-marks": {
+    "id": "stray-marks",
+    "seen": "Only nose-to-mouth line and faint muzzle lines, matching drawing's linework",
+    "answer": "no",
+    "picture": "E",
+    "cell": "middle-right"
+   },
+   "feet-down": {
+    "id": "feet-down",
+    "seen": "All four paws rest on ground plane with contact shadows",
+    "answer": "yes",
+    "picture": "E",
+    "cell": "bottom-centre"
+   },
+   "tail-flame": {
+    "id": "tail-flame",
+    "seen": "Tail tip is red-orange and divided into several pointed locks",
+    "answer": "yes",
+    "picture": "E",
+    "cell": "middle-left"
+   },
+   "chest-ruff": {
+    "id": "chest-ruff",
+    "seen": "White chest ruff of several overlapping pointed locks on chest",
+    "answer": "yes",
+    "picture": "D",
+    "cell": "middle-centre"
+   },
+   "moon": {
+    "id": "moon",
+    "seen": "Single red-orange crescent centred on forehead",
+    "answer": "yes",
+    "picture": "C",
+    "cell": "top-right"
+   },
+   "socks": {
+    "id": "socks",
+    "seen": "Lower legs dark navy with zigzag boundary against lighter blue upper leg",
+    "answer": "yes",
+    "picture": "E",
+    "cell": "bottom-centre"
+   }
+  },
+  {
+   "socks": {
+    "id": "socks",
+    "seen": "Side view: lower legs dark navy, meeting lighter blue in a zigzag/chevron line",
+    "answer": "yes",
+    "picture": "E",
+    "cell": "bottom-centre"
+   },
+   "moon": {
+    "id": "moon",
+    "seen": "One red-orange crescent centred on the forehead",
+    "answer": "yes",
+    "picture": "D",
+    "cell": "top-centre"
+   },
+   "chest-ruff": {
+    "id": "chest-ruff",
+    "seen": "Pale white chest ruff of several overlapping pointed locks",
+    "answer": "yes",
+    "picture": "D",
+    "cell": "middle-centre"
+   },
+   "tail-flame": {
+    "id": "tail-flame",
+    "seen": "Tail tip red-orange, split into pointed flame-like locks",
+    "answer": "yes",
+    "picture": "E",
+    "cell": "middle-left"
+   },
+   "feet-down": {
+    "id": "feet-down",
+    "seen": "All four paws rest on the ground plane with contact shadows",
+    "answer": "yes",
+    "picture": "E",
+    "cell": "bottom-centre"
+   },
+   "stray-marks": {
+    "id": "stray-marks",
+    "seen": "Only the muzzle line and soft shading; no extra smear or stripe found",
+    "answer": "no",
+    "picture": "C",
+    "cell": "middle-right"
+   },
+   "main-colours": {
+    "id": "main-colours",
+    "seen": "Blue body, white ruff, red-orange tail/ears, dark navy socks, orange eyes",
+    "answer": "yes",
+    "picture": "B",
+    "cell": "middle-centre"
+   },
+   "eyes-open": {
+    "id": "eyes-open",
+    "seen": "Both eyes fully visible, orange iris and dark pupil, unobstructed",
+    "answer": "yes",
+    "picture": "C",
+    "cell": "middle-right"
+   },
+   "loose-parts": {
+    "id": "loose-parts",
+    "seen": "Ruff flaps and tail read as attached; no clear gap to the body",
+    "answer": "no",
+    "picture": "E",
+    "cell": "middle-centre"
+   },
+   "holes": {
+    "id": "holes",
+    "seen": "Surface continuous in all views; no background or hollow showing through",
+    "answer": "no",
+    "picture": "F",
+    "cell": "middle-centre"
+   }
+  }
+ ],
+ "model": "opus"
+}

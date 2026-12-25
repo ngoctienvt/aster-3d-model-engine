@@ -1,0 +1,56 @@
+[
+ {
+  "id": "holes",
+  "view": "every",
+  "where": "skin",
+  "ask": "Is part of the body surface missing, so that you can see the background or a dark hollow inside through the body? Pointed fur and shadows do not count.",
+  "pass": "no",
+  "severity": "block",
+  "lever": "FLOW and FINISH lines in model.log, then thin blades in creature.py"
+ },
+ {
+  "id": "loose-parts",
+  "view": "every",
+  "where": "whole body",
+  "ask": "Is any body part floating free, with a visible gap between it and the body?",
+  "pass": "no",
+  "severity": "block",
+  "lever": "blend sizes and tube rows in creature.py"
+ },
+ {
+  "id": "eyes-open",
+  "view": "front head pair and face",
+  "where": "eyes",
+  "ask": "Is each eyeball that faces the viewer fully visible, with iris and pupil, and not covered by skin or fur?",
+  "pass": "yes",
+  "severity": "block",
+  "lever": "EYE in creature.py"
+ },
+ {
+  "id": "main-colours",
+  "view": "front and side pairs",
+  "where": "main colour areas",
+  "ask": "Name the hue family (orange, blue, green, red, yellow, white, dark) of each large colour area. Is it the same in the model as in the drawing? Cream, white and shaded white count as one family.",
+  "pass": "yes",
+  "severity": "block",
+  "lever": "COLORS and paint() in creature.py"
+ },
+ {
+  "id": "stray-marks",
+  "view": "every",
+  "where": "skin",
+  "ask": "Is there a dark smear or a coloured stripe on the model that is clearly absent from the drawing?",
+  "pass": "no",
+  "severity": "fix",
+  "lever": "paint() in creature.py"
+ },
+ {
+  "id": "feet-down",
+  "view": "side",
+  "where": "feet",
+  "ask": "Do all feet that should carry weight touch the ground?",
+  "pass": "yes",
+  "severity": "fix",
+  "lever": "leg rows in creature.py and motion.py"
+ }
+]
