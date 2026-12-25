@@ -4,10 +4,10 @@ from shape import smooth
 from sculpt import FIELDS, displace
 
 HEADS = {'wolf','head','dahlia','mei','rhea','kestrel','soren','iris','orion','piper'}
-HAIR = {'swept','coiled','glasses','bob','cascade','crop','ponytail','buns','pins','compass','circlet','visor','mask','hood'}
+HAIR = {'swept','coiled','glasses','bob','cascade','crop','ponytail','buns','pins','compass','circlet','visor','mask','hood','knight-helm'}
 GEAR = {'saber','greatsword','staff','halberd','hammer','cutter','bow','dagger','shield','focus',
-        'quiver','satchel','wings','fan','book','lance'}
-GRIP = {'gauntlets','body','cloud','ember','bells','bracers','plate-arms','sleeves','gloves'}
+        'quiver','satchel','wings','fan','book','lance','knight-sword','knight-shield'}
+GRIP = {'gauntlets','body','cloud','ember','bells','bracers','plate-arms','sleeves','gloves','knight-arms'}
 
 
 def targets(name):
@@ -39,7 +39,7 @@ def deltas(name, p, j, w, material=None, fingers=()):
             continue
         d = np.zeros_like(p)
         if key=='Frame' and name in GEAR and name not in {'satchel','quiver','wings'}:
-            d[:,0] = (.031 if name in {'shield','fan','book'} else -.031)
+            d[:,0] = (.031 if name in {'shield','fan','book','knight-shield'} else -.031)
             d[:,2] = .0034
         elif key=='Frame':
             influence = smooth((1.475-y)/.115)*smooth((y-.135)/.67)

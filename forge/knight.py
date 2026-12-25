@@ -1,28 +1,12 @@
 """Heavy knight, upper body: gorget, breast and back plate, waist lames, tassets, pauldrons, full arms."""
 import numpy as np
-from shape import vec, mix, smooth, surface, tube, sin, cos, pi, TAU, SIDES, exp, unit, grid
+from shape import rgb, vec, mix, loft, oval, smooth, surface, tube, sin, cos, pi, TAU, SIDES, exp, unit, grid
 from anatomy import ARMS, LEGS
 from armour import wrap
 from jacket import fit
-from plate import plate, OLD_GOLD
-from rig import CORE, limb, NAMES
-
-CLOTH, DEEP, HIDE = '9c2433', '3a1424', '6b3d25'
-
-
-def both(a, b, share):
-    """A stiff part carried by two bones at a fixed share."""
-    def give(p):
-        j, w = np.zeros((len(p), 4), np.uint8), np.zeros((len(p), 4), np.float32)
-        j[:, 0], j[:, 1] = NAMES.index(a), NAMES.index(b)
-        w[:, 0], w[:, 1] = 1 - share, share
-        return j, w
-    return give
-
-
-def dome(s, center, radii, a, e):
-    x, y, z = center
-    return vec(s * (x + radii[0] * cos(e) * cos(a)), y + radii[1] * sin(e), z + radii[2] * cos(e) * sin(a))
+from plate import plate, both, dome, OLD_GOLD, SILVER, CLOTH, DEEP, HIDE
+from knight_harness import gauntlet
+from rig import CORE, limb
 
 
 def quilt(obj, p, bind, columns):
@@ -95,14 +79,14 @@ def chest(obj):
         a = s * (.42 + k * (.95 - .22 * (1 - v)))
         low = 73.5 + 6.5 * abs(k) ** 1.6
         y = low + (92.5 - low) * v
-        p = wrap(LEGS, s, a, y, 1.9 + 3.4 * (1 - v))
+        p = wrap(LEGS, s, a, y, 2.5 + 3.4 * (1 - v))
         plate(obj, p, both('Hips', 'Thigh' + ('L' if s == 1 else 'R'), .85), p * [0, 1, 0] + [s * 9.2, 0, 0],
               .8, .4, 1.5, .4, creases=(.5,), trim=OLD_GOLD)
     u, v = grid(24, 24)
     x = (2 * u - 1) * (6.4 + 1.8 * (1 - v))
     y = 66 + 27 * v + 5 * abs(2 * u - 1) * (1 - v)
     fold = cos((2 * u - 1) * 7) * (1 - v) * .8
-    surface(obj, vec(x, y, 12.2 + fold - .06 * x * x + 1.2 * (1 - v)), mix(DEEP, CLOTH, .55 + .35 * fold / .8 + .2 * v), 'Hips', 'cloth')
+    surface(obj, vec(x, y, 12.2 + fold - .06 * x * x + 1.2 * (1 - v)), rgb(CLOTH) * (.92 + .1 * fold / .8)[..., None], 'Hips', 'cloth')
     # Emblem: enamel lozenge in a heavy gold frame.
     z = top[104, 144]
     for r, d, c, m in ((3.5, 1.0, OLD_GOLD, 'gold'), (2.3, 1.9, CLOTH, 'crystal')):
@@ -114,6 +98,8 @@ def chest(obj):
                 n = unit(np.cross(cell[0, 1] - cell[0, 0], cell[1, 0] - cell[0, 0]))
                 turn = n[2] < 0 and n @ (cell.mean((0, 1)) - z) < 0
                 surface(obj, cell, c, CORE, m, norm=np.broadcast_to(n, cell.shape), flip=bool(turn))
+    # Padded collar inside the gorget, so no skin shows below the helm.
+    loft(obj, [(141, 6.6, 6.4, 0), (146, 6.1, 5.9, .1), (150.6, 5.8, 5.4, -.5)], DEEP, 'Neck', 'cloth', 32, 6)
     # Gorget: two collars.
     for i in range(2):
         u, v = grid(288, 56)
@@ -134,18 +120,18 @@ def arms(obj):
         p = wrap(ARMS, s, (u - .5) * TAU, 86.5 + 50 * v, .7)
         quilt(obj, p, bind, 10)
         # Upper arm, forearm: closed tubes, seam towards the body.
-        for lo, hi, a0, b0 in ((113.8, 124.5, 1.5, 1.7), (91.5, 106.6, 1.1, 2.1)):
+        for lo, hi, a0, b0 in ((113.8, 124.5, 1.5, 1.7), (92.5, 106.6, 1.1, 2.1)):
             u, v = grid(224, 120)
             a = -s * pi / 2 + u * TAU
             y = lo + (hi - lo) * v
             p = wrap(ARMS, s, a, y, a0 + (b0 - a0) * v + .7 * smooth(abs(2 * v - 1) / .3 - 2.3))
             plate(obj, p, bind, p[..., :1, :] * 0 + p.mean(1, keepdims=True), .65, .3, 1., .25, creases=(.5,), rivets=5. if lo > 100 else 0, closed=True)
-        # Cuff opens towards the hand.
+        gauntlet(obj, s)
+        # Cuff opens towards the hand. It stays above the part of the wrist that turns with a grip.
         u, v = grid(224, 96)
         a = -s * pi / 2 + u * TAU
-        y = 84.2 + 11 * v - 1.8 * cos(a - s * pi / 2) * (1 - v)
-        p = wrap(ARMS, s, a, np.maximum(y, 85.), 1.9 + 2.1 * (1 - v) ** 1.6)
-        p[..., 1] = y
+        y = 86.95 + 9.4 * v
+        p = wrap(ARMS, s, a, y, 1.9 + 2.1 * (1 - v) ** 1.6)
         plate(obj, p, 'Wrist' + side, p.mean(1, keepdims=True), .75, .35, 1.3, .3, creases=(.5,), trim=OLD_GOLD, closed=True)
         # Elbow: cup with a fan on the outside.
         elbow = both('Elbow' + side, 'Arm' + side, .5)
@@ -188,6 +174,9 @@ def shoulders(obj):
         p = dome(s, c, (11.6, 10.6, 12.4), a, e)
         p += unit(p - np.array([c[0] * s, *c[1:]])) * (1.7 * ridge * cos(e))[..., None]
         plate(obj, p, cap, np.array([c[0] * s, *c[1:]]), 1., .45, 1.9, .42, creases=(.5,), trim=OLD_GOLD)
+        # Cover on the crown of the cap.
+        oval(obj, [c[0] * s, c[1] + 11.3, 0], [3.5, 1.15, 3.8], SILVER, cap, 'plate', 22, 10)
+        oval(obj, [c[0] * s, c[1] + 12.3, 0], [.9, .7, .9], OLD_GOLD, cap, 'gold', 12, 8)
         # Guard standing up beside the neck.
         u, v = grid(160, 80)
         k = 2 * u - 1
@@ -196,19 +185,3 @@ def shoulders(obj):
         x = 21.8 - 8.6 * cos(a) + 1.1 * v
         p = vec(s * x, 141.6 - 2.6 * abs(k) ** 2 + tall * v, 9.4 * sin(a))
         plate(obj, p, cap, p * [0, 1, 1] + [s * 60, 0, 0], .7, .35, 1.1, .25, trim=OLD_GOLD)
-
-
-PARTS = {'knight-chest': chest, 'knight-arms': arms, 'knight-shoulders': shoulders}
-
-
-if __name__ == '__main__':
-    from pathlib import Path
-    from glb import Part
-    import occlusion
-    out = Path(__file__).resolve().parents[1] / 'props/out/knight'
-    out.mkdir(parents=True, exist_ok=True)
-    for name, make in PARTS.items():
-        part = Part(name)
-        make(part)
-        occlusion.bake(part)
-        print(name, part.save(out / (name + '.glb')))

@@ -13,6 +13,7 @@ class Part:
     def __init__(self, name):
         self.name = name
         self.fingers = []
+        self.hand = 'skin'                     # The material that holds the fingers.
         self.surfaces = defaultdict(list)
 
     def add(self, p, n, c, uv, tris, bind, mat):
@@ -69,7 +70,7 @@ class Part:
             if name=='hair':
                 attrs['TEXCOORD_1'] = array(v[:,:2],'VEC2')
             fingers = []
-            if name=='skin':
+            if name==self.hand:
                 for side,digit,idx in self.fingers:
                     fingers.append((side,digit,slice(start[idx],start[idx]+len(fields[0][idx]))))
             targets = []

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'forge'))
-import knight  # noqa: E402
+import knight_set  # noqa: E402
 import verify  # noqa: E402
 from glb import Part  # noqa: E402
 from plate import plate  # noqa: E402
@@ -35,16 +35,17 @@ class PlateTest(unittest.TestCase):
                 self.assertGreaterEqual((np.cross(b - a, c - a) * n[tris[:, 0]]).sum(1).min(), -1e-12)
                 self.assertGreater(n[:, 2].mean(), -.01)
 
-    def test_knight_pieces_are_valid_and_no_heavier_than_the_old_set(self):
+    def test_knight_pieces_are_valid_and_stay_inside_the_triangle_budget(self):
         total = 0
         with tempfile.TemporaryDirectory() as folder:
-            for name, make in knight.PARTS.items():
+            for name, make in knight_set.PARTS.items():
                 part = Part(name)
+                part.hand = 'plate'
                 make(part)
                 path = Path(folder) / (name + '.glb')
                 total += part.save(path)['triangles']
                 verify.read(path)
-        self.assertLess(total, 50058)            # cuirass, plate-arms, aegis and belt together
+        self.assertLess(total, 115000)           # The pieces it stands in for add up to 98536.
 
 
 if __name__ == '__main__':

@@ -12,7 +12,7 @@
 
 Số tam giác tương đương bốn món cũ (`cuirass`, `plate-arms`, `aegis`, `belt`: 50.058).
 
-Dựng lại: `python forge/knight.py`, rồi `godot --path godot --script res://tools/trial.gd -- knight warden`.
+Dựng lại: `python forge/knight_set.py`, rồi `godot --path godot --script res://tools/trial.gd -- knight warden`.
 
 ## Bài học
 

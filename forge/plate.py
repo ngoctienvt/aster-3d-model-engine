@@ -1,11 +1,38 @@
 """Solid armour plates: real edge thickness, bevel, raised border and sunk panel. Every break is a hard edge."""
 import numpy as np
 from scipy.interpolate import RegularGridInterpolator
-from shape import surface, rgb, smooth, unit, oval
+from shape import surface, rgb, smooth, unit, oval, vec, sin, cos
 from palette import GOLD
+from rig import NAMES
 
 SILVER, SHINE, DARK = 'a9afbd', 'f3f2ec', '3a3b49'
 OLD_GOLD = 'd9a04e'
+CLOTH, DEEP, HIDE = '9c2433', '3a1424', '6b3d25'
+
+
+def both(a, b, share):
+    """A stiff part carried by two bones at a fixed share."""
+    def give(p):
+        j, w = np.zeros((len(p), 4), np.uint8), np.zeros((len(p), 4), np.float32)
+        j[:, 0], j[:, 1] = NAMES.index(a), NAMES.index(b)
+        w[:, 0], w[:, 1] = 1 - share, share
+        return j, w
+    return give
+
+
+def dome(s, center, radii, a, e):
+    x, y, z = center
+    return vec(s * (x + radii[0] * cos(e) * cos(a)), y + radii[1] * sin(e), z + radii[2] * cos(e) * sin(a))
+
+
+def facet(obj, cell, color, bind, mat, away):
+    """One flat four-cornered face, turned away from a point."""
+    across, up = cell[0, 1] - cell[0, 0], cell[1] - cell[0]
+    n = np.cross(across if across @ across > 1e-9 else cell[1, 1] - cell[1, 0], up[0] if up[0] @ up[0] > 1e-9 else up[1])
+    if n @ n < 1e-12:
+        return
+    n = unit(n)
+    surface(obj, cell, color, bind, mat, norm=np.tile(n, (2, 2, 1)), flip=bool(n @ (cell.mean((0, 1)) - away) < 0))
 
 
 def spread(length, marks, step):
