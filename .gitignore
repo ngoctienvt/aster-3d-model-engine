@@ -26,3 +26,6 @@ props/out/pieces/*/shots/
 props/out/pieces/*/*.png
 props/out/pieces/*/*.glb
 props/out/pieces/*/moves.txt
+# Trial outfits, rebuilt by forge/knight.py and godot/tools/trial.gd
+props/out/knight/*.glb
+props/out/knight/shots/
