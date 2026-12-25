@@ -1,0 +1,99 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "5868a2",
+      "hair": "aa9eaf"
+    },
+    "height_source": "preset",
+    "image_cues": {
+      "coverage": 0.527488425925926,
+      "dyes": {
+        "fabric": "5868a2",
+        "hair": "aa9eaf"
+      },
+      "folding_fan": false,
+      "full_length": false,
+      "head_fill": 0.431763285024155,
+      "long_hair": false,
+      "volume": 0.732051282051282
+    },
+    "input": "image",
+    "mode": "studio",
+    "outfit": {
+      "arms": "plate-arms",
+      "back": "wings",
+      "belt": "belt",
+      "body": "body",
+      "boots": "greaves",
+      "facewear": "",
+      "hair": "swept",
+      "head": "kestrel",
+      "jewels": "",
+      "neck": "",
+      "offhand": "shield",
+      "pouch": "",
+      "shoulders": "garnet",
+      "skirt": "cuisses",
+      "tail": "",
+      "top": "cuirass",
+      "train": "",
+      "weapon": "saber"
+    },
+    "preset_hint": "warden",
+    "proportions": {
+      "Build": 1.0,
+      "Frame": 0.82,
+      "Height": 189.0,
+      "Jaw": 0.31
+    },
+    "scores": {
+      "arms": 0.641,
+      "back": 1.0,
+      "boots": 0.944,
+      "facewear": 0.476,
+      "hair": 0.585,
+      "offhand": 0.989,
+      "pouch": 0.996,
+      "shoulders": 0.851,
+      "skirt": 0.939,
+      "top": 0.903,
+      "train": 1.0,
+      "weapon": 0.972
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.13,
+      "min_mm": -0.13
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.13,
+      "min_mm": -0.13
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.49,
+      "min_mm": -1.27
+    },
+    "frames": 144,
+    "height_cm": 189.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 189.0,
+    "worst_foot_mm": 1.49
+  },
+  "summary": {
+    "case": "roundtrip-thien-su",
+    "foot_mm": 1.49,
+    "height_cm": 189.0,
+    "images": 0,
+    "ms": 517,
+    "pixels": 0,
+    "samples": 144,
+    "status": "measured",
+    "triangles": 136784
+  }
+}

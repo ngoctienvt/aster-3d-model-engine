@@ -1,0 +1,33 @@
+{
+  "last": "back",
+  "state": {
+    "Build": 0.13,
+    "Frame": 0.11,
+    "Height": 172.0,
+    "Jaw": 0.31,
+    "arms": "plate-arms:4dc0672b323ae6281b0f19ac4dc622d9554948169bb41fad226714d6dddc8050",
+    "back": "wings:27c0969467fafce3e3dece2fd4f3b5c0d968b08da78ef33e73503ce14f1ce189",
+    "belt": "belt:7909c8e3a149f4282b4d25e2dde30ac7a23fb1e02acfb4c07de65a6e97ad4b18",
+    "body": "body:e7815525b32a533cfdd972e00921b43218d3d121b15a64f3c268a1fab7c4bd38",
+    "boots": "greaves:ce167732bc701d22444c11eef9508df5835ded40565f687cbcecdf7afec5b50f",
+    "dye_hair": "eee9ee",
+    "fabric": "becce5",
+    "hair": "cascade:79ca96ae154a8a50ab0ae0b8657fb2b7ece59693dae5292435edfdc60d309154",
+    "head": "rhea:e570b05e77ee0cf0f72615512bee26681cc03b200a6073e048087e5dec74a763",
+    "iris": "8752b4",
+    "library": "ae5c8b148cf2aa562f900389384095d65cbcd1c93e31d62b839611e0b2410cd5",
+    "offhand": "shield:ae960e637baf870555d838b51a15285b38bf297ecb80486d85a8f140fb6d392d",
+    "resolution": "(140, 140)",
+    "shoulders": "aegis:154723f7129b71f7ee4f91ddaacc18ece69bdd09beaa506ab983fc3fd0bb0dfb",
+    "skirt": "cuisses:255c3223d5f08097a23a1053a355991be833731e2f6df0858d66d69c9e0c6d3f",
+    "system": "4.8-stable (official)",
+    "top": "cuirass:ff86d78a85bff17bc526eb3498305d4d38051ccb41b729ec6b447093e3a8e671",
+    "weapon": "saber:5a9da79b3f4bc88a19dec1d192487d5c2310a134ccf48682f555b925defc9179"
+  },
+  "views": {
+    "back": {
+      "key": "f7b0efa8be132a8650ce348499e4410fc8d89e618930db2cbf34658e331268ed",
+      "sha": "58e41b048bf800ec34e5931c27942b7006bcc610f91f254b1f8527b4b628d383"
+    }
+  }
+}

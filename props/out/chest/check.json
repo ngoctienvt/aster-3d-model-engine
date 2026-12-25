@@ -1,0 +1,25 @@
+{
+ "name": "chest",
+ "triangles": 1326,
+ "outline_pct": {
+  "front": 99.26,
+  "side": 97.15,
+  "back": 99.26,
+  "top": 99.78
+ },
+ "zero_area": 0,
+ "open_edges": 0,
+ "uv_used_pct": 50.5,
+ "uv_overlap_px": 0,
+ "px_per_cm": [
+  5.1,
+  5.5,
+  5.8
+ ],
+ "size_cm": [
+  96.2,
+  62.6,
+  65.4
+ ],
+ "issues": []
+}

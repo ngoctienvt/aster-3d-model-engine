@@ -1,0 +1,68 @@
+{
+  "input": {
+    "dyes": {},
+    "input": "preset",
+    "outfit": {
+      "arms": "cloud",
+      "back": "",
+      "belt": "belt",
+      "body": "body",
+      "boots": "greaves",
+      "facewear": "",
+      "hair": "cascade",
+      "head": "head",
+      "jewels": "compass",
+      "offhand": "",
+      "pouch": "",
+      "shoulders": "aegis",
+      "skirt": "pleats",
+      "top": "tunic",
+      "train": "train",
+      "weapon": ""
+    },
+    "proportions": {}
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.37,
+      "min_mm": -1.17
+    },
+    "frames": 144,
+    "height_cm": 173.3,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "worst_foot_mm": 1.37
+  },
+  "sheet": "D:/3D Model Engine/logs/qa/lyra/overview.png",
+  "summary": {
+    "case": "lyra",
+    "focus": "overview",
+    "foot_mm": 1.37,
+    "height_cm": 173.3,
+    "image": "D:/3D Model Engine/logs/qa/lyra/overview.png",
+    "images": 1,
+    "ms": 183,
+    "pixels": 262144,
+    "samples": 144,
+    "status": "review",
+    "triangles": 149520
+  },
+  "views": [
+    "front",
+    "portrait",
+    "side",
+    "rear"
+  ]
+}

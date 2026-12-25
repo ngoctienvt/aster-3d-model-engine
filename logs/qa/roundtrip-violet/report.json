@@ -1,0 +1,99 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "bc1d42",
+      "hair": "332645"
+    },
+    "height_source": "preset",
+    "image_cues": {
+      "coverage": 0.370949074074074,
+      "dyes": {
+        "fabric": "bc1d42",
+        "hair": "332645"
+      },
+      "folding_fan": false,
+      "full_length": false,
+      "head_fill": 0.236714975845411,
+      "long_hair": false,
+      "volume": 0.335897435897436
+    },
+    "input": "image",
+    "mode": "studio",
+    "outfit": {
+      "arms": "ember",
+      "back": "",
+      "belt": "belt",
+      "body": "body",
+      "boots": "riders",
+      "facewear": "",
+      "hair": "bob",
+      "head": "dahlia",
+      "jewels": "compass",
+      "neck": "",
+      "offhand": "",
+      "pouch": "",
+      "shoulders": "garnet",
+      "skirt": "petals",
+      "tail": "",
+      "top": "jabot",
+      "train": "",
+      "weapon": "saber"
+    },
+    "preset_hint": "dawn",
+    "proportions": {
+      "Eyes": -0.13,
+      "Frame": -0.28,
+      "Height": 169.0,
+      "Waist": -0.24
+    },
+    "scores": {
+      "arms": 1.0,
+      "back": 1.0,
+      "boots": 1.0,
+      "facewear": 0.955,
+      "hair": 0.998,
+      "offhand": 1.0,
+      "pouch": 1.0,
+      "shoulders": 0.995,
+      "skirt": 1.0,
+      "top": 0.999,
+      "train": 1.0,
+      "weapon": 1.0
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.33,
+      "min_mm": -1.14
+    },
+    "frames": 144,
+    "height_cm": 169.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 169.0,
+    "worst_foot_mm": 1.33
+  },
+  "summary": {
+    "case": "roundtrip-violet",
+    "foot_mm": 1.33,
+    "height_cm": 169.0,
+    "images": 0,
+    "ms": 600,
+    "pixels": 0,
+    "samples": 144,
+    "status": "measured",
+    "triangles": 127848
+  }
+}

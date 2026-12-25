@@ -1,0 +1,38 @@
+{
+  "last": "face",
+  "state": {
+    "Build": 0.82,
+    "Cranium": 0.63,
+    "Frame": 0.52,
+    "Height": 176.0,
+    "Legs": -0.53,
+    "Waist": 0.35,
+    "arms": "gauntlets:9734e86106cd1083a22f8f9f74a6145969fa32d354899a4293e9b5429c98addd",
+    "body": "body:e7815525b32a533cfdd972e00921b43218d3d121b15a64f3c268a1fab7c4bd38",
+    "boots": "paws:1ee634a70b9296c312b925582c38e522a879b46fba623f23af37353eca8bcaa2",
+    "fabric": "29385b",
+    "hair": "mane:7fed0d28aa1cfe88ab145ee8916d93aa81d68339b8e1610cfcbde8ed11998874",
+    "head": "wolf:4dc7ad556b7d3f72b138d7b53424d1534006aa0d4c77f9203e05b7b771cc2a3c",
+    "iris": "f6af32",
+    "library": "dc5ea128cbdabd7d0655032b891ff1b1877c6718ccddaa48f5d5056a5b19a012",
+    "neck": "scarf:7efcecf4abfbb154dbcde11c64e75493cf8ff42f4fe348b725fff674d82e26b2",
+    "pouch": "satchel:7a8fdb917029ca31c0f3c12581c7728cceefb21e77a7be823fc0e0efedfeca53",
+    "resolution": "(140, 140)",
+    "skin": "dbdfeb",
+    "skirt": "hakama:1ddcb123a979204416b7532a4fbebffe5265c757577c67aa7d749b2f4afb36de",
+    "system": "4.8-stable (official)",
+    "tail": "brush:851d9c1b2aae804e433b0b9fe8dc873d4d25dc562d20febfa65a700612c054cd",
+    "top": "nomad:bdb617704c3bcdb64b6bbbee2b135ab99b5118725c1e40debc893dcf9d5feafa",
+    "weapon": "dagger:54d1c0b29dd7fd98e3621ac3523b528e8594a4f3dcc9dccf4760ce4584b1a606"
+  },
+  "views": {
+    "face": {
+      "key": "37062aab2fd790bcd4b6d51a954e517d5c145f54d9fcc52d9bb5b22ba06697d8",
+      "sha": "365e4bcf763c82b179cd5ec997691967e5d889793ab62c6fe2e529444c3b3880"
+    },
+    "overview": {
+      "key": "37062aab2fd790bcd4b6d51a954e517d5c145f54d9fcc52d9bb5b22ba06697d8",
+      "sha": "c748d415f3e9244ebe3da445239b497e7148c06d476b38600a6c1f3880a92f66"
+    }
+  }
+}

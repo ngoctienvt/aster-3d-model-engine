@@ -1,0 +1,47 @@
+{
+  "age_group": "adult",
+  "animations": [
+    "Idle",
+    "Salute",
+    "Walk"
+  ],
+  "bones": 44,
+  "dyes": {
+    "fabric": "3d9566",
+    "hair": "713e37",
+    "iris": "429f72",
+    "skin": "eab38a"
+  },
+  "engine": "4.8-stable (official)",
+  "far_triangles": 21934,
+  "height_cm": 168.0,
+  "height_source": "text",
+  "input": "text",
+  "outfit": {
+    "arms": "bracers",
+    "back": "quiver",
+    "belt": "belt",
+    "body": "body",
+    "boots": "riders",
+    "facewear": "",
+    "hair": "ponytail",
+    "head": "rhea",
+    "jewels": "",
+    "neck": "",
+    "offhand": "",
+    "pouch": "satchel",
+    "shoulders": "",
+    "skirt": "breeches",
+    "tail": "",
+    "top": "jerkin",
+    "train": "",
+    "weapon": "bow"
+  },
+  "proportions": {
+    "Build": 0.27,
+    "Frame": -0.18,
+    "Height": 168.0,
+    "Waist": -0.19
+  },
+  "triangles": 123412
+}

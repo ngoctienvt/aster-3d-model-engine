@@ -1,0 +1,46 @@
+{
+  "age_group": "adult",
+  "animations": [
+    "Idle",
+    "Salute",
+    "Walk"
+  ],
+  "bones": 44,
+  "dyes": {
+    "fabric": "b62941",
+    "hair": "19172c",
+    "iris": "8752b4"
+  },
+  "engine": "4.8-stable (official)",
+  "far_triangles": 21142,
+  "height_cm": 169.0,
+  "height_source": "preset",
+  "input": "text",
+  "outfit": {
+    "arms": "ember",
+    "back": "",
+    "belt": "belt",
+    "body": "body",
+    "boots": "riders",
+    "facewear": "",
+    "hair": "bob",
+    "head": "dahlia",
+    "jewels": "compass",
+    "neck": "",
+    "offhand": "",
+    "pouch": "",
+    "shoulders": "",
+    "skirt": "petals",
+    "tail": "",
+    "top": "jabot",
+    "train": "",
+    "weapon": "saber"
+  },
+  "proportions": {
+    "Eyes": -0.13,
+    "Frame": -0.28,
+    "Height": 169.0,
+    "Waist": -0.24
+  },
+  "triangles": 117022
+}

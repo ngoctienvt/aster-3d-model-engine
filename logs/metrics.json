@@ -1,0 +1,23 @@
+{
+  "training": 6300,
+  "validation": 840,
+  "test": 1260,
+  "epoch": 61,
+  "source": "synthetic Godot renders only",
+  "accuracy": {
+    "arms": 0.8698,
+    "back": 0.9611,
+    "boots": 0.8071,
+    "facewear": 0.673,
+    "hair": 0.6738,
+    "offhand": 0.9619,
+    "pouch": 0.7579,
+    "shoulders": 0.7889,
+    "skirt": 0.9135,
+    "top": 0.896,
+    "train": 0.9778,
+    "weapon": 0.9579
+  },
+  "mean": 0.8532,
+  "exact": 0.2127
+}

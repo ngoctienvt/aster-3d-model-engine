@@ -1,0 +1,72 @@
+{
+  "age_group": "adult",
+  "animations": [
+    "Idle",
+    "Salute",
+    "Walk"
+  ],
+  "bones": 44,
+  "dyes": {
+    "fabric": "527675",
+    "hair": "3b2d41"
+  },
+  "engine": "4.8-stable (official)",
+  "far_triangles": 21941,
+  "height_cm": 163.0,
+  "height_source": "preset",
+  "image_cues": {
+    "coverage": 0.560860339506173,
+    "dyes": {
+      "fabric": "527675",
+      "hair": "3b2d41"
+    },
+    "folding_fan": true,
+    "full_length": false,
+    "head_fill": 0.254227053140097,
+    "long_hair": false,
+    "volume": 0.776923076923077
+  },
+  "input": "image",
+  "mode": "studio",
+  "outfit": {
+    "arms": "bells",
+    "back": "",
+    "belt": "belt",
+    "body": "body",
+    "boots": "",
+    "facewear": "",
+    "hair": "buns",
+    "head": "mei",
+    "jewels": "pins",
+    "neck": "",
+    "offhand": "fan",
+    "pouch": "",
+    "shoulders": "",
+    "skirt": "lotus",
+    "tail": "",
+    "top": "silk",
+    "train": "",
+    "weapon": ""
+  },
+  "preset_hint": "jade",
+  "proportions": {
+    "Cheeks": 0.23,
+    "Frame": -0.28,
+    "Height": 163.0
+  },
+  "scores": {
+    "arms": 1.0,
+    "back": 1.0,
+    "boots": 0.999,
+    "facewear": 0.71,
+    "hair": 1.0,
+    "offhand": 1.0,
+    "pouch": 0.8,
+    "shoulders": 1.0,
+    "skirt": 1.0,
+    "top": 0.993,
+    "train": 1.0,
+    "weapon": 1.0
+  },
+  "triangles": 128078
+}

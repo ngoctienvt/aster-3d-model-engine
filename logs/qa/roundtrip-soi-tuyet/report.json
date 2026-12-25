@@ -1,0 +1,98 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "2a3165",
+      "hair": "878698"
+    },
+    "height_source": "preset",
+    "image_cues": {
+      "coverage": 0.470486111111111,
+      "dyes": {
+        "fabric": "2a3165",
+        "hair": "878698"
+      },
+      "folding_fan": false,
+      "full_length": false,
+      "head_fill": 0.341787439613527,
+      "long_hair": false,
+      "volume": 0.511538461538462
+    },
+    "input": "image",
+    "mode": "studio",
+    "outfit": {
+      "arms": "sleeves",
+      "back": "",
+      "belt": "",
+      "body": "body",
+      "boots": "riders",
+      "facewear": "",
+      "hair": "bob",
+      "head": "piper",
+      "jewels": "",
+      "neck": "",
+      "offhand": "",
+      "pouch": "satchel",
+      "shoulders": "",
+      "skirt": "breeches",
+      "tail": "",
+      "top": "smock",
+      "train": "",
+      "weapon": "bow"
+    },
+    "preset_hint": "page",
+    "proportions": {
+      "Eyes": 0.21,
+      "Height": 127.0,
+      "Junior": 1.0
+    },
+    "scores": {
+      "arms": 1.0,
+      "back": 0.845,
+      "boots": 0.796,
+      "facewear": 0.786,
+      "hair": 0.599,
+      "offhand": 1.0,
+      "pouch": 0.979,
+      "shoulders": 0.999,
+      "skirt": 0.864,
+      "top": 1.0,
+      "train": 0.979,
+      "weapon": 0.998
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.2,
+      "min_mm": -0.2
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.2,
+      "min_mm": -0.2
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.97,
+      "min_mm": -0.87
+    },
+    "frames": 144,
+    "height_cm": 127.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 127.0,
+    "worst_foot_mm": 0.97
+  },
+  "summary": {
+    "case": "roundtrip-soi-tuyet",
+    "foot_mm": 0.97,
+    "height_cm": 127.0,
+    "images": 0,
+    "ms": 493,
+    "pixels": 0,
+    "samples": 144,
+    "status": "measured",
+    "triangles": 88352
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "comparison": {
+    "changed_pct": 0.094,
+    "changed_pixels": 246,
+    "pair": "D:/3D Model Engine/logs/qa/agent/face-change.png",
+    "tile": 0
+  },
+  "input": {
+    "dyes": {
+      "hair": "333448",
+      "iris": "8752b4",
+      "skin": "d59776"
+    },
+    "height_source": "preset",
+    "input": "text",
+    "outfit": {
+      "arms": "plate-arms",
+      "back": "",
+      "belt": "belt",
+      "body": "body",
+      "boots": "greaves",
+      "facewear": "",
+      "hair": "swept",
+      "head": "kestrel",
+      "jewels": "",
+      "offhand": "shield",
+      "pouch": "",
+      "shoulders": "aegis",
+      "skirt": "cuisses",
+      "top": "cuirass",
+      "train": "",
+      "weapon": "greatsword"
+    },
+    "proportions": {
+      "Build": 1.0,
+      "Frame": 0.82,
+      "Height": 189.0,
+      "Jaw": 0.31
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.13,
+      "min_mm": -0.13
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.13,
+      "min_mm": -0.13
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.49,
+      "min_mm": -1.27
+    },
+    "frames": 144,
+    "height_cm": 189.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "worst_foot_mm": 1.49
+  },
+  "sheet": "D:/3D Model Engine/logs/qa/agent/face.png",
+  "summary": {
+    "case": "agent",
+    "changed_pct": 0.094,
+    "focus": "face",
+    "foot_mm": 1.49,
+    "height_cm": 189.0,
+    "image": "D:/3D Model Engine/logs/qa/agent/face-change.png",
+    "images": 1,
+    "ms": 269,
+    "pixels": 131072,
+    "samples": 144,
+    "status": "review",
+    "tile": "portrait",
+    "triangles": 126256
+  },
+  "views": [
+    "portrait",
+    "quarter",
+    "profile",
+    "blink"
+  ]
+}

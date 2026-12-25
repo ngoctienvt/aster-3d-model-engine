@@ -1,0 +1,68 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "aa4b36",
+      "hair": "663738",
+      "iris": "80571f"
+    },
+    "input": "preset",
+    "outfit": {
+      "arms": "sleeves",
+      "back": "",
+      "belt": "",
+      "body": "body",
+      "boots": "riders",
+      "facewear": "",
+      "hair": "crop",
+      "head": "piper",
+      "jewels": "",
+      "offhand": "",
+      "pouch": "",
+      "shoulders": "",
+      "skirt": "slacks",
+      "top": "smock",
+      "train": "",
+      "weapon": ""
+    },
+    "proportions": {
+      "Cheeks": 0.52,
+      "Eyes": 0.24,
+      "Height": 60.0,
+      "Junior": 1.0
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.17,
+      "min_mm": -0.17
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.17,
+      "min_mm": -0.17
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.44,
+      "min_mm": -0.42
+    },
+    "frames": 144,
+    "height_cm": 60.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "worst_foot_mm": 0.44
+  },
+  "summary": {
+    "case": "test-low",
+    "foot_mm": 0.44,
+    "height_cm": 60.0,
+    "images": 0,
+    "ms": 27,
+    "pixels": 0,
+    "samples": 144,
+    "status": "measured",
+    "triangles": 92450
+  }
+}

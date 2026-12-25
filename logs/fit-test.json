@@ -1,0 +1,502 @@
+{
+  "adult-225.0": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.15,
+      "min_mm": -0.15
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.15,
+      "min_mm": -0.15
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.77,
+      "min_mm": -1.52
+    },
+    "frames": 144,
+    "height_cm": 225.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 225.0,
+    "worst_foot_mm": 1.77
+  },
+  "adult-60.0": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.04,
+      "min_mm": -0.04
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.04,
+      "min_mm": -0.04
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.47,
+      "min_mm": -0.4
+    },
+    "frames": 144,
+    "height_cm": 60.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 60.0,
+    "worst_foot_mm": 0.47
+  },
+  "base": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.36,
+      "min_mm": -0.36
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.36,
+      "min_mm": -0.36
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.16,
+      "min_mm": -0.56
+    },
+    "frames": 144,
+    "height_cm": 173.3,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 173.3,
+    "worst_foot_mm": 1.16
+  },
+  "book": {
+    "min_mm": 193.1,
+    "peak": 0.6
+  },
+  "bow": {
+    "min_mm": 21.1,
+    "peak": 0.9
+  },
+  "child-112.0": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.21,
+      "min_mm": -0.21
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.21,
+      "min_mm": -0.21
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.85,
+      "min_mm": -0.77
+    },
+    "frames": 144,
+    "height_cm": 112.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 112.0,
+    "worst_foot_mm": 0.85
+  },
+  "child-152.0": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.16,
+      "min_mm": -0.16
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.16,
+      "min_mm": -0.16
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.17,
+      "min_mm": -1.02
+    },
+    "frames": 144,
+    "height_cm": 152.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 152.0,
+    "worst_foot_mm": 1.17
+  },
+  "child-225.0": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.21,
+      "min_mm": -0.21
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.21,
+      "min_mm": -0.21
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.74,
+      "min_mm": -1.51
+    },
+    "frames": 144,
+    "height_cm": 225.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 225.0,
+    "worst_foot_mm": 1.74
+  },
+  "child-60.0": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.17,
+      "min_mm": -0.17
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.17,
+      "min_mm": -0.17
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.44,
+      "min_mm": -0.42
+    },
+    "frames": 144,
+    "height_cm": 60.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 60.0,
+    "worst_foot_mm": 0.44
+  },
+  "child-76.5": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.19,
+      "min_mm": -0.19
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.19,
+      "min_mm": -0.19
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.57,
+      "min_mm": -0.53
+    },
+    "frames": 144,
+    "height_cm": 76.5,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 76.5,
+    "worst_foot_mm": 0.57
+  },
+  "child-92.0": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.21,
+      "min_mm": -0.21
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.21,
+      "min_mm": -0.21
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.69,
+      "min_mm": -0.64
+    },
+    "frames": 144,
+    "height_cm": 92.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 92.0,
+    "worst_foot_mm": 0.69
+  },
+  "dagger": {
+    "min_mm": 164.6,
+    "peak": 0.96
+  },
+  "dawn": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.33,
+      "min_mm": -1.14
+    },
+    "frames": 144,
+    "height_cm": 169.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 169.0,
+    "worst_foot_mm": 1.33
+  },
+  "fan": {
+    "min_mm": 159.2,
+    "peak": 0.68
+  },
+  "greatsword": {
+    "min_mm": 48.1,
+    "peak": 1.26
+  },
+  "halberd": {
+    "min_mm": 18.7,
+    "peak": 1.14
+  },
+  "hammer": {
+    "min_mm": 78.8,
+    "peak": 1.09
+  },
+  "jade": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.28,
+      "min_mm": -1.1
+    },
+    "frames": 144,
+    "height_cm": 163.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 163.0,
+    "worst_foot_mm": 1.28
+  },
+  "magus": {
+    "Idle": {
+      "head_z": 0.066,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Salute": {
+      "head_z": 0.075,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Walk": {
+      "head_z": 0.095,
+      "max_mm": 1.24,
+      "min_mm": -1.06
+    },
+    "frames": 144,
+    "height_cm": 158.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 158.0,
+    "worst_foot_mm": 1.24
+  },
+  "page": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.2,
+      "min_mm": -0.2
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.2,
+      "min_mm": -0.2
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.97,
+      "min_mm": -0.87
+    },
+    "frames": 144,
+    "height_cm": 127.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 127.0,
+    "worst_foot_mm": 0.97
+  },
+  "ranger": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.35,
+      "min_mm": -1.15
+    },
+    "frames": 144,
+    "height_cm": 171.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 171.0,
+    "worst_foot_mm": 1.35
+  },
+  "saber": {
+    "min_mm": 89.4,
+    "peak": 1.15
+  },
+  "sage": {
+    "Idle": {
+      "head_z": 0.066,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Salute": {
+      "head_z": 0.075,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Walk": {
+      "head_z": 0.095,
+      "max_mm": 1.3,
+      "min_mm": -1.11
+    },
+    "frames": 144,
+    "height_cm": 165.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 165.0,
+    "worst_foot_mm": 1.3
+  },
+  "scout": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.4,
+      "min_mm": -1.2
+    },
+    "frames": 144,
+    "height_cm": 178.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 178.0,
+    "worst_foot_mm": 1.4
+  },
+  "shield": {
+    "min_mm": 164.6,
+    "peak": 0.65
+  },
+  "staff": {
+    "min_mm": 18.7,
+    "peak": 1.09
+  },
+  "tide": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.37,
+      "min_mm": -1.17
+    },
+    "frames": 144,
+    "height_cm": 173.3,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 173.3,
+    "worst_foot_mm": 1.37
+  },
+  "tiny": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.17,
+      "min_mm": -0.17
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.17,
+      "min_mm": -0.17
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.44,
+      "min_mm": -0.42
+    },
+    "frames": 144,
+    "height_cm": 60.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 60.0,
+    "worst_foot_mm": 0.44
+  },
+  "warden": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.13,
+      "min_mm": -0.13
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.13,
+      "min_mm": -0.13
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.49,
+      "min_mm": -1.27
+    },
+    "frames": 144,
+    "height_cm": 189.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 189.0,
+    "worst_foot_mm": 1.49
+  },
+  "wolf": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.28,
+      "min_mm": -0.28
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.28,
+      "min_mm": -0.28
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.34,
+      "min_mm": -1.4
+    },
+    "frames": 144,
+    "height_cm": 176.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 188.75,
+    "worst_foot_mm": 1.4
+  }
+}

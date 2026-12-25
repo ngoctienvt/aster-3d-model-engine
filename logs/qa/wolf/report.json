@@ -1,0 +1,89 @@
+{
+  "comparison": {
+    "changed_pct": 23.785,
+    "changed_pixels": 62352,
+    "pair": "D:/3D Model Engine/logs/qa/wolf/overview-change.png",
+    "tile": 1
+  },
+  "input": {
+    "dyes": {
+      "fabric": "29385b",
+      "iris": "f6af32",
+      "skin": "dbdfeb"
+    },
+    "input": "preset",
+    "outfit": {
+      "arms": "gauntlets",
+      "back": "",
+      "belt": "",
+      "body": "body",
+      "boots": "paws",
+      "facewear": "",
+      "hair": "mane",
+      "head": "wolf",
+      "jewels": "",
+      "neck": "scarf",
+      "offhand": "",
+      "pouch": "satchel",
+      "shoulders": "",
+      "skirt": "hakama",
+      "tail": "brush",
+      "top": "nomad",
+      "train": "",
+      "weapon": "dagger"
+    },
+    "proportions": {
+      "Build": 0.82,
+      "Cranium": 0.63,
+      "Frame": 0.52,
+      "Height": 176.0,
+      "Legs": -0.53,
+      "Waist": 0.35
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.28,
+      "min_mm": -0.28
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.28,
+      "min_mm": -0.28
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.34,
+      "min_mm": -1.4
+    },
+    "frames": 144,
+    "height_cm": 176.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 188.75,
+    "worst_foot_mm": 1.4
+  },
+  "sheet": "D:/3D Model Engine/logs/qa/wolf/overview.png",
+  "summary": {
+    "case": "wolf",
+    "changed_pct": 23.785,
+    "focus": "overview",
+    "foot_mm": 1.4,
+    "height_cm": 176.0,
+    "image": "D:/3D Model Engine/logs/qa/wolf/overview.png",
+    "images": 1,
+    "ms": 1156,
+    "pixels": 262144,
+    "samples": 144,
+    "status": "review",
+    "triangles": 133322
+  },
+  "views": [
+    "front",
+    "portrait",
+    "side",
+    "rear"
+  ]
+}

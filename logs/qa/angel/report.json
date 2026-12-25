@@ -1,0 +1,77 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "becce5",
+      "hair": "eee9ee",
+      "iris": "8752b4"
+    },
+    "input": "recipe",
+    "outfit": {
+      "arms": "plate-arms",
+      "back": "wings",
+      "belt": "belt",
+      "body": "body",
+      "boots": "greaves",
+      "facewear": "",
+      "hair": "cascade",
+      "head": "rhea",
+      "jewels": "",
+      "offhand": "shield",
+      "pouch": "",
+      "shoulders": "aegis",
+      "skirt": "cuisses",
+      "top": "cuirass",
+      "train": "",
+      "weapon": "saber"
+    },
+    "proportions": {
+      "Build": 0.13,
+      "Frame": 0.11,
+      "Height": 172.0,
+      "Jaw": 0.31
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.36,
+      "min_mm": -1.16
+    },
+    "frames": 144,
+    "height_cm": 172.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "worst_foot_mm": 1.36
+  },
+  "sheet": "D:/3D Model Engine/logs/qa/angel/back.png",
+  "summary": {
+    "case": "angel",
+    "focus": "back",
+    "foot_mm": 1.36,
+    "height_cm": 172.0,
+    "image": "D:/3D Model Engine/logs/qa/angel/back.png",
+    "images": 1,
+    "ms": 204,
+    "pixels": 262144,
+    "samples": 144,
+    "status": "review",
+    "triangles": 158394
+  },
+  "views": [
+    "rear",
+    "harness",
+    "side_back",
+    "turn"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "last": "face",
+  "state": {
+    "Cheeks": 0.23,
+    "Frame": -0.28,
+    "Height": 163.0,
+    "arms": "bells:ff4306ad2cfb7e74dc6ed42d9f1f0824f0719ea6182675857edcaf698d33c47c",
+    "belt": "belt:7909c8e3a149f4282b4d25e2dde30ac7a23fb1e02acfb4c07de65a6e97ad4b18",
+    "body": "body:e7815525b32a533cfdd972e00921b43218d3d121b15a64f3c268a1fab7c4bd38",
+    "dye_hair": "3b2d41",
+    "fabric": "527675",
+    "hair": "buns:663de1419611d2dd95332cb212a8a8220e89b50c974f32633d8ad34e2ad013dd",
+    "head": "mei:7cc7c75ef803df58a334c9b370e10b73b7848324d5becfb1c5678b2d21e36f99",
+    "jewels": "pins:8d380fe370b9327c75124880de26470c3db20d21ba5871bc18ec53b3eced762c",
+    "library": "dc5ea128cbdabd7d0655032b891ff1b1877c6718ccddaa48f5d5056a5b19a012",
+    "offhand": "fan:be7e609edc6538198ec71a71e6264413840ea5eb3c4e3fe86fd295302f875ff2",
+    "resolution": "(140, 140)",
+    "skirt": "lotus:8ef84c513617aaca887a71ea77e0e5ad595a2752053f64721cdbb08f8df97046",
+    "system": "4.8-stable (official)",
+    "top": "silk:5d54a5c904adc8b51acc5ab69b3493d76fae5bf5e7ccd00a6ea33b4e2c0bd913"
+  },
+  "views": {
+    "face": {
+      "key": "de58e5221257062cb9c9f44d7a6f8e45d1f4b2e068f0d94fc074c9fe0518ef18",
+      "sha": "adad495f7b4d5ca0f96a100c867c1b61f58af324797b9b3cbc209051707f3279"
+    },
+    "overview": {
+      "key": "de58e5221257062cb9c9f44d7a6f8e45d1f4b2e068f0d94fc074c9fe0518ef18",
+      "sha": "6c47b50eac46265d3d638872883086dae0715159da24f8abc67d805ffd8ffc76"
+    }
+  }
+}

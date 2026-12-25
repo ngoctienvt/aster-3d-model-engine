@@ -1,0 +1,98 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "5d948c",
+      "hair": "363435"
+    },
+    "height_source": "preset",
+    "image_cues": {
+      "coverage": 0.555459104938272,
+      "dyes": {
+        "fabric": "5d948c",
+        "hair": "363435"
+      },
+      "folding_fan": true,
+      "full_length": false,
+      "head_fill": 0.521135265700483,
+      "long_hair": false,
+      "volume": 0.498717948717949
+    },
+    "input": "image",
+    "mode": "studio",
+    "outfit": {
+      "arms": "sleeves",
+      "back": "",
+      "belt": "",
+      "body": "body",
+      "boots": "greaves",
+      "facewear": "",
+      "hair": "bob",
+      "head": "piper",
+      "jewels": "",
+      "neck": "",
+      "offhand": "fan",
+      "pouch": "satchel",
+      "shoulders": "aegis",
+      "skirt": "slacks",
+      "tail": "",
+      "top": "smock",
+      "train": "train",
+      "weapon": "dagger"
+    },
+    "preset_hint": "page",
+    "proportions": {
+      "Eyes": 0.21,
+      "Height": 127.0,
+      "Junior": 1.0
+    },
+    "scores": {
+      "arms": 0.976,
+      "back": 1.0,
+      "boots": 0.999,
+      "facewear": 0.998,
+      "hair": 0.999,
+      "offhand": 1.0,
+      "pouch": 1.0,
+      "shoulders": 0.986,
+      "skirt": 1.0,
+      "top": 0.809,
+      "train": 1.0,
+      "weapon": 0.998
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.2,
+      "min_mm": -0.2
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.2,
+      "min_mm": -0.2
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.97,
+      "min_mm": -0.87
+    },
+    "frames": 144,
+    "height_cm": 127.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 127.0,
+    "worst_foot_mm": 0.97
+  },
+  "summary": {
+    "case": "ngoc-lan-small",
+    "foot_mm": 0.97,
+    "height_cm": 127.0,
+    "images": 0,
+    "ms": 807,
+    "pixels": 0,
+    "samples": 144,
+    "status": "measured",
+    "triangles": 113584
+  }
+}

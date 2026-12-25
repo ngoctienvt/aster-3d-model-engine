@@ -1,0 +1,404 @@
+{
+  "nomad": {
+    "vertices": 11854,
+    "triangles": 20656,
+    "surfaces": 4,
+    "bytes": 1466548
+  },
+  "hakama": {
+    "vertices": 6572,
+    "triangles": 12256,
+    "surfaces": 3,
+    "bytes": 822272
+  },
+  "paws": {
+    "vertices": 12392,
+    "triangles": 20552,
+    "surfaces": 2,
+    "bytes": 1521740
+  },
+  "gauntlets": {
+    "vertices": 14886,
+    "triangles": 24924,
+    "surfaces": 5,
+    "bytes": 2629208
+  },
+  "wolf": {
+    "vertices": 16638,
+    "triangles": 29774,
+    "surfaces": 4,
+    "bytes": 3660316
+  },
+  "mane": {
+    "vertices": 6348,
+    "triangles": 10288,
+    "surfaces": 1,
+    "bytes": 475288
+  },
+  "body": {
+    "vertices": 6551,
+    "triangles": 11484,
+    "surfaces": 2,
+    "bytes": 1322340
+  },
+  "brush": {
+    "vertices": 3135,
+    "triangles": 5552,
+    "surfaces": 1,
+    "bytes": 241240
+  },
+  "scarf": {
+    "vertices": 5437,
+    "triangles": 9568,
+    "surfaces": 3,
+    "bytes": 415016
+  },
+  "swept": {
+    "vertices": 11144,
+    "triangles": 19672,
+    "surfaces": 1,
+    "bytes": 927832
+  },
+  "coiled": {
+    "vertices": 14224,
+    "triangles": 24852,
+    "surfaces": 4,
+    "bytes": 1182304
+  },
+  "beard": {
+    "vertices": 4328,
+    "triangles": 7512,
+    "surfaces": 1,
+    "bytes": 625160
+  },
+  "glasses": {
+    "vertices": 1142,
+    "triangles": 1868,
+    "surfaces": 1,
+    "bytes": 91584
+  },
+  "smock": {
+    "vertices": 6131,
+    "triangles": 10676,
+    "surfaces": 4,
+    "bytes": 765660
+  },
+  "sleeves": {
+    "vertices": 3564,
+    "triangles": 5888,
+    "surfaces": 2,
+    "bytes": 618272
+  },
+  "slacks": {
+    "vertices": 4358,
+    "triangles": 7744,
+    "surfaces": 2,
+    "bytes": 545136
+  },
+  "cuirass": {
+    "vertices": 8449,
+    "triangles": 14454,
+    "surfaces": 5,
+    "bytes": 1050156
+  },
+  "jerkin": {
+    "vertices": 6946,
+    "triangles": 11780,
+    "surfaces": 4,
+    "bytes": 863556
+  },
+  "arcana": {
+    "vertices": 6946,
+    "triangles": 11780,
+    "surfaces": 4,
+    "bytes": 863556
+  },
+  "breeches": {
+    "vertices": 3458,
+    "triangles": 5702,
+    "surfaces": 2,
+    "bytes": 432080
+  },
+  "cuisses": {
+    "vertices": 5438,
+    "triangles": 8806,
+    "surfaces": 3,
+    "bytes": 674664
+  },
+  "bracers": {
+    "vertices": 10952,
+    "triangles": 17176,
+    "surfaces": 4,
+    "bytes": 1873528
+  },
+  "plate-arms": {
+    "vertices": 10952,
+    "triangles": 17176,
+    "surfaces": 5,
+    "bytes": 1876436
+  },
+  "saber": {
+    "vertices": 2123,
+    "triangles": 2980,
+    "surfaces": 5,
+    "bytes": 192532
+  },
+  "greatsword": {
+    "vertices": 2465,
+    "triangles": 3546,
+    "surfaces": 5,
+    "bytes": 221928
+  },
+  "dagger": {
+    "vertices": 2123,
+    "triangles": 2980,
+    "surfaces": 5,
+    "bytes": 192540
+  },
+  "staff": {
+    "vertices": 3038,
+    "triangles": 4506,
+    "surfaces": 5,
+    "bytes": 271224
+  },
+  "halberd": {
+    "vertices": 2332,
+    "triangles": 3242,
+    "surfaces": 5,
+    "bytes": 209952
+  },
+  "bow": {
+    "vertices": 1870,
+    "triangles": 2880,
+    "surfaces": 4,
+    "bytes": 171252
+  },
+  "hammer": {
+    "vertices": 1708,
+    "triangles": 2326,
+    "surfaces": 5,
+    "bytes": 157036
+  },
+  "shield": {
+    "vertices": 3580,
+    "triangles": 5502,
+    "surfaces": 5,
+    "bytes": 318360
+  },
+  "book": {
+    "vertices": 910,
+    "triangles": 996,
+    "surfaces": 4,
+    "bytes": 86924
+  },
+  "fan": {
+    "vertices": 2974,
+    "triangles": 4624,
+    "surfaces": 4,
+    "bytes": 265600
+  },
+  "wings": {
+    "vertices": 7052,
+    "triangles": 11094,
+    "surfaces": 5,
+    "bytes": 787088
+  },
+  "satchel": {
+    "vertices": 210,
+    "triangles": 104,
+    "surfaces": 2,
+    "bytes": 28636
+  },
+  "quiver": {
+    "vertices": 2266,
+    "triangles": 3458,
+    "surfaces": 2,
+    "bytes": 257132
+  },
+  "silk": {
+    "vertices": 9164,
+    "triangles": 15184,
+    "surfaces": 4,
+    "bytes": 1132424
+  },
+  "bells": {
+    "vertices": 8998,
+    "triangles": 14764,
+    "surfaces": 4,
+    "bytes": 1546772
+  },
+  "lotus": {
+    "vertices": 11979,
+    "triangles": 20076,
+    "surfaces": 2,
+    "bytes": 1472684
+  },
+  "buns": {
+    "vertices": 18034,
+    "triangles": 31530,
+    "surfaces": 1,
+    "bytes": 1495064
+  },
+  "pins": {
+    "vertices": 4804,
+    "triangles": 6226,
+    "surfaces": 4,
+    "bytes": 355628
+  },
+  "greaves": {
+    "vertices": 7096,
+    "triangles": 10952,
+    "surfaces": 4,
+    "bytes": 875200
+  },
+  "riders": {
+    "vertices": 7414,
+    "triangles": 11704,
+    "surfaces": 4,
+    "bytes": 915364
+  },
+  "cloud": {
+    "vertices": 6784,
+    "triangles": 10652,
+    "surfaces": 4,
+    "bytes": 1167708
+  },
+  "ember": {
+    "vertices": 6784,
+    "triangles": 10652,
+    "surfaces": 4,
+    "bytes": 1167708
+  },
+  "aegis": {
+    "vertices": 6918,
+    "triangles": 10826,
+    "surfaces": 4,
+    "bytes": 854668
+  },
+  "garnet": {
+    "vertices": 6918,
+    "triangles": 10826,
+    "surfaces": 4,
+    "bytes": 854668
+  },
+  "tunic": {
+    "vertices": 10949,
+    "triangles": 18094,
+    "surfaces": 4,
+    "bytes": 1349812
+  },
+  "jabot": {
+    "vertices": 11946,
+    "triangles": 19620,
+    "surfaces": 4,
+    "bytes": 1470636
+  },
+  "compass": {
+    "vertices": 2558,
+    "triangles": 3862,
+    "surfaces": 4,
+    "bytes": 197696
+  },
+  "pleats": {
+    "vertices": 6381,
+    "triangles": 10642,
+    "surfaces": 4,
+    "bytes": 793336
+  },
+  "petals": {
+    "vertices": 5433,
+    "triangles": 9148,
+    "surfaces": 4,
+    "bytes": 678036
+  },
+  "belt": {
+    "vertices": 5558,
+    "triangles": 7602,
+    "surfaces": 4,
+    "bytes": 682976
+  },
+  "train": {
+    "vertices": 5074,
+    "triangles": 8392,
+    "surfaces": 2,
+    "bytes": 629196
+  },
+  "head": {
+    "vertices": 9404,
+    "triangles": 16588,
+    "surfaces": 5,
+    "bytes": 2519908
+  },
+  "dahlia": {
+    "vertices": 9452,
+    "triangles": 16644,
+    "surfaces": 5,
+    "bytes": 2530148
+  },
+  "mei": {
+    "vertices": 9404,
+    "triangles": 16588,
+    "surfaces": 5,
+    "bytes": 2519876
+  },
+  "rhea": {
+    "vertices": 9894,
+    "triangles": 17092,
+    "surfaces": 5,
+    "bytes": 2624728
+  },
+  "kestrel": {
+    "vertices": 9128,
+    "triangles": 16236,
+    "surfaces": 5,
+    "bytes": 2460140
+  },
+  "soren": {
+    "vertices": 9128,
+    "triangles": 16236,
+    "surfaces": 5,
+    "bytes": 2460196
+  },
+  "piper": {
+    "vertices": 9404,
+    "triangles": 16588,
+    "surfaces": 5,
+    "bytes": 2519900
+  },
+  "orion": {
+    "vertices": 9638,
+    "triangles": 16876,
+    "surfaces": 5,
+    "bytes": 2570112
+  },
+  "iris": {
+    "vertices": 9914,
+    "triangles": 17228,
+    "surfaces": 5,
+    "bytes": 2629688
+  },
+  "crop": {
+    "vertices": 16204,
+    "triangles": 28366,
+    "surfaces": 1,
+    "bytes": 1344320
+  },
+  "ponytail": {
+    "vertices": 19704,
+    "triangles": 34430,
+    "surfaces": 2,
+    "bytes": 2104968
+  },
+  "cascade": {
+    "vertices": 22977,
+    "triangles": 40426,
+    "surfaces": 1,
+    "bytes": 2456332
+  },
+  "bob": {
+    "vertices": 13274,
+    "triangles": 23326,
+    "surfaces": 1,
+    "bytes": 1103120
+  }
+}

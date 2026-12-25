@@ -1,0 +1,13 @@
+Aster Atelier · Godot 4.8 · AI agent entry point
+
+Mục tiêu là tạo nhân vật 3D nguyên bản dùng được trong game từ một ảnh hoặc mô tả.
+Mỗi nhân vật giúp tìm ra hạn chế của bộ sinh. Chuyển cách sửa dùng chung thành
+quy tắc, tài nguyên hoặc phép thử có thể chạy lại. AAA là mục tiêu, cần thẩm định.
+
+Agents, start with AGENTS.md and docs/README.md.
+Create and inspect a character with docs/agent-guide.md.
+For a generator change, follow docs/improve-engine.md. Report reproducible evidence
+and remaining visual gaps. A passing technical test alone cannot establish AAA quality.
+
+Mở release/Aster-Atelier.exe để xem nhân vật. Chọn Sói tuyết trong danh sách mẫu.
+Đưa model vào game bằng hướng dẫn ASTER-IMPORT.txt trong release/Aster-Godot-4.8.zip.

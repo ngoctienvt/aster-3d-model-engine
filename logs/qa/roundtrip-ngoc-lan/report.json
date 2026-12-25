@@ -1,0 +1,98 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "527675",
+      "hair": "3b2e41"
+    },
+    "height_source": "preset",
+    "image_cues": {
+      "coverage": 0.561149691358025,
+      "dyes": {
+        "fabric": "527675",
+        "hair": "3b2e41"
+      },
+      "folding_fan": true,
+      "full_length": false,
+      "head_fill": 0.254227053140097,
+      "long_hair": false,
+      "volume": 0.775641025641026
+    },
+    "input": "image",
+    "mode": "studio",
+    "outfit": {
+      "arms": "bells",
+      "back": "",
+      "belt": "belt",
+      "body": "body",
+      "boots": "",
+      "facewear": "",
+      "hair": "buns",
+      "head": "mei",
+      "jewels": "pins",
+      "neck": "",
+      "offhand": "fan",
+      "pouch": "",
+      "shoulders": "",
+      "skirt": "lotus",
+      "tail": "",
+      "top": "silk",
+      "train": "",
+      "weapon": ""
+    },
+    "preset_hint": "jade",
+    "proportions": {
+      "Cheeks": 0.23,
+      "Frame": -0.28,
+      "Height": 163.0
+    },
+    "scores": {
+      "arms": 1.0,
+      "back": 1.0,
+      "boots": 0.999,
+      "facewear": 0.711,
+      "hair": 1.0,
+      "offhand": 1.0,
+      "pouch": 0.774,
+      "shoulders": 1.0,
+      "skirt": 1.0,
+      "top": 0.989,
+      "train": 1.0,
+      "weapon": 1.0
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.34,
+      "min_mm": -0.34
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.34,
+      "min_mm": -0.34
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.09,
+      "min_mm": -0.52
+    },
+    "frames": 144,
+    "height_cm": 163.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 163.0,
+    "worst_foot_mm": 1.09
+  },
+  "summary": {
+    "case": "roundtrip-ngoc-lan",
+    "foot_mm": 1.09,
+    "height_cm": 163.0,
+    "images": 0,
+    "ms": 328,
+    "pixels": 0,
+    "samples": 144,
+    "status": "measured",
+    "triangles": 128078
+  }
+}

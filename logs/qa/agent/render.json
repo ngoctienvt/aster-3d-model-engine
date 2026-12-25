@@ -1,0 +1,36 @@
+{
+  "last": "face",
+  "state": {
+    "Build": 1.0,
+    "Frame": 0.82,
+    "Height": 189.0,
+    "Jaw": 0.31,
+    "arms": "plate-arms:4dc0672b323ae6281b0f19ac4dc622d9554948169bb41fad226714d6dddc8050",
+    "belt": "belt:7909c8e3a149f4282b4d25e2dde30ac7a23fb1e02acfb4c07de65a6e97ad4b18",
+    "body": "body:e7815525b32a533cfdd972e00921b43218d3d121b15a64f3c268a1fab7c4bd38",
+    "boots": "greaves:ce167732bc701d22444c11eef9508df5835ded40565f687cbcecdf7afec5b50f",
+    "dye_hair": "333448",
+    "hair": "swept:8620f4a08d9d084be9a6393eaee319542366da03c7a572535915806fd9d127bb",
+    "head": "kestrel:890bddc45eda326b63fc2910e255bde72fe5e1cd2c12036fe216de27479f5d0c",
+    "iris": "8752b4",
+    "library": "ae5c8b148cf2aa562f900389384095d65cbcd1c93e31d62b839611e0b2410cd5",
+    "offhand": "shield:ae960e637baf870555d838b51a15285b38bf297ecb80486d85a8f140fb6d392d",
+    "resolution": "(140, 140)",
+    "shoulders": "aegis:154723f7129b71f7ee4f91ddaacc18ece69bdd09beaa506ab983fc3fd0bb0dfb",
+    "skin": "d59776",
+    "skirt": "cuisses:255c3223d5f08097a23a1053a355991be833731e2f6df0858d66d69c9e0c6d3f",
+    "system": "4.8-stable (official)",
+    "top": "cuirass:ff86d78a85bff17bc526eb3498305d4d38051ccb41b729ec6b447093e3a8e671",
+    "weapon": "greatsword:d876dcef00c1c2375aeffdfb9a7074397b9836d348ef980f85653114b9738acd"
+  },
+  "views": {
+    "face": {
+      "key": "fac4cf93df7e1f04aeb4387607271240a1ae3279a8a2a321886421dccc8ec6d4",
+      "sha": "b0231ac17464df07adf46d53f407ff324f37ab48694fe9fee052963f43b2a170"
+    },
+    "hands": {
+      "key": "6db3ea4e824e2aa6e96fb204e7f45b97a74c3894536ae0699975fe8a77d05b21",
+      "sha": "1702c95bced5a9d472c86368fed5a89a61dd1a7ae916263fb4de44e7628d16fa"
+    }
+  }
+}

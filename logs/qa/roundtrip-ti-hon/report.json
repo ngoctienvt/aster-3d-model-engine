@@ -1,0 +1,98 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "268bda",
+      "hair": "322546"
+    },
+    "height_source": "preset",
+    "image_cues": {
+      "coverage": 0.384741512345679,
+      "dyes": {
+        "fabric": "268bda",
+        "hair": "322546"
+      },
+      "folding_fan": false,
+      "full_length": false,
+      "head_fill": 0.410628019323671,
+      "long_hair": false,
+      "volume": 0.203846153846154
+    },
+    "input": "image",
+    "mode": "studio",
+    "outfit": {
+      "arms": "sleeves",
+      "back": "",
+      "belt": "",
+      "body": "body",
+      "boots": "greaves",
+      "facewear": "",
+      "hair": "bob",
+      "head": "piper",
+      "jewels": "",
+      "neck": "",
+      "offhand": "",
+      "pouch": "",
+      "shoulders": "",
+      "skirt": "slacks",
+      "tail": "",
+      "top": "smock",
+      "train": "",
+      "weapon": ""
+    },
+    "preset_hint": "page",
+    "proportions": {
+      "Eyes": 0.21,
+      "Height": 127.0,
+      "Junior": 1.0
+    },
+    "scores": {
+      "arms": 1.0,
+      "back": 0.992,
+      "boots": 0.886,
+      "facewear": 0.969,
+      "hair": 0.992,
+      "offhand": 1.0,
+      "pouch": 0.572,
+      "shoulders": 0.999,
+      "skirt": 0.998,
+      "top": 1.0,
+      "train": 1.0,
+      "weapon": 1.0
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.2,
+      "min_mm": -0.2
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.2,
+      "min_mm": -0.2
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.97,
+      "min_mm": -0.87
+    },
+    "frames": 144,
+    "height_cm": 127.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 127.0,
+    "worst_foot_mm": 0.97
+  },
+  "summary": {
+    "case": "roundtrip-ti-hon",
+    "foot_mm": 0.97,
+    "height_cm": 127.0,
+    "images": 0,
+    "ms": 521,
+    "pixels": 0,
+    "samples": 144,
+    "status": "measured",
+    "triangles": 86658
+  }
+}

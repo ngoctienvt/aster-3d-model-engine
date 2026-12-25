@@ -1,0 +1,48 @@
+{
+  "age_group": "adult",
+  "animations": [
+    "Idle",
+    "Salute",
+    "Walk"
+  ],
+  "bones": 44,
+  "dyes": {
+    "fabric": "29385b",
+    "iris": "f6af32",
+    "skin": "dbdfeb"
+  },
+  "engine": "4.8-stable (official)",
+  "far_triangles": 24746,
+  "height_cm": 176.0,
+  "height_source": "text",
+  "input": "text",
+  "outfit": {
+    "arms": "gauntlets",
+    "back": "",
+    "belt": "",
+    "body": "body",
+    "boots": "paws",
+    "facewear": "",
+    "hair": "mane",
+    "head": "wolf",
+    "jewels": "",
+    "neck": "scarf",
+    "offhand": "",
+    "pouch": "satchel",
+    "shoulders": "",
+    "skirt": "hakama",
+    "tail": "brush",
+    "top": "nomad",
+    "train": "",
+    "weapon": "dagger"
+  },
+  "proportions": {
+    "Build": 0.82,
+    "Cranium": 0.63,
+    "Frame": 0.52,
+    "Height": 176.0,
+    "Legs": -0.53,
+    "Waist": 0.35
+  },
+  "triangles": 148138
+}

@@ -1,0 +1,45 @@
+{
+  "age_group": "child",
+  "animations": [
+    "Idle",
+    "Salute",
+    "Walk"
+  ],
+  "bones": 44,
+  "dyes": {
+    "fabric": "319ddb",
+    "hair": "19172c",
+    "iris": "339780"
+  },
+  "engine": "4.8-stable (official)",
+  "far_triangles": 15854,
+  "height_cm": 60.0,
+  "height_source": "text",
+  "input": "text",
+  "outfit": {
+    "arms": "sleeves",
+    "back": "",
+    "belt": "",
+    "body": "body",
+    "boots": "greaves",
+    "facewear": "",
+    "hair": "bob",
+    "head": "piper",
+    "jewels": "",
+    "neck": "",
+    "offhand": "",
+    "pouch": "satchel",
+    "shoulders": "",
+    "skirt": "slacks",
+    "tail": "",
+    "top": "smock",
+    "train": "",
+    "weapon": ""
+  },
+  "proportions": {
+    "Eyes": 0.21,
+    "Height": 60.0,
+    "Junior": 1.0
+  },
+  "triangles": 86762
+}

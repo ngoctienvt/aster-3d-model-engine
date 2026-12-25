@@ -1,0 +1,67 @@
+{
+  "input": {
+    "dyes": {},
+    "input": "preset",
+    "outfit": {
+      "arms": "cloud",
+      "back": "",
+      "belt": "belt",
+      "body": "body",
+      "boots": "greaves",
+      "facewear": "",
+      "hair": "cascade",
+      "head": "head",
+      "jewels": "compass",
+      "offhand": "",
+      "pouch": "",
+      "shoulders": "aegis",
+      "skirt": "pleats",
+      "top": "tunic",
+      "train": "train",
+      "weapon": ""
+    },
+    "proportions": {}
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.37,
+      "min_mm": -1.17
+    },
+    "frames": 144,
+    "height_cm": 173.3,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "worst_foot_mm": 1.37
+  },
+  "sheet": "D:/3D Model Engine/logs/qa/face-b/face.png",
+  "summary": {
+    "case": "face-b",
+    "focus": "face",
+    "foot_mm": 1.37,
+    "height_cm": 173.3,
+    "images": 0,
+    "ms": 83,
+    "pixels": 0,
+    "samples": 144,
+    "status": "cached",
+    "triangles": 149520
+  },
+  "views": [
+    "portrait",
+    "quarter",
+    "profile",
+    "blink"
+  ]
+}

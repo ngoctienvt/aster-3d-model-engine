@@ -1,0 +1,74 @@
+[
+  {
+    "case": "ngoc-lan",
+    "mode": "studio",
+    "boots": "greaves",
+    "choice": "",
+    "score": 0.999,
+    "differences": "boots(greaves>)"
+  },
+  {
+    "case": "thien-su",
+    "mode": "studio",
+    "boots": "greaves",
+    "choice": "greaves",
+    "score": 0.944,
+    "differences": "hair(cascade>swept) head(rhea>kestrel) shoulders(aegis>garnet)"
+  },
+  {
+    "case": "ve-binh",
+    "mode": "studio",
+    "boots": "greaves",
+    "choice": "greaves",
+    "score": 1.0,
+    "differences": ""
+  },
+  {
+    "case": "ong-lao",
+    "mode": "studio",
+    "boots": "riders",
+    "choice": "riders",
+    "score": 1.0,
+    "differences": "facewear(beard>)"
+  },
+  {
+    "case": "cung-thu",
+    "mode": "studio",
+    "boots": "riders",
+    "choice": "riders",
+    "score": 0.914,
+    "differences": ""
+  },
+  {
+    "case": "hoc-viec",
+    "mode": "studio",
+    "boots": "greaves",
+    "choice": "riders",
+    "score": 0.988,
+    "differences": "boots(greaves>riders) pouch(satchel>) skirt(breeches>slacks)"
+  },
+  {
+    "case": "ti-hon",
+    "mode": "studio",
+    "boots": "greaves",
+    "choice": "greaves",
+    "score": 0.886,
+    "differences": "pouch(satchel>)"
+  },
+  {
+    "case": "violet",
+    "mode": "studio",
+    "boots": "riders",
+    "choice": "riders",
+    "score": 1.0,
+    "differences": "shoulders(>garnet)"
+  },
+  {
+    "case": "soi-tuyet",
+    "mode": "studio",
+    "boots": "paws",
+    "choice": "riders",
+    "score": 0.796,
+    "differences": "arms(gauntlets>sleeves) boots(paws>riders) hair(mane>bob) head(wolf>piper) neck(scarf>) skirt(hakama>breeches) tail(brush>) top(nomad>smock) weapon(dagger>bow)"
+  }
+]

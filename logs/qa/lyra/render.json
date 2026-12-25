@@ -1,0 +1,37 @@
+{
+  "last": "overview",
+  "state": {
+    "arms": "cloud:8da9c31b1e05a176c62a61c97d7a5b1a9506a6f5fa07ab0ca882809a5d88e5a3",
+    "belt": "belt:7909c8e3a149f4282b4d25e2dde30ac7a23fb1e02acfb4c07de65a6e97ad4b18",
+    "body": "body:e7815525b32a533cfdd972e00921b43218d3d121b15a64f3c268a1fab7c4bd38",
+    "boots": "greaves:ce167732bc701d22444c11eef9508df5835ded40565f687cbcecdf7afec5b50f",
+    "hair": "cascade:79ca96ae154a8a50ab0ae0b8657fb2b7ece59693dae5292435edfdc60d309154",
+    "head": "head:3c0402225e9f0119d825b3fafa08f660d923020b141713296a41ed56e9944d23",
+    "jewels": "compass:f33d745bf40b6afedd80eac18ed382913486d49b9bcca5b058c789627009ae80",
+    "library": "ae5c8b148cf2aa562f900389384095d65cbcd1c93e31d62b839611e0b2410cd5",
+    "resolution": "(140, 140)",
+    "shoulders": "aegis:154723f7129b71f7ee4f91ddaacc18ece69bdd09beaa506ab983fc3fd0bb0dfb",
+    "skirt": "pleats:acba1a93606b716933b83a748b58bb9745e7543a4dc6163a12380710f3e5db25",
+    "system": "4.8-stable (official)",
+    "top": "tunic:cf2bf75d73fb27f654cf81f7a9f24cd7eb04772186ef408930f8b714e064f644",
+    "train": "train:73290e637ea07676d294c0c5bd1e697a5bd0b6c3ce0dc356a1222db7f0fd77aa"
+  },
+  "views": {
+    "face": {
+      "key": "09744c2d4e37dda24cc3bb55d7e3c4b8257aedabaebd9e0d5c937368d29c9023",
+      "sha": "ed2582b177477cec392427631b752a9a59599a0e459837ad3cf6ba42c5c6579f"
+    },
+    "motion": {
+      "key": "09744c2d4e37dda24cc3bb55d7e3c4b8257aedabaebd9e0d5c937368d29c9023",
+      "sha": "6cebf510a98bffee1e69f9e8e728dfa6cc575065ce6dc4e260ffd62fc03f1fbe"
+    },
+    "outfit": {
+      "key": "09744c2d4e37dda24cc3bb55d7e3c4b8257aedabaebd9e0d5c937368d29c9023",
+      "sha": "0dd26fd3b4878c3b0798a6482be452d503c15455cbd77398a8d8d016f5f24183"
+    },
+    "overview": {
+      "key": "09744c2d4e37dda24cc3bb55d7e3c4b8257aedabaebd9e0d5c937368d29c9023",
+      "sha": "cc7b7137c36f5a91c1c3d2393274608919cbcc74dd524e9539e411de9b999fa3"
+    }
+  }
+}

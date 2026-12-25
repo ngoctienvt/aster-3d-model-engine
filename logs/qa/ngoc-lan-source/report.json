@@ -1,0 +1,99 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "548478",
+      "hair": "302e2f"
+    },
+    "height_source": "preset",
+    "image_cues": {
+      "coverage": 0.523533950617284,
+      "dyes": {
+        "fabric": "548478",
+        "hair": "302e2f"
+      },
+      "folding_fan": true,
+      "full_length": false,
+      "head_fill": 0.43780193236715,
+      "long_hair": true,
+      "volume": 0.498717948717949
+    },
+    "input": "image",
+    "mode": "studio",
+    "outfit": {
+      "arms": "sleeves",
+      "back": "",
+      "belt": "belt",
+      "body": "body",
+      "boots": "greaves",
+      "facewear": "",
+      "hair": "ponytail",
+      "head": "rhea",
+      "jewels": "",
+      "neck": "",
+      "offhand": "fan",
+      "pouch": "satchel",
+      "shoulders": "garnet",
+      "skirt": "cuisses",
+      "tail": "",
+      "top": "jerkin",
+      "train": "",
+      "weapon": ""
+    },
+    "preset_hint": "ranger",
+    "proportions": {
+      "Build": 0.27,
+      "Frame": -0.18,
+      "Height": 171.0,
+      "Waist": -0.19
+    },
+    "scores": {
+      "arms": 0.999,
+      "back": 0.989,
+      "boots": 1.0,
+      "facewear": 0.866,
+      "hair": 0.56,
+      "offhand": 1.0,
+      "pouch": 0.969,
+      "shoulders": 0.988,
+      "skirt": 0.99,
+      "top": 1.0,
+      "train": 0.999,
+      "weapon": 0.632
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.35,
+      "min_mm": -1.15
+    },
+    "frames": 144,
+    "height_cm": 171.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 171.0,
+    "worst_foot_mm": 1.35
+  },
+  "summary": {
+    "case": "ngoc-lan-source",
+    "foot_mm": 1.35,
+    "height_cm": 171.0,
+    "images": 0,
+    "ms": 222,
+    "pixels": 0,
+    "samples": 144,
+    "status": "measured",
+    "triangles": 123588
+  }
+}

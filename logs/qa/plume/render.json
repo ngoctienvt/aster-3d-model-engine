@@ -1,0 +1,33 @@
+{
+  "last": "overview",
+  "state": {
+    "Build": 0.13,
+    "Frame": 0.11,
+    "Height": 171.0,
+    "Jaw": 0.27,
+    "arms": "bracers:7e8d3bd09e23be3f55313f8fe7684acc7c4db3aa3d498724dfff189d39e87b83",
+    "belt": "belt:7909c8e3a149f4282b4d25e2dde30ac7a23fb1e02acfb4c07de65a6e97ad4b18",
+    "body": "body:e7815525b32a533cfdd972e00921b43218d3d121b15a64f3c268a1fab7c4bd38",
+    "boots": "riders:d1d4683204367f184375e8c49c4b73292519e5f32fa3943891e9f69117236b8b",
+    "dye_hair": "eceaf6",
+    "fabric": "2c6955",
+    "hair": "bob:f7bc3a7bddd1bf758a9205e275a411d68b46ccf94e4f9473a8a3f6b8c8a22cb9",
+    "head": "rhea:89da402716e69f7c29db538dee021610373afd3ee431bdd704425a825fdabe31",
+    "iris": "319ddb",
+    "library": "dfd1889cd3724d19f79d954720e38ba7368367e25b78349d49bfbb8b80449e36",
+    "neck": "scarf:9a5a8ec12e7edd9917699e921a3e72c672ddf1964a7e231051b93a729a612c67",
+    "pouch": "satchel:7a8fdb917029ca31c0f3c12581c7728cceefb21e77a7be823fc0e0efedfeca53",
+    "resolution": "(140, 140)",
+    "skirt": "slacks:52a2fd99b0fae82c3c5f8f079d195b4b016aefe5c41e734dd99cb84b02c5ceae",
+    "system": "4.8-stable (official)",
+    "tail": "brush:8fbdf746592bea64ed05f6db7fe0fa78ae2888c90a252d5f95549469d104d92b",
+    "top": "jerkin:4575afd0153d4fc366792a7adc2bad30f0cbec5e2e8b7df4a3d1f830bba9ee98",
+    "weapon": "dagger:54d1c0b29dd7fd98e3621ac3523b528e8594a4f3dcc9dccf4760ce4584b1a606"
+  },
+  "views": {
+    "overview": {
+      "key": "03fb84ff5c5bd9965e643510aecb4003870a1c8ace5de1ef62562daf6dde767e",
+      "sha": "12566a807994d287e01c01f784656dbe6e6cf6fd551465969068475e2cd4bb03"
+    }
+  }
+}

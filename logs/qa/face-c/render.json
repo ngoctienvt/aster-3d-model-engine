@@ -1,0 +1,35 @@
+{
+  "last": "face",
+  "state": {
+    "Bridge": 0.91,
+    "Brows": 0.86,
+    "Cheeks": -0.72,
+    "Chin": 0.83,
+    "Eyes": -0.77,
+    "Jaw": 0.91,
+    "Mouth": 0.84,
+    "Smile": -0.81,
+    "Sockets": 0.88,
+    "Spacing": -0.82,
+    "arms": "cloud:8da9c31b1e05a176c62a61c97d7a5b1a9506a6f5fa07ab0ca882809a5d88e5a3",
+    "belt": "belt:7909c8e3a149f4282b4d25e2dde30ac7a23fb1e02acfb4c07de65a6e97ad4b18",
+    "body": "body:e7815525b32a533cfdd972e00921b43218d3d121b15a64f3c268a1fab7c4bd38",
+    "boots": "greaves:ce167732bc701d22444c11eef9508df5835ded40565f687cbcecdf7afec5b50f",
+    "hair": "cascade:79ca96ae154a8a50ab0ae0b8657fb2b7ece59693dae5292435edfdc60d309154",
+    "head": "head:9c37a3052dc61a36ab65efa1e99b05dfd49664c7931e1270539c0c47fa57aefb",
+    "jewels": "compass:f33d745bf40b6afedd80eac18ed382913486d49b9bcca5b058c789627009ae80",
+    "library": "f622f841b55416a8cc75e4031134cd947a31287e95daac688bcb0faa7a3ef4bd",
+    "resolution": "(140, 140)",
+    "shoulders": "aegis:154723f7129b71f7ee4f91ddaacc18ece69bdd09beaa506ab983fc3fd0bb0dfb",
+    "skirt": "pleats:acba1a93606b716933b83a748b58bb9745e7543a4dc6163a12380710f3e5db25",
+    "system": "4.8-stable (official)",
+    "top": "tunic:cf2bf75d73fb27f654cf81f7a9f24cd7eb04772186ef408930f8b714e064f644",
+    "train": "train:73290e637ea07676d294c0c5bd1e697a5bd0b6c3ce0dc356a1222db7f0fd77aa"
+  },
+  "views": {
+    "face": {
+      "key": "eaaca24a5df8026f8ca5cfd4ff9b6b08d4c28ef886afad117d89cdcd53e886bb",
+      "sha": "bb165a7e6448701c34f3bd4f6ceb9c51334b8f3e37eb97c0bed067952d935b2d"
+    }
+  }
+}

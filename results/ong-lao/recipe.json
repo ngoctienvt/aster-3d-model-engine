@@ -1,0 +1,48 @@
+{
+  "age_group": "elder",
+  "animations": [
+    "Idle",
+    "Salute",
+    "Walk"
+  ],
+  "bones": 44,
+  "dyes": {
+    "fabric": "384667",
+    "hair": "becce5",
+    "iris": "9c7541",
+    "skin": "e5af90"
+  },
+  "engine": "4.8-stable (official)",
+  "far_triangles": 21838,
+  "height_cm": 165.0,
+  "height_source": "text",
+  "input": "text",
+  "outfit": {
+    "arms": "bracers",
+    "back": "",
+    "belt": "belt",
+    "body": "body",
+    "boots": "riders",
+    "facewear": "beard",
+    "hair": "swept",
+    "head": "orion",
+    "jewels": "",
+    "neck": "",
+    "offhand": "book",
+    "pouch": "",
+    "shoulders": "",
+    "skirt": "breeches",
+    "tail": "",
+    "top": "arcana",
+    "train": "",
+    "weapon": "staff"
+  },
+  "proportions": {
+    "Build": 0.65,
+    "Cheeks": -0.42,
+    "Elder": 1.0,
+    "Eyes": -0.15,
+    "Height": 165.0
+  },
+  "triangles": 115010
+}

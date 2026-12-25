@@ -1,0 +1,48 @@
+{
+  "age_group": "adult",
+  "animations": [
+    "Idle",
+    "Salute",
+    "Walk"
+  ],
+  "bones": 44,
+  "dyes": {
+    "fabric": "becce5",
+    "hair": "333448",
+    "iris": "6499dd",
+    "skin": "d59776"
+  },
+  "engine": "4.8-stable (official)",
+  "far_triangles": 23067,
+  "height_cm": 190.0,
+  "height_source": "text",
+  "input": "text",
+  "outfit": {
+    "arms": "plate-arms",
+    "back": "",
+    "belt": "belt",
+    "body": "body",
+    "boots": "greaves",
+    "facewear": "",
+    "hair": "swept",
+    "head": "kestrel",
+    "jewels": "",
+    "neck": "",
+    "offhand": "shield",
+    "pouch": "",
+    "shoulders": "aegis",
+    "skirt": "cuisses",
+    "tail": "",
+    "top": "cuirass",
+    "train": "",
+    "weapon": "greatsword"
+  },
+  "proportions": {
+    "Build": 0.89,
+    "Frame": 0.64,
+    "Height": 190.0,
+    "Jaw": 0.31,
+    "Waist": -0.1
+  },
+  "triangles": 126256
+}

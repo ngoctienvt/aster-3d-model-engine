@@ -1,0 +1,25 @@
+{
+ "name": "axe",
+ "triangles": 800,
+ "outline_pct": {
+  "front": 97.45,
+  "side": 97.97,
+  "back": 97.44,
+  "top": 97.14
+ },
+ "zero_area": 0,
+ "open_edges": 0,
+ "uv_used_pct": 34.3,
+ "uv_overlap_px": 0,
+ "px_per_cm": [
+  21.8,
+  22.6,
+  23.2
+ ],
+ "size_cm": [
+  37.2,
+  5.4,
+  91.7
+ ],
+ "issues": []
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "actors": 1,
+    "distance": 2.46,
+    "draw_calls": 59,
+    "ms": 0.79,
+    "primitives": 293034,
+    "threshold": 0.0
+  },
+  {
+    "actors": 1,
+    "distance": 2.46,
+    "draw_calls": 59,
+    "ms": 0.76,
+    "primitives": 293034,
+    "threshold": 1.0
+  },
+  {
+    "actors": 1,
+    "distance": 6.5,
+    "draw_calls": 59,
+    "ms": 0.77,
+    "primitives": 293034,
+    "threshold": 0.0
+  },
+  {
+    "actors": 1,
+    "distance": 6.5,
+    "draw_calls": 59,
+    "ms": 0.68,
+    "primitives": 235174,
+    "threshold": 1.0
+  },
+  {
+    "actors": 1,
+    "distance": 15.0,
+    "draw_calls": 59,
+    "ms": 0.75,
+    "primitives": 293034,
+    "threshold": 0.0
+  },
+  {
+    "actors": 1,
+    "distance": 15.0,
+    "draw_calls": 59,
+    "ms": 0.86,
+    "primitives": 87190,
+    "threshold": 1.0
+  },
+  {
+    "actors": 12,
+    "distance": 6.5,
+    "draw_calls": 644,
+    "ms": 2.23,
+    "primitives": 3198048,
+    "threshold": 0.0
+  },
+  {
+    "actors": 12,
+    "distance": 6.5,
+    "draw_calls": 644,
+    "ms": 1.78,
+    "primitives": 1915424,
+    "threshold": 1.0
+  }
+]

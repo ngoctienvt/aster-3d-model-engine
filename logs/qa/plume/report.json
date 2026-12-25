@@ -1,0 +1,80 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "2c6955",
+      "hair": "eceaf6",
+      "iris": "319ddb"
+    },
+    "height_source": "preset",
+    "input": "text",
+    "outfit": {
+      "arms": "bracers",
+      "back": "",
+      "belt": "belt",
+      "body": "body",
+      "boots": "riders",
+      "facewear": "",
+      "hair": "bob",
+      "head": "rhea",
+      "jewels": "",
+      "neck": "scarf",
+      "offhand": "",
+      "pouch": "satchel",
+      "shoulders": "",
+      "skirt": "slacks",
+      "tail": "brush",
+      "top": "jerkin",
+      "train": "",
+      "weapon": "dagger"
+    },
+    "proportions": {
+      "Build": 0.13,
+      "Frame": 0.11,
+      "Height": 171.0,
+      "Jaw": 0.27
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.12,
+      "min_mm": -0.12
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.35,
+      "min_mm": -1.15
+    },
+    "frames": 144,
+    "height_cm": 171.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "worst_foot_mm": 1.35
+  },
+  "sheet": "D:/3D Model Engine/logs/qa/plume/overview.png",
+  "summary": {
+    "case": "plume",
+    "focus": "overview",
+    "foot_mm": 1.35,
+    "height_cm": 171.0,
+    "image": "D:/3D Model Engine/logs/qa/plume/overview.png",
+    "images": 1,
+    "ms": 225,
+    "pixels": 262144,
+    "samples": 144,
+    "status": "review",
+    "triangles": 126112
+  },
+  "views": [
+    "front",
+    "portrait",
+    "side",
+    "rear"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "input": {
+    "dyes": {
+      "fabric": "527675",
+      "hair": "3b2d41"
+    },
+    "input": "recipe",
+    "outfit": {
+      "arms": "bells",
+      "back": "",
+      "belt": "belt",
+      "body": "body",
+      "boots": "",
+      "facewear": "",
+      "hair": "buns",
+      "head": "mei",
+      "jewels": "pins",
+      "neck": "",
+      "offhand": "fan",
+      "pouch": "",
+      "shoulders": "",
+      "skirt": "lotus",
+      "tail": "",
+      "top": "silk",
+      "train": "",
+      "weapon": ""
+    },
+    "proportions": {
+      "Cheeks": 0.23,
+      "Frame": -0.28,
+      "Height": 163.0
+    }
+  },
+  "issues": [],
+  "metrics": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.34,
+      "min_mm": -0.34
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.34,
+      "min_mm": -0.34
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.09,
+      "min_mm": -0.52
+    },
+    "frames": 144,
+    "height_cm": 163.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 163.0,
+    "worst_foot_mm": 1.09
+  },
+  "sheet": "D:/3D Model Engine/logs/qa/kiem-tra-anh/face.png",
+  "summary": {
+    "case": "kiem-tra-anh",
+    "focus": "face",
+    "foot_mm": 1.09,
+    "height_cm": 163.0,
+    "image": "D:/3D Model Engine/logs/qa/kiem-tra-anh/face.png",
+    "images": 1,
+    "ms": 387,
+    "pixels": 262144,
+    "samples": 144,
+    "status": "review",
+    "triangles": 128078
+  },
+  "views": [
+    "portrait",
+    "quarter",
+    "profile",
+    "blink"
+  ]
+}
