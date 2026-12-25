@@ -11,6 +11,8 @@ import eye
 from field import mirror
 from load import load
 from sculpt import Grid
+import parts
+import surface
 
 
 @njit(cache=True)
@@ -32,7 +34,8 @@ def texels(uv, size, tri, bary, layers):
                     bary[y, x, 0], bary[y, x, 1], bary[y, x, 2] = u, v, 1 - u - v
 
 
-def texture(spec, grid, v, f, uv, size):
+def texture(spec, grid, v, f, uv, size, n0, flow):
+    """Colour, normal and occlusion-roughness-metal pictures plus UV use. `flow` is the hair direction per vertex."""
     tri, bary = np.full((size, size), -1), np.zeros((size, size, 3))
     layers = np.zeros((size, size), np.int32)
     texels(uv.astype(float), size, tri, bary, layers)
@@ -44,11 +47,23 @@ def texture(spec, grid, v, f, uv, size):
     open_air = sum(np.clip(grid.distance(p + n * d) / d, 0, 1) for d in (.015, .04, .08)) / 3
     shade = np.clip((open_air - .25) / .60, 0, 1)[:, None]
     c = c * (np.array([.74, .72, .86]) * (1 - shade) + shade)       # Cool painted creases.
-    img = np.zeros((size, size, 3), np.float32)
-    img[hit] = c
     near = ndimage.distance_transform_edt(~hit, return_distances=False, return_indices=True)
-    img = img[near[0], near[1]]
-    return img[::-1], hit.mean(), (layers > 1).sum() / hit.sum()
+
+    def spread(values):
+        img = np.zeros((size, size, 3), np.float32)
+        img[hit] = values
+        return img[near[0], near[1]][::-1]
+    t, b = tri[hit], bary[hit][:, :, None]
+    unit = lambda x: x / (np.linalg.norm(x, axis=1, keepdims=True) + 1e-12)
+    rough = surface.roughness(spec, spec.paint, p)
+    corner, sign = surface.corner_tangents(v, n0, f, uv)
+    smooth = unit((n0[f[t]] * b).sum(1))
+    tangent = (corner[t] * b).sum(1)
+    tangent = unit(tangent - smooth * np.einsum('ij,ij->i', tangent, smooth)[:, None])
+    detail = surface.strands(p, grid.normal(p, .006)[0], (flow[f[t]] * b).sum(1), np.clip((rough - .70) / .15, 0, 1))
+    normal = surface.tangent_space(detail, smooth, tangent, sign[t])
+    orm = np.stack([np.ones(len(p)), rough, np.zeros(len(p))], 1)       # Creases are already in the colour.
+    return spread(c), spread(normal), spread(orm), hit, (layers > 1).sum() / hit.sum()
 
 
 def triangles(sizes, loops, uv, v, n):
@@ -69,10 +84,12 @@ def triangles(sizes, loops, uv, v, n):
 
 
 def sharpen(spec, grid, v):
-    """Even quads blunt the fur points: stretch each end back to its designed tip, then settle on the skin."""
+    """Even quads blunt the fur points: stretch each end back to its designed tip, then settle on the skin.
+    A pull ends before the neighbouring point, so close points do not tear each other."""
     goals = [np.array(t) * [s, 1, 1] for t in spec.tips() for s in ((1, -1) if t[0] else (1,))]
+    apart = np.linalg.norm(np.array(goals)[:, None] - goals, axis=2) + 9 * np.eye(len(goals)) if goals else ()
     v, ends, lost = v.astype(float), {}, 0
-    for p in goals:
+    for p, gap in zip(goals, np.min(apart, axis=1) if goals else ()):
         d = np.linalg.norm(v - p, axis=1)
         d[list(ends)] = 9
         k = int(d.argmin())
@@ -80,7 +97,7 @@ def sharpen(spec, grid, v):
             lost += 1
             continue
         near = np.linalg.norm(v - v[k], axis=1)
-        v = v + (p - v[k]) * (np.clip(1 - near / .10, 0, 1)**2)[:, None]
+        v = v + (p - v[k]) * (np.clip(1 - near / min(.10, .7 * gap), 0, 1)**2)[:, None]
         ends[k] = p
     for _ in range(3):
         v = grid.snap(v)
@@ -88,7 +105,33 @@ def sharpen(spec, grid, v):
             v[k] = p
     if lost:
         raise SystemExit(f'{lost} of {len(goals)} fur points are missing from the light mesh')
-    return v, len(goals)
+    return v, ends
+
+
+def turned(v, n, f):
+    """Triangles facing against the skin around them; the ink line shows through each one."""
+    flat = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    return np.einsum('ij,ij->i', flat, n[f].sum(1)) <= 0
+
+
+def unfold(grid, m, v, ends, rounds=25):
+    """Settle folded triangles: their corners move to the middle of their neighbours and back onto the skin. Fur tips stay."""
+    for turn in range(rounds + 1):
+        n, _ = grid.normal(v, .004)
+        f, uv = triangles(m['sizes'], m['loops'], m['uv'], v, n)
+        bad = turned(v, n, f)
+        if not bad.any() or turn == rounds:
+            break
+        move = np.setdiff1d(f[bad], list(ends))
+        e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+        e = np.concatenate([e, e[:, ::-1]])
+        e = e[np.isin(e[:, 0], move)]
+        total, count = np.zeros_like(v), np.zeros(len(v))
+        np.add.at(total, e[:, 0], v[e[:, 1]])
+        np.add.at(count, e[:, 0], 1)
+        v = v.copy()
+        v[move] = grid.snap(.4 * v[move] + .6 * total[move] / count[move][:, None])
+    return v, n, f, uv, int(bad.sum())
 
 
 def segment(P, a, b):
@@ -203,16 +246,27 @@ def main(name, folder, size=2048):
     grid = Grid(spec, .005, out / 'grid.npy')
     m = np.load(out / 'light.npz')
     v = grid.snap(m['v'].astype(np.float32))
-    v, moved = sharpen(spec, grid, v)
-    n, _ = grid.normal(v, .004)
-    f, uv = triangles(m['sizes'], m['loops'], m['uv'], v, n)
-    turned = np.einsum('ij,ij->i', np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), n[f].sum(1)) <= 0
-    img, used, twice = texture(spec, grid, v, f, uv, size)
-    Image.fromarray((np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_color.png', optimize=True)
-    Image.fromarray((np.clip(eye.picture(spec), 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_eye.png', optimize=True)
+    v, ends = sharpen(spec, grid, v)
+    v, n, f, uv, folded = unfold(grid, m, v, ends)
     rig = bones(spec)
-    names = [b[0] for b in rig]
     w = weights(spec, rig, v, f)
+    way = np.array([np.subtract(r[3], r[2]) for r in rig], float)
+    flow = w @ (way / np.linalg.norm(way, axis=1, keepdims=True))
+    *maps, taken, twice = texture(spec, grid, v, f, uv, size, n, flow)
+    used, strips = taken.mean(), {}
+    for part in getattr(spec, 'PARTS', ()):                   # Same colours, same strip.
+        key = (part['colours'], part.get('rough'), part.get('rings'))
+        if key not in strips:
+            strips[key] = parts.free_strip(taken)
+            parts.paint(spec, part, [img[::-1] for img in maps], strips[key])
+    for img, tag in zip(maps, ('color', 'normal', 'orm')):
+        img = img if tag != 'orm' else img.reshape(size // 2, 2, size // 2, 2, 3).mean((1, 3))
+        Image.fromarray((np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_{tag}.png', optimize=True)
+    Image.fromarray((np.clip(eye.picture(spec), 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_eye.png', optimize=True)
+    wet = np.full((128, 256, 3), (1., .95, 0.))               # Eyes carry painted glints; only the nose corner shines.
+    wet[:3, :3, 1] = surface.ROUGH['nose']
+    Image.fromarray((wet * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_eye_orm.png', optimize=True)
+    names = [b[0] for b in rig]
     # Extra pieces share one mesh; piece 0 uses the skin picture, piece 1 the eye picture.
     V, N, F, UV, W, M = [v], [n], [f], [uv], [w], [np.zeros(len(f), int)]
 
@@ -220,8 +274,13 @@ def main(name, folder, size=2048):
         k = sum(map(len, V))
         V.append(p), N.append(q), F.append(t + k), UV.append(corner), M.append(np.full(len(t), mat))
         one = np.zeros((len(p), len(rig)))
-        one[:, names.index(bone)] = 1
-        W.append(one)
+        for b in [bone] if isinstance(bone, str) else bone:
+            i = names.index(b)
+            one[:, i] = 1 / (segment(p, *map(np.array, rig[i][2:])) + .004)**5
+        W.append(one / one.sum(1, keepdims=True))
+    for p, q, t, at, part, side in parts.pieces(spec):
+        key = (part['colours'], part.get('rough'), part.get('rings'))
+        add(p, q, t, parts.place(at, strips[key], size), [b if b in names else b + side for b in part['bones']], 0)
     for lift, half, bone in ((None, 0, 'head'), (.0042, 1, 'lid')):
         p, t, box, q = eye.patch(spec, grid, 5, 24, lift)
         box = np.stack([((box[:, 0] / 1.04 + 1) / 2 + half) / 2, (box[:, 1] / 1.04 + 1) / 2], 1)
@@ -238,7 +297,7 @@ def main(name, folder, size=2048):
     (out / 'rig.json').write_text(json.dumps({'name': spec.NAME, 'fitted': bool(spec.warp.lattices or spec.strokes), 'bones': rig, 'jaw_open': spec.JAW_OPEN, 'clips': getattr(spec, 'CLIPS', None),
                                               'springs': getattr(spec, 'SPRINGS', ()), 'tail_scale': getattr(spec, 'TAIL_SCALE', 1.),
                                               'lid_out': [float(x) for x in np.array(spec.EYE['out']) / np.linalg.norm(spec.EYE['out'])]}))
-    print('FINISH', json.dumps({'turned_faces': int(turned.sum()), 'triangles': int(sum(map(len, F))), 'bones': len(rig), 'uv_used': round(float(used), 2), 'uv_overlap': round(float(twice), 4), 'tips_kept': moved,
+    print('FINISH', json.dumps({'turned_faces': folded, 'triangles': int(sum(map(len, F))), 'bones': len(rig), 'uv_used': round(float(used), 2), 'uv_overlap': round(float(twice), 4), 'tips_kept': len(ends),
                                
                                 'skin_error_mm_p95': round(float(np.percentile(np.abs(grid.distance(v[f].mean(1))), 95) * 1000), 1),
                                 'seconds': round(time.time() - start, 1)}))

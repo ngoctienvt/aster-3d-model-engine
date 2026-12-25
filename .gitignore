@@ -15,6 +15,7 @@ benchmarks/local/
 # Numeric caches between build steps
 props/out/**/*.npz
 props/out/**/*.npy
+props/out/**/*.log
 # Viewer copies of props/out, refreshed by every build
 props/viewer/*.glb
 props/viewer/*.png

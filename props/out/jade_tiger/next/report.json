@@ -5,7 +5,7 @@
   "passed": true,
   "block": 0,
   "fix": 1,
-  "note": 1
+  "note": 0
  },
  "cards": [
   {
@@ -20,26 +20,13 @@
    },
    "severity": "fix",
    "lever": "paint() in creature.py"
-  },
-  {
-   "id": "maps-normal",
-   "where": "skin material",
-   "view": "close",
-   "expect": "normal and roughness maps",
-   "seen": "colour map only",
-   "measure": {
-    "normal": false,
-    "orm": false
-   },
-   "severity": "note",
-   "lever": "shared finishing step, not built for creatures yet"
   }
  ],
  "facts": {
   "outline": {
    "front": 0.961,
    "side": 0.93,
-   "back": 0.961
+   "back": 0.962
   },
   "landmarks": {
    "front.eye": 0.0024,
@@ -167,9 +154,11 @@
     0.96
    ]
   },
+  "parts": 0,
   "skin": {
    "pieces": 1,
-   "open_edges": 0
+   "open_edges": 0,
+   "folded": 0
   },
   "palette": {
    "front": {
@@ -257,7 +246,7 @@
     },
     "tooth": {
      "built": 0.016,
-     "drawn": 0.011
+     "drawn": 0.01
     },
     "line": {
      "built": 0.004,
@@ -278,11 +267,11 @@
      "drawn": 0.071
     },
     "jade": {
-     "built": 0.086,
+     "built": 0.085,
      "drawn": 0.08
     },
     "glow": {
-     "built": 0.057,
+     "built": 0.058,
      "drawn": 0.007
     },
     "nose": {
@@ -324,10 +313,10 @@
     "Swipe",
     "Walk-loop"
    ],
-   "megabytes": 1.53,
+   "megabytes": 4.57,
    "maps": {
-    "normal": false,
-    "orm": false
+    "normal": true,
+    "orm": true
    },
    "without_uv": 0
   },
@@ -338,8 +327,8 @@
   },
   "drawn_yaw": {
    "side": {
-    "yaw": 88,
-    "overlap": 0.931,
+    "yaw": 90,
+    "overlap": 0.93,
     "slide": 0.0
    }
   }
@@ -351,9 +340,27 @@
   "landmark_block": 0.04,
   "sheet_drift": 0.03,
   "yaw_drift": 12,
+  "triangles_block": 40000,
+  "folded_block": 8,
   "thin_fix": 0.85,
   "thin_block": 0.72,
   "colour_fix": 0.08,
   "colour_block": 0.15
+ },
+ "own_design": {
+  "limit": 0.85,
+  "against": {
+   "azure_dragon": {
+    "front": 0.522,
+    "side": 0.539,
+    "three-quarter": 0.59
+   },
+   "dusk_wolf": {
+    "front": 0.635,
+    "side": 0.524,
+    "three-quarter": 0.632
+   }
+  },
+  "own_design": true
  }
 }

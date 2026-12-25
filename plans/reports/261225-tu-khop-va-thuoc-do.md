@@ -28,7 +28,7 @@ Phần trùng hình bóng với bản vẽ, đo trên GLB. Mặt bên không tí
 ## Hồi quy
 
 - Tách mã nhân vật ra khỏi lõi: bề mặt, vùng, màu của cả hai con trùng từng byte.
-- Dựng lại hổ với `REST=1` sau mọi thay đổi: GLB trùng từng byte với bản đã giao.
+- Dựng lại hổ với `REST=1` ở thời điểm báo cáo này: GLB trùng từng byte với bản đã giao.
 - Sói dựng lại bằng `REST=1` không trùng bản đã giao: 12.440 so với 11.338 tam giác. Lệch này có trước đợt sửa, bản đã giao được dựng bằng lõi cũ hơn.
 - 20 phép thử qua. Có bốn bản cố ý hỏng (mất chỏm, thắt đuôi, lệch mắt, sai màu) và một ca làm lệch biết trước rồi khớp lại.
 
@@ -36,5 +36,5 @@ Phần trùng hình bóng với bản vẽ, đo trên GLB. Mặt bên không tí
 
 - Sói chưa có bản vẽ nghiêng 90°, nên chiều dài thân chỉ được xác định một phần.
 - Phiếu màu `line` ở lưng sói là báo thừa: màu bóng trong bản vẽ bị đọc thành màu nét.
-- Chưa có normal và độ nhám cho sinh vật. Chưa có người duyệt AI riêng, phép đo độc bản, mốc từ model mẫu.
+- Ảnh bề mặt và phép đo độc bản đã có ở [báo cáo rồng lam](261225-rong-lam-va-khau-hoan-thien.md). Chưa có người duyệt AI riêng và mốc từ model mẫu.
 - Chưa thử với loài có thân khác bốn chân. Người dùng chưa duyệt mỹ thuật.

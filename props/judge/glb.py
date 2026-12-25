@@ -54,7 +54,8 @@ class Glb:
                 a = p['attributes']
                 v = self.read(a['POSITION']).astype(float)
                 f = self.read(p['indices']).reshape(-1, 3).astype(np.int64) if 'indices' in p else np.arange(len(v)).reshape(-1, 3)
-                out.append(dict(v=np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1), f=f, material=p.get('material'),
+                n = self.read(a['NORMAL']).astype(float) if 'NORMAL' in a else np.zeros_like(v)
+                out.append(dict(v=np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1), n=np.stack([n[:, 0], -n[:, 2], n[:, 1]], 1), f=f, material=p.get('material'),
                                 uv=self.read(a['TEXCOORD_0']).astype(float) if 'TEXCOORD_0' in a else None,
                                 joints=self.read(a['JOINTS_0']) if 'JOINTS_0' in a else None,
                                 weights=self.read(a['WEIGHTS_0']) if 'WEIGHTS_0' in a else None))
@@ -71,6 +72,7 @@ class Glb:
 
 def with_closed_jaw(glb, pivot, degrees):
     """Pieces with the jaw bone turned shut around the side axis; design sheets show a closed mouth."""
+    # Normals stay in the resting pose, so folds must be read from glb.pieces() itself.
     jaw = glb.joint('jaw')
     a = np.radians(-degrees)
     turn = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])

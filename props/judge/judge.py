@@ -14,10 +14,11 @@ import measure                                  # noqa: E402
 from cards import card, ranked, verdict         # noqa: E402
 from glb import Glb, with_closed_jaw            # noqa: E402
 from load import CHARACTERS, load               # noqa: E402
+import parts                                    # noqa: E402
 from sheet import Sheet                         # noqa: E402
 
 LIMITS = {'outline_goal': .93, 'outline_block': .80, 'landmark_fix': .02, 'landmark_block': .04, 'sheet_drift': .03,
-          'yaw_drift': 12, 'thin_fix': .85, 'thin_block': .72, 'colour_fix': .08, 'colour_block': .15}
+          'yaw_drift': 12, 'triangles_block': 40000, 'folded_block': 8, 'thin_fix': .85, 'thin_block': .72, 'colour_fix': .08, 'colour_block': .15}
 
 
 def pictures(glb):
@@ -33,7 +34,7 @@ def facts(spec, sheet, glb, pieces=None, images=None):
     return {'outline': {n: round(measure.outline(pieces, sheet, n)[0], 3) for n in sheet.views},
             'landmarks': measure.landmarks(spec, sheet), 'eye_gap': eye_gap(spec, eye), 'tips': {'designed': len(goals), 'lost': measure.tips(pieces, goals), 'buried': measure.buried(spec, goals)},
             'thickness': measure.thinning(load(spec.NAME, False), spec.BONES, lambda a, b, t: measure.mesh_widths(pieces[0], a, b, t)),
-            'skin': measure.shells(pieces[0]), 'palette': {n: measure.palette(pieces, images, sheet, n, spec.COLORS) for n in sheet.views},
+            'parts': parts.count(spec), 'skin': measure.shells(glb.pieces()[0]), 'palette': {n: measure.palette(pieces, images, sheet, n, spec.COLORS) for n in sheet.views},
             'budget': measure.budget(glb), 'sheet': sheet.consistency(),
             'drawn_yaw': {n: measure.nearest_yaw(pieces, sheet, n) for n, v in sheet.views.items() if 0 < v['yaw'] <= 90}}
 
@@ -74,8 +75,11 @@ def faults(f, sheet, limits=LIMITS):
         if x < limits['thin_fix']:
             add(id=f'thin-{bone}', where=bone, view='all', expect='thickness of the design', seen=f'{x:.0%} of it at {place}', measure={'ratio': f['thickness'][place]},
                 severity='block' if x < limits['thin_block'] else 'fix', lever='ROUND in props/fit/solve.py, or the tube radius in creature.py')
-    if f['skin'] != {'pieces': 1, 'open_edges': 0}:
-        add(id='skin-broken', where='skin', view='all', expect='1 piece, 0 open edges', seen=str(f['skin']), measure=f['skin'], severity='block', lever='blend sizes in creature.py')
+    if f['skin']['folded']:
+        add(id='skin-folded', where='skin', view='close', expect='0 folded triangles', seen=f'{f["skin"]["folded"]}', measure=f['skin'], severity='block' if f['skin']['folded'] > limits['folded_block'] else 'fix',
+            lever='FLOW lines in model.log, thin blades in creature.py, unfold in props/creature/finish.py')
+    if (f['skin']['pieces'], f['skin']['open_edges']) != (1 + f['parts'], 0):
+        add(id='skin-broken', where='skin', view='all', expect=f'{1 + f["parts"]} closed pieces, 0 open edges', seen=str(f['skin']), measure=f['skin'], severity='block', lever='blend sizes in creature.py')
     for n, rows in f['palette'].items():
         for name, s in rows.items():
             gap = s['built'] - s['drawn']
@@ -92,9 +96,12 @@ def faults(f, sheet, limits=LIMITS):
         elif sheet.views[n]['yaw'] < 80:
             add(id=f'sheet-angle-{n}', where='design sheet', view=n, expect='a true side view at 90 degrees', seen=f'{sheet.views[n]["yaw"]} degrees', measure=y, severity='note',
                 lever='redraw this view; body depth is only partly pinned down')
+    if f['budget']['triangles'] > limits['triangles_block']:
+        add(id='triangles', where='mesh', view='all', expect=f'<= {limits["triangles_block"]} triangles', seen=str(f['budget']['triangles']), measure={'triangles': f['budget']['triangles']},
+            severity='block', lever='TRIANGLES in creature.py; look for FLOW in model.log')
     if not f['budget']['maps']['normal']:
         add(id='maps-normal', where='skin material', view='close', expect='normal and roughness maps', seen='colour map only', measure=f['budget']['maps'], severity='note',
-            lever='shared finishing step, not built for creatures yet')
+            lever='rebuild with props/make.py; older builds have none')
     return ranked(out)
 
 

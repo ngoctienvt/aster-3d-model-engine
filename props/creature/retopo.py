@@ -3,23 +3,59 @@ import sys
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
 out, tris = sys.argv[sys.argv.index('--') + 1:][:2]
-bpy.ops.wm.read_factory_settings(use_empty=True)
 d = np.load(out + '/dense.npz')
-mesh = bpy.data.meshes.new('skin')
-mesh.from_pydata(d['v'].tolist(), [], d['f'].tolist())
-obj = bpy.data.objects.new('skin', mesh)
+VOXELS, CLOSE = (.8, .75, .7, .9), 7.5         # Centimetres to try, and the miss in millimetres that ends the search.
+
+
+def flow(voxel):
+    """Even quads from the dense skin and how far they miss it (99th percentile, mm). None when QuadriFlow refuses."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    mesh = bpy.data.meshes.new('skin')
+    mesh.from_pydata(d['v'].tolist(), [], d['f'].tolist())
+    obj = bpy.data.objects.new('skin', mesh)
+    bpy.context.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    # QuadriFlow rejects very short edges, so work at 100x size on an even voxel skin.
+    mesh.transform(Matrix.Scale(100, 4))
+    mesh.remesh_voxel_size, mesh.remesh_voxel_adaptivity = voxel, 0
+    bpy.ops.object.voxel_remesh()
+    try:
+        done = bpy.ops.object.quadriflow_remesh(mode='FACES', target_faces=int(tris) // 2, use_mesh_symmetry=True)
+    except RuntimeError as why:
+        done = {str(why).strip()}
+    v, f = [p.co.copy() for p in obj.data.vertices], [tuple(p.vertices) for p in obj.data.polygons]
+    if done != {'FINISHED'} or len(f) > int(tris):               # A refusal leaves the dense skin untouched.
+        print('FLOW', done, 'voxel', voxel, 'faces', len(f))
+        return None
+    tree = BVHTree.FromPolygons(v, f)
+    miss = float(np.percentile([tree.find_nearest(Vector(p) * 100)[3] * 10 for p in d['v'][::7].astype(float)], 99))
+    print('FLOW', done, 'voxel', voxel, 'faces', len(f), 'miss mm', round(miss, 1))
+    return miss, v, f
+
+
+best = None                                    # The same skin comes out clean or torn by chance of size, so compare a few.
+for voxel in VOXELS:
+    now = flow(voxel)
+    if now and (best is None or now[0] < best[0]):
+        best = now
+    if best and best[0] < CLOSE:
+        break
+if best is None:
+    print('Error: QuadriFlow refused every voxel size; thicken thin plates in creature.py')
+    sys.exit(1)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+mesh = bpy.data.meshes.new('light')
+mesh.from_pydata(best[1], [], best[2])
+obj = bpy.data.objects.new('light', mesh)
 bpy.context.collection.objects.link(obj)
 bpy.context.view_layer.objects.active = obj
 obj.select_set(True)
-# QuadriFlow rejects very short edges, so work at 100x size on an even voxel skin.
-mesh.transform(Matrix.Scale(100, 4))
-mesh.remesh_voxel_size, mesh.remesh_voxel_adaptivity = .8, 0
-bpy.ops.object.voxel_remesh()
-print('FLOW', bpy.ops.object.quadriflow_remesh(mode='FACES', target_faces=int(tris) // 2, use_mesh_symmetry=True))
 mesh = obj.data
 mesh.transform(Matrix.Scale(.01, 4))
 # Texture sheets follow body parts; specks are absorbed by their neighbours.
@@ -67,7 +103,7 @@ bpy.ops.uv.pack_islands(rotate=True, rotate_method='CARDINAL', shape_method='CON
 bpy.ops.object.mode_set(mode='OBJECT')
 v = np.array([p.co for p in mesh.vertices])
 sizes = np.array([len(p.vertices) for p in mesh.polygons])
-loops = np.array([l.vertex_index for l in mesh.loops])
-uv = np.array([l.uv for l in mesh.uv_layers.active.data])
+loops = np.array([c.vertex_index for c in mesh.loops])
+uv = np.array([c.uv for c in mesh.uv_layers.active.data])
 np.savez(out + '/light.npz', v=v, sizes=sizes, loops=loops, uv=uv)
 print('LIGHT', len(v), len(sizes), 'tris', int((sizes - 2).sum()))

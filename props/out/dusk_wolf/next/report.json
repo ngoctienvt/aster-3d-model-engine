@@ -5,7 +5,7 @@
   "passed": true,
   "block": 0,
   "fix": 1,
-  "note": 2
+  "note": 1
  },
  "cards": [
   {
@@ -20,19 +20,6 @@
    },
    "severity": "fix",
    "lever": "paint() in creature.py"
-  },
-  {
-   "id": "maps-normal",
-   "where": "skin material",
-   "view": "close",
-   "expect": "normal and roughness maps",
-   "seen": "colour map only",
-   "measure": {
-    "normal": false,
-    "orm": false
-   },
-   "severity": "note",
-   "lever": "shared finishing step, not built for creatures yet"
   },
   {
    "id": "sheet-angle-side",
@@ -73,16 +60,16 @@
     0.95
    ],
    "tail1@0.7": [
-    1.08,
-    0.94
+    1.07,
+    0.93
    ],
    "tail1@0.9": [
     0.98,
-    0.92
+    0.91
    ],
    "tail2@0.1": [
     0.95,
-    0.93
+    0.92
    ],
    "tail2@0.3": [
     0.94,
@@ -94,22 +81,22 @@
    ],
    "tail4@0.5": [
     0.95,
-    0.95
+    0.96
    ],
    "tail4@0.7": [
     0.98,
-    0.99
+    1.0
    ],
    "arm.L@0.7": [
     0.87,
     1.03
    ],
    "arm.L@0.9": [
-    0.95,
+    0.97,
     1.02
    ],
    "fore.L@0.1": [
-    0.97,
+    0.98,
     1.02
    ],
    "fore.L@0.3": [
@@ -118,34 +105,34 @@
    ],
    "fore.L@0.5": [
     0.98,
-    1.03
+    1.02
    ],
    "fore.L@0.7": [
-    0.98,
-    1.01
+    0.99,
+    1.02
    ],
    "fore.L@0.9": [
     1.0,
-    1.04
+    1.02
    ],
    "hand.L@0.1": [
     0.98,
-    1.03
+    1.04
    ],
    "hand.L@0.3": [
     0.99,
     1.03
    ],
    "hand.L@0.5": [
-    0.99,
+    0.98,
     1.02
    ],
    "hand.L@0.7": [
-    1.0,
+    1.01,
     1.0
    ],
    "hand.L@0.9": [
-    0.99,
+    0.98,
     0.97
    ],
    "thigh.L@0.9": [
@@ -158,30 +145,30 @@
    ],
    "shin.L@0.5": [
     0.94,
-    1.08
+    1.09
    ],
    "shin.L@0.7": [
     0.96,
-    1.07
+    1.06
    ],
    "shin.L@0.9": [
     0.96,
     1.08
    ],
    "hock.L@0.1": [
-    0.96,
+    0.95,
     1.15
    ],
    "hock.L@0.3": [
-    0.97,
-    1.03
+    0.96,
+    1.05
    ],
    "hock.L@0.5": [
-    0.97,
-    0.97
+    0.96,
+    0.96
    ],
    "hock.L@0.7": [
-    0.99,
+    0.98,
     0.95
    ],
    "hock.L@0.9": [
@@ -190,20 +177,22 @@
    ],
    "foot.L@0.3": [
     1.0,
-    1.0
+    0.99
    ],
    "foot.L@0.5": [
-    0.99,
+    1.0,
     1.06
    ],
    "foot.L@0.7": [
-    1.03,
+    1.02,
     1.05
    ]
   },
+  "parts": 0,
   "skin": {
    "pieces": 1,
-   "open_edges": 0
+   "open_edges": 0,
+   "folded": 0
   },
   "palette": {
    "front": {
@@ -216,7 +205,7 @@
      "drawn": 0.115
     },
     "cream": {
-     "built": 0.293,
+     "built": 0.291,
      "drawn": 0.235
     },
     "coral": {
@@ -248,13 +237,13 @@
      "drawn": 0.023
     },
     "blush": {
-     "built": 0.061,
-     "drawn": 0.106
+     "built": 0.062,
+     "drawn": 0.107
     }
    },
    "side": {
     "body": {
-     "built": 0.607,
+     "built": 0.608,
      "drawn": 0.538
     },
     "dark": {
@@ -262,7 +251,7 @@
      "drawn": 0.054
     },
     "cream": {
-     "built": 0.208,
+     "built": 0.206,
      "drawn": 0.16
     },
     "coral": {
@@ -294,13 +283,13 @@
      "drawn": 0.0
     },
     "blush": {
-     "built": 0.044,
+     "built": 0.045,
      "drawn": 0.079
     }
    },
    "back": {
     "body": {
-     "built": 0.715,
+     "built": 0.714,
      "drawn": 0.668
     },
     "dark": {
@@ -341,12 +330,12 @@
     },
     "blush": {
      "built": 0.001,
-     "drawn": 0.022
+     "drawn": 0.023
     }
    }
   },
   "budget": {
-   "triangles": 11322,
+   "triangles": 12468,
    "surfaces": 2,
    "bones": 28,
    "clips": [
@@ -357,17 +346,17 @@
     "Run-loop",
     "Walk-loop"
    ],
-   "megabytes": 1.32,
+   "megabytes": 4.29,
    "maps": {
-    "normal": false,
-    "orm": false
+    "normal": true,
+    "orm": true
    },
    "without_uv": 0
   },
   "sheet": {
    "height": 0.0017,
-   "nose": 0.0,
-   "eye": 0.0017
+   "eye": 0.0017,
+   "nose": 0.0
   },
   "drawn_yaw": {
    "side": {
@@ -384,9 +373,27 @@
   "landmark_block": 0.04,
   "sheet_drift": 0.03,
   "yaw_drift": 12,
+  "triangles_block": 40000,
+  "folded_block": 8,
   "thin_fix": 0.85,
   "thin_block": 0.72,
   "colour_fix": 0.08,
   "colour_block": 0.15
+ },
+ "own_design": {
+  "limit": 0.85,
+  "against": {
+   "azure_dragon": {
+    "front": 0.658,
+    "side": 0.55,
+    "three-quarter": 0.639
+   },
+   "jade_tiger": {
+    "front": 0.635,
+    "side": 0.524,
+    "three-quarter": 0.632
+   }
+  },
+  "own_design": true
  }
 }

@@ -10,7 +10,8 @@
 
 - [ ] `props/finish/`: gom từ `props/forge.py`, `props/creature/retopo.py`, `finish.py`. Đầu vào là lưới dày, vùng chất liệu, xương. Đầu ra là GLB và `report.json`.
 - [ ] So AutoRemesher với QuadriFlow trên hổ, một bộ giáp, một đầu người. Đo số tam giác, đối xứng, biến dạng khi gập khớp, thời gian. Chọn một bộ cho mỗi nhóm.
-- [ ] Bake normal và bóng khe từ lưới dày. Thú lấy trực tiếp từ trường khoảng cách, không cần Cycles.
+- [x] Thú: normal và độ nhám lấy trực tiếp từ trường khoảng cách, không cần Cycles.
+- [ ] Người và đồ vật: bake normal và bóng khe từ lưới dày.
 - [ ] Thư viện chất liệu: da, vải thô, lụa, da thuộc, kim loại, lông, sừng, ngọc. Mỗi loại có dải nhám, kim loại, độ rộng vệt sáng. Lấy chi tiết nhỏ từ ảnh CC0, giảm cường độ theo phong cách.
 - [ ] Một shader chung cho thú và người, gộp `creature.gdshader` với `toon.gdshader`. Thêm đuôi phát sáng, phản xạ kim loại, vệt sáng tóc.
 - [ ] Truyền trọng số xương và các biến dạng dáng từ mảnh cũ sang lưới nhẹ. Đây là phần khó nhất, thử với một mảnh trước.

@@ -12,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'props' / d) for d in ('creature', 'fit', 'judge')]
 import judge                                    # noqa: E402
 import measure                                  # noqa: E402
+import compare                                  # noqa: E402
 import strokes                                  # noqa: E402
+import parts                                    # noqa: E402
+import surface                                  # noqa: E402
 from cards import card, ranked, verdict         # noqa: E402
 from glb import Glb, with_closed_jaw            # noqa: E402
 from load import CHARACTERS, Character, design, load  # noqa: E402
@@ -141,11 +144,89 @@ class Judge(unittest.TestCase):
         img[np.abs(img - body).max(2) < .12] = wrong
         self.assertTrue(any(c.startswith('colour-') and c.endswith('-jade') for c in self.blocked(images={**self.images, k: img}) - self.blocked()))
 
+    def test_judge_torn_skin_and_dense_mesh_block_delivery(self):
+        facts = judge.facts(self.spec, self.sheet, self.glb, self.pieces, self.images)
+        skin = self.glb.pieces()[0]
+        torn = dict(skin, f=skin['f'].copy())
+        torn['f'][:20] = torn['f'][:20, ::-1]
+        before = measure.shells(skin)['folded']
+        after = measure.shells(torn)
+        bad = {**facts, 'skin': {**facts['skin'], 'folded': after['folded']}, 'budget': {**facts['budget'], 'triangles': 124836}}
+        blocked = {c['id'] for c in judge.faults(bad, self.sheet) if c['severity'] == 'block'}
+        self.assertGreaterEqual(after['folded'], before + 10)
+        self.assertLessEqual({'skin-folded', 'triangles'}, blocked)
+
+
+class Surface(unittest.TestCase):
+    def test_surface_flat_square_tangent_follows_u(self):
+        v = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], float)
+        f, n = np.array([[0, 1, 2], [0, 2, 3]]), np.tile([0, 0, 1.], (4, 1))
+        t, sign = surface.corner_tangents(v, n, f, v[f][:, :, :2])
+        np.testing.assert_allclose(t, np.broadcast_to([1, 0, 0], t.shape), atol=1e-9)
+        self.assertEqual(sign.tolist(), [1, 1])
+        mirrored = v[f][:, :, :2] * [-1, 1]
+        t, sign = surface.corner_tangents(v, n, f, mirrored)
+        np.testing.assert_allclose(t, np.broadcast_to([-1, 0, 0], t.shape), atol=1e-9)
+        self.assertEqual(sign.tolist(), [-1, -1])
+
+    def test_surface_unchanged_normal_packs_to_flat_blue(self):
+        n, t = np.array([[0, 0, 1.]]), np.array([[1., 0, 0]])
+        np.testing.assert_allclose(surface.tangent_space(n, n, t, np.ones(1)), [[.5, .5, 1]])
+
+    def test_surface_roughness_restores_character_colours(self):
+        spec = load('jade_tiger')
+        before = {k: v.copy() for k, v in spec.COLORS.items()}
+        r = surface.roughness(spec, spec.paint, cloud(500))
+        self.assertLessEqual(r.max(), surface.FUR + 1e-6)
+        for k, v in before.items():
+            np.testing.assert_array_equal(spec.COLORS[k], v)
+
+
+class Parts(unittest.TestCase):
+    LINE = [(.05, 0, .1, .01), (.08, .05, .2, .008), (.08, .12, .3, .002)]
+
+    def test_parts_tube_is_closed_and_faces_outwards(self):
+        v, n, f, at = parts.tubular(self.LINE, 8, 4)
+        e = np.sort(np.concatenate([f[:, :2], f[:, 1:], f[:, [2, 0]]]), 1)
+        self.assertEqual(set(np.unique(e, axis=0, return_counts=True)[1]), {2})
+        flat = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+        self.assertTrue((np.einsum('ij,ij->i', flat, n[f].sum(1)) > 0).all())
+        self.assertTrue((at >= 0).all() and (at <= 1).all())
+
+    def test_parts_side_piece_is_mirrored_with_its_faces_turned(self):
+        class Spec:
+            PARTS = [dict(line=self.LINE, colours=('a', 'b'), bones=('head',))]
+        (v, _, f, *_), (w, _, g, _, _, side) = parts.pieces(Spec)
+        np.testing.assert_allclose(w, v * [-1, 1, 1])
+        np.testing.assert_array_equal(g, f[:, ::-1])
+        self.assertEqual((side, parts.count(Spec)), ('.R', 2))
+
+    def test_parts_strips_never_touch_the_skin_or_each_other(self):
+        used = np.zeros((512, 512), bool)
+        used[:200] = True
+        seen = used.copy()
+        for _ in range(4):
+            x, y = parts.free_strip(used)
+            box = np.s_[y:y + parts.TALL + 2 * parts.GAP, x:x + parts.WIDE + 2 * parts.GAP]
+            self.assertFalse(seen[box].any())
+            seen[box] = True
+
+    def test_parts_full_picture_is_refused(self):
+        with self.assertRaises(SystemExit):
+            parts.free_strip(np.ones((256, 256), bool))
+
+
+class OwnDesign(unittest.TestCase):
+    def test_compare_same_model_is_flagged_as_a_copy(self):
+        a, b = (Glb(ROOT / 'props' / 'out' / n / f'{n}.glb').pieces() for n in ('jade_tiger', 'dusk_wolf'))
+        self.assertGreater(min(compare.alike(a, a).values()), compare.ALIKE)
+        self.assertLess(min(compare.alike(a, b).values()), compare.ALIKE)
+
 
 class Layers(unittest.TestCase):
     def test_shared_code_never_names_a_character(self):
         """Core may show a character in a usage line, never branch on one."""
-        for file in [f for d in ('creature', 'fit', 'judge') for f in (ROOT / 'props' / d).glob('*.py')]:
+        for file in [f for d in ('creature', 'fit', 'judge', 'finish') for f in (ROOT / 'props' / d).glob('*.py')] + [ROOT / 'props' / 'make.py']:
             code = re.sub(r'"""[\s\S]*?"""|#[^\n]*', '', file.read_text(encoding='utf8'))
             for name in NAMES:
                 self.assertNotIn(name, code, file.name)

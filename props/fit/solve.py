@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'props' / d) for d in ('creature', 'fit', 'judge')]
 from field import ball, mirror                 # noqa: E402
 from load import CHARACTERS, Character, load   # noqa: E402
+import parts                                   # noqa: E402
 from measure import across, axes, both_sides, buried, landmarks, limbs, overlap, solid_widths, thinning  # noqa: E402
 from sheet import Sheet                        # noqa: E402
 from warp import Lattice, Warp, box_points                 # noqa: E402
@@ -62,7 +63,7 @@ class Rest:
         P = mirror(np.stack(np.meshgrid(*axes_, indexing='ij'), -1).reshape(-1, 3).astype(np.float32))
         jaw, spec.JAW_OPEN = spec.JAW_OPEN, 0.
         try:
-            d = np.minimum(spec.shape(P), ball(P, *spec.NOSE[:2]))
+            d = np.minimum(np.minimum(spec.shape(P), ball(P, *spec.NOSE[:2])), parts.distance(spec, P))
         finally:
             spec.JAW_OPEN = jaw
         self.d = np.clip(d, -.1, .15).reshape(n)

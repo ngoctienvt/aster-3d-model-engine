@@ -33,7 +33,7 @@ def skeleton():
     return obj
 
 
-def picture(label, file):
+def picture(label, file, maps=None):
     mat = bpy.data.materials.new(label)
     mat.use_nodes = True
     mat.use_backface_culling = True
@@ -43,6 +43,19 @@ def picture(label, file):
     tex = t.nodes.new('ShaderNodeTexImage')
     tex.image = bpy.data.images.load(str(file))
     t.links.new(tex.outputs[0], bsdf.inputs['Base Color'])
+    if maps:
+        def plain(tag):
+            node = t.nodes.new('ShaderNodeTexImage')
+            node.image = bpy.data.images.load(str(maps[tag]))
+            node.image.colorspace_settings.name = 'Non-Color'
+            return node.outputs[0]
+        bump, split = t.nodes.new('ShaderNodeNormalMap'), t.nodes.new('ShaderNodeSeparateColor')
+        if 'normal' in maps:
+            t.links.new(plain('normal'), bump.inputs['Color'])
+            t.links.new(bump.outputs[0], bsdf.inputs['Normal'])
+        t.links.new(plain('orm'), split.inputs[0])
+        t.links.new(split.outputs[1], bsdf.inputs['Roughness'])
+        t.links.new(split.outputs[2], bsdf.inputs['Metallic'])
     return mat
 
 
@@ -53,8 +66,8 @@ def skin(arm):
     mesh.polygons.foreach_set('material_index', g['m'].astype(np.int32))
     mesh.shade_smooth()
     mesh.normals_split_custom_set_from_vertices(g['n'].tolist())
-    mesh.materials.append(picture(name + '_skin', out / f'{name}_color.png'))
-    mesh.materials.append(picture(name + '_eye', out / f'{name}_eye.png'))
+    mesh.materials.append(picture(name + '_skin', out / f'{name}_color.png', {k: out / f'{name}_{k}.png' for k in ('normal', 'orm')}))
+    mesh.materials.append(picture(name + '_eye', out / f'{name}_eye.png', {'orm': out / f'{name}_eye_orm.png'}))
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     for i, row in enumerate(info['bones']):
@@ -142,6 +155,9 @@ def posed(rows, clip, count, loop):
     slide, rows_out, drive = [], [], {b: [] for b in info.get('springs', ())}
     for f in range(count + 1):
         now = clip((f % count if loop else f) / count)
+        if 'neck2' in head and 'neck' in now['turn']:              # A long neck shares its turn between two bones.
+            half = tuple(x * .5 for x in now['turn']['neck'])
+            now = {**now, 'turn': {**now['turn'], 'neck': half, 'neck2': half}}
         turn, place, D, local, shift = now['turn'], now.get('feet', {}), {}, {}, {}
         for r in rows:
             b = r[0]

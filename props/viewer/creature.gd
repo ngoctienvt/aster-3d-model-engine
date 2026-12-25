@@ -63,6 +63,10 @@ func run() -> void:
 			var mat := ShaderMaterial.new()
 			mat.shader = load("res://creature.gdshader")
 			mat.set_shader_parameter("albedo",old.albedo_texture)
+			for map: Array in [["normal_map",old.normal_texture],["orm",old.roughness_texture]]:
+				if map[1]:
+					mat.set_shader_parameter(map[0],map[1])
+					stats.maps = stats.get("maps",0)+1
 			if i==0:
 				mat.next_pass = ink
 			else:

@@ -14,7 +14,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 CHARACTERS = HERE.parents[1] / 'characters'
-for folder in (HERE, HERE.parent / 'fit'):
+for folder in (HERE, HERE.parent / 'fit', HERE.parent / 'finish'):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
 import field                                   # noqa: E402
@@ -55,6 +55,7 @@ class Character:
         self.NOSE = (go(module.NOSE[0]), *module.NOSE[1:])
         self.EYE = {**module.EYE, 'centre': go(module.EYE['centre'])}
         self.BONES = [(n, p, go(a), go(b)) for n, p, a, b in module.BONES]
+        self.PARTS = [{**part, 'line': [(*go(q[:3]), q[3]) for q in part['line']]} for part in getattr(module, 'PARTS', ())]
         # Lower fangs are listed on the closed jaw, but the skin is bent while the jaw is open.
         self.FANGS = [(self._tooth(a, bone), self._tooth(b, bone), r, bone) for a, b, r, bone in module.FANGS]
 

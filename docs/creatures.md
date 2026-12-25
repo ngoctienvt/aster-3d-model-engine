@@ -12,16 +12,38 @@ Mỗi nhân vật là một thư mục trong `characters/<ten>/`. Phần dùng c
 ## Vòng làm việc
 
 ```bash
-python props/fit/solve.py jade_tiger
-bash props/creature/make.sh jade_tiger "$PWD/props/out/jade_tiger/next"
-python props/judge/judge.py jade_tiger props/out/jade_tiger/next/jade_tiger.glb
+python props/make.py jade_tiger              # khớp, dựng, chụp Godot, chấm; nhận nhiều tên cùng lúc
+python props/make.py jade_tiger --keep-fit   # dùng lại fit.json khi chỉ đổi màu hoặc khâu hoàn thiện
+python props/make.py jade_tiger --accept     # thay bản đã giao, chỉ sau khi người dùng đã xem trước và sau
 ```
+
+Lệnh dừng với mã 1 khi còn phiếu `block` hoặc khi dáng quá giống một nhân vật khác. Từng bước chạy riêng được bằng `props/fit/solve.py`, `props/creature/make.sh` và `props/judge/judge.py`.
 
 1. **Khớp.** Máy uốn không gian để đường viền và mốc mặt trùng bản vẽ. Xem `props/out/<ten>/fit.png`: hàng trên là trước, hàng dưới là sau, đỏ là thiếu, xanh là thừa. Phần nào vẫn đỏ hoặc xanh là do cấu trúc trong `creature.py`, máy không tự sửa được.
 2. **Dựng.** Đường dẫn đầu ra phải là đường dẫn đầy đủ. `REST=1` dựng bản chưa khớp để so sánh. Nhiều con cùng lúc thì đặt `STAGE=model`, sau đó chụp lần lượt bằng `STAGE=view`.
 3. **Chấm.** Mọi lỗi là một phiếu có vị trí, điều cần có, điều đang thấy và nơi sửa. Có phiếu `block` thì chưa giao. Phiếu `fix` và `note` phải được nêu khi bàn giao.
 
+4. **So độc bản.** `props/judge/compare.py` so đường viền với mọi nhân vật khác ở ba góc, sau khi đưa về cùng chiều cao. Trùng từ 85% ở cả ba góc là bị báo trùng dáng.
+
 Bản mới để ở `next/`. Chỉ thay bản đã giao khi người dùng đã xem cặp trước và sau.
+
+## Bề mặt
+
+Mỗi model có ba ảnh: màu, chi tiết nổi (sợi lông theo hướng mọc) và độ nhám. Độ nhám lấy theo tên màu trong `props/finish/surface.py`. Nhân vật ghi đè bằng `ROUGH = {'body': .65}`. Từ 0,85 trở lên là lông có sợi, dưới 0,70 là vảy, sừng hoặc da ướt và bắt sáng.
+
+## Khi lưới bị rách hoặc quá dày
+
+Khâu chia lưới tự thử tối đa bốn cỡ ô và giữ bản sát nhất. Xem các dòng `FLOW` trong `next/model.log`. Nếu phiếu `skin-folded` hoặc `triangles` chặn, làm dày phiến mỏng trong `creature.py`, tối thiểu khoảng 3 cm, hoặc chuyển phần đó sang `PARTS`.
+
+## Bộ phận mảnh rời
+
+Sừng, râu và móng mảnh hơn khoảng 3 cm thì khai trong `PARTS`, đừng đưa vào `shape`, vì khâu chia lưới sẽ làm chúng méo. Mỗi phần là một ống kín, tự nhân đôi khi x > 0, dùng chung ảnh màu với da và có viền mực.
+
+```python
+PARTS = [dict(line=[(x, y, z, ban_kinh), ...], colours=('horn_dark', 'horn'), bones=('head',), rough=.4, rings=5)]
+```
+
+Khi khớp hình, các phần này được tính vào đường viền. Xương râu đặt tên riêng rồi thêm vào `SPRINGS` để đung đưa. Cổ dài khai thêm xương `neck2`, góc quay cổ tự chia đôi. `TRIANGLES` đổi số tam giác mục tiêu.
 
 ## Nét khắc
 

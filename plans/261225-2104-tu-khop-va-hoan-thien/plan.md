@@ -45,10 +45,10 @@ Số liệu khớp hình không tính vùng chân dưới 27 cm ở mặt bên, 
 | 1 | [Thước đo và ngôn ngữ chấm](phase-01-thuoc-do-va-ngon-ngu-cham.md) | không | một phần |
 | 2 | [Tự khớp hình](phase-02-tu-khop-hinh.md) | 1 | một phần |
 | 3 | [Khuôn loài, xương và hoạt ảnh có sẵn](phase-03-khuon-loai-xuong-hoat-anh.md) | 2 | chờ |
-| 4 | [Khâu hoàn thiện chung](phase-04-khau-hoan-thien-chung.md) | 1 | chờ |
+| 4 | [Khâu hoàn thiện chung](phase-04-khau-hoan-thien-chung.md) | 1 | một phần |
 | 5 | [Giáp và trang phục mới](phase-05-giap-va-trang-phuc.md) | 2, 4 | chờ |
 | 6 | [Mặt, biểu cảm, tóc](phase-06-mat-bieu-cam-toc.md) | 1, 4 | chờ |
-| 7 | [Một lệnh, vòng tự sửa, phát hành](phase-07-mot-lenh-va-phat-hanh.md) | 1–6 | chờ |
+| 7 | [Một lệnh, vòng tự sửa, phát hành](phase-07-mot-lenh-va-phat-hanh.md) | 1–6 | một phần |
 
 Bước 1 và 2 làm trọn vẹn trước, trên sói và hổ. Từ bước 3, chỉ làm phần mà nhân vật hiện tại cần. Sau mỗi nhân vật, commit và dừng để người dùng xem ảnh.
 

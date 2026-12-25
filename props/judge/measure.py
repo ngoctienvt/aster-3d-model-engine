@@ -193,7 +193,9 @@ def shells(piece):
     used = np.unique(f)
     label = csgraph.connected_components(sparse.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (n, n)), directed=False)[1]
     count = np.unique(e[:, 0] * n + e[:, 1], return_counts=True)[1]
-    return {'pieces': int(len(np.unique(label[used]))), 'open_edges': int((count == 1).sum())}
+    flat = np.cross(piece['v'][piece['f'][:, 1]] - piece['v'][piece['f'][:, 0]], piece['v'][piece['f'][:, 2]] - piece['v'][piece['f'][:, 0]])
+    folded = np.einsum('ij,ij->i', flat, piece['n'][piece['f']].sum(1)) < 0
+    return {'pieces': int(len(np.unique(label[used]))), 'open_edges': int((count == 1).sum()), 'folded': int(folded.sum())}
 
 
 def palette(pieces, images, sheet, view, colours):
