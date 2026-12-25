@@ -1,0 +1,30 @@
+{
+ "torn-light": {
+  "choice": "before",
+  "seen": [
+   "Set ONE back/mid plates show crinkled, blotchy white highlight streaks; set TWO highlights read smoother and banded",
+   "Set TWO's back/chest highlights break into jagged, streaky blotches; set ONE's are smoother bands."
+  ]
+ },
+ "small-parts": {
+  "choice": "after",
+  "seen": [
+   "Set TWO abdomen plates carry rows of rivets and panel seams; set ONE midriff is bare smooth",
+   "Set ONE abdomen plates carry rivets, panel seams and grooves; set TWO's same plates are bare."
+  ]
+ },
+ "poke": {
+  "choice": "after",
+  "seen": [
+   "Set TWO plate corners overlap and interrupt the gold chevron trim; set ONE trim runs unbroken",
+   "Set ONE shows overlapping plate corners and gold stripes clipped at plate edges."
+  ]
+ },
+ "angular": {
+  "choice": "undecided",
+  "seen": [
+   "Set TWO midriff is segmented faceted plates with sharp V edges; set ONE bands are smooth curves",
+   "Set TWO gold chevrons and rays read as flat faceted, sharp-cornered shapes; set ONE softer."
+  ]
+ }
+}

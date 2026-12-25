@@ -20,3 +20,5 @@ props/out/**/*.log
 props/viewer/*.glb
 props/viewer/*.png
 props/viewer/*.import
+# Full-size trial pictures, retaken by godot/tools/piece.gd
+props/out/pieces/*/shots/

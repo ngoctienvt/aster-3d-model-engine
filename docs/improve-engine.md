@@ -45,6 +45,8 @@ Làm việc ở thư mục gốc. Khởi tạo `$G` theo [hướng dẫn agent](
 
 **Khi thêm một mảnh.** Đăng ký bộ sinh ở [build.py](../forge/build.py) và khai báo đúng loại biến dạng ở [morph.py](../forge/morph.py). Giữ hệ tọa độ và thứ tự xương. Mảnh cứng bám xương phù hợp, mảnh mềm dùng trọng số liên tục. Đồng bộ danh mục và cách chọn ở [slots.gd](../godot/character/slots.gd), bộ đọc mô tả và [giao diện](../godot/studio/customize.gd). Kiểm tra cấu hình cũ qua `Slots.complete`. Thêm loại vật liệu ở cuối danh sách nếu shader đang dùng số thứ tự. Không tự đổi thứ tự nhãn đã huấn luyện. Thêm mẫu trong catalog chưa đủ để bộ nhận dạng ảnh biết mẫu đó.
 
+**Làm nhẹ một mảnh giáp (thử nghiệm).** `python props/finish/piece.py cuirass` tạo lưới nhẹ và ảnh bề mặt trong `props/out/pieces/`, không đụng tài nguyên đã giao. `python props/tests/check_piece.py cuirass` đo chuyển động và đường viền. `& $G --path godot --script res://tools/piece.gd -- cuirass` chụp trước và sau. Hiện chỉ dùng được cho giáp ngực. Lý do nằm trong [báo cáo](../plans/reports/261225-nguoi-duyet-va-bake-giap.md).
+
 **Vòng dựng.** Ví dụ dưới dựng riêng đầu và bờm khi các mảnh còn lại đã tồn tại. Nếu đổi xương, mã xuất, quy tắc dùng chung hoặc chuẩn bị phát hành, chạy `python forge/build.py` thay dòng có `--only`. Chỉ lượt dựng đầy đủ mới làm mới [danh sách GLB](../models/parts.json). Sau khi đổi GDScript hay shader thông thường, chỉ chạy lại phép thử liên quan. Sau khi đổi animation được bake, lưới hoặc rig, phải bake lại. Không sửa tay nội dung `models/` hay `godot/character/parts/`.
 
 ```powershell

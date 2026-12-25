@@ -1,0 +1,13 @@
+PIECE_MOVES 24 frames, worst outline change 0.54%
+   plain/Idle {'p95_mm': 1.89, 'max_mm': 11.32}
+   plain/Salute {'p95_mm': 1.9, 'max_mm': 11.32}
+   plain/Walk {'p95_mm': 1.86, 'max_mm': 11.32}
+   broad/Idle {'p95_mm': 2.4, 'max_mm': 13.49}
+   broad/Salute {'p95_mm': 2.41, 'max_mm': 13.49}
+   broad/Walk {'p95_mm': 2.37, 'max_mm': 13.49}
+   slim/Idle {'p95_mm': 1.83, 'max_mm': 11.14}
+   slim/Salute {'p95_mm': 1.84, 'max_mm': 11.14}
+   slim/Walk {'p95_mm': 1.8, 'max_mm': 11.14}
+   child/Idle {'p95_mm': 2.27, 'max_mm': 10.91}
+   child/Salute {'p95_mm': 2.27, 'max_mm': 10.91}
+   child/Walk {'p95_mm': 2.2, 'max_mm': 10.91}
