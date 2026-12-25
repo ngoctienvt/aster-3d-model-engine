@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'props' / d) for d in ('creature', 'fit', 'judge')]
 from field import ball, mirror                 # noqa: E402
 from load import CHARACTERS, Character, load   # noqa: E402
-from measure import axes, both_sides, buried, landmarks, overlap  # noqa: E402
+from measure import across, axes, both_sides, buried, landmarks, limbs, overlap, solid_widths, thinning  # noqa: E402
 from sheet import Sheet                        # noqa: E402
 from warp import Lattice, Warp, box_points                 # noqa: E402
 
@@ -28,6 +28,7 @@ STIFFER = (1., 4., 16.)                        # Tried in turn when a softer ben
 MARK = 15.                                     # Weight of one landmark against the outline.
 FOLD = (.35, 2.6)                              # Allowed local volume change.
 CALM, FIRM = (.55, 2.0), 25.                   # Beyond this change the solver pushes back, this hard.
+ROUND, SLIM = 2., .80                          # Slim limbs may bend and grow longer, but resist a new thickness; below SLIM is refused.
 KEEP, NEAR = 1.2, .10                          # Around the eye the bend may move and turn little by little, but not stretch.
 SPECK = 40                                     # Coarse samples; smaller islands are fur points thinner than the sampling.
 
@@ -137,7 +138,7 @@ def marks_wanted(spec, sheet):
             for name, v in sheet.views.items() for k, p in v.get('landmarks', {}).items()]
 
 
-def level(rest, views, marks, warp, lattice, rounds, box, face, stiffer=1.):
+def level(rest, views, marks, warp, lattice, rounds, box, face, slim, stiffer=1.):
     """Gauss-Newton on one lattice; every ray gives its slope directly, so no trial runs per number are needed."""
     trial = Warp([*warp.lattices, lattice])
     n = lattice.offsets.size
@@ -177,6 +178,20 @@ def level(rest, views, marks, warp, lattice, rounds, box, face, stiffer=1.):
                     slopes.append(J * KEEP * .1)
         return np.concatenate(errors), sparse.vstack(slopes).tocsr() if want_rows else None
 
+    def thinned(want_rows, e=1e-3):
+        """Errors (and slopes) of thickness changes square to slim limbs. Bones are followed as the limb moves."""
+        P, side, up = slim
+        if not len(P):
+            return np.zeros(0), None
+        at = trial.forward(P)
+        errors, slopes = [], []
+        for v in (side, up):                   # Length of a fixed step across the limb, seen in rest space.
+            step = (trial.back(at + v * e) - trial.back(at - v * e)) / (2 * e)
+            errors.append((np.einsum('ij,ij->i', step, v) - 1) * unit * ROUND * .1)
+            if want_rows:
+                slopes.append((rows(at + v * e, v) - rows(at - v * e, v)) / (2 * e) * ROUND * .1)
+        return np.concatenate(errors), sparse.vstack(slopes).tocsr() if want_rows else None
+
     def cost(want_rows):
         A, b, total = np.zeros((n, n)), np.zeros(n), 0.
         for view in views:
@@ -197,7 +212,7 @@ def level(rest, views, marks, warp, lattice, rounds, box, face, stiffer=1.):
                     J = -rows(x, axis[None]) * MARK
                     A += (J.T @ J).toarray()
                     b += J.T @ np.array([error])
-        for r, J in (fold(want_rows), stretched(want_rows)):
+        for r, J in (fold(want_rows), stretched(want_rows), thinned(want_rows)):
             total += r @ r
             if J is not None:
                 A += (J.T @ J).toarray()
@@ -246,8 +261,29 @@ def connected(character, cell=.012):
 def state(module, rest, warp, sheet, strokes=()):
     c = Character(module, warp, strokes)
     return {'overlap': overlaps(rest, warp, sheet), 'landmarks': landmarks(c, sheet),
-            'buried_tips': len(buried(c, both_sides(c.tips()))), 'pieces': connected(c),
+            'buried_tips': len(buried(c, both_sides(c.tips()))), 'pieces': connected(c), 'thinnest': thinnest(module, c),
             'volume': [round(x, 2) for x in warp.squeeze(*rest_box(module))]}
+
+
+def thinnest(module, c):
+    """Smallest built-over-designed thickness on any slim limb, and where."""
+    ratio = thinning(module, c.BONES, lambda a, b, t: solid_widths(c, a, b, t))
+    place = min(ratio, key=lambda k: min(ratio[k]), default=None)
+    return [min(ratio[place]), place] if place else [1., '']
+
+
+def slim_points(module):
+    """Points in and around the core of every slim limb, with the two directions across it."""
+    P, S, U = [], [], []
+    for k, _, t, w in limbs(module):
+        a, b = (np.array(p, float) for p in module.BONES[k][2:])
+        side, up = across(a, b)
+        c = a * (1 - t) + b * t
+        for x, y in ((0, 0), (.35, 0), (-.35, 0), (0, .35), (0, -.35)):
+            P.append(c + side * w[0] * x + up * w[1] * y)
+            S.append(side)
+            U.append(up)
+    return tuple(np.array(x, float).reshape(-1, 3) for x in (P, S, U))
 
 
 def rest_box(module):
@@ -259,6 +295,8 @@ def worse(before, after):
     out = [f'overlap {k}: {v} -> {after["overlap"][k]}' for k, v in before['overlap'].items() if after['overlap'][k] < v - .003]
     out += [f'landmark {k}: {v} -> {after["landmarks"][k]}' for k, v in before['landmarks'].items() if after['landmarks'][k] > max(v, .01) + .002]
     out += [f'{k}: {before[k]} -> {after[k]}' for k in ('buried_tips', 'pieces') if after[k] > before[k]]
+    if after['thinnest'][0] < min(SLIM, before['thinnest'][0]):
+        out.append(f'limb {after["thinnest"][1]} keeps only {after["thinnest"][0]:.0%} of its thickness')
     if not FOLD[0] <= after['volume'][0] <= after['volume'][1] <= FOLD[1]:
         out.append(f'local volume change {after["volume"]} outside {FOLD}')
     return out
@@ -285,12 +323,13 @@ def solve(module, sheet, strokes=(), log=print):
     marks, low, high = marks_wanted(module, sheet), (0, module.BOUNDS[0][1] - .06, -.02), np.array(module.BOUNDS[1]) + .06
     best, report, box = Warp(), before, box_points(*rest_box(module), .04)
     eye = np.array(module.EYE['centre'])
+    slim = slim_points(module)
     face = box_points(eye - NEAR, eye + NEAR, .025)
     face = face[(np.linalg.norm(face - eye, axis=1) < NEAR) & (face[:, 0] > .01)]
     for step, cell, rounds in LEVELS:
         views = [View(sheet, n, cell) for n in sheet.views]
         for stiffer in STIFFER:
-            trial = level(rest, views, marks, best, Lattice(low, high, step), rounds, box, face, stiffer)
+            trial = level(rest, views, marks, best, Lattice(low, high, step), rounds, box, face, slim, stiffer)
             trial = Warp.from_json(json.loads(json.dumps(trial.to_json())))       # Judge exactly what would be saved.
             after = state(module, rest, trial, sheet, strokes)
             faults = worse(report, after)

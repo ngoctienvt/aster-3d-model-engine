@@ -120,6 +120,16 @@ class Judge(unittest.TestCase):
         skin['v'][near] = skin['v'][near] * .3 + skin['v'][near].mean(0) * .7 - [0, 0, .02]
         self.assertIn('tips-lost', self.blocked([skin, *self.pieces[1:]]) - self.blocked())
 
+    def test_judge_pinched_tail_is_found(self):
+        a, b = (np.array(p) for p in next(r[2:] for r in self.spec.BONES if r[0] == 'tail2'))
+        c, d = a * .5 + b * .5, (b - a) / np.linalg.norm(b - a)
+        skin = dict(self.pieces[0], v=self.pieces[0]['v'].copy())
+        out = skin['v'] - c
+        along = out @ d
+        ring = (np.linalg.norm(out, axis=1) < .075) & (np.abs(along) < .05)
+        skin['v'][ring] -= .5 * (out[ring] - along[ring, None] * d)
+        self.assertIn('thin-tail2', self.blocked([skin, *self.pieces[1:]]) - self.blocked())
+
     def test_moved_eye_is_found(self):
         eye = dict(self.pieces[1], v=self.pieces[1]['v'] + [0, 0, .055])
         self.assertIn('eye-place', self.blocked([self.pieces[0], eye]) - self.blocked())

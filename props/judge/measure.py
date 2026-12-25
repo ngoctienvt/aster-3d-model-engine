@@ -114,6 +114,71 @@ def buried(spec, goals, limit=.55, radius=.02):
     return out
 
 
+def across(a, b):
+    """Sideways and upward directions square to a bone."""
+    d = (np.asarray(b, float) - a) / np.linalg.norm(np.asarray(b, float) - a)
+    side = np.array([1., 0, 0]) - d * d[0]
+    side /= np.linalg.norm(side)
+    return side, np.cross(side, d)
+
+
+def solid_widths(spec, a, b, share, far=.25, step=.001):
+    """Sideways and upward thickness of a design where a bone passes, in metres."""
+    c, r = np.asarray(a, float) * (1 - share) + np.asarray(b, float) * share, np.arange(0, far, step)
+
+    def reach(v):
+        P = (c + r[:, None] * v).astype(np.float32)
+        P[:, 0] = np.abs(P[:, 0])
+        out = spec.shape(P) > 0
+        return r[out.argmax()] if out.any() else far
+    return tuple(reach(v) + reach(-v) for v in across(a, b))
+
+
+def mesh_widths(piece, a, b, share):
+    """The same thickness on a mesh, or None where a ray leaves through a hole."""
+    c = np.asarray(a, float) * (1 - share) + np.asarray(b, float) * share
+    p, q, s = (piece['v'][piece['f'][:, k]] for k in range(3))
+    e1, e2 = q - p, s - p
+
+    def reach(v):
+        h = np.cross(v, e2)
+        det = np.einsum('ij,ij->i', e1, h)
+        ok = np.abs(det) > 1e-14
+        inv = 1 / np.where(ok, det, 1)
+        t0 = c - p
+        u = np.einsum('ij,ij->i', t0, h) * inv
+        g = np.cross(t0, e1)
+        w = (g @ v) * inv
+        t = np.einsum('ij,ij->i', e2, g) * inv
+        hit = t[ok & (u >= -1e-6) & (w >= -1e-6) & (u + w <= 1 + 1e-6) & (t > 0)]
+        return hit.min() if len(hit) else np.nan
+    out = tuple(float(reach(v) + reach(-v)) for v in across(a, b))
+    return None if np.isnan(out).any() else out
+
+
+def limbs(design, shares=(.1, .3, .5, .7, .9), thin=(.05, .25), round_=1.6):
+    """Places where a bone runs through a slim, roundish part: tail, legs. Leaves out the trunk, flat ears and the hollow jaw."""
+    out = []
+    for k, (name, parent, a, b) in enumerate(design.BONES):
+        if parent is None or name == 'jaw':
+            continue
+        for t in shares:
+            w = solid_widths(design, a, b, t)
+            if thin[0] < min(w) and max(w) < thin[1] and max(w) < min(w) * round_:
+                out.append((k, name, t, w))
+    return out
+
+
+def thinning(design, bones, widths):
+    """Built thickness over designed thickness at every limb place; `widths(a, b, share)` reads the built one."""
+    out = {}
+    for k, name, t, want in limbs(design):
+        got = widths(bones[k][2], bones[k][3], t)
+        if got is not None:
+            out[f'{name}@{t:g}'] = [round(g / w, 2) for g, w in zip(got, want)]
+    return out
+
+
 def both_sides(points):
     return [np.array(t) * [s, 1, 1] for t in points for s in ((1, -1) if t[0] else (1,))]
 

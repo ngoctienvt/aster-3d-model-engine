@@ -62,10 +62,10 @@ class Solver(unittest.TestCase):
         self.assertEqual((after['pieces'], after['buried_tips']), (1, 0))
 
     def test_worse_result_is_refused_with_reasons(self):
-        good = {'overlap': {'front': .95}, 'landmarks': {'front.eye': .01}, 'buried_tips': 0, 'pieces': 1, 'volume': [.8, 1.2]}
+        good = {'overlap': {'front': .95}, 'landmarks': {'front.eye': .01}, 'buried_tips': 0, 'pieces': 1, 'thinnest': [1., 'tail1@0.5'], 'volume': [.8, 1.2]}
         self.assertEqual(solve.worse(good, good), [])
-        bad = {'overlap': {'front': .90}, 'landmarks': {'front.eye': .05}, 'buried_tips': 2, 'pieces': 3, 'volume': [-.1, 1.2]}
-        self.assertEqual(len(solve.worse(good, bad)), 5)
+        bad = {'overlap': {'front': .90}, 'landmarks': {'front.eye': .05}, 'buried_tips': 2, 'pieces': 3, 'thinnest': [.6, 'tail1@0.5'], 'volume': [-.1, 1.2]}
+        self.assertEqual(len(solve.worse(good, bad)), 6)
 
 
 if __name__ == '__main__':

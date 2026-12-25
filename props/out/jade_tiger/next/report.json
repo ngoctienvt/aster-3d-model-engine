@@ -4,7 +4,7 @@
  "verdict": {
   "passed": true,
   "block": 0,
-  "fix": 2,
+  "fix": 1,
   "note": 1
  },
  "cards": [
@@ -13,25 +13,13 @@
    "where": "body areas",
    "view": "back",
    "expect": "65% of the picture",
-   "seen": "56%",
+   "seen": "55%",
    "measure": {
-    "built": 0.557,
+    "built": 0.548,
     "drawn": 0.653
    },
    "severity": "fix",
    "lever": "paint() in creature.py"
-  },
-  {
-   "id": "outline-side",
-   "where": "silhouette",
-   "view": "side",
-   "expect": ">= 0.93",
-   "seen": "0.923",
-   "measure": {
-    "overlap": 0.923
-   },
-   "severity": "fix",
-   "lever": "props/fit/solve.py, then creature.py where fit.png stays red or blue"
   },
   {
    "id": "maps-normal",
@@ -49,9 +37,9 @@
  ],
  "facts": {
   "outline": {
-   "front": 0.962,
-   "side": 0.923,
-   "back": 0.962
+   "front": 0.961,
+   "side": 0.93,
+   "back": 0.961
   },
   "landmarks": {
    "front.eye": 0.0024,
@@ -59,11 +47,125 @@
    "side.eye": 0.0056,
    "side.nose": 0.0015
   },
-  "eye_gap": 0.08,
+  "eye_gap": 0.079,
   "tips": {
    "designed": 23,
    "lost": [],
    "buried": []
+  },
+  "thickness": {
+   "ear.L@0.9": [
+    0.87,
+    0.85
+   ],
+   "crest2@0.7": [
+    0.97,
+    6.31
+   ],
+   "crest2@0.9": [
+    0.96,
+    0.85
+   ],
+   "tail2@0.3": [
+    0.95,
+    0.96
+   ],
+   "tail2@0.5": [
+    0.96,
+    0.96
+   ],
+   "tail2@0.7": [
+    0.98,
+    0.97
+   ],
+   "tail2@0.9": [
+    0.96,
+    0.97
+   ],
+   "tail3@0.1": [
+    0.97,
+    0.96
+   ],
+   "tail3@0.3": [
+    0.98,
+    0.95
+   ],
+   "tail3@0.5": [
+    0.96,
+    0.96
+   ],
+   "tail3@0.7": [
+    0.99,
+    1.01
+   ],
+   "tail4@0.1": [
+    0.98,
+    1.02
+   ],
+   "tail4@0.3": [
+    0.95,
+    0.9
+   ],
+   "tail4@0.5": [
+    0.96,
+    0.87
+   ],
+   "tail4@0.9": [
+    0.98,
+    0.95
+   ],
+   "fore.L@0.1": [
+    2.13,
+    1.0
+   ],
+   "fore.L@0.3": [
+    1.0,
+    1.0
+   ],
+   "fore.L@0.5": [
+    0.99,
+    1.0
+   ],
+   "fore.L@0.7": [
+    0.98,
+    1.0
+   ],
+   "fore.L@0.9": [
+    0.98,
+    0.99
+   ],
+   "hand.L@0.3": [
+    0.97,
+    0.92
+   ],
+   "hand.L@0.5": [
+    0.99,
+    0.99
+   ],
+   "shin.L@0.7": [
+    0.98,
+    1.06
+   ],
+   "hock.L@0.1": [
+    0.98,
+    1.04
+   ],
+   "hock.L@0.3": [
+    0.99,
+    1.05
+   ],
+   "hock.L@0.5": [
+    1.0,
+    1.03
+   ],
+   "hock.L@0.7": [
+    0.99,
+    0.99
+   ],
+   "hock.L@0.9": [
+    0.97,
+    0.96
+   ]
   },
   "skin": {
    "pieces": 1,
@@ -72,20 +174,20 @@
   "palette": {
    "front": {
     "body": {
-     "built": 0.379,
-     "drawn": 0.442
+     "built": 0.377,
+     "drawn": 0.443
     },
     "dark": {
-     "built": 0.093,
+     "built": 0.094,
      "drawn": 0.029
     },
     "cream": {
-     "built": 0.417,
+     "built": 0.42,
      "drawn": 0.383
     },
     "jade": {
-     "built": 0.039,
-     "drawn": 0.036
+     "built": 0.04,
+     "drawn": 0.037
     },
     "glow": {
      "built": 0.005,
@@ -97,48 +199,48 @@
     },
     "snout": {
      "built": 0.014,
-     "drawn": 0.042
+     "drawn": 0.041
     },
     "mouth": {
      "built": 0.0,
      "drawn": 0.0
     },
     "tongue": {
-     "built": 0.005,
+     "built": 0.007,
      "drawn": 0.003
     },
     "tooth": {
-     "built": 0.036,
+     "built": 0.033,
      "drawn": 0.022
     },
     "line": {
-     "built": 0.008,
+     "built": 0.007,
      "drawn": 0.029
     }
    },
    "side": {
     "body": {
-     "built": 0.526,
-     "drawn": 0.53
+     "built": 0.519,
+     "drawn": 0.529
     },
     "dark": {
-     "built": 0.107,
-     "drawn": 0.069
+     "built": 0.113,
+     "drawn": 0.072
     },
     "cream": {
-     "built": 0.178,
-     "drawn": 0.198
+     "built": 0.182,
+     "drawn": 0.196
     },
     "jade": {
      "built": 0.107,
-     "drawn": 0.114
+     "drawn": 0.113
     },
     "glow": {
-     "built": 0.048,
+     "built": 0.047,
      "drawn": 0.026
     },
     "nose": {
-     "built": 0.001,
+     "built": 0.002,
      "drawn": 0.0
     },
     "snout": {
@@ -146,16 +248,16 @@
      "drawn": 0.023
     },
     "mouth": {
-     "built": 0.001,
+     "built": 0.0,
      "drawn": 0.0
     },
     "tongue": {
-     "built": 0.004,
+     "built": 0.003,
      "drawn": 0.002
     },
     "tooth": {
-     "built": 0.017,
-     "drawn": 0.01
+     "built": 0.016,
+     "drawn": 0.011
     },
     "line": {
      "built": 0.004,
@@ -164,27 +266,27 @@
    },
    "back": {
     "body": {
-     "built": 0.557,
+     "built": 0.548,
      "drawn": 0.653
     },
     "dark": {
      "built": 0.19,
-     "drawn": 0.121
+     "drawn": 0.122
     },
     "cream": {
-     "built": 0.1,
+     "built": 0.098,
      "drawn": 0.071
     },
     "jade": {
-     "built": 0.079,
+     "built": 0.086,
      "drawn": 0.08
     },
     "glow": {
-     "built": 0.053,
+     "built": 0.057,
      "drawn": 0.007
     },
     "nose": {
-     "built": 0.001,
+     "built": 0.0,
      "drawn": 0.0
     },
     "snout": {
@@ -200,7 +302,7 @@
      "drawn": 0.001
     },
     "tooth": {
-     "built": 0.009,
+     "built": 0.01,
      "drawn": 0.004
     },
     "line": {
@@ -210,7 +312,7 @@
    }
   },
   "budget": {
-   "triangles": 12070,
+   "triangles": 11032,
    "surfaces": 2,
    "bones": 30,
    "clips": [
@@ -222,7 +324,7 @@
     "Swipe",
     "Walk-loop"
    ],
-   "megabytes": 1.57,
+   "megabytes": 1.53,
    "maps": {
     "normal": false,
     "orm": false
@@ -231,13 +333,13 @@
   },
   "sheet": {
    "height": 0.0178,
-   "nose": 0.0,
-   "eye": 0.0022
+   "eye": 0.0022,
+   "nose": 0.0
   },
   "drawn_yaw": {
    "side": {
     "yaw": 88,
-    "overlap": 0.924,
+    "overlap": 0.931,
     "slide": 0.0
    }
   }
@@ -249,6 +351,8 @@
   "landmark_block": 0.04,
   "sheet_drift": 0.03,
   "yaw_drift": 12,
+  "thin_fix": 0.85,
+  "thin_block": 0.72,
   "colour_fix": 0.08,
   "colour_block": 0.15
  }
