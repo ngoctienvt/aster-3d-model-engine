@@ -1,7 +1,7 @@
 ---
 title: "Engine tự khớp hình theo bản vẽ và hoàn thiện model game"
 description: "Biến một ảnh hoặc câu mô tả thành model Godot 4.8 bằng bản vẽ chuẩn, máy tự khớp, danh sách lỗi cụ thể và đồ có sẵn giấy phép mở."
-status: pending
+status: in-progress
 priority: P1
 branch: main
 tags: [feature, experimental]
@@ -28,8 +28,9 @@ Người dùng đưa một ảnh hoặc một câu. Agent chạy một lệnh, n
 
 | Điều đã thử hoặc đọc | Kết quả | Hệ quả |
 |---|---|---|
+| Uốn cả không gian thay vì dời bộ phận ([kết quả](../reports/261225-tu-khop-va-thuoc-do.md)) | Hổ 0,919/0,883/0,918 → 0,965/0,929/0,962. Sói 0,872/0,842/0,858 → 0,942/0,942/0,946. 1 khối, đủ chỏm, dưới 30 giây mỗi con | **Thay cách khớp theo bộ phận** |
 | Cho máy nhích tự do 339 số của con hổ, chỉ nhìn hình bóng | Khớp trước 91→94%, bên 88→97% trong 84 giây. Nhưng [hình](research/fit-points.jpg) mất chỏm đuôi và lông ngực, tách 4 mảnh | Không chấm bằng hình bóng đơn lẻ, không cho nhích từng điểm |
-| Chỉ cho dời và co giãn 10 bộ phận, 54 số | Trước 91→96%, bên 88→94% trong 77 giây. [Hình](research/fit-parts.jpg) còn 1 khối, giữ chỏm đuôi, tai, bờm. Vài chỏm lông ngực bị thân che bớt | Đây là cách khớp chính |
+| Chỉ cho dời và co giãn 10 bộ phận, 54 số | Trước 91→96%, bên 88→94% trong 77 giây. [Hình](research/fit-parts.jpg) còn 1 khối, giữ chỏm đuôi, tai, bờm. Vài chỏm lông ngực bị thân che bớt | Từng là cách chính, đã thay |
 | Đo sói với bản vẽ | Trước 89%, sau 87%, bên 55%. Góc "nghiêng" khớp nhất ở khoảng 50° | Bản vẽ phải qua kiểm tra góc trước khi dùng |
 | [3DCodeEdit](https://arxiv.org/abs/2610.38231) | Người duyệt riêng, chấm từng mục kèm bằng chứng và gợi ý: tỉ lệ đạt hết 67,6→83,0% với Claude Opus 5.5. Tự nhìn ảnh: 74,0% | Tách người duyệt khỏi người dựng |
 | [3DCodeBench](https://arxiv.org/abs/2606.01057) | Tự phê bình chung chung gần như không tăng điểm. Khoảng 90% lỗi chạy là gọi sai API Blender | Danh sách kiểm cụ thể, agent chỉ gọi hàm có sẵn |
@@ -41,8 +42,8 @@ Số liệu khớp hình không tính vùng chân dưới 27 cm ở mặt bên, 
 
 | Bước | Năng lực | Phụ thuộc | Trạng thái |
 |---|---|---|---|
-| 1 | [Thước đo và ngôn ngữ chấm](phase-01-thuoc-do-va-ngon-ngu-cham.md) | không | chờ |
-| 2 | [Tự khớp hình theo bộ phận](phase-02-tu-khop-hinh.md) | 1 | chờ |
+| 1 | [Thước đo và ngôn ngữ chấm](phase-01-thuoc-do-va-ngon-ngu-cham.md) | không | một phần |
+| 2 | [Tự khớp hình](phase-02-tu-khop-hinh.md) | 1 | một phần |
 | 3 | [Khuôn loài, xương và hoạt ảnh có sẵn](phase-03-khuon-loai-xuong-hoat-anh.md) | 2 | chờ |
 | 4 | [Khâu hoàn thiện chung](phase-04-khau-hoan-thien-chung.md) | 1 | chờ |
 | 5 | [Giáp và trang phục mới](phase-05-giap-va-trang-phuc.md) | 2, 4 | chờ |

@@ -1,0 +1,13 @@
+{
+  "image": "design.jpg",
+  "pixels_per_metre": 485,
+  "floor": 680,
+  "views": [
+    {"name": "front", "yaw": 0, "centre": 225, "span": [60, 400], "above": 0.0, "symmetric": true,
+     "landmarks": {"eye": [276, 279], "nose": [225, 320]}},
+    {"name": "side", "yaw": 48, "centre": 659, "span": [415, 940], "above": 0.27,
+     "why_yaw": "drawn as a three-quarter view; angle and centre measured with measure.nearest_yaw",
+     "landmarks": {"eye": [527, 280], "nose": [439, 320]}},
+    {"name": "back", "yaw": 180, "centre": 1118, "span": [960, 1280], "above": 0.0, "symmetric": true}
+  ]
+}

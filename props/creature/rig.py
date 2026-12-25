@@ -116,8 +116,27 @@ def spring(seen, loop, rate=2.8, damping=.30, limit=24.):
     return out[-n:]
 
 
-def frames(rows, clip, count, loop):
-    """Local turn and shift of every bone for each frame."""
+def shorter(clip, share):
+    """The same clip with every body shift and foot travel scaled; turns and timing stay."""
+    def played(t):
+        now = clip(t)
+        feet = {leg: (a * share, h * share, toe) for leg, (a, h, toe) in now.get('feet', {}).items()}
+        return {**now, 'hips': tuple(x * share for x in now.get('hips', (0, 0, 0))), 'feet': feet}
+    return played
+
+
+def frames(rows, clip, count, loop, allowed=12.):
+    """Frames whose planted feet stay put. Short legs cannot follow a long lunge, so travel shrinks until they can."""
+    for share in (1., .92, .84, .76, .68, .60):
+        out, slip = posed(rows, clip if share == 1. else shorter(clip, share), count, loop)
+        if slip <= allowed:
+            break
+    print('FEET', clip.__name__, 'planted foot error mm', round(slip, 1), 'travel', share)
+    return out
+
+
+def posed(rows, clip, count, loop):
+    """Local turn and shift of every bone for each frame, and the worst planted foot error in mm."""
     head = {r[0]: Vector(r[2]) for r in rows}
     parent = {r[0]: r[1] for r in rows}
     slide, rows_out, drive = [], [], {b: [] for b in info.get('springs', ())}
@@ -172,8 +191,7 @@ def frames(rows, clip, count, loop):
         for (_, local, _), bend in zip(rows_out, spring(np.array(seen), loop)):
             x, y, z = bend
             local[b] = Matrix.Rotation(z, 4, 'Z') @ Matrix.Rotation(y, 4, 'Y') @ Matrix.Rotation(x, 4, 'X') @ local[b]
-    yield from rows_out
-    print('FEET', clip.__name__, 'planted foot error mm', round(max(slide, default=0) * 1000, 1))
+    return rows_out, max(slide, default=0) * 1000
 
 
 def animate(arm):

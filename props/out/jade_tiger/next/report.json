@@ -1,0 +1,255 @@
+{
+ "character": "jade_tiger",
+ "model": "jade_tiger.glb",
+ "verdict": {
+  "passed": true,
+  "block": 0,
+  "fix": 2,
+  "note": 1
+ },
+ "cards": [
+  {
+   "id": "colour-back-body",
+   "where": "body areas",
+   "view": "back",
+   "expect": "65% of the picture",
+   "seen": "56%",
+   "measure": {
+    "built": 0.557,
+    "drawn": 0.653
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "outline-side",
+   "where": "silhouette",
+   "view": "side",
+   "expect": ">= 0.93",
+   "seen": "0.923",
+   "measure": {
+    "overlap": 0.923
+   },
+   "severity": "fix",
+   "lever": "props/fit/solve.py, then creature.py where fit.png stays red or blue"
+  },
+  {
+   "id": "maps-normal",
+   "where": "skin material",
+   "view": "close",
+   "expect": "normal and roughness maps",
+   "seen": "colour map only",
+   "measure": {
+    "normal": false,
+    "orm": false
+   },
+   "severity": "note",
+   "lever": "shared finishing step, not built for creatures yet"
+  }
+ ],
+ "facts": {
+  "outline": {
+   "front": 0.962,
+   "side": 0.923,
+   "back": 0.962
+  },
+  "landmarks": {
+   "front.eye": 0.0024,
+   "front.nose": 0.0025,
+   "side.eye": 0.0056,
+   "side.nose": 0.0015
+  },
+  "eye_gap": 0.08,
+  "tips": {
+   "designed": 23,
+   "lost": [],
+   "buried": []
+  },
+  "skin": {
+   "pieces": 1,
+   "open_edges": 0
+  },
+  "palette": {
+   "front": {
+    "body": {
+     "built": 0.379,
+     "drawn": 0.442
+    },
+    "dark": {
+     "built": 0.093,
+     "drawn": 0.029
+    },
+    "cream": {
+     "built": 0.417,
+     "drawn": 0.383
+    },
+    "jade": {
+     "built": 0.039,
+     "drawn": 0.036
+    },
+    "glow": {
+     "built": 0.005,
+     "drawn": 0.013
+    },
+    "nose": {
+     "built": 0.004,
+     "drawn": 0.0
+    },
+    "snout": {
+     "built": 0.014,
+     "drawn": 0.042
+    },
+    "mouth": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tongue": {
+     "built": 0.005,
+     "drawn": 0.003
+    },
+    "tooth": {
+     "built": 0.036,
+     "drawn": 0.022
+    },
+    "line": {
+     "built": 0.008,
+     "drawn": 0.029
+    }
+   },
+   "side": {
+    "body": {
+     "built": 0.526,
+     "drawn": 0.53
+    },
+    "dark": {
+     "built": 0.107,
+     "drawn": 0.069
+    },
+    "cream": {
+     "built": 0.178,
+     "drawn": 0.198
+    },
+    "jade": {
+     "built": 0.107,
+     "drawn": 0.114
+    },
+    "glow": {
+     "built": 0.048,
+     "drawn": 0.026
+    },
+    "nose": {
+     "built": 0.001,
+     "drawn": 0.0
+    },
+    "snout": {
+     "built": 0.008,
+     "drawn": 0.023
+    },
+    "mouth": {
+     "built": 0.001,
+     "drawn": 0.0
+    },
+    "tongue": {
+     "built": 0.004,
+     "drawn": 0.002
+    },
+    "tooth": {
+     "built": 0.017,
+     "drawn": 0.01
+    },
+    "line": {
+     "built": 0.004,
+     "drawn": 0.027
+    }
+   },
+   "back": {
+    "body": {
+     "built": 0.557,
+     "drawn": 0.653
+    },
+    "dark": {
+     "built": 0.19,
+     "drawn": 0.121
+    },
+    "cream": {
+     "built": 0.1,
+     "drawn": 0.071
+    },
+    "jade": {
+     "built": 0.079,
+     "drawn": 0.08
+    },
+    "glow": {
+     "built": 0.053,
+     "drawn": 0.007
+    },
+    "nose": {
+     "built": 0.001,
+     "drawn": 0.0
+    },
+    "snout": {
+     "built": 0.006,
+     "drawn": 0.037
+    },
+    "mouth": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tongue": {
+     "built": 0.0,
+     "drawn": 0.001
+    },
+    "tooth": {
+     "built": 0.009,
+     "drawn": 0.004
+    },
+    "line": {
+     "built": 0.005,
+     "drawn": 0.026
+    }
+   }
+  },
+  "budget": {
+   "triangles": 12070,
+   "surfaces": 2,
+   "bones": 30,
+   "clips": [
+    "Bite",
+    "Hurt",
+    "Idle-loop",
+    "Roar",
+    "Run-loop",
+    "Swipe",
+    "Walk-loop"
+   ],
+   "megabytes": 1.57,
+   "maps": {
+    "normal": false,
+    "orm": false
+   },
+   "without_uv": 0
+  },
+  "sheet": {
+   "height": 0.0178,
+   "nose": 0.0,
+   "eye": 0.0022
+  },
+  "drawn_yaw": {
+   "side": {
+    "yaw": 88,
+    "overlap": 0.924,
+    "slide": 0.0
+   }
+  }
+ },
+ "limits": {
+  "outline_goal": 0.93,
+  "outline_block": 0.8,
+  "landmark_fix": 0.02,
+  "landmark_block": 0.04,
+  "sheet_drift": 0.03,
+  "yaw_drift": 12,
+  "colour_fix": 0.08,
+  "colour_block": 0.15
+ }
+}

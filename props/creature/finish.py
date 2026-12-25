@@ -1,5 +1,4 @@
-"""Light mesh -> snapped skin, normals, textures, bone weights: python finish.py wolf OUT_DIR [texture]"""
-import importlib
+"""Light mesh -> snapped skin, normals, textures, bone weights: python finish.py dusk_wolf OUT_DIR [texture]"""
 import json
 import sys
 import time
@@ -9,7 +8,8 @@ from numba import njit
 from PIL import Image
 from scipy import ndimage, sparse
 import eye
-from field import TIPS, mirror
+from field import mirror
+from load import load
 from sculpt import Grid
 
 
@@ -70,8 +70,7 @@ def triangles(sizes, loops, uv, v, n):
 
 def sharpen(spec, grid, v):
     """Even quads blunt the fur points: stretch each end back to its designed tip, then settle on the skin."""
-    spec.shape(np.zeros((1, 3), np.float32))
-    goals = [np.array(t) * [s, 1, 1] for t in sorted(TIPS) for s in ((1, -1) if t[0] else (1,))]
+    goals = [np.array(t) * [s, 1, 1] for t in spec.tips() for s in ((1, -1) if t[0] else (1,))]
     v, ends, lost = v.astype(float), {}, 0
     for p in goals:
         d = np.linalg.norm(v - p, axis=1)
@@ -200,7 +199,7 @@ def nose(spec, around=18, down=10):
 
 def main(name, folder, size=2048):
     start = time.time()
-    spec, out = importlib.import_module(name), Path(folder)
+    spec, out = load(name), Path(folder)
     grid = Grid(spec, .005, out / 'grid.npy')
     m = np.load(out / 'light.npz')
     v = grid.snap(m['v'].astype(np.float32))
@@ -236,7 +235,7 @@ def main(name, folder, size=2048):
     add(p, q, t, np.broadcast_to([.004, .996], (len(t), 3, 2)), 'head', 1)      # The dark corner of the eye picture.
     np.savez(out / 'game.npz', v=np.concatenate(V), n=np.concatenate(N), f=np.concatenate(F), uv=np.concatenate(UV),
              w=np.concatenate(W), m=np.concatenate(M))
-    (out / 'rig.json').write_text(json.dumps({'name': spec.NAME, 'bones': rig, 'jaw_open': spec.JAW_OPEN, 'clips': getattr(spec, 'CLIPS', None),
+    (out / 'rig.json').write_text(json.dumps({'name': spec.NAME, 'fitted': bool(spec.warp.lattices or spec.strokes), 'bones': rig, 'jaw_open': spec.JAW_OPEN, 'clips': getattr(spec, 'CLIPS', None),
                                               'springs': getattr(spec, 'SPRINGS', ()), 'tail_scale': getattr(spec, 'TAIL_SCALE', 1.),
                                               'lid_out': [float(x) for x in np.array(spec.EYE['out']) / np.linalg.norm(spec.EYE['out'])]}))
     print('FINISH', json.dumps({'turned_faces': int(turned.sum()), 'triangles': int(sum(map(len, F))), 'bones': len(rig), 'uv_used': round(float(used), 2), 'uv_overlap': round(float(twice), 4), 'tips_kept': moved,

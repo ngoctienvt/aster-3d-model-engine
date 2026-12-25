@@ -1,0 +1,13 @@
+{
+  "image": "design.jpg",
+  "pixels_per_metre": 400,
+  "floor": 608,
+  "views": [
+    {"name": "front", "yaw": 0, "centre": 220, "span": [60, 400], "above": 0.0, "symmetric": true,
+     "landmarks": {"eye": [268, 304], "nose": [219, 344]}},
+    {"name": "side", "yaw": 90, "centre": 690, "span": [415, 985], "above": 0.27,
+     "why_above": "far legs are drawn staggered below this height",
+     "landmarks": {"eye": [492, 305], "nose": [437, 344]}},
+    {"name": "back", "yaw": 180, "centre": 1124, "span": [980, 1280], "above": 0.0, "symmetric": true}
+  ]
+}

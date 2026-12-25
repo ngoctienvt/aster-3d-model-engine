@@ -13,16 +13,18 @@ Khớp từ thô đến tinh, mỗi tầng chỉ mở ít số:
 
 Hàm phạt: lệch hình bóng, lệch mốc, vùng màu, đi xa số ban đầu, bộ phận nuốt chỏm của bộ phận khác, mất liên kết. Nhận kết quả chỉ khi **không phép đo nào ở bước 1 tệ đi**. Nếu không, giữ bản trước.
 
+**Đã đổi cách làm.** Máy uốn không gian bằng lưới điều khiển trơn thay vì dời từng bộ phận. Thiết kế gốc giữ nguyên trong `creature.py`, phần uốn nằm riêng ở `fit.json`. Bộ phận không rời nhau, xương, mắt và hoa văn đi theo. Vì vậy chưa cần tách toàn bộ số sang `spec.json`.
+
 ## Việc làm
 
 - [ ] Tách số khỏi mã: `characters/<ten>/spec.json` chứa bộ phận, điểm, màu, mốc, xương. `tiger.py` và `wolf.py` chuyển sang dạng này, kết quả phải trùng bản cũ.
 - [ ] Khai báo quan hệ thay cho tọa độ tuyệt đối: gắn lên, đối xứng, dọc theo đường, lặp đều. Bộ phận con đi theo bộ phận mẹ.
-- [ ] `props/fit/solve.py`: Gauss–Newton có phạt, 6 tiến trình, lưới 18 mm rồi 9 mm. Bắt đầu từ [bản thử](research/fit-parts-probe.py).
-- [ ] Tính lại riêng bộ phận bị đổi, lưu kết quả các bộ phận khác. Đây là chỗ tăng tốc lớn nhất vì hiện mỗi lần nhích đều tính lại cả con.
-- [ ] `props/fit/strokes.py`: nét khắc cục bộ lưu theo tọa độ của bộ phận: đẩy phồng, ép phẳng, rãnh, gờ, nếp dọc theo đường, kèm bán kính và độ sâu. Nét đi theo bộ phận khi khớp lại và chỉ nằm trong `spec.json` của nhân vật đó.
+- [x] `props/fit/solve.py`: Gauss–Newton có phạt, 6 tiến trình, lưới 18 mm rồi 9 mm. Bắt đầu từ [bản thử](research/fit-parts-probe.py).
+- [x] Tính lại riêng bộ phận bị đổi, lưu kết quả các bộ phận khác. Đây là chỗ tăng tốc lớn nhất vì hiện mỗi lần nhích đều tính lại cả con.
+- [x] `props/fit/strokes.py`: nét khắc cục bộ lưu theo tọa độ của bộ phận: đẩy phồng, ép phẳng, rãnh, gờ, nếp dọc theo đường, kèm bán kính và độ sâu. Nét đi theo bộ phận khi khớp lại và chỉ nằm trong `spec.json` của nhân vật đó.
 - [ ] `characters/<ten>/unique.py`: chỗ cho hình học riêng, cùng đầu ra với các bộ phận khác.
-- [ ] Ảnh chồng khớp trước và sau vào báo cáo.
-- [ ] `props/tests/test_fit.py`: làm lệch con hổ một lượng biết trước, máy phải tìm lại được.
+- [x] Ảnh chồng khớp trước và sau vào báo cáo.
+- [x] `props/tests/test_fit.py`: làm lệch con hổ một lượng biết trước, máy phải tìm lại được.
 
 ## Đạt khi
 

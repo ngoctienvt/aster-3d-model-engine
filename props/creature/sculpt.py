@@ -1,5 +1,4 @@
-"""Creature numbers -> dense surface: python sculpt.py wolf OUT_DIR"""
-import importlib
+"""Creature numbers -> dense surface: python sculpt.py dusk_wolf OUT_DIR"""
 import json
 import sys
 import time
@@ -9,6 +8,7 @@ from scipy import ndimage, sparse
 from scipy.sparse import csgraph
 from skimage.measure import marching_cubes
 from field import mirror
+from load import load
 import eye
 
 
@@ -79,7 +79,7 @@ def check(v, f):
 
 if __name__ == '__main__':
     start = time.time()
-    spec = importlib.import_module(sys.argv[1])
+    spec = load(sys.argv[1])
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     grid = Grid(spec, float(sys.argv[3]) if len(sys.argv) > 3 else .005)
