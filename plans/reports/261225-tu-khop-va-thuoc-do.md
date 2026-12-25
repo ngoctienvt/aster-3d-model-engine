@@ -33,6 +33,7 @@ Phần trùng hình bóng với bản vẽ, đo trên GLB. Mặt bên không tí
 
 ## Còn yếu
 
+- Gốc đuôi hổ bản mới bị thắt lại, thấy rõ ở góc bên và sau. Chưa có phép đo độ dày bộ phận nên máy không báo. Cần thêm phép đo này trước nhân vật tiếp theo.
 - Mặt bên hổ 0,923, dưới đích 0,93. Khoảng trống còn lại là chỏm đuôi và chỏm ngực khác cấu trúc bản vẽ.
 - Sói chưa có bản vẽ nghiêng 90°, nên chiều dài thân chỉ được xác định một phần.
 - Phiếu màu `line` ở lưng sói là báo thừa: màu bóng trong bản vẽ bị đọc thành màu nét.

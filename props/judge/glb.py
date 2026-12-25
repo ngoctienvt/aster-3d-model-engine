@@ -48,7 +48,7 @@ class Glb:
 
     def pieces(self):
         """Every drawn surface: points, triangles, corner colours source and bone weights."""
-        out, start = [], 0
+        out = []
         for mesh in self.doc.get('meshes', []):
             for p in mesh['primitives']:
                 a = p['attributes']
