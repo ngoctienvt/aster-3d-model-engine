@@ -48,6 +48,7 @@ Bản vẽ do AI tạo từ một câu mô tả, dùng một lần gọi và ch�
 
 - 29 phép thử qua, ruff sạch. Phép thử mới dùng bản cố ý lật tam giác và lưới quá dày, cả hai đều bị chặn.
 - Hổ và sói dựng lại bằng mã cuối: đường viền lệch không quá 0,001 so với trước khi thêm ảnh bề mặt.
+- Hổ và sói bản mới đã thay bản giao ngày 25/12/2026 sau khi người dùng xem ảnh và đồng ý. Video quay lại từ model mới. Bản cũ còn trong Git ở `dca0699`.
 - Chưa chạy lại phép so `REST=1` từng byte. GLB nay có thêm ảnh bề mặt nên chắc chắn khác byte.
 
 ## Còn yếu
