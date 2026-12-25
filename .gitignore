@@ -22,3 +22,7 @@ props/viewer/*.png
 props/viewer/*.import
 # Full-size trial pictures, retaken by godot/tools/piece.gd
 props/out/pieces/*/shots/
+# Trial meshes and maps, rebuilt by props/finish/piece.py
+props/out/pieces/*/*.png
+props/out/pieces/*/*.glb
+props/out/pieces/*/moves.txt

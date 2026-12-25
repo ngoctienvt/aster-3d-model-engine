@@ -1,0 +1,14 @@
+{
+ "tunic": {"0": "linen", "1": "twill", "2": "twill", "3": "damask", "4": "twill", "5": "twill", "6": "leather", "7": "damask"},
+ "jabot": {"0": "twill", "1": "twill", "2": "twill", "3": "damask", "4": "twill", "5": "twill", "6": "leather", "7": "damask", "8": "silk", "9": "silk", "10": "silk"},
+ "jerkin": {"0": "linen", "1": "leather", "2": "leather", "3": "leather", "4": "leather"},
+ "arcana": {"0": "linen", "1": "damask", "2": "damask", "3": "leather", "4": "damask"},
+ "silk": {"0": "damask", "1": "silk", "2": "silk", "3": "silk", "24": "twill", "25": "twill"},
+ "smock": {"0": "linen", "1": "twill", "2": "twill", "3": "knit", "4": "linen", "5": "linen"},
+ "cuirass": {"0": "quilt"},
+ "pleats": {"0": "twill", "1": "twill", "2": "twill", "3": "linen"},
+ "petals": {"0": "twill", "1": "damask", "2": "damask"},
+ "lotus": {"0": "silk", "1": "damask", "27": "damask", "53": "silk"},
+ "breeches": {"0": "twill", "1": "twill", "2": "leather", "3": "leather", "4": "leather"},
+ "slacks": {"0": "twill", "1": "twill", "2": "twill", "3": "leather"}
+}

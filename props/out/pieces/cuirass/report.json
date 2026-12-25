@@ -1,19 +1,19 @@
 {
  "piece": "cuirass",
  "triangles_before": 14480,
- "triangles_after": 5932,
- "less": 0.59,
+ "triangles_after": 8306,
+ "less": 0.426,
  "glb_bytes_before": 1050156,
  "glb": {
-  "vertices": 3769,
-  "triangles": 5906,
+  "vertices": 5130,
+  "triangles": 8280,
   "surfaces": 5,
-  "bytes": 474640
+  "bytes": 641356
  },
- "pictures_bytes": 5169793,
+ "pictures_bytes": 4539762,
  "size": 2048,
  "density_px_per_cm": 16.5,
  "atlas_used": 0.61,
  "patches": 33,
- "seconds": 22.3
+ "seconds": 15.5
 }

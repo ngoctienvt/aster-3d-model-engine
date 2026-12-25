@@ -1,0 +1,19 @@
+{
+ "piece": "jabot",
+ "triangles_before": 19868,
+ "triangles_after": 9494,
+ "less": 0.522,
+ "glb_bytes_before": 1470636,
+ "glb": {
+  "vertices": 6190,
+  "triangles": 9246,
+  "surfaces": 4,
+  "bytes": 763692
+ },
+ "pictures_bytes": 4319167,
+ "size": 2048,
+ "density_px_per_cm": 19.6,
+ "atlas_used": 0.69,
+ "patches": 78,
+ "seconds": 18.9
+}

@@ -17,13 +17,21 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'forge'), str(ROOT / 'props' / 'finish')]
 import build                                     # noqa: E402
 import detail                                    # noqa: E402
+import drape                                     # noqa: E402
 import occlusion                                 # noqa: E402
+from drape import between, flat                  # noqa: E402
 from glb import Part                             # noqa: E402
+from morph import deltas, targets                # noqa: E402
+from shape import normals                        # noqa: E402, F401
 
 TOLERANCE = .20                                  # Centimetres a dropped point may leave the light surface.
+CLOTH = .12                                      # Same for cloth, which carries cords thinner than plate trims.
 HEM = .06                                        # Same for cloth below its first covered row: trousers and skirts end just under it and show through.
 COVERED = .4                                     # Openness below which a point counts as lying under a plate.
-ALONG = .3                                       # A trim closer than this to a plate's row counts as lying on it.
+CORD = .07                                       # A cord may leave its path by this part of its girth, less than half its thickness.
+STUD = 6                                         # Largest girth of a stud or bead.
+TIGHT = .03                                      # Smallest limit for a cloth layer lying close over another one.
+FORMS = ({'Junior': 1.}, {'Build': 1., 'Frame': .82})      # Bodies that bend a garment most.
 GAP, SMALL = 4, 8                                # Pixels between atlas strips and the narrowest strip.
 
 
@@ -41,20 +49,30 @@ def patches(name):
                 raise ValueError(f'{name}: a {mat} patch is not a regular grid')
             out.append(dict(mat=mat, p=g, n=ng, c=cg, j=jg, w=wg, uv=uvg, flip=tris[0][1] == wide,
                             wrap=bool(np.allclose(g[:, 0], g[:, -1], atol=1e-6))))
+    for q in out:
+        change = dict(zip(targets(name), deltas(name, q['p'].reshape(-1, 3) * .01, q['j'].reshape(-1, 4), q['w'].reshape(-1, 4), q['mat'])))
+        q['forms'] = [sum(change[k] * x for k, x in mix.items()).reshape(q['p'].shape) * 100 for mix in FORMS if set(mix) <= set(change)]
+    cloth = [q for q in out if q['mat'] == 'cloth']
+    for q, weave in zip(cloth, detail.chosen(name, len(cloth))):
+        q['weave'] = weave
     return part, out
 
 
-def kept(p, n, limit, least, closed=False):
+def kept(forms, limit, least, closed=False):
     """Rows to keep. Greedy: always drop the row whose loss moves the surface least, while every point stays inside its own limit.
-    Inside a patch only the step out of the surface counts, on its two open edges any step does."""
-    keep = list(range(len(p)))
+    Inside a patch only the step out of the surface counts, on its two open edges any step does.
+    `forms` holds (points, normals) for every body the piece must fit: what is flat on one can be bent on another."""
+    keep = list(range(len(limit)))
     def cost(a, b):
         t = ((np.arange(a + 1, b) - a) / (b - a))[:, None, None]
-        off = p[a + 1:b] - (p[a] * (1 - t) + p[b] * t)
-        out = np.abs((off * n[a + 1:b]).sum(-1))
-        if not closed:
-            out[:, [0, -1]] = np.linalg.norm(off[:, [0, -1]], axis=2)
-        return float((out / limit[a + 1:b]).max())
+        worst = 0.
+        for p, n in forms:
+            off = p[a + 1:b] - (p[a] * (1 - t) + p[b] * t)
+            out = np.abs((off * n[a + 1:b]).sum(-1))
+            if not closed:
+                out[:, [0, -1]] = np.linalg.norm(off[:, [0, -1]], axis=2)
+            worst = max(worst, float((out / limit[a + 1:b]).max()))
+        return worst
     price = {k: cost(k - 1, k + 1) for k in keep[1:-1]}
     while len(keep) > least and price:
         k = min(price, key=price.get)
@@ -69,26 +87,29 @@ def kept(p, n, limit, least, closed=False):
     return np.array(keep)
 
 
-def lighter(parts, shade):
-    """Rows and columns worth keeping for every patch. A trim laid along a plate keeps the plate's stations, so both bend at the same places."""
-    out = {}
-    order = sorted(range(len(parts)), key=lambda k: -np.linalg.norm(np.diff(parts[k]['p'], axis=1), axis=2).sum(1).mean())
-    for k in order:
-        p, n, wrap = (parts[k][a] for a in ('p', 'n', 'wrap'))
-        middle = p[:, :-1].mean(1)
-        rows = None
-        for m in out:
-            q = parts[m]['p']
-            for lines, stations in ((q, out[m][1]), (q.transpose(1, 0, 2), out[m][0])):
-                if wrap and rows is None and lines.shape[1] == len(p) and np.linalg.norm(lines - middle, axis=2).max(1).min() < ALONG:
-                    rows = stations
+def lighter(parts):
+    """For every patch: rows and columns worth keeping, and its points after settling on the light patches below it. Wide patches go first."""
+    done, trees = {}, {}
+    for k in sorted(range(len(parts)), key=lambda k: -np.linalg.norm(np.diff(parts[k]['p'], axis=1), axis=2).sum(1).mean()):
+        q = parts[k]
+        p, wrap = drape.follow(q, list(trees), parts, done, trees), q['wrap']
         girth = np.linalg.norm(np.diff(p, axis=1), axis=2).sum(1).max()
-        limit = np.full(p.shape[:2], TOLERANCE)
-        if parts[k]['mat'] == 'cloth':
-            limit = np.full(p.shape[:2], HEM if parts[k].get('hem') else TOLERANCE)
-        rows = kept(p, n, limit, 2, wrap) if rows is None else rows
-        out[k] = rows, kept(p[rows].transpose(1, 0, 2), n[rows].transpose(1, 0, 2), np.minimum(limit, girth * .14)[rows].T if wrap else limit[rows].T, 5 if wrap else 2)
-    return [out[k] for k in range(len(parts))]
+        length = np.linalg.norm(np.diff(p, axis=0), axis=2).sum(0).max()
+        if wrap and length < 1.5 * girth and girth < STUD:             # Studs and beads are small and round: nothing to gain, a lot to lose.
+            done[k] = np.arange(p.shape[0]), np.arange(p.shape[1]), p
+            continue
+        room = drape.clearance(q, list(trees), parts, trees) if q['mat'] in drape.HOSTS else None
+        limit = min(HEM if q.get('hem') else CLOTH if q['mat'] == 'cloth' else TOLERANCE, girth * CORD if wrap else TOLERANCE, max(room * .45, TIGHT) if room else TOLERANCE)
+        limit = np.full(p.shape[:2], limit)
+        way = np.sign((normals(q['p'], wrap) * q['n']).sum(-1).mean()) or 1.
+        forms = [(p, q['n'])] + [(p + d, normals(q['p'] + d, wrap) * way) for d in q['forms']]
+        rows = kept(forms, limit, 2, wrap)
+        cord = min(TOLERANCE, girth * .14) if wrap and girth < 6 else 0
+        cols = kept([(a[rows].transpose(1, 0, 2), b[rows].transpose(1, 0, 2)) for a, b in forms], np.maximum(limit, cord)[rows].T, 5 if wrap else 2)
+        done[k] = rows, cols, p
+        if q['mat'] in drape.HOSTS:
+            trees[k] = drape.search(q)
+    return [done[k] for k in range(len(parts))]
 
 
 def split_hem(parts, shade):
@@ -101,28 +122,8 @@ def split_hem(parts, shade):
             out.append((q, a))
             continue
         for rows, hem in ((slice(0, inner[0] + 2), True), (slice(inner[0], None), False)):
-            out.append(({**{k: v[rows] if k in ('p', 'n', 'c', 'j', 'w', 'uv') else v for k, v in q.items()}, 'hem': hem}, a[rows]))
+            out.append(({**{k: v[rows] if k in ('p', 'n', 'c', 'j', 'w', 'uv') else v for k, v in q.items()}, 'hem': hem, 'forms': [d[rows] for d in q['forms']]}, a[rows]))
     return [q for q, _ in out], [a for _, a in out]
-
-
-def between(grid, x, y):
-    """Smooth lookup on a grid of (rows, columns, values) at fractional positions."""
-    h, w = grid.shape[:2]
-    i, j = np.clip(y.astype(int), 0, h - 2), np.clip(x.astype(int), 0, w - 2)
-    fy, fx = (y - i)[..., None], (x - j)[..., None]
-    return (grid[i, j] * (1 - fx) + grid[i, j + 1] * fx) * (1 - fy) + (grid[i + 1, j] * (1 - fx) + grid[i + 1, j + 1] * fx) * fy
-
-
-def flat(grid, rows, cols, x, y):
-    """Lookup on the light mesh itself, split into the same two triangles per cell. Also the change along x and y of the patch."""
-    g = grid[np.ix_(rows, cols)].astype(float)
-    i, j = np.clip(np.searchsorted(rows, y, 'right') - 1, 0, len(rows) - 2), np.clip(np.searchsorted(cols, x, 'right') - 1, 0, len(cols) - 2)
-    dy, dx = (rows[i + 1] - rows[i]).astype(float), (cols[j + 1] - cols[j]).astype(float)
-    fy, fx = ((y - rows[i]) / dy)[..., None], ((x - cols[j]) / dx)[..., None]
-    a, b, c, d = g[i, j], g[i, j + 1], g[i + 1, j], g[i + 1, j + 1]
-    near = fx + fy <= 1
-    ex, ey = np.where(near, b - a, d - c), np.where(near, c - a, d - b)
-    return np.where(near, a + ex * fx + ey * fy, d - ex * (1 - fx) - ey * (1 - fy)), ex / dx[..., None], ey / dy[..., None]
 
 
 def pack(sizes, side):
@@ -166,16 +167,17 @@ def srgb(c):
     return np.where(c <= .0031308, c * 12.92, 1.055 * c**(1 / 2.4) - .055)
 
 
-def strip(q, shade, rows, cols, size, box, seed):
+def strip(q, shade, choice, size, box, seed):
     """Pictures of one patch, with a border of GAP pixels that continues the surface."""
     (w, h), (wide, long) = box, size
+    rows, cols, settled = choice
     H, W = q['p'].shape[:2]
     u, v = np.meshgrid((np.arange(-GAP, w + GAP) + .5) / w, (np.arange(-GAP, h + GAP) + .5) / h)
     in_u, in_v = (u % 1 if q['wrap'] else np.clip(u, 0, 1)), np.clip(v, 0, 1)
     x, y = in_u * (W - 1), in_v * (H - 1)
     height, tone, rough = np.zeros(u.shape), np.ones(u.shape), np.full(u.shape, .7)
     if q['mat'] in detail.KINDS:
-        height, tone, rough = detail.KINDS[q['mat']](in_u * wide, in_v * long, wide, long, seed, w / wide)
+        height, tone, rough = (detail.CLOTH[q['weave']] if q['mat'] == 'cloth' else detail.KINDS[q['mat']])(in_u * wide, in_v * long, wide, long, seed, w / wide, q['wrap'])
     dense_n, colour, ao = unit(between(q['n'], x, y)), between(q['c'], x, y), between(shade[..., None], x, y)[..., 0]
     step = [np.maximum(1, a) for a in (W - 1, H - 1)]
     along, down = (unit(between(np.gradient(q['p'], axis=a), x, y)) for a in (1, 0))
@@ -185,7 +187,7 @@ def strip(q, shade, rows, cols, size, box, seed):
     wanted = unit(dense_n - along * slope_u[..., None] - down * slope_v[..., None])
     # The light mesh's own frame, built exactly as the shader does from screen derivatives of position and UV.
     n = unit(flat(q['n'], rows, cols, x, y)[0])
-    _, px, py = flat(q['p'], rows, cols, x, y)
+    _, px, py = flat(settled, rows, cols, x, y)
     pu, pv = px * step[0], py * step[1]
     a, b = np.cross(pv, n), np.cross(n, pu)
     sign = np.sign((a * pu).sum(-1, keepdims=True))
@@ -237,10 +239,10 @@ def bake(name, side):
     size, density, boxes, turned, at = layout(parts, side)
     maps = {'color': np.full((side, side, 3), .5), 'normal': np.full((side, side, 3), (.5, .5, 1.)), 'orm': np.full((side, side, 3), (1., .7, 0.))}
     light, used = Part(name), 0
-    choice = lighter(parts, shade)
+    choice = lighter(parts)
     for k, q in enumerate(parts):
-        (rows, cols), (w, h), (x, y) = choice[k], boxes[k], at[k]
-        s = strip(q, shade[k], rows, cols, size[k], boxes[k], 100 + k)
+        (rows, cols, settled), (w, h), (x, y) = choice[k], boxes[k], at[k]
+        s = strip(q, shade[k], choice[k], size[k], boxes[k], 100 + k)
         n = solved(s['frame'], s['normal'], w, h)
         if turned[k]:                            # Laid down: atlas x follows the patch length.
             n = n[..., [1, 0, 2]]
@@ -251,7 +253,7 @@ def bake(name, side):
         u, v = np.meshgrid(cols / (q['p'].shape[1] - 1) * w, rows / (q['p'].shape[0] - 1) * h)
         uv = np.stack([v, u] if turned[k] else [u, v], -1) + [x, y]
         cut = np.ix_(rows, cols)
-        light.surfaces[q['mat']].append((*(q[a][cut].reshape(-1, q[a].shape[-1]) * (.01 if a == 'p' else 1) for a in ('p', 'n', 'c')), (uv / side).reshape(-1, 2),
+        light.surfaces[q['mat']].append((*((settled if a == 'p' else q[a])[cut].reshape(-1, q[a].shape[-1]) * (.01 if a == 'p' else 1) for a in ('p', 'n', 'c')), (uv / side).reshape(-1, 2),
                                          q['j'][cut].reshape(-1, 4), q['w'][cut].reshape(-1, 4), triangles(len(rows), len(cols), q['flip'])))
     for mat in {q['mat'] for q in plain}:
         light.surfaces[mat] = part.surfaces[mat]

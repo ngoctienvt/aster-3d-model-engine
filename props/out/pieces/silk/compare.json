@@ -1,0 +1,30 @@
+{
+ "broken": {
+  "choice": "same",
+  "seen": [
+   "Gold cords, collar piping and sash edges run continuously and identically in both sets.",
+   "Gold trim lines read continuous and unbroken on both sets; no clear sinking"
+  ]
+ },
+ "poke": {
+  "choice": "same",
+  "seen": [
+   "Sash, collar and belt layering looks the same in both sets; no layer breaking through.",
+   "No under-layer breaking through sashes, collar or belt in either set"
+  ]
+ },
+ "weave": {
+  "choice": "after",
+  "seen": [
+   "Set TWO's teal cloth carries a faint repeating quatrefoil floral motif; set ONE is plain.",
+   "Set ONE teal cloth carries a faint clover damask motif; set TWO is plain"
+  ]
+ },
+ "stripes": {
+  "choice": "undecided",
+  "seen": [
+   "Set TWO's back shows mottled, uneven repeating motif patches; set ONE's back is smooth.",
+   "Shading blotches on torso look alike; ONE's extra marks are a regular motif"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "piece": "pleats",
+ "triangles_before": 10720,
+ "triangles_after": 7592,
+ "less": 0.292,
+ "glb_bytes_before": 793336,
+ "glb": {
+  "vertices": 4692,
+  "triangles": 7514,
+  "surfaces": 4,
+  "bytes": 585396
+ },
+ "pictures_bytes": 4291862,
+ "size": 2048,
+ "density_px_per_cm": 23.9,
+ "atlas_used": 0.74,
+ "patches": 26,
+ "seconds": 17.9
+}

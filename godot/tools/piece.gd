@@ -106,6 +106,7 @@ func run() -> void:
     for key: String in Slots.PRESETS:
         if Slots.outfit(key).get(slot)==piece:
             preset = key
+            break                                 # The first one is a grown-up; the camera views are made for that size.
     var out := folder+"shots/"
     DirAccess.make_dir_recursive_absolute(out)
     for body: String in ["plain","broad"]:
@@ -114,6 +115,8 @@ func run() -> void:
             fail("Could not wear "+piece)
             return
         hero.set_dyes(Slots.palette(preset))
+        # Views are written for a neck joint 1.51 m above the floor.
+        var tall: float = (hero.rig.global_transform*hero.rig.get_bone_global_pose(hero.rig.find_bone("Head"))).origin.y/1.51
         var item: MeshInstance3D = hero.worn[slot]
         var delivered := item.mesh
         for state: String in ["before","after"]:
@@ -128,7 +131,8 @@ func run() -> void:
                     continue
                 var v: Array = VIEWS[view]
                 hero.rotation.y = deg_to_rad(v[0])
-                stage.camera.position = v[3]
+                stage.camera.position = v[3]+(Vector3(0,-.62,.5) if slot=="skirt" and view!="full" else Vector3.ZERO)
+                stage.camera.position.y *= tall
                 stage.camera.rotation = Vector3.ZERO
                 stage.camera.fov = v[4]
                 hero.player.play(v[1])

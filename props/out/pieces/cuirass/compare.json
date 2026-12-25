@@ -1,30 +1,30 @@
 {
- "torn-light": {
-  "choice": "before",
+ "broken": {
+  "choice": "same",
   "seen": [
-   "Set ONE back/mid plates show crinkled, blotchy white highlight streaks; set TWO highlights read smoother and banded",
-   "Set TWO's back/chest highlights break into jagged, streaky blotches; set ONE's are smoother bands."
-  ]
- },
- "small-parts": {
-  "choice": "after",
-  "seen": [
-   "Set TWO abdomen plates carry rows of rivets and panel seams; set ONE midriff is bare smooth",
-   "Set ONE abdomen plates carry rivets, panel seams and grooves; set TWO's same plates are bare."
+   "Gold strands end abruptly over cloth in both close-ups; waist trims continuous in both sets",
+   "Gold strands, chevrons and cords read continuous in both close-ups; same truncated ends in B and F."
   ]
  },
  "poke": {
-  "choice": "after",
-  "seen": [
-   "Set TWO plate corners overlap and interrupt the gold chevron trim; set ONE trim runs unbroken",
-   "Set ONE shows overlapping plate corners and gold stripes clipped at plate edges."
-  ]
- },
- "angular": {
   "choice": "undecided",
   "seen": [
-   "Set TWO midriff is segmented faceted plates with sharp V edges; set ONE bands are smooth curves",
-   "Set TWO gold chevrons and rays read as flat faceted, sharp-cornered shapes; set ONE softer."
+   "Waist band edges emerge from under chest plate similarly in both backs and sides",
+   "Set TWO shows pale under-panel with hard straight edges emerging above waist trim."
+  ]
+ },
+ "weave": {
+  "choice": "after",
+  "seen": [
+   "Set TWO skirt shows quilted diamond stitching; set ONE skirt smooth and plain",
+   "Set ONE cloth has grainy fuzzy fringes along highlights plus riveted, seamed plate bands."
+  ]
+ },
+ "stripes": {
+  "choice": "undecided",
+  "seen": [
+   "Set TWO surfaces show grainy speckle and streaky bands; set ONE cloth smoother",
+   "Set TWO back shows hard-edged smeared white streaks and blotchy banding on cloth."
   ]
  }
 }

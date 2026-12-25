@@ -1,0 +1,19 @@
+{
+ "piece": "slacks",
+ "triangles_before": 7744,
+ "triangles_after": 5816,
+ "less": 0.249,
+ "glb_bytes_before": 545136,
+ "glb": {
+  "vertices": 3324,
+  "triangles": 5816,
+  "surfaces": 2,
+  "bytes": 417748
+ },
+ "pictures_bytes": 3873862,
+ "size": 2048,
+ "density_px_per_cm": 16.5,
+ "atlas_used": 0.69,
+ "patches": 12,
+ "seconds": 16.4
+}

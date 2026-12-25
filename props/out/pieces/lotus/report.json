@@ -1,0 +1,19 @@
+{
+ "piece": "lotus",
+ "triangles_before": 20260,
+ "triangles_after": 15524,
+ "less": 0.234,
+ "glb_bytes_before": 1472684,
+ "glb": {
+  "vertices": 9553,
+  "triangles": 15340,
+  "surfaces": 2,
+  "bytes": 1172560
+ },
+ "pictures_bytes": 4207463,
+ "size": 2048,
+ "density_px_per_cm": 10.5,
+ "atlas_used": 0.84,
+ "patches": 83,
+ "seconds": 20.0
+}

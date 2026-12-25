@@ -1,0 +1,19 @@
+{
+ "piece": "silk",
+ "triangles_before": 15300,
+ "triangles_after": 8532,
+ "less": 0.442,
+ "glb_bytes_before": 1132424,
+ "glb": {
+  "vertices": 5480,
+  "triangles": 8416,
+  "surfaces": 4,
+  "bytes": 679180
+ },
+ "pictures_bytes": 3528268,
+ "size": 2048,
+ "density_px_per_cm": 20.9,
+ "atlas_used": 0.68,
+ "patches": 57,
+ "seconds": 18.6
+}

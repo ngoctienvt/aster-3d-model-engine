@@ -1,0 +1,19 @@
+{
+ "piece": "smock",
+ "triangles_before": 10804,
+ "triangles_after": 7076,
+ "less": 0.345,
+ "glb_bytes_before": 765660,
+ "glb": {
+  "vertices": 4158,
+  "triangles": 6948,
+  "surfaces": 4,
+  "bytes": 522312
+ },
+ "pictures_bytes": 4743271,
+ "size": 2048,
+ "density_px_per_cm": 20.6,
+ "atlas_used": 0.83,
+ "patches": 20,
+ "seconds": 19.6
+}

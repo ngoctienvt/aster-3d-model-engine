@@ -1,0 +1,19 @@
+{
+ "piece": "breeches",
+ "triangles_before": 5718,
+ "triangles_after": 4282,
+ "less": 0.251,
+ "glb_bytes_before": 432080,
+ "glb": {
+  "vertices": 2658,
+  "triangles": 4266,
+  "surfaces": 2,
+  "bytes": 333856
+ },
+ "pictures_bytes": 4209640,
+ "size": 2048,
+ "density_px_per_cm": 17.4,
+ "atlas_used": 0.72,
+ "patches": 22,
+ "seconds": 17.0
+}

@@ -1,0 +1,19 @@
+{
+ "piece": "tunic",
+ "triangles_before": 18316,
+ "triangles_after": 8518,
+ "less": 0.535,
+ "glb_bytes_before": 1349812,
+ "glb": {
+  "vertices": 5510,
+  "triangles": 8296,
+  "surfaces": 4,
+  "bytes": 681828
+ },
+ "pictures_bytes": 4724969,
+ "size": 2048,
+ "density_px_per_cm": 19.9,
+ "atlas_used": 0.68,
+ "patches": 68,
+ "seconds": 19.1
+}

@@ -1,0 +1,30 @@
+{
+ "broken": {
+  "choice": "same",
+  "seen": [
+   "Gold cord edges along collar, placket, armbands appear equally continuous in both sets",
+   "Gold collar edging, cuff and shoulder trims look equally continuous in both sets"
+  ]
+ },
+ "poke": {
+  "choice": "same",
+  "seen": [
+   "Same white scarf/collar and sleeve layering in both; no extra pokethrough in either",
+   "White sleeve/collar edges meet green jacket the same way in both sets"
+  ]
+ },
+ "weave": {
+  "choice": "after",
+  "seen": [
+   "Set TWO collar and scarf show zigzag woven thread pattern; set ONE smooth",
+   "Set ONE collar shows chevron weave texture; set TWO collar is smooth white"
+  ]
+ },
+ "stripes": {
+  "choice": "same",
+  "seen": [
+   "No moire or blotches; set TWO's collar pattern reads as regular weave, not artifact",
+   "Green cloth shading looks alike; only ONE's collar carries a repeating pattern"
+  ]
+ }
+}

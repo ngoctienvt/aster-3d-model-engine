@@ -1,0 +1,19 @@
+{
+ "piece": "jerkin",
+ "triangles_before": 11904,
+ "triangles_after": 7916,
+ "less": 0.335,
+ "glb_bytes_before": 863556,
+ "glb": {
+  "vertices": 4863,
+  "triangles": 7792,
+  "surfaces": 4,
+  "bytes": 606328
+ },
+ "pictures_bytes": 5024577,
+ "size": 2048,
+ "density_px_per_cm": 16.9,
+ "atlas_used": 0.64,
+ "patches": 31,
+ "seconds": 18.5
+}
