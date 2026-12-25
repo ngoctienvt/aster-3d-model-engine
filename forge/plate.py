@@ -11,7 +11,7 @@ OLD_GOLD = 'd9a04e'
 def spread(length, marks, step):
     """Distances along one direction: the marks from both ends, and even steps between."""
     m = np.array(marks) * min(1., .42 * length / marks[-1])
-    n = max(2, round((length - 2 * m[-1]) / step))
+    n = 2 * max(1, round((length - 2 * m[-1]) / step / 2))       # Even, so a ridge in the middle keeps equal steps.
     inner = np.linspace(m[-1], length - m[-1], n + 1)
     return np.r_[m[:-1], inner, (length - m[:-1])[::-1]], m
 

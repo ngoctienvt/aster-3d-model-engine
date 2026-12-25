@@ -24,3 +24,7 @@ Dựng lại: `python forge/knight.py`, rồi `godot --path godot --script res:/
 - Chân, giày, kiếm vẫn là đồ cũ. Tay chưa có găng, chưa có mũ.
 - Mới chụp trên dáng `warden` với ba động tác. Chưa đo xuyên thân ở dáng khác.
 - Giáp vảy rồng làm đối chứng cho `plate` chưa dựng.
+
+## Sửa sau khi xem
+
+Ngực bị gợn như thép móp: rãnh dập quá nông trên lưới thưa làm gãy vệt phản chiếu. Đã bỏ rãnh, mô tả mặt cong bằng lưới dày hơn rồi mới cắt ra lưới dùng thật (`forge/knight.py`, `forge/plate.py`). Muốn có rãnh thì phải đủ sâu và đủ hàng điểm.
