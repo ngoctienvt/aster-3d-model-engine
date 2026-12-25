@@ -17,13 +17,14 @@
 - [ ] Nói rõ khi không làm được. Không trả món gần giống mà báo thành công.
 - [ ] Sau mỗi model, ghi một bài học vào `plans/reports/` và một ca kiểm nếu lỗi lặp lại.
 - [ ] Nối thú, giáp, đồ vật vào gói Godot kèm shader. EXE xem và thay đồ, không tạo hình.
-- [ ] Chạy bộ 6 đề. Ghi thời gian máy, số ảnh, số lượt, phiếu còn lại.
+- [ ] Bản đầu của lệnh có từ mốc 0, nối các phần đang có, rồi lớn dần theo từng nhân vật.
+- [ ] Chạy lại cả 6 nhân vật. Ghi thời gian máy, số ảnh, số lượt, phiếu còn lại.
 - [ ] Cập nhật [README](../../docs/README.md), [hướng dẫn agent](../../docs/agent-guide.md), AGENTS.md. Bỏ câu nói tạo vật thể mới nằm ngoài phạm vi khi đã có bằng chứng.
 - [ ] Đóng gói và thử trong dự án sạch theo quy trình hiện có.
 
 ## Đạt khi
 
-- 6 trên 6 đề qua phép đo mức `block`, 0 kết quả sai mà báo thành công.
+- 6 trên 6 nhân vật qua phép đo mức `block`, 0 kết quả sai mà báo thành công.
 - Đưa lại ảnh sói tuyết do engine tạo thì ra nhân vật sói, không ra người cầm cung.
 - Mỗi model dùng tối đa một bản vẽ, 4 lượt sửa, 8 ảnh kiểm.
-- Agent mới chỉ đọc tài liệu trong repo chạy được một đề.
+- Agent mới chỉ đọc tài liệu trong repo tạo được một nhân vật ngoài danh sách.

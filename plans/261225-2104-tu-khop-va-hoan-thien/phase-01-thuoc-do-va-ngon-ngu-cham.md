@@ -56,7 +56,8 @@ Ngưỡng là điểm xuất phát. Hiệu chỉnh một lần bằng sói, hổ
 - [ ] `props/judge/review.md`: lời nhắc cho người duyệt riêng, từng câu một, bắt buộc chỉ vùng ảnh.
 - [ ] `props/judge/anchors/`: cặp ảnh đã được người dùng chọn, kèm lý do bằng thuộc tính có tên.
 - [ ] `props/tests/test_judge.py`: sói, hổ và ba bản hỏng (mất chỏm, lệch mắt 5%, sai màu một vùng).
-- [ ] Thêm quy tắc phiếu lỗi vào [AGENTS.md](../../AGENTS.md) và [hướng dẫn cải tiến](../../docs/improve-engine.md).
+- [ ] Tạo `characters/`, chuyển sói và hổ vào, thêm phép thử luật phụ thuộc và phép đo độc bản trong [lộ trình nhân vật](characters.md).
+- [ ] Thêm năm nguyên tắc phát triển (ưu tiên thành phẩm, được mở rộng khi thiếu, tách chung và riêng, bằng chứng trước sau, lưu kiến thức) cùng quy tắc phiếu lỗi vào [AGENTS.md](../../AGENTS.md) và [hướng dẫn cải tiến](../../docs/improve-engine.md).
 
 ## Đạt khi
 

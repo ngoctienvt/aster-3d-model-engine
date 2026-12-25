@@ -8,12 +8,13 @@ Giáp được mô tả bằng vài phép dựng chung trên bề mặt thân: *
 
 ## Việc làm
 
-- [ ] `props/armor/`: các phép trên, viết bằng trường khoảng cách của thân người lấy từ `models/body.glb`. Dùng lại `props/kit.py` cho dây, đinh, viền.
+- [ ] `props/gen/armor/`: các phép trên, viết bằng trường khoảng cách của thân người lấy từ `models/body.glb`. Dùng lại `props/kit.py` cho dây, đinh, viền.
 - [ ] Khe hở tối thiểu với thân, chừa khớp cổ, vai, khuỷu, gối.
 - [ ] Mảnh cứng bám một xương, mảnh nối bám hai xương. Đăng ký vào `slots.gd` theo [quy trình thêm mảnh](../../docs/improve-engine.md).
 - [ ] Vải: nếp gấp theo điểm căng (vai, khuỷu, thắt lưng) bake vào normal. Thử GarmentCode với một chiếc áo, có cửa dừng trong [danh sách](reuse.md).
-- [ ] Đề thử: giáp rồng gồm mũ, vai, ngực, tay, chân.
-- [ ] Đối chứng: đổi số liệu thành một bộ giáp khác hẳn, không sửa mã.
+- [ ] Nhân vật thử: hiệp sĩ giáp nặng gồm mũ, vai, ngực, tay, chân, hoa văn nổi riêng.
+- [ ] Đối chứng: giáp vảy rồng, chỉ đổi số liệu, không sửa mã.
+- [ ] Với nữ pháp sư: vải nhiều lớp, ren bằng ảnh trong suốt, vật liệu xuyên sáng.
 
 ## Đạt khi
 

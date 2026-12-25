@@ -20,7 +20,9 @@ Người dùng đưa một ảnh hoặc một câu. Agent chạy một lệnh, n
 
 **Ngoài phạm vi.** Tả thực. Thêm hàng loạt trang bị. Huấn luyện tiếp bộ nhận dạng ảnh. Đưa Blender hay bộ dựng vào EXE.
 
-**Nghiệm thu cả kế hoạch.** Bộ 6 đề cố định: sói, hổ, một loài có cánh, một bộ giáp rồng, một nhân vật người, một món đồ. Mỗi đề qua mọi phép đo ở [bước 1](phase-01-thuoc-do-va-ngon-ngu-cham.md), tối đa 4 lượt sửa, không sửa mã lõi riêng cho đề đó. Người dùng duyệt cặp ảnh cuối.
+**Cách phát triển.** Engine lớn lên qua từng nhân vật độc bản, theo [lộ trình nhân vật](characters.md). Agent được phép thêm cách tạo hình khi thiết kế cần. Các bước dưới đây là danh mục năng lực, mở ra khi có nhân vật cần tới.
+
+**Nghiệm thu cả kế hoạch.** Sáu nhân vật trong lộ trình qua mọi phép đo mức chặn ở [bước 1](phase-01-thuoc-do-va-ngon-ngu-cham.md) và các phép đo độc bản, tối đa 4 lượt sửa. Lõi và bộ sinh không có mã riêng cho nhân vật nào. Người dùng duyệt cặp ảnh cuối của từng nhân vật.
 
 ## Bằng chứng nền
 
@@ -35,9 +37,9 @@ Người dùng đưa một ảnh hoặc một câu. Agent chạy một lệnh, n
 
 Số liệu khớp hình không tính vùng chân dưới 27 cm ở mặt bên, vì bản vẽ đặt chân so le. Đây là một ca, mới là bằng chứng khả thi. Tái chạy: chép `props/creature/*.py` và hai file trong `research/` vào cùng thư mục rồi chạy `python fit-parts-probe.py <design.jpg>` (cần thư mục cha ghi được).
 
-## Các bước
+## Danh mục năng lực
 
-| Bước | Việc | Phụ thuộc | Trạng thái |
+| Bước | Năng lực | Phụ thuộc | Trạng thái |
 |---|---|---|---|
 | 1 | [Thước đo và ngôn ngữ chấm](phase-01-thuoc-do-va-ngon-ngu-cham.md) | không | chờ |
 | 2 | [Tự khớp hình theo bộ phận](phase-02-tu-khop-hinh.md) | 1 | chờ |
@@ -47,7 +49,7 @@ Số liệu khớp hình không tính vùng chân dưới 27 cm ở mặt bên, 
 | 6 | [Mặt, biểu cảm, tóc](phase-06-mat-bieu-cam-toc.md) | 1, 4 | chờ |
 | 7 | [Một lệnh, vòng tự sửa, phát hành](phase-07-mot-lenh-va-phat-hanh.md) | 1–6 | chờ |
 
-Bước 3 và 4 làm song song được vì khác thư mục. Sau mỗi bước, commit và dừng để người dùng xem ảnh.
+Bước 1 và 2 làm trọn vẹn trước, trên sói và hổ. Từ bước 3, chỉ làm phần mà nhân vật hiện tại cần. Sau mỗi nhân vật, commit và dừng để người dùng xem ảnh.
 
 ## Dùng lại thay vì tự viết
 
@@ -60,6 +62,8 @@ Xem [danh sách đầy đủ và giấy phép](reuse.md). Tóm tắt: Mesh2Motio
 | Bản vẽ AI không nhất quán giữa các góc | Chiều cao mắt, tai, vai lệch quá 3% giữa các góc | Vẽ mặt trước trước, dùng làm mẫu cho mặt bên. Quá 2 lần thì chọn mặt trước làm chuẩn |
 | Hình bóng không thấy chỗ lõm | Mặt phẳng dù khớp cao | Mốc mặt, vùng màu và người duyệt nhìn góc 3/4 |
 | Đồ có sẵn lệch phong cách | Vượt bảng phong cách ở bước 1 | Lấy cấu trúc, xương, chuyển động. Hình và màu vẫn của engine |
+| Sa đà làm công cụ, nhân vật mãi không xong | Quá 3 năng lực mới cho một nhân vật | Làm chi tiết đó riêng cho nhân vật, ghi nợ |
+| Các nhân vật giống nhau | Hình bóng trùng từ 85% ở mọi góc | Đổi cấu trúc ở tầng độc bản |
 | Người duyệt AI thiên vị | Đảo thứ tự ảnh thì đổi ý | Hỏi hai lần đảo thứ tự, chỉ nhận khi trùng |
 | Lưới hở làm Blender ngốn RAM | Đã gặp với hổ, 16 GB | Giữ phép kiểm trong `sculpt.py`, giới hạn thời gian mọi lệnh |
 

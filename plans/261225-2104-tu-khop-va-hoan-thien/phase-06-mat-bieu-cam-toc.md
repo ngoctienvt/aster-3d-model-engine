@@ -13,7 +13,7 @@ Từ [chân dung học việc](../../results/hoc-viec/portrait.png): chân tóc 
 - [ ] Bóng mặt có kiểm soát: chỉnh pháp tuyến hoặc bản đồ ngưỡng bóng theo hướng sáng. Thử cả hai, chọn theo 8 hướng đèn.
 - [ ] Biểu cảm: 12 dạng cơ bản ghép thành thường, vui, giận, buồn, sợ, đau. Kèm chớp mắt và liếc.
 - [ ] Tóc từ đường dẫn: khối lớn, khối vừa, sợi lẻ. Dải sáng tóc. Xương nảy cho lọn dài. Mở rộng `forge/tresses.py`.
-- [ ] Ba nhân vật thử khác tuổi và nét mặt.
+- [ ] Nhân vật thử: nữ kiếm sĩ, rồi ông lão với nếp nhăn và râu. Nhân vật thứ ba là một mẫu cũ dựng lại mặt để đối chứng.
 
 ## Đạt khi
 
