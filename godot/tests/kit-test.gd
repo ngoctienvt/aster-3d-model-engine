@@ -24,9 +24,25 @@ func verify() -> void:
             failed=true
         if actor.rig.get_bone_count()!=info.bones or actor.rig.find_bone("Brush8")<0 or actor.rig.find_bone("Silk6")<0 or actor.player.autoplay!=&"Idle":
             failed=true
+        if info.outfit.head=="anime":
+            var mask: Texture2D=actor.materials["anime-skin"].get_shader_parameter("bang_sdf")
+            if info.outfit.hair.begins_with("anime-") and (not mask or actor.materials["anime-eye"].get_shader_parameter("bang_sdf")!=mask):
+                failed=true
+            if mask and not mask.resource_path.begins_with("res://character/complexion/"):
+                failed=true
+            if not actor.mix_expression({"Happy":.45,"BlinkLeft":1.},Vector2(.45,.05)):
+                failed=true
         for key in info.proportions:
             if absf(actor.proportions.get(key,-999.)-info.proportions[key])>.001:
                 failed=true
+        if DirAccess.dir_exists_absolute("res://aster-examples/standalone") and PackedStringArray(info.animations)!=actor.player.get_animation_list():
+            failed=true
+        for clip in ["Slash","Combo","Cast","WalkGuard","StaffGuard"]:
+            if not actor.play_clip(clip):
+                failed=true
+            actor.player.advance(.22)
+        if actor.movement_speed("Run")<=actor.movement_speed("Jog") or actor.movement_speed("Jog")<=actor.walk_speed():
+            failed=true
         actor.play_clip("Walk")
         actor.player.advance(.25)
         var pos: float = actor.player.current_animation_position

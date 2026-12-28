@@ -21,13 +21,14 @@ static func generate(source: ArrayMesh, piece: String) -> ArrayMesh:
         var total := source.surface_get_array_index_len(i)
         var min_indices := total
         # Preserve ink strokes and the eyelid rig until the face is subpixel.
-        if label not in ["eyes","ink","lashes","crystal"] and total>360:
+        var preserve := label.begins_with("anime-") and label not in ["anime-skin","anime-hair"]
+        if not preserve and label not in ["eyes","ink","lashes","crystal","cornea","lid","fringe","tear","chibi-eye","jade"] and total>360:
             for k in mini(3,bake.get_surface_lod_count(i)):
                 var idx := bake.get_surface_lod_indices(i,k)
                 if idx.size()<total*.105 or idx.size()<96:
                     break
                 var error := maxf(.0065*(1<<k),bake.get_surface_lod_size(i,k))
-                if label=="face":
+                if label in ["face","anime-skin"]:
                     error *= 1.35
                 levels[error] = idx
                 min_indices = mini(min_indices,idx.size())

@@ -27,9 +27,13 @@ static func catalog() -> Dictionary:
     return {"slots":Slots.OPTIONS,"presets":presets,"dyes":Slots.DYES,"height_cm":[Stature.MIN_CM,Stature.MAX_CM],
         "seed_range":[0,2147483647],"body_parameters":Stature.KEYS,"child_choices":Slots.CHILD_OPTIONS,
         "orientation":"+Y up, +Z forward","unit":"metre","godot":"4.8",
+        "animations":preload("res://character/actions.gd").description(load("res://character/parts/motion.res")),
+        "studio_animations":preload("res://studio/sect-motion.gd").description(),
         "input_modes":["preset","text","image","recipe"],
         "qa_focus":["auto"]+preload("res://agent/proof.gd").VIEWS.keys(),
-        "image_labels":preload("res://agent/recognise.gd").trained_choices(),
+        "image_labels":preload("res://agent/recognise.gd").image_choices(),
+        "image_classifier_labels":preload("res://agent/recognise.gd").trained_choices(),
+        "image_region_labels":preload("res://agent/anime-cues.gd").LABELS,
         "guide":"docs/README.md","output":folder("")}
 
 static func specification(args: PackedStringArray) -> Dictionary:
@@ -39,6 +43,8 @@ static func specification(args: PackedStringArray) -> Dictionary:
     if recipe.is_empty():
         return {}
     var used:={}
+    var original: Dictionary=recipe.proportions.duplicate()
+    var design: Dictionary=recipe.get("design",{})
     for i in range(4,args.size(),2):
         var option:=args[i]
         var value:=args[i+1]
@@ -47,6 +53,8 @@ static func specification(args: PackedStringArray) -> Dictionary:
         used[option]=true
         match option:
             "--height":
+                if Recipe.Design.frozen(design,"Height"):
+                    return {}
                 var number:=value.to_float()
                 if not value.is_valid_float() or not is_finite(number) or number<Stature.MIN_CM or number>Stature.MAX_CM:
                     return {}
@@ -57,6 +65,9 @@ static func specification(args: PackedStringArray) -> Dictionary:
                     return {}
                 recipe.identity_seed=value.to_int()
                 recipe.proportions=preload("res://agent/identity.gd").generate(recipe.proportions,value.to_int())
+                for field in recipe.proportions.keys():
+                    if field not in original and Recipe.Design.frozen(design,field):
+                        recipe.proportions.erase(field)
             _:
                 return {}
     return recipe

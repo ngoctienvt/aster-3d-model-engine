@@ -12,7 +12,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.77,
+      "max_mm": 1.73,
       "min_mm": -1.52
     },
     "frames": 144,
@@ -20,7 +20,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 225.0,
-    "worst_foot_mm": 1.77
+    "worst_foot_mm": 1.73
   },
   "adult-60.0": {
     "Idle": {
@@ -35,7 +35,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 0.47,
+      "max_mm": 0.46,
       "min_mm": -0.4
     },
     "frames": 144,
@@ -43,7 +43,76 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 60.0,
-    "worst_foot_mm": 0.47
+    "worst_foot_mm": 0.46
+  },
+  "anime": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.25,
+      "min_mm": -1.1
+    },
+    "frames": 144,
+    "height_cm": 163.0,
+    "issues": [],
+    "skull_error_mm": 0.047,
+    "top_with_ears_cm": 163.0,
+    "worst_foot_mm": 1.25
+  },
+  "anime-mai": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.25,
+      "min_mm": -1.1
+    },
+    "frames": 144,
+    "height_cm": 163.0,
+    "issues": [],
+    "skull_error_mm": 0.047,
+    "top_with_ears_cm": 163.0,
+    "worst_foot_mm": 1.25
+  },
+  "anime-yen": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.11,
+      "min_mm": -0.11
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.25,
+      "min_mm": -1.1
+    },
+    "frames": 144,
+    "height_cm": 163.0,
+    "issues": [],
+    "skull_error_mm": 0.047,
+    "top_with_ears_cm": 163.0,
+    "worst_foot_mm": 1.25
   },
   "base": {
     "Idle": {
@@ -58,7 +127,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.16,
+      "max_mm": 1.13,
       "min_mm": -0.56
     },
     "frames": 144,
@@ -66,14 +135,14 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 173.3,
-    "worst_foot_mm": 1.16
+    "worst_foot_mm": 1.13
   },
   "book": {
-    "min_mm": 193.1,
+    "min_mm": 193.0,
     "peak": 0.6
   },
   "bow": {
-    "min_mm": 21.1,
+    "min_mm": 20.7,
     "peak": 0.9
   },
   "child-112.0": {
@@ -89,7 +158,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 0.85,
+      "max_mm": 0.83,
       "min_mm": -0.77
     },
     "frames": 144,
@@ -97,7 +166,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 112.0,
-    "worst_foot_mm": 0.85
+    "worst_foot_mm": 0.83
   },
   "child-152.0": {
     "Idle": {
@@ -112,7 +181,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.17,
+      "max_mm": 1.14,
       "min_mm": -1.02
     },
     "frames": 144,
@@ -120,7 +189,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 152.0,
-    "worst_foot_mm": 1.17
+    "worst_foot_mm": 1.14
   },
   "child-225.0": {
     "Idle": {
@@ -135,7 +204,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.74,
+      "max_mm": 1.7,
       "min_mm": -1.51
     },
     "frames": 144,
@@ -143,7 +212,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 225.0,
-    "worst_foot_mm": 1.74
+    "worst_foot_mm": 1.7
   },
   "child-60.0": {
     "Idle": {
@@ -158,7 +227,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 0.44,
+      "max_mm": 0.43,
       "min_mm": -0.42
     },
     "frames": 144,
@@ -166,7 +235,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 60.0,
-    "worst_foot_mm": 0.44
+    "worst_foot_mm": 0.43
   },
   "child-76.5": {
     "Idle": {
@@ -181,7 +250,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 0.57,
+      "max_mm": 0.56,
       "min_mm": -0.53
     },
     "frames": 144,
@@ -189,7 +258,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 76.5,
-    "worst_foot_mm": 0.57
+    "worst_foot_mm": 0.56
   },
   "child-92.0": {
     "Idle": {
@@ -204,7 +273,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 0.69,
+      "max_mm": 0.67,
       "min_mm": -0.64
     },
     "frames": 144,
@@ -212,11 +281,11 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 92.0,
-    "worst_foot_mm": 0.69
+    "worst_foot_mm": 0.67
   },
   "dagger": {
-    "min_mm": 164.6,
-    "peak": 0.96
+    "min_mm": 165.1,
+    "peak": 0.97
   },
   "dawn": {
     "Idle": {
@@ -231,7 +300,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.33,
+      "max_mm": 1.3,
       "min_mm": -1.14
     },
     "frames": 144,
@@ -239,23 +308,78 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 169.0,
-    "worst_foot_mm": 1.33
+    "worst_foot_mm": 1.3
   },
   "fan": {
-    "min_mm": 159.2,
+    "min_mm": 159.6,
     "peak": 0.68
   },
   "greatsword": {
-    "min_mm": 48.1,
-    "peak": 1.26
+    "min_mm": 49.3,
+    "peak": 1.28
   },
   "halberd": {
-    "min_mm": 18.7,
-    "peak": 1.14
+    "min_mm": 18.4,
+    "peak": 1.13
   },
   "hammer": {
-    "min_mm": 78.8,
-    "peak": 1.09
+    "min_mm": 79.4,
+    "peak": 1.1
+  },
+  "ink": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": 0.09,
+      "min_mm": 0.09
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": 0.09,
+      "min_mm": 0.09
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.27,
+      "min_mm": -1.03
+    },
+    "frames": 144,
+    "height_cm": 168.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 168.0,
+    "worst_foot_mm": 1.27
+  },
+  "ink-bow": {
+    "min_mm": 82.8,
+    "peak": 0.81
+  },
+  "ink-chain": {
+    "min_mm": 206.4,
+    "peak": 1.02
+  },
+  "ink-dao": {
+    "min_mm": 183.4,
+    "peak": 1.2
+  },
+  "ink-fan": {
+    "min_mm": 162.5,
+    "peak": 0.93
+  },
+  "ink-spear": {
+    "min_mm": -1.2,
+    "peak": 1.14
+  },
+  "ink-staff": {
+    "min_mm": 4.4,
+    "peak": 1.05
+  },
+  "ink-umbrella": {
+    "min_mm": 171.5,
+    "peak": 1.07
+  },
+  "ink-wooden-sword": {
+    "min_mm": 172.8,
+    "peak": 1.18
   },
   "jade": {
     "Idle": {
@@ -270,7 +394,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.28,
+      "max_mm": 1.25,
       "min_mm": -1.1
     },
     "frames": 144,
@@ -278,7 +402,34 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 163.0,
-    "worst_foot_mm": 1.28
+    "worst_foot_mm": 1.25
+  },
+  "jian": {
+    "min_mm": 84.1,
+    "peak": 1.18
+  },
+  "lian": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.07,
+      "min_mm": -0.07
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.07,
+      "min_mm": -0.07
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 1.3,
+      "min_mm": -1.13
+    },
+    "frames": 144,
+    "height_cm": 169.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 169.0,
+    "worst_foot_mm": 1.3
   },
   "magus": {
     "Idle": {
@@ -293,7 +444,7 @@
     },
     "Walk": {
       "head_z": 0.095,
-      "max_mm": 1.24,
+      "max_mm": 1.21,
       "min_mm": -1.06
     },
     "frames": 144,
@@ -301,7 +452,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 158.0,
-    "worst_foot_mm": 1.24
+    "worst_foot_mm": 1.21
   },
   "page": {
     "Idle": {
@@ -316,7 +467,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 0.97,
+      "max_mm": 0.94,
       "min_mm": -0.87
     },
     "frames": 144,
@@ -324,7 +475,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 127.0,
-    "worst_foot_mm": 0.97
+    "worst_foot_mm": 0.94
   },
   "ranger": {
     "Idle": {
@@ -339,7 +490,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.35,
+      "max_mm": 1.31,
       "min_mm": -1.15
     },
     "frames": 144,
@@ -347,11 +498,11 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 171.0,
-    "worst_foot_mm": 1.35
+    "worst_foot_mm": 1.31
   },
   "saber": {
-    "min_mm": 89.4,
-    "peak": 1.15
+    "min_mm": 90.4,
+    "peak": 1.17
   },
   "sage": {
     "Idle": {
@@ -366,7 +517,7 @@
     },
     "Walk": {
       "head_z": 0.095,
-      "max_mm": 1.3,
+      "max_mm": 1.26,
       "min_mm": -1.11
     },
     "frames": 144,
@@ -374,7 +525,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 165.0,
-    "worst_foot_mm": 1.3
+    "worst_foot_mm": 1.26
   },
   "scout": {
     "Idle": {
@@ -389,7 +540,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.4,
+      "max_mm": 1.37,
       "min_mm": -1.2
     },
     "frames": 144,
@@ -397,14 +548,37 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 178.0,
-    "worst_foot_mm": 1.4
+    "worst_foot_mm": 1.37
   },
   "shield": {
     "min_mm": 164.6,
     "peak": 0.65
   },
+  "shorekeeper": {
+    "Idle": {
+      "head_z": -0.01,
+      "max_mm": -0.05,
+      "min_mm": -0.05
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.05,
+      "min_mm": -0.05
+    },
+    "Walk": {
+      "head_z": 0.016,
+      "max_mm": 1.28,
+      "min_mm": -1.11
+    },
+    "frames": 144,
+    "height_cm": 168.0,
+    "issues": [],
+    "skull_error_mm": 0.055,
+    "top_with_ears_cm": 168.01,
+    "worst_foot_mm": 1.28
+  },
   "staff": {
-    "min_mm": 18.7,
+    "min_mm": 18.4,
     "peak": 1.09
   },
   "tide": {
@@ -420,7 +594,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.37,
+      "max_mm": 1.33,
       "min_mm": -1.17
     },
     "frames": 144,
@@ -428,7 +602,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 173.3,
-    "worst_foot_mm": 1.37
+    "worst_foot_mm": 1.33
   },
   "tiny": {
     "Idle": {
@@ -443,7 +617,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 0.44,
+      "max_mm": 0.43,
       "min_mm": -0.42
     },
     "frames": 144,
@@ -451,7 +625,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 60.0,
-    "worst_foot_mm": 0.44
+    "worst_foot_mm": 0.43
   },
   "warden": {
     "Idle": {
@@ -466,7 +640,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.49,
+      "max_mm": 1.45,
       "min_mm": -1.27
     },
     "frames": 144,
@@ -474,7 +648,7 @@
     "issues": [],
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 189.0,
-    "worst_foot_mm": 1.49
+    "worst_foot_mm": 1.45
   },
   "wolf": {
     "Idle": {
@@ -489,7 +663,7 @@
     },
     "Walk": {
       "head_z": 0.018,
-      "max_mm": 1.34,
+      "max_mm": 1.3,
       "min_mm": -1.4
     },
     "frames": 144,
@@ -498,5 +672,28 @@
     "skull_error_mm": 0.0,
     "top_with_ears_cm": 188.75,
     "worst_foot_mm": 1.4
+  },
+  "xian": {
+    "Idle": {
+      "head_z": -0.011,
+      "max_mm": -0.17,
+      "min_mm": -0.17
+    },
+    "Salute": {
+      "head_z": -0.002,
+      "max_mm": -0.17,
+      "min_mm": -0.17
+    },
+    "Walk": {
+      "head_z": 0.018,
+      "max_mm": 0.48,
+      "min_mm": -0.31
+    },
+    "frames": 144,
+    "height_cm": 68.0,
+    "issues": [],
+    "skull_error_mm": 0.0,
+    "top_with_ears_cm": 68.0,
+    "worst_foot_mm": 0.48
   }
 }

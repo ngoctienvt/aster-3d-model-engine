@@ -1,5 +1,5 @@
 extends RefCounted
-# Coordinates are +Y up and +Z forward. Every clip loops and stays in place.
+# Coordinates are +Y up and +Z forward. The original studio loops stay in place.
 const CLIPS := {"Idle": 4.2, "Walk": 1.16, "Salute": 3.8}
 
 static func stride(t: float, height: float) -> Vector3:
@@ -38,14 +38,16 @@ static func pose(name: String, t: float) -> Dictionary:
         var side := "L" if s==1 else "R"
         var lift: float = salute if s==-1 else 0.0
         var leg := stride(t if s==1 else t+.5,h) if walk else Vector3(-.096*s-.069,.12,.096*s-.051)
-        q["Thigh"+side] = Vector3(leg.x,.039*s,-.014*s if walk else .022*s)
+        # Hip yaw already sweeps the planted leg. Extra thigh yaw pushes the ankle sideways.
+        q["Thigh"+side] = Vector3(leg.x,0. if walk else .039*s,-.014*s if walk else .022*s)
         q["Knee"+side] = Vector3(leg.y,0,0)
         q["Foot"+side] = Vector3(leg.z,.077*s,0)
-        q["Clavicle"+side] = Vector3(0.,-.036*s,.061*lift*s)
-        var sweep: float = .332*cos(step)*s if walk else .063*lean*s+.065*s
-        q["Arm"+side] = Vector3(sweep-.467*lift,.036*s-.42*lift*s, (.099+.008*lean+.289*lift)*s)
-        q["Elbow"+side] = Vector3(-.255-.151*absf(sin(step)) if walk else -.24-.057*s-1.29*lift,0.,-.052*s-.456*lift*s)
-        q["Wrist"+side] = Vector3(.14-.167*lift,.211*s,-.087*s)
+        var relax := 0.0 if walk else (1.0 - lift)
+        q["Clavicle"+side] = Vector3(0.,-.036*s,(.061*lift-.032*relax)*s)
+        var sweep: float = .332*cos(step)*s if walk else .058*lean*s+.055*s
+        q["Arm"+side] = Vector3(sweep-.467*lift,(.036+.045*relax)*s-.42*lift*s, (.099-.052*relax+.008*lean+.289*lift)*s)
+        q["Elbow"+side] = Vector3(-.255-.151*absf(sin(step)) if walk else -.31-.065*s-1.29*lift,0.,-.048*s-.456*lift*s)
+        q["Wrist"+side] = Vector3(.14-.167*lift,(.211-.035*relax)*s,(-.087+.028*relax)*s)
         q["Pendant"+side] = Vector3(.115*lean,.03,.08*sin(step-.3))
         q["Tail"+side] = Vector3((.171+.084*s*cos(step)) if walk else .052+.026*lean,-.034*s,.027*s)
         q["Hem"+side] = Vector3(.092*sin(step-.71)*s,.031,.039*s*cos(step))
@@ -59,7 +61,8 @@ static func pose(name: String, t: float) -> Dictionary:
         var u := j/6.
         var wave := step*2.-u*2.68
         q["Silk"+str(j)] = Vector3((.089 if walk else .021)+.018*cos(wave),.022*sin(wave),.026*cos(wave))
-    q["offset"] = Vector3(.013*sin(step) if walk else -.016,h,.0)
+    # Counter the pelvis roll and the lateral arc of the stance leg.
+    q["offset"] = Vector3(-.018*sin(step) if walk else -.016,h,.0)
     return q
 
 static func library() -> AnimationLibrary:
@@ -86,4 +89,5 @@ static func library() -> AnimationLibrary:
                 else:
                     clip.rotation_track_insert_key(tracks[key],at,Quaternion.from_euler(pose_data[key]))
         lib.add_animation(name,clip)
+    preload("res://tools/action-baker.gd").append(lib)
     return lib

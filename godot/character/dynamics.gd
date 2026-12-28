@@ -81,3 +81,27 @@ func solve(rig: Skeleton3D, chain: Array, world: Transform3D, params: Array, dt:
         parent=parent*rig.get_bone_pose(bone)
         joint.tip=parent*span
         joint.velocity=v.slide((joint.tip-parent.origin).normalized()).limit_length(2.1*last_scale)
+
+# Project low chain segments along the actor's support plane without stretching them.
+static func clear_floor(rig: Skeleton3D,worn: Dictionary) -> void:
+    for slot in CHAINS:
+        if slot not in worn:
+            continue
+        var cfg: Array=CHAINS[slot]
+        var floor_y := float(cfg[3])+.02-rig.position.y/rig.scale.y
+        for j in int(cfg[1]):
+            var idx := rig.find_bone(cfg[0]+str(j))
+            var next := rig.find_bone(cfg[0]+str(j+1))
+            var parent := rig.get_bone_global_pose(idx)
+            var segment := rig.get_bone_global_pose(next).origin-parent.origin
+            if parent.origin.y+segment.y>=floor_y:
+                continue
+            var height := clampf(floor_y-parent.origin.y,-segment.length(),segment.length())
+            var planar := Vector3(segment.x,0,segment.z).normalized()
+            if planar.length_squared()<.9:
+                planar=Vector3.FORWARD
+            var dir := Vector3.UP*height+planar*sqrt(maxf(0.,segment.length_squared()-height*height))
+            var delta := Basis(Quaternion(segment.normalized(),dir.normalized()))
+            var base := rig.get_bone_global_pose(rig.get_bone_parent(idx)).basis
+            var local := base.inverse()*delta*parent.basis
+            rig.set_bone_pose_rotation(idx,local.orthonormalized().get_rotation_quaternion())

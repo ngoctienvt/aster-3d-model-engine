@@ -101,8 +101,23 @@ func update_view() -> void:
     var full := maxf(5.64*scale_y,reach.y*scale_y*5.93/open_width)
     if gear.weapon in ["staff","halberd","greatsword"] and hero.player.current_animation=="Salute":
         full *= 1.33
+    # One measured envelope per move avoids zooming in and out on each swing.
+    var full_aim:=.864
+    if String(hero.player.assigned_animation).begins_with("sect/") and not fixed_scale:
+        var action: Animation=hero.player.get_animation(hero.player.assigned_animation)
+        var span: Vector2=action.get_meta("view_span",Vector2.ZERO)
+        if span!=Vector2.ZERO:
+            reach.x=0.
+            var radius:=span.x+.065
+            var half_fov:=tan(deg_to_rad(camera.fov*.5))
+            full_aim=maxf(full_aim,span.y*.47)
+            # At the side of a swing the weapon is already near maximum X.
+            # Only vertical framing needs the full allowance for depth.
+            var horizontal:=radius*1.04/(half_fov*open_width)+.14
+            var vertical:=(span.y*.5+.04)/half_fov+radius*.86
+            full=maxf(full,scale_y*maxf(horizontal,vertical))
     var distance := full*pow((1.49 if gear.head=="wolf" else 1.18)*head/full,zoom)
-    var aim := lerpf(.864*scale_y,eye_y,factor)+pan*scale_y
+    var aim := lerpf(full_aim*scale_y,eye_y,factor)+pan*scale_y
     var split_reach := 15.6 if gear.weapon in ["greatsword","saber","hammer"] else 14.1
     distance = lerpf(distance,maxf(8.96,split_reach/open_width)*scale_y,ease)
     if fixed_scale and not split and zoom<.001:

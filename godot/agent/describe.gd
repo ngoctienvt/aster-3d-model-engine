@@ -38,7 +38,7 @@ const LOADOUT := {
     "arms":{"gauntlets":["gang vuot","wolf gloves"],"plate-arms":["giap tay","gauntlets"],"bracers":["bao tay","bracers"],"sleeves":["tay dai","long sleeves"],
         "bells":["tay loe","bell sleeves"]}
 }
-const REMOVE = {"tail":["duoi soi","duoi cao","duoi","tail","wolf tail","fox tail"],"neck":["khan quang","khan choang","khan","scarf"],
+const REMOVE = {"hair":["toc","hair"],"tail":["duoi soi","duoi cao","duoi","tail","wolf tail","fox tail"],"neck":["khan quang","khan choang","khan","scarf"],
     "facewear":["rau","kinh","beard","glasses"],"weapon":["vu khi","weapon","kiem","cung","truong","dao","sword","staff","bow","bua","thuong","dai kiem","dagger","hammer","halberd","greatsword"],
     "offhand":["tay phu","khien","sach","quat","shield","book","fan","offhand"],
     "back":["canh","doi canh","ong ten","tube ten","quiver","wings"],"pouch":["tui","tui hong","satchel","pouch"],
@@ -84,6 +84,14 @@ static func make(prompt: String) -> Dictionary:
         return {}
     var text := normalize(prompt)
     var preset := Person.preset(text.replace(" duoi soi "," tail ").replace(" wolf tail "," tail "))
+    if has_word(text,["nu kiem khach ban hien thuc","lian","semi realistic swordswoman"]):
+        preset="lian"
+    if has_word(text,["tien tu chibi","chibi tien tu","chibi xianxia","linh tieu","xian"]):
+        preset="xian"
+    if has_word(text,["luc thanh ha","thuy mac","ink wash"]):
+        preset="ink"
+    if has_word(text,["shorekeeper","shore keeper"]):
+        preset="shorekeeper"
     var gear := Slots.outfit(preset)
     var colors := Slots.palette(preset)
     var shape := Person.interpret(text,prompt,preset,gear,colors)
@@ -136,8 +144,31 @@ static func make(prompt: String) -> Dictionary:
         gear.hair="swept"
     if has_word(text,["bui cai tram","bui cao","chignon","coiled"]):
         gear.hair="coiled"
+    if has_word(text,["mu buom","butterfly hood"]):
+        gear.jewels="tide-veil"
+    if has_word(text,["toc suong","mist bob"]):
+        gear.hair="anime-mist"
+    if has_word(text,["vong bac","vong co bac","silver torc","silver choker"]):
+        gear.neck="tide-collar"
     if has_word(text,["tram ngoc","kep toc","tram cai","pins"]):
         gear.jewels="pins"
+    if has_word(text,["silktail","toc duoi ngua soi"]):
+        gear.hair="silktail"
+    if gear.head=="anime" and gear.hair in ["cascade","buns","bob"]:
+        gear.hair="anime-"+gear.hair
+    if gear.head=="anime":
+        if has_word(text,["toc tet","bim toc","braided","braid","plaits"]):
+            gear.hair="anime-plait"
+        if has_word(text,["toc vuot nguoc","bui cao","high bun","swept back"]):
+            gear.hair="anime-swept"
+        if has_word(text,["ao khoac bat doi xung","ao vat lech","asymmetric coat","asymmetrical coat"]):
+            gear.top="anime-coat"
+        if has_word(text,["vay xoe","vay canh xoe","flared skirt"]):
+            gear.skirt="anime-flare"
+        if has_word(text,["dai vai dai","dai lua dai","long ribbon","streamers"]):
+            gear.train="anime-streamers"
+        if has_word(text,["tram sao","kep toc hinh sao","star pin","star clip"]):
+            gear.jewels="anime-pin"
     var cleaned := text
     for key in REMOVE:
         for word in REMOVE[key]:
@@ -146,5 +177,21 @@ static func make(prompt: String) -> Dictionary:
                 if cleaned.contains(phrase):
                     gear[key]=""
                     cleaned = cleaned.replace(phrase," ")
-    return {"outfit":Slots.fitted(gear,shape),"dyes":colors,"input":"text","proportions":shape,
+    var specified: Array[String]=[]
+    for slot in ["arms","shoulders","belt","train","back","boots","weapon","offhand","jewels","facewear","top","skirt","hair","neck"]:
+        if slot in LOADOUT:
+            var mentioned := false
+            for names in LOADOUT[slot].values():
+                if has_word(positive,names):
+                    mentioned=true
+                    break
+            if mentioned:
+                specified.append(slot)
+                continue
+        if (slot=="jewels" and gear.jewels=="anime-pin") or (slot=="skirt" and gear.skirt=="anime-flare"):
+            specified.append(slot)
+            continue
+        if has_word(text,REMOVE.get(slot,[])) or (slot=="train" and has_word(text,["dai vai dai","dai lua dai","long ribbon","streamers"])):
+            specified.append(slot)
+    return {"outfit":Slots.fitted(gear,shape),"dyes":colors,"input":"text","proportions":shape,"specified":specified,
         "height_source":"text" if Person.centimetres(prompt)>0. else "preset"}

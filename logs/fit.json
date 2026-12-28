@@ -14,7 +14,7 @@
   "Walk": {
     "samples": 48,
     "min_mm": -1.17,
-    "worst_gap_mm": 1.37,
-    "max_lift_mm": 97.81
+    "worst_gap_mm": 1.33,
+    "max_lift_mm": 97.76
   }
 }

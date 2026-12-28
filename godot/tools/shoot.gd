@@ -7,6 +7,12 @@ static func shoot(room: Node3D, args: PackedStringArray) -> void:
     var hero = room.actor
     var tree := room.get_tree()
     var camera: Camera3D = room.camera
+    if args.size()>=2 and args[1] in ["everyday","library"]:
+        tree.quit(await preload("res://tools/motion-review.gd").render(room,args))
+        return
+    if args.size()>=2 and args[1] in ["poses","actions"]:
+        tree.quit(await preload("res://tools/action-reel.gd").render(room,args))
+        return
     if "reel" in args:
         var code: int=await preload("res://tools/reel.gd").render(room,args)
         tree.quit(code)

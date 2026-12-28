@@ -6,8 +6,8 @@ from tresses import hair, lock
 from lotus import petals
 
 
-def buns(obj):
-    hair(obj,short=True)
+def buns(obj,fringe=None):
+    hair(obj,short=True,fringe=fringe)
     for s in SIDES:
         center = [s*7.84,171.37,-4.21]
         oval(obj,center,[4.41,4.68,4.05],HAIR_BASE,'Head','hair',23,14)

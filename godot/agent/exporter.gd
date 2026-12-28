@@ -32,11 +32,13 @@ static func save_scene(actor, file: String) -> bool:
     var outfit: Dictionary = actor.equipment()
     twin.set_dyes(actor.dyes)
     twin.fit(actor.proportions)
-    if not twin.dress(outfit) or not check(twin,outfit):
+    if not twin.dress(outfit) or not twin.Design.install(twin,actor.design) or not check(twin,outfit):
         twin.free()
         return false
     twin.set_meta("dyes",actor.dyes)
     twin.set_meta("proportions",actor.proportions)
+    if not actor.design.is_empty():
+        twin.set_meta("design",actor.design)
     twin.scene_file_path = ""
     var packed := PackedScene.new()
     var success := packed.pack(twin)==OK and ResourceSaver.save(packed,file)==OK
@@ -49,6 +51,9 @@ static func save_scene(actor, file: String) -> bool:
     var result = loaded.instantiate()
     root.add_child(result)
     var valid: bool = check(result,outfit) and result.dyes==actor.dyes and result.proportions==actor.proportions
+    valid=valid and result.design==actor.design
+    for slot in actor.worn:
+        valid=valid and result.worn[slot].mesh.resource_path==actor.worn[slot].mesh.resource_path
     valid = valid and result.rig.transform.is_equal_approx(actor.rig.transform)
     for joint in ["Head","ThighL","ArmR","WristR","FootL"]:
         var idx: int = result.rig.find_bone(joint)
@@ -65,10 +70,13 @@ static func save_recipe(actor, file: String, recipe: Dictionary) -> bool:
     summary.outfit = actor.equipment()
     summary.dyes = actor.dyes
     summary.proportions = actor.proportions
+    if not actor.design.is_empty():
+        summary.design=actor.design
     summary.age_group = actor.Stature.age(actor.proportions)
     summary.height_cm = actor.Stature.height(actor.proportions)
     summary.bones = actor.rig.get_bone_count()
-    summary.animations = actor.player.get_animation_list()
+    # save_scene instantiates the base hero, without studio-only preview libraries.
+    summary.animations = actor.player.get_animation_library("").get_animation_list()
     var triangles := 0
     var distant := 0
     for item in actor.worn.values():

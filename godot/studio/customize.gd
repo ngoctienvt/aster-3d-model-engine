@@ -9,8 +9,12 @@ const BODY := {"lean":"Mảnh","average":"Cân đối","strong":"Khỏe","broad"
 const TITLES := {"tail":"Đuôi","neck":"Khăn cổ","facewear":"Phụ kiện mặt","head":"Gương mặt","hair":"Kiểu tóc","jewels":"Trang sức","top":"Áo","arms":"Tay áo",
     "shoulders":"Giáp vai","skirt":"Quần / váy","belt":"Thắt lưng","train":"Tà áo","boots":"Giày",
     "weapon":"Tay phải","offhand":"Tay trái","back":"Sau lưng","pouch":"Túi hông"}
-const NAMES := {"nomad":"Áo du mục","gauntlets":"Găng vuốt","hakama":"Quần võ","paws":"Chân sói","wolf":"Sói tuyết","mane":"Bờm tuyết","brush":"Đuôi tuyết","scarf":"Khăn đỏ","":"Tháo","swept":"Vuốt ngược","coiled":"Búi cài trâm","glasses":"Kính tròn","beard":"Râu dài","head":"Lyra","crop":"Tóc tém","ponytail":"Đuôi ngựa","buns":"Song hoàn",
-    "pins":"Trâm ngọc","silk":"Giao lĩnh","bells":"Tay loe","lotus":"Liên hoa","cascade":"Tóc dài",
+const NAMES := {"nomad":"Áo du mục","gauntlets":"Găng vuốt","hakama":"Quần võ","paws":"Chân sói","wolf":"Sói tuyết","mane":"Bờm tuyết","brush":"Đuôi tuyết","scarf":"Khăn đỏ","":"Tháo","swept":"Vuốt ngược","coiled":"Búi cài trâm","glasses":"Kính tròn","beard":"Râu dài","head":"Lyra","anime":"Anime · Ngọc","anime-cascade":"Anime · Tóc dài","anime-buns":"Anime · Song hoàn","anime-bob":"Anime · Tóc ngắn","anime-mist":"Anime · Tóc sương","crop":"Tóc tém","ponytail":"Đuôi ngựa","buns":"Song hoàn",
+    "anime-swept":"Anime · Tóc vuốt búi","anime-plait":"Anime · Tóc tết","anime-pin":"Trâm sao","anime-coat":"Áo vạt lệch",
+    "anime-flare":"Váy cánh xòe","anime-streamers":"Dải lụa đôi",
+    "tide-hem":"Váy xếp cánh","tide-cinch":"Khóa bướm","tide-stream":"Dải thủy triều","tide-shoes":"Ủng ngọc",
+    "tide-collar":"Vòng bạc","tide-silk":"Lụa sương","tide-sleeves":"Tay cánh bướm",
+    "tide-veil":"Mũ bướm lam","pins":"Trâm ngọc","silk":"Giao lĩnh","bells":"Tay loe","lotus":"Liên hoa","cascade":"Tóc dài",
     "bob":"Tóc ngắn","compass":"Sao Bắc Đẩu","tunic":"Bạch nguyệt","jabot":"Hoa hồng","cloud":"Vân lam",
     "ember":"Lửa hồng","aegis":"Lam ngọc","garnet":"Hồng ngọc","pleats":"Sóng biếc","petals":"Cánh hồng",
     "belt":"Kim sa","train":"Thủy triều","greaves":"Bạc ánh trăng","riders":"Kỵ binh","smock":"Áo học việc",
@@ -18,7 +22,12 @@ const NAMES := {"nomad":"Áo du mục","gauntlets":"Găng vuốt","hakama":"Qu�
     "breeches":"Quần dài","cuisses":"Giáp chân","bracers":"Bao tay da","plate-arms":"Giáp tay",
     "saber":"Kiếm đơn","greatsword":"Đại kiếm","dagger":"Dao găm","staff":"Trượng","halberd":"Kích",
     "hammer":"Búa","bow":"Cung","shield":"Khiên","fan":"Quạt","book":"Sách phép","quiver":"Ống tên",
-    "wings":"Đôi cánh","satchel":"Túi da"}
+    "wings":"Đôi cánh","satchel":"Túi da","xian":"Tiên tử Chibi",
+    "ink-head":"Lục Thanh Hà","ink-tail":"Đuôi ngựa mực","ink-ribbon":"Dải buộc ngọc bích","ink-robe":"Áo giao lĩnh ngà","ink-sleeves":"Tay áo sơn thủy",
+    "ink-coat":"Áo khoác trúc mực","ink-gown":"Váy sơn thủy","ink-sash":"Đai ngọc bích","ink-boots":"Ủng mực","ink-scabbard":"Kiếm đeo lưng",
+    "ink-sheath":"Vỏ kiếm rỗng","ink-gourd":"Bầu rượu","jian":"Trường kiếm","topknot":"Búi cao mái bạc",
+    "lotus-pin":"Trâm liên hoa","hanfu":"Hán phục tiên","drape":"Tay áo rộng tiên",
+    "cloud-skirt":"Váy phượng vân","sash":"Đai lụa đỏ","slippers":"Hài thêu vân","jade-pendant":"Ngọc bội"}
 const COLORS := {"skin":["ffdfc8","f3c4a5","d49775","b17757","8c523c","694136"],
     "hair":["e7e6fa","342339","8a4a36","d8b274","7f3759","56949f"],
     "iris":["2acdbf","a66033","4899e3","9f59da","cc4854","e4bd57"],
@@ -90,7 +99,7 @@ func change(value: float, key: String) -> void:
 
 func sculpt(parent: Control, key: String, caption: String) -> void:
     var row := line(parent,caption)
-    var bar := slider(row,key,-1.,1.,.01)
+    var bar := slider(row,key,0. if key=="Almond" else -1.,1.,.01)
     bar.tick_count=5
     var reset := UI.action(row,"0",change.bind(0.,key),32,15)
     reset.size_flags_horizontal=SIZE_SHRINK_END
@@ -104,6 +113,8 @@ func builds(parent: Control) -> void:
         figures[key] = UI.action(row,BODY[key],room.reshape.bind(Person.BUILDS[key]),41,16)
     for key in {"Frame":"Bề ngang","Build":"Vai và ngực","Waist":"Vòng eo"}:
         sculpt(parent,key,{"Frame":"Bề ngang","Build":"Vai và ngực","Waist":"Vòng eo"}[key])
+    sculpt(parent,"NeckLength","Độ dài cổ")
+    sculpt(parent,"NeckWidth","Bề rộng cổ")
     UI.label(parent,"Điều chỉnh theo từng người",18,UI.GOLD,true)
     var note := UI.label(parent,"Quần áo dùng chung khung xương và thay đổi theo dáng. Bấm vào số cạnh mỗi thanh để đặt lại.",16,UI.FAINT)
     note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART

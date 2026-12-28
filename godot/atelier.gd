@@ -15,6 +15,7 @@ var brief: Brief
 var parts := preload("res://studio/explode.gd").new()
 var camera := stage.camera
 var clip := "Idle"
+var cup_demo: Node3D
 var frozen := false
 var last_recipe := {}
 
@@ -73,6 +74,9 @@ func _ready() -> void:
         for preset in Slots.PRESETS:
             if preset in args:
                 select(preset)
+        for key in args:
+            if key.begins_with("sect/") and actor.player.has_animation(key):
+                play(key)
         for tab in menu.tabs:
             if tab in args:
                 menu.show_tab(tab)
@@ -86,7 +90,15 @@ func _ready() -> void:
             stage.spread = 1.
         for i in 12:
             await RenderingServer.frame_post_draw
-        var file := ProjectSettings.globalize_path("res://../shots/atelier.png")
+        var folder := ProjectSettings.globalize_path("res://../shots").simplify_path()
+        if not OS.has_feature("editor"):
+            folder = OS.get_executable_path().get_base_dir().path_join("../shots").simplify_path()
+        if DirAccess.make_dir_recursive_absolute(folder)!=OK:
+            push_error("Cannot create screenshot directory")
+            get_tree().quit(1)
+            return
+        var file := folder.path_join("atelier.png")
+        print("SNAPSHOT ",file)
         get_tree().quit(get_viewport().get_texture().get_image().save_png(file))
 
 func save_look() -> void:
@@ -113,8 +125,12 @@ func dropped(files: PackedStringArray) -> void:
         brief.import_image(files[0])
 
 func apply_recipe(recipe: Dictionary) -> bool:
+    if is_instance_valid(cup_demo):
+        play("Idle")
     if not Recipe.apply(actor,recipe):
         return false
+    if clip.begins_with("sect/"):
+        menu.picker.preview_gear(clip,true)
     last_recipe = recipe.duplicate(true)
     if last_recipe.get("input","")=="recipe" or last_recipe.get("height_source","") in ["text","override","manual"]:
         last_recipe.height_edited=true
@@ -167,8 +183,8 @@ func change_age(group: String) -> void:
         gear.facewear = Slots.outfit(age_key).facewear
     elif gear.facewear=="beard":
         gear.facewear=""
-    if group=="child" and gear.hair=="cascade":
-        gear.hair = "bob"
+    if group=="child" and gear.hair in ["cascade","anime-cascade"]:
+        gear.hair = "anime-bob" if gear.hair=="anime-cascade" else "bob"
     var spec := {"input":"studio","height_source":"manual" if last_recipe.get("height_edited",false) else "preset","outfit":gear,"proportions":shape,"dyes":dyes,
         "height_edited":last_recipe.get("height_edited",false)}
     apply_recipe(spec)
@@ -233,7 +249,34 @@ func cycle(key: String,direction: int) -> void:
         menu.refresh()
 
 func play(key: String) -> void:
-    if actor.play_clip(key):
+    if is_instance_valid(cup_demo):
+        cup_demo.stop()
+        cup_demo=null
+    if key.begins_with("sect/") and actor.player.has_animation(key):
+        if actor.player.get_animation(key).get_meta("style")!=menu.picker.active:
+            menu.picker.preview_gear(key)
+        print("SECT_PLAY ",key)
+    elif clip.begins_with("sect/") and (key=="CupSequence" or actor.player.has_animation(key)):
+        menu.picker.preview_gear(key)
+    if key=="CupSequence":
+        if "offhand" in actor.worn:
+            menu.refresh()
+            var info:=AcceptDialog.new()
+            info.dialog_text="Hãy tháo món ở tay phụ trước khi thử cầm cốc."
+            info.confirmed.connect(info.queue_free)
+            info.canceled.connect(info.queue_free)
+            add_child(info)
+            info.popup_centered()
+            return
+        actor.player.play("Idle")
+        actor.player.advance(0.)
+        cup_demo=preload("res://studio/cup-demo.gd").new()
+        cup_demo.setup(actor)
+        if not cup_demo.play():
+            push_warning("Cup preview: "+actor.prop.last_error)
+            play("Idle")
+            return
+    if key=="CupSequence" or actor.play_clip(key):
         clip = key
         if frozen:
             freeze()

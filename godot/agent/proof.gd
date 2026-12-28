@@ -4,11 +4,13 @@ const SIZE:=256
 const VIEWS:={
     "overview":["front","portrait","side","rear"],
     "face":["portrait","quarter","profile","blink"],
+    "dialogue":["left35","right35","left60","right60"],
     "hands":["right","right_inner","left","left_inner"],
     "body":["front","side","rear","stride"],
     "outfit":["chest","waist","boots","rear"],
     "back":["rear","harness","side_back","turn"],
-    "motion":["stride","pass","step_side","salute"]
+    "motion":["stride","pass","step_side","salute"],
+    "combat":["guard","strike","combo","cast"]
 }
 
 static func focus(room, view: String) -> void:
@@ -21,6 +23,8 @@ static func focus(room, view: String) -> void:
     var phase:=.17
     var yaw:=.08
     match view:
+        "left35","right35","left60","right60":
+            yaw=deg_to_rad(35. if view.ends_with("35") else 60.)*(-1. if view.begins_with("left") else 1.)
         "quarter": yaw=.77
         "side","profile","side_back": yaw=1.49
         "rear": yaw=3.08
@@ -30,6 +34,10 @@ static func focus(room, view: String) -> void:
             clip="Walk"
             phase=.0 if view=="stride" else .215
             yaw={"stride":.22,"pass":-.31,"step_side":1.52,"turn":-2.25}[view]
+        "guard","strike","combo","cast":
+            clip={"guard":"Guard","strike":"Slash","combo":"Combo","cast":"Cast"}[view]
+            phase={"guard":.1,"strike":.26,"combo":.52,"cast":.4}[view]
+            yaw=-.52 if view=="combo" else .58
         "salute":
             clip="Salute"
             phase=.42
@@ -44,7 +52,7 @@ static func focus(room, view: String) -> void:
     var target:=Vector3.ZERO
     var offset:=Vector3.ZERO
     match view:
-        "portrait","quarter","profile","blink":
+        "portrait","quarter","profile","blink","left35","right35","left60","right60":
             target=hero.transform*rig.transform*(rig.get_bone_global_pose(rig.find_bone("Head"))*Vector3(0,.088,.022))
             offset=Vector3(0,.015,1.152)*rig.scale.y*hero.Stature.head_ratio(hero.proportions)
             if hero.worn.head.name=="wolf":
@@ -65,6 +73,17 @@ static func focus(room, view: String) -> void:
             return
     cam.position=target+offset
     cam.look_at(target)
+
+static func frame_head(hero, cam: Camera3D, yaw: float, pitch:=0., roll:=0., size:=.358) -> void:
+    var rig: Skeleton3D=hero.rig
+    rig.force_update_all_bone_transforms()
+    var index:=rig.find_bone("Head")
+    var frame:=rig.global_transform*rig.get_bone_global_pose(index)*rig.get_bone_global_rest(index).affine_inverse()
+    var aim:=frame*Vector3(0.,1.595,.087)
+    var axes:=Basis(Vector3.BACK,deg_to_rad(roll))*Basis(Vector3.RIGHT,deg_to_rad(pitch))*Basis(Vector3.UP,deg_to_rad(yaw))
+    var basis:=frame.basis.orthonormalized()*axes.transposed()
+    cam.global_transform=Transform3D(basis,aim+basis.z*3.)
+    cam.set_orthogonal(size*frame.basis.y.length(),.01,8.)
 
 static func render(room, group: String) -> Image:
     var sheet:=Image.create(2*SIZE,2*SIZE,false,Image.FORMAT_RGB8)

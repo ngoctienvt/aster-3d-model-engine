@@ -1,404 +1,1214 @@
 {
+  "ink-head": {
+    "vertices": 23976,
+    "triangles": 46240,
+    "surfaces": 2,
+    "bytes": 7091224
+  },
+  "ink-tail": {
+    "vertices": 33848,
+    "triangles": 62314,
+    "surfaces": 1,
+    "bytes": 2552376
+  },
+  "ink-ribbon": {
+    "vertices": 2453,
+    "triangles": 4160,
+    "surfaces": 1,
+    "bytes": 194156
+  },
+  "ink-fringe-re-ngoi": {
+    "vertices": 7770,
+    "triangles": 14098,
+    "surfaces": 1,
+    "bytes": 594088
+  },
+  "ink-hair-duoi-ngua": {
+    "vertices": 26078,
+    "triangles": 48216,
+    "surfaces": 1,
+    "bytes": 1970524
+  },
+  "ink-fringe-mai-thua": {
+    "vertices": 2563,
+    "triangles": 4471,
+    "surfaces": 1,
+    "bytes": 203080
+  },
+  "ink-fringe-mai-bang": {
+    "vertices": 2915,
+    "triangles": 5078,
+    "surfaces": 1,
+    "bytes": 229252
+  },
+  "ink-fringe-lech-trai": {
+    "vertices": 2250,
+    "triangles": 3998,
+    "surfaces": 1,
+    "bytes": 180212
+  },
+  "ink-fringe-vuot-nguoc": {
+    "vertices": 1282,
+    "triangles": 2204,
+    "surfaces": 1,
+    "bytes": 107492
+  },
+  "ink-fringe-hai-loc-dai": {
+    "vertices": 1556,
+    "triangles": 2766,
+    "surfaces": 1,
+    "bytes": 128400
+  },
+  "ink-fringe-ruoi-tre": {
+    "vertices": 1771,
+    "triangles": 3073,
+    "surfaces": 1,
+    "bytes": 144000
+  },
+  "ink-hair-xoa-dai": {
+    "vertices": 14820,
+    "triangles": 27024,
+    "surfaces": 1,
+    "bytes": 1122852
+  },
+  "ink-hair-nua-bui": {
+    "vertices": 16140,
+    "triangles": 29368,
+    "surfaces": 1,
+    "bytes": 1221400
+  },
+  "ink-hair-bui-doi": {
+    "vertices": 10097,
+    "triangles": 18318,
+    "surfaces": 1,
+    "bytes": 768344
+  },
+  "ink-hair-bui-cao-tram": {
+    "vertices": 9547,
+    "triangles": 17360,
+    "surfaces": 1,
+    "bytes": 727400
+  },
+  "ink-hair-tet-lech": {
+    "vertices": 25574,
+    "triangles": 45807,
+    "surfaces": 1,
+    "bytes": 1923816
+  },
+  "ink-hair-quan-xoa": {
+    "vertices": 16140,
+    "triangles": 29368,
+    "surfaces": 1,
+    "bytes": 1221396
+  },
+  "ink-hair-bui-nho": {
+    "vertices": 8227,
+    "triangles": 15016,
+    "surfaces": 1,
+    "bytes": 628840
+  },
+  "ink-hair-duoi-ngua-nam": {
+    "vertices": 8922,
+    "triangles": 16272,
+    "surfaces": 1,
+    "bytes": 680872
+  },
+  "ink-hair-xoa-roi": {
+    "vertices": 16280,
+    "triangles": 29614,
+    "surfaces": 1,
+    "bytes": 1231836
+  },
+  "ink-hair-ngan-ram": {
+    "vertices": 5515,
+    "triangles": 10068,
+    "surfaces": 1,
+    "bytes": 425588
+  },
+  "ink-hair-troc": {
+    "vertices": 1950,
+    "triangles": 3520,
+    "surfaces": 1,
+    "bytes": 158128
+  },
+  "ink-beard-ria-mong": {
+    "vertices": 441,
+    "triangles": 736,
+    "surfaces": 1,
+    "bytes": 44840
+  },
+  "ink-beard-ba-chom-dai": {
+    "vertices": 2035,
+    "triangles": 3553,
+    "surfaces": 1,
+    "bytes": 163780
+  },
+  "ink-beard-quai-non": {
+    "vertices": 1043,
+    "triangles": 1791,
+    "surfaces": 1,
+    "bytes": 89712
+  },
+  "ink-beard-de": {
+    "vertices": 421,
+    "triangles": 703,
+    "surfaces": 1,
+    "bytes": 43356
+  },
+  "ink-orn-quan-vang": {
+    "vertices": 547,
+    "triangles": 924,
+    "surfaces": 1,
+    "bytes": 52752
+  },
+  "ink-orn-tram-ngoc": {
+    "vertices": 314,
+    "triangles": 476,
+    "surfaces": 2,
+    "bytes": 36304
+  },
+  "ink-orn-tram-xuong": {
+    "vertices": 70,
+    "triangles": 64,
+    "surfaces": 1,
+    "bytes": 17044
+  },
+  "ink-orn-khan-dau": {
+    "vertices": 1015,
+    "triangles": 1728,
+    "surfaces": 1,
+    "bytes": 87536
+  },
+  "ink-mask-bit-mat": {
+    "vertices": 525,
+    "triangles": 880,
+    "surfaces": 1,
+    "bytes": 51080
+  },
+  "ink-mask-khan-che": {
+    "vertices": 629,
+    "triangles": 1152,
+    "surfaces": 1,
+    "bytes": 59368
+  },
+  "ink-fringe-mai-cheo-che-mat": {
+    "vertices": 1209,
+    "triangles": 2160,
+    "surfaces": 1,
+    "bytes": 102564
+  },
+  "ink-fringe-mai-ngan-lom-chom": {
+    "vertices": 1224,
+    "triangles": 2048,
+    "surfaces": 1,
+    "bytes": 102856
+  },
+  "ink-hair-bui-ban-nguyet": {
+    "vertices": 16140,
+    "triangles": 29368,
+    "surfaces": 1,
+    "bytes": 1221412
+  },
+  "ink-hair-hai-duoi": {
+    "vertices": 11593,
+    "triangles": 20954,
+    "surfaces": 1,
+    "bytes": 879908
+  },
+  "ink-hair-tet-doi": {
+    "vertices": 38587,
+    "triangles": 68928,
+    "surfaces": 1,
+    "bytes": 2895372
+  },
+  "ink-hair-bui-gia": {
+    "vertices": 8227,
+    "triangles": 15016,
+    "surfaces": 1,
+    "bytes": 628844
+  },
+  "ink-hair-bac-dai": {
+    "vertices": 14820,
+    "triangles": 27024,
+    "surfaces": 1,
+    "bytes": 1122852
+  },
+  "ink-hair-toc-xoan": {
+    "vertices": 15730,
+    "triangles": 28656,
+    "surfaces": 1,
+    "bytes": 1190888
+  },
+  "ink-hair-cat-ngang-vai": {
+    "vertices": 14820,
+    "triangles": 27024,
+    "surfaces": 1,
+    "bytes": 1122864
+  },
+  "ink-hair-bom-ngua": {
+    "vertices": 8662,
+    "triangles": 15792,
+    "surfaces": 1,
+    "bytes": 661340
+  },
+  "ink-beard-bac-dai": {
+    "vertices": 1529,
+    "triangles": 2675,
+    "surfaces": 1,
+    "bytes": 126120
+  },
+  "ink-beard-lom-chom": {
+    "vertices": 495,
+    "triangles": 800,
+    "surfaces": 1,
+    "bytes": 48676
+  },
+  "ink-orn-hoa-cai": {
+    "vertices": 108,
+    "triangles": 96,
+    "surfaces": 2,
+    "bytes": 20824
+  },
+  "ink-orn-vong-tran": {
+    "vertices": 361,
+    "triangles": 592,
+    "surfaces": 2,
+    "bytes": 40012
+  },
+  "ink-orn-sung-go": {
+    "vertices": 142,
+    "triangles": 184,
+    "surfaces": 1,
+    "bytes": 22384
+  },
+  "ink-mask-mat-na-go": {
+    "vertices": 667,
+    "triangles": 1232,
+    "surfaces": 1,
+    "bytes": 62280
+  },
+  "ink-mask-mat-na-ban": {
+    "vertices": 377,
+    "triangles": 672,
+    "surfaces": 1,
+    "bytes": 40360
+  },
+  "ink-mask-non-la": {
+    "vertices": 1230,
+    "triangles": 2160,
+    "surfaces": 1,
+    "bytes": 103884
+  },
+  "ink-mask-man-che": {
+    "vertices": 1845,
+    "triangles": 3280,
+    "surfaces": 2,
+    "bytes": 151144
+  },
+  "ink-top-dao-bao": {
+    "vertices": 6134,
+    "triangles": 11112,
+    "surfaces": 1,
+    "bytes": 766980
+  },
+  "ink-arms-dao-bao": {
+    "vertices": 4500,
+    "triangles": 8008,
+    "surfaces": 1,
+    "bytes": 782096
+  },
+  "ink-skirt-dao-bao": {
+    "vertices": 8152,
+    "triangles": 15328,
+    "surfaces": 1,
+    "bytes": 1018292
+  },
+  "ink-belt-dao-bao": {
+    "vertices": 3089,
+    "triangles": 5312,
+    "surfaces": 2,
+    "bytes": 393328
+  },
+  "ink-top-tong-mon": {
+    "vertices": 4189,
+    "triangles": 7464,
+    "surfaces": 1,
+    "bytes": 527252
+  },
+  "ink-arms-tong-mon": {
+    "vertices": 4500,
+    "triangles": 8008,
+    "surfaces": 1,
+    "bytes": 782120
+  },
+  "ink-skirt-tong-mon": {
+    "vertices": 4659,
+    "triangles": 8608,
+    "surfaces": 1,
+    "bytes": 586764
+  },
+  "ink-belt-tong-mon": {
+    "vertices": 3089,
+    "triangles": 5312,
+    "surfaces": 2,
+    "bytes": 393340
+  },
+  "ink-top-vo-phuc": {
+    "vertices": 5914,
+    "triangles": 10552,
+    "surfaces": 2,
+    "bytes": 741180
+  },
+  "ink-arms-vo-phuc": {
+    "vertices": 5508,
+    "triangles": 9664,
+    "surfaces": 2,
+    "bytes": 956248
+  },
+  "ink-skirt-sat-thu": {
+    "vertices": 5194,
+    "triangles": 9672,
+    "surfaces": 1,
+    "bytes": 653064
+  },
+  "ink-skirt-tho-san": {
+    "vertices": 4004,
+    "triangles": 7496,
+    "surfaces": 1,
+    "bytes": 506728
+  },
+  "ink-skirt-vo-phuc": {
+    "vertices": 5439,
+    "triangles": 10080,
+    "surfaces": 1,
+    "bytes": 682952
+  },
+  "ink-belt-vo-phuc": {
+    "vertices": 1479,
+    "triangles": 2624,
+    "surfaces": 2,
+    "bytes": 196840
+  },
+  "ink-top-dan-lang": {
+    "vertices": 3454,
+    "triangles": 6240,
+    "surfaces": 1,
+    "bytes": 437584
+  },
+  "ink-arms-dan-lang": {
+    "vertices": 4680,
+    "triangles": 8360,
+    "surfaces": 1,
+    "bytes": 813028
+  },
+  "ink-skirt-dan-lang": {
+    "vertices": 3059,
+    "triangles": 5728,
+    "surfaces": 1,
+    "bytes": 390284
+  },
+  "ink-belt-dan-lang": {
+    "vertices": 1479,
+    "triangles": 2624,
+    "surfaces": 2,
+    "bytes": 196860
+  },
+  "ink-top-ca-sa": {
+    "vertices": 5990,
+    "triangles": 10816,
+    "surfaces": 2,
+    "bytes": 751268
+  },
+  "ink-arms-ca-sa": {
+    "vertices": 3870,
+    "triangles": 6952,
+    "surfaces": 1,
+    "bytes": 674972
+  },
+  "ink-skirt-ca-sa": {
+    "vertices": 5791,
+    "triangles": 11040,
+    "surfaces": 1,
+    "bytes": 728128
+  },
+  "ink-top-ma-giao": {
+    "vertices": 4035,
+    "triangles": 7320,
+    "surfaces": 1,
+    "bytes": 509136
+  },
+  "ink-arms-ma-giao": {
+    "vertices": 4402,
+    "triangles": 7840,
+    "surfaces": 1,
+    "bytes": 765412
+  },
+  "ink-skirt-ma-giao": {
+    "vertices": 5791,
+    "triangles": 11040,
+    "surfaces": 1,
+    "bytes": 728136
+  },
+  "ink-belt-ma-giao": {
+    "vertices": 3089,
+    "triangles": 5312,
+    "surfaces": 2,
+    "bytes": 393332
+  },
+  "ink-top-suon-xam": {
+    "vertices": 5784,
+    "triangles": 10196,
+    "surfaces": 2,
+    "bytes": 724484
+  },
+  "ink-arms-suon-xam": {
+    "vertices": 4500,
+    "triangles": 8008,
+    "surfaces": 1,
+    "bytes": 782116
+  },
+  "ink-skirt-suon-xam": {
+    "vertices": 6470,
+    "triangles": 12192,
+    "surfaces": 1,
+    "bytes": 811096
+  },
+  "ink-top-tho-san": {
+    "vertices": 5016,
+    "triangles": 8992,
+    "surfaces": 2,
+    "bytes": 631244
+  },
+  "ink-top-sat-thu": {
+    "vertices": 4241,
+    "triangles": 7712,
+    "surfaces": 2,
+    "bytes": 536768
+  },
+  "ink-top-thuong-nhan": {
+    "vertices": 4423,
+    "triangles": 7832,
+    "surfaces": 2,
+    "bytes": 557880
+  },
+  "ink-top-duoc-su": {
+    "vertices": 4604,
+    "triangles": 8256,
+    "surfaces": 1,
+    "bytes": 578480
+  },
+  "ink-top-giap-nhe": {
+    "vertices": 4175,
+    "triangles": 7392,
+    "surfaces": 2,
+    "bytes": 527436
+  },
+  "ink-top-quy-toc": {
+    "vertices": 5281,
+    "triangles": 9464,
+    "surfaces": 1,
+    "bytes": 661556
+  },
+  "ink-wooden-sword": {
+    "vertices": 540,
+    "triangles": 980,
+    "surfaces": 1,
+    "bytes": 59420
+  },
+  "ink-dao": {
+    "vertices": 356,
+    "triangles": 540,
+    "surfaces": 1,
+    "bytes": 42776
+  },
+  "ink-spear": {
+    "vertices": 525,
+    "triangles": 896,
+    "surfaces": 2,
+    "bytes": 59184
+  },
+  "ink-staff": {
+    "vertices": 450,
+    "triangles": 812,
+    "surfaces": 1,
+    "bytes": 51560
+  },
+  "ink-fan": {
+    "vertices": 586,
+    "triangles": 992,
+    "surfaces": 2,
+    "bytes": 64376
+  },
+  "ink-umbrella": {
+    "vertices": 1395,
+    "triangles": 2400,
+    "surfaces": 2,
+    "bytes": 134344
+  },
+  "ink-chain": {
+    "vertices": 544,
+    "triangles": 848,
+    "surfaces": 1,
+    "bytes": 58916
+  },
+  "ink-herb-basket": {
+    "vertices": 1262,
+    "triangles": 2264,
+    "surfaces": 2,
+    "bytes": 139128
+  },
+  "ink-bow": {
+    "vertices": 366,
+    "triangles": 632,
+    "surfaces": 1,
+    "bytes": 44088
+  },
+  "ink-beads": {
+    "vertices": 2772,
+    "triangles": 3920,
+    "surfaces": 1,
+    "bytes": 280248
+  },
+  "ink-robe": {
+    "vertices": 7926,
+    "triangles": 14076,
+    "surfaces": 1,
+    "bytes": 985456
+  },
+  "ink-sleeves": {
+    "vertices": 7182,
+    "triangles": 13104,
+    "surfaces": 1,
+    "bytes": 1241792
+  },
+  "ink-coat": {
+    "vertices": 28221,
+    "triangles": 51416,
+    "surfaces": 1,
+    "bytes": 3482564
+  },
+  "ink-gown": {
+    "vertices": 12827,
+    "triangles": 24124,
+    "surfaces": 1,
+    "bytes": 1594676
+  },
+  "ink-sash": {
+    "vertices": 8349,
+    "triangles": 14288,
+    "surfaces": 1,
+    "bytes": 1034108
+  },
+  "ink-boots": {
+    "vertices": 3994,
+    "triangles": 7120,
+    "surfaces": 1,
+    "bytes": 503292
+  },
+  "ink-scabbard": {
+    "vertices": 5958,
+    "triangles": 10396,
+    "surfaces": 2,
+    "bytes": 601112
+  },
+  "ink-sheath": {
+    "vertices": 3510,
+    "triangles": 6164,
+    "surfaces": 1,
+    "bytes": 358640
+  },
+  "ink-gourd": {
+    "vertices": 3328,
+    "triangles": 6100,
+    "surfaces": 2,
+    "bytes": 343952
+  },
+  "jian": {
+    "vertices": 3022,
+    "triangles": 5336,
+    "surfaces": 1,
+    "bytes": 274188
+  },
+  "xian": {
+    "vertices": 14849,
+    "triangles": 27928,
+    "surfaces": 4,
+    "bytes": 4197436
+  },
+  "topknot": {
+    "vertices": 30330,
+    "triangles": 52048,
+    "surfaces": 1,
+    "bytes": 2994068
+  },
+  "lotus-pin": {
+    "vertices": 7285,
+    "triangles": 10080,
+    "surfaces": 2,
+    "bytes": 540104
+  },
+  "hanfu": {
+    "vertices": 8074,
+    "triangles": 14790,
+    "surfaces": 2,
+    "bytes": 1008520
+  },
+  "drape": {
+    "vertices": 5030,
+    "triangles": 8860,
+    "surfaces": 2,
+    "bytes": 875648
+  },
+  "cloud-skirt": {
+    "vertices": 10209,
+    "triangles": 18740,
+    "surfaces": 2,
+    "bytes": 1271348
+  },
+  "sash": {
+    "vertices": 5455,
+    "triangles": 9300,
+    "surfaces": 2,
+    "bytes": 682216
+  },
+  "jade-pendant": {
+    "vertices": 1642,
+    "triangles": 2772,
+    "surfaces": 3,
+    "bytes": 177256
+  },
+  "slippers": {
+    "vertices": 2716,
+    "triangles": 4664,
+    "surfaces": 2,
+    "bytes": 347496
+  },
+  "lian": {
+    "vertices": 49537,
+    "triangles": 87892,
+    "surfaces": 7,
+    "bytes": 13775572
+  },
+  "silktail": {
+    "vertices": 54131,
+    "triangles": 88068,
+    "surfaces": 2,
+    "bytes": 5739684
+  },
   "nomad": {
     "vertices": 11854,
     "triangles": 20656,
     "surfaces": 4,
-    "bytes": 1466548
+    "bytes": 1471448
   },
   "hakama": {
     "vertices": 6572,
     "triangles": 12256,
     "surfaces": 3,
-    "bytes": 822272
+    "bytes": 827172
   },
   "paws": {
     "vertices": 12392,
     "triangles": 20552,
     "surfaces": 2,
-    "bytes": 1521740
+    "bytes": 1526640
   },
   "gauntlets": {
     "vertices": 14886,
     "triangles": 24924,
     "surfaces": 5,
-    "bytes": 2629208
+    "bytes": 2634108
   },
   "wolf": {
     "vertices": 16638,
     "triangles": 29774,
     "surfaces": 4,
-    "bytes": 3660316
+    "bytes": 3665216
   },
   "mane": {
     "vertices": 6348,
     "triangles": 10288,
     "surfaces": 1,
-    "bytes": 475288
+    "bytes": 480188
   },
   "body": {
-    "vertices": 6551,
-    "triangles": 11484,
+    "vertices": 7673,
+    "triangles": 13584,
     "surfaces": 2,
-    "bytes": 1322340
+    "bytes": 1665740
   },
   "brush": {
     "vertices": 3135,
     "triangles": 5552,
     "surfaces": 1,
-    "bytes": 241240
+    "bytes": 246144
   },
   "scarf": {
     "vertices": 5437,
     "triangles": 9568,
     "surfaces": 3,
-    "bytes": 415016
+    "bytes": 419916
   },
   "swept": {
     "vertices": 11144,
     "triangles": 19672,
     "surfaces": 1,
-    "bytes": 927832
+    "bytes": 932736
   },
   "coiled": {
     "vertices": 14224,
     "triangles": 24852,
     "surfaces": 4,
-    "bytes": 1182304
+    "bytes": 1187208
   },
   "beard": {
     "vertices": 4328,
     "triangles": 7512,
     "surfaces": 1,
-    "bytes": 625160
+    "bytes": 630060
   },
   "glasses": {
     "vertices": 1142,
     "triangles": 1868,
     "surfaces": 1,
-    "bytes": 91584
+    "bytes": 96484
   },
   "smock": {
     "vertices": 6131,
     "triangles": 10676,
     "surfaces": 4,
-    "bytes": 765660
+    "bytes": 770560
   },
   "sleeves": {
     "vertices": 3564,
     "triangles": 5888,
     "surfaces": 2,
-    "bytes": 618272
+    "bytes": 623172
   },
   "slacks": {
     "vertices": 4358,
     "triangles": 7744,
     "surfaces": 2,
-    "bytes": 545136
+    "bytes": 550040
   },
   "cuirass": {
     "vertices": 8449,
     "triangles": 14454,
     "surfaces": 5,
-    "bytes": 1050156
+    "bytes": 1055060
   },
   "jerkin": {
     "vertices": 6946,
     "triangles": 11780,
     "surfaces": 4,
-    "bytes": 863556
+    "bytes": 868456
   },
   "arcana": {
     "vertices": 6946,
     "triangles": 11780,
     "surfaces": 4,
-    "bytes": 863556
+    "bytes": 868456
   },
   "breeches": {
     "vertices": 3458,
     "triangles": 5702,
     "surfaces": 2,
-    "bytes": 432080
+    "bytes": 436980
   },
   "cuisses": {
     "vertices": 5438,
     "triangles": 8806,
     "surfaces": 3,
-    "bytes": 674664
+    "bytes": 679564
   },
   "bracers": {
     "vertices": 10952,
     "triangles": 17176,
     "surfaces": 4,
-    "bytes": 1873528
+    "bytes": 1878428
   },
   "plate-arms": {
     "vertices": 10952,
     "triangles": 17176,
     "surfaces": 5,
-    "bytes": 1876436
+    "bytes": 1881340
   },
   "saber": {
     "vertices": 2123,
     "triangles": 2980,
     "surfaces": 5,
-    "bytes": 192532
+    "bytes": 197436
   },
   "greatsword": {
     "vertices": 2465,
     "triangles": 3546,
     "surfaces": 5,
-    "bytes": 221928
+    "bytes": 226832
   },
   "dagger": {
     "vertices": 2123,
     "triangles": 2980,
     "surfaces": 5,
-    "bytes": 192540
+    "bytes": 197440
   },
   "staff": {
     "vertices": 3038,
     "triangles": 4506,
     "surfaces": 5,
-    "bytes": 271224
+    "bytes": 276124
   },
   "halberd": {
     "vertices": 2332,
     "triangles": 3242,
     "surfaces": 5,
-    "bytes": 209952
+    "bytes": 214856
   },
   "bow": {
     "vertices": 1870,
     "triangles": 2880,
     "surfaces": 4,
-    "bytes": 171252
+    "bytes": 176156
   },
   "hammer": {
     "vertices": 1708,
     "triangles": 2326,
     "surfaces": 5,
-    "bytes": 157036
+    "bytes": 161940
   },
   "shield": {
     "vertices": 3580,
     "triangles": 5502,
     "surfaces": 5,
-    "bytes": 318360
+    "bytes": 323260
   },
   "book": {
     "vertices": 910,
     "triangles": 996,
     "surfaces": 4,
-    "bytes": 86924
+    "bytes": 91828
   },
   "fan": {
     "vertices": 2974,
     "triangles": 4624,
     "surfaces": 4,
-    "bytes": 265600
+    "bytes": 270500
   },
   "wings": {
     "vertices": 7052,
     "triangles": 11094,
     "surfaces": 5,
-    "bytes": 787088
+    "bytes": 791988
   },
   "satchel": {
     "vertices": 210,
     "triangles": 104,
     "surfaces": 2,
-    "bytes": 28636
+    "bytes": 33540
   },
   "quiver": {
     "vertices": 2266,
     "triangles": 3458,
     "surfaces": 2,
-    "bytes": 257132
+    "bytes": 262032
   },
   "silk": {
     "vertices": 9164,
     "triangles": 15184,
     "surfaces": 4,
-    "bytes": 1132424
+    "bytes": 1137324
   },
   "bells": {
     "vertices": 8998,
     "triangles": 14764,
     "surfaces": 4,
-    "bytes": 1546772
+    "bytes": 1551672
   },
   "lotus": {
     "vertices": 11979,
     "triangles": 20076,
     "surfaces": 2,
-    "bytes": 1472684
+    "bytes": 1477584
   },
   "buns": {
     "vertices": 18034,
     "triangles": 31530,
     "surfaces": 1,
-    "bytes": 1495064
+    "bytes": 1499964
   },
   "pins": {
     "vertices": 4804,
     "triangles": 6226,
     "surfaces": 4,
-    "bytes": 355628
+    "bytes": 360528
   },
   "greaves": {
     "vertices": 7096,
     "triangles": 10952,
     "surfaces": 4,
-    "bytes": 875200
+    "bytes": 880100
   },
   "riders": {
     "vertices": 7414,
     "triangles": 11704,
     "surfaces": 4,
-    "bytes": 915364
+    "bytes": 920268
   },
   "cloud": {
     "vertices": 6784,
     "triangles": 10652,
     "surfaces": 4,
-    "bytes": 1167708
+    "bytes": 1172608
   },
   "ember": {
     "vertices": 6784,
     "triangles": 10652,
     "surfaces": 4,
-    "bytes": 1167708
+    "bytes": 1172608
   },
   "aegis": {
     "vertices": 6918,
     "triangles": 10826,
     "surfaces": 4,
-    "bytes": 854668
+    "bytes": 859568
   },
   "garnet": {
     "vertices": 6918,
     "triangles": 10826,
     "surfaces": 4,
-    "bytes": 854668
+    "bytes": 859568
   },
   "tunic": {
     "vertices": 10949,
     "triangles": 18094,
     "surfaces": 4,
-    "bytes": 1349812
+    "bytes": 1354712
   },
   "jabot": {
     "vertices": 11946,
     "triangles": 19620,
     "surfaces": 4,
-    "bytes": 1470636
+    "bytes": 1475536
   },
   "compass": {
     "vertices": 2558,
     "triangles": 3862,
     "surfaces": 4,
-    "bytes": 197696
+    "bytes": 202596
   },
   "pleats": {
     "vertices": 6381,
     "triangles": 10642,
     "surfaces": 4,
-    "bytes": 793336
+    "bytes": 798240
   },
   "petals": {
     "vertices": 5433,
     "triangles": 9148,
     "surfaces": 4,
-    "bytes": 678036
+    "bytes": 682936
   },
   "belt": {
     "vertices": 5558,
     "triangles": 7602,
     "surfaces": 4,
-    "bytes": 682976
+    "bytes": 687876
   },
   "train": {
     "vertices": 5074,
     "triangles": 8392,
     "surfaces": 2,
-    "bytes": 629196
+    "bytes": 634096
+  },
+  "tide-hem": {
+    "vertices": 4645,
+    "triangles": 7452,
+    "surfaces": 4,
+    "bytes": 584716
+  },
+  "tide-cinch": {
+    "vertices": 3652,
+    "triangles": 5364,
+    "surfaces": 6,
+    "bytes": 465340
+  },
+  "tide-stream": {
+    "vertices": 2018,
+    "triangles": 3148,
+    "surfaces": 4,
+    "bytes": 264652
+  },
+  "tide-shoes": {
+    "vertices": 3798,
+    "triangles": 5992,
+    "surfaces": 4,
+    "bytes": 481012
+  },
+  "tide-veil": {
+    "vertices": 8128,
+    "triangles": 12650,
+    "surfaces": 7,
+    "bytes": 615368
+  },
+  "tide-collar": {
+    "vertices": 2351,
+    "triangles": 3626,
+    "surfaces": 4,
+    "bytes": 333840
+  },
+  "tide-silk": {
+    "vertices": 6028,
+    "triangles": 9500,
+    "surfaces": 5,
+    "bytes": 754140
+  },
+  "tide-sleeves": {
+    "vertices": 3932,
+    "triangles": 6284,
+    "surfaces": 6,
+    "bytes": 695576
   },
   "head": {
     "vertices": 9404,
     "triangles": 16588,
     "surfaces": 5,
-    "bytes": 2519908
+    "bytes": 2524808
+  },
+  "anime": {
+    "vertices": 12613,
+    "triangles": 23552,
+    "surfaces": 8,
+    "bytes": 5126576
   },
   "dahlia": {
     "vertices": 9452,
     "triangles": 16644,
     "surfaces": 5,
-    "bytes": 2530148
+    "bytes": 2535052
   },
   "mei": {
     "vertices": 9404,
     "triangles": 16588,
     "surfaces": 5,
-    "bytes": 2519876
+    "bytes": 2524780
   },
   "rhea": {
     "vertices": 9894,
     "triangles": 17092,
     "surfaces": 5,
-    "bytes": 2624728
+    "bytes": 2629632
   },
   "kestrel": {
     "vertices": 9128,
     "triangles": 16236,
     "surfaces": 5,
-    "bytes": 2460140
+    "bytes": 2465040
   },
   "soren": {
     "vertices": 9128,
     "triangles": 16236,
     "surfaces": 5,
-    "bytes": 2460196
+    "bytes": 2465100
   },
   "piper": {
     "vertices": 9404,
     "triangles": 16588,
     "surfaces": 5,
-    "bytes": 2519900
+    "bytes": 2524800
   },
   "orion": {
     "vertices": 9638,
     "triangles": 16876,
     "surfaces": 5,
-    "bytes": 2570112
+    "bytes": 2575012
   },
   "iris": {
     "vertices": 9914,
     "triangles": 17228,
     "surfaces": 5,
-    "bytes": 2629688
+    "bytes": 2634592
   },
   "crop": {
     "vertices": 16204,
     "triangles": 28366,
     "surfaces": 1,
-    "bytes": 1344320
+    "bytes": 1349220
   },
   "ponytail": {
     "vertices": 19704,
     "triangles": 34430,
     "surfaces": 2,
-    "bytes": 2104968
+    "bytes": 2109868
+  },
+  "anime-cascade": {
+    "vertices": 24234,
+    "triangles": 42510,
+    "surfaces": 1,
+    "bytes": 2691364
+  },
+  "anime-buns": {
+    "vertices": 18639,
+    "triangles": 32492,
+    "surfaces": 1,
+    "bytes": 1623872
+  },
+  "anime-bob": {
+    "vertices": 15787,
+    "triangles": 27628,
+    "surfaces": 1,
+    "bytes": 1377936
+  },
+  "anime-mist": {
+    "vertices": 7867,
+    "triangles": 13024,
+    "surfaces": 1,
+    "bytes": 688376
   },
   "cascade": {
     "vertices": 22977,
     "triangles": 40426,
     "surfaces": 1,
-    "bytes": 2456332
+    "bytes": 2461232
   },
   "bob": {
     "vertices": 13274,
     "triangles": 23326,
     "surfaces": 1,
-    "bytes": 1103120
+    "bytes": 1108020
+  },
+  "anime-plait": {
+    "vertices": 18839,
+    "triangles": 32896,
+    "surfaces": 2,
+    "bytes": 1640180
+  },
+  "anime-pin": {
+    "vertices": 2152,
+    "triangles": 3244,
+    "surfaces": 4,
+    "bytes": 172908
+  },
+  "anime-coat": {
+    "vertices": 9956,
+    "triangles": 17156,
+    "surfaces": 6,
+    "bytes": 1242252
+  },
+  "anime-flare": {
+    "vertices": 9972,
+    "triangles": 16934,
+    "surfaces": 6,
+    "bytes": 1242692
+  },
+  "anime-streamers": {
+    "vertices": 1722,
+    "triangles": 2888,
+    "surfaces": 2,
+    "bytes": 225604
+  },
+  "anime-swept": {
+    "vertices": 11497,
+    "triangles": 20816,
+    "surfaces": 1,
+    "bytes": 1011024
   }
 }

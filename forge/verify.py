@@ -10,7 +10,7 @@ from morph import targets
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def read(file):
+def decode(file):
     blob = file.read_bytes()
     magic,version,size,n,chunk = struct.unpack_from('<4sIII4s',blob)
     if magic!=b'glTF' or chunk!=b'JSON' or version!=2 or size!=len(blob):
@@ -27,6 +27,11 @@ def read(file):
         if not np.isfinite(v).all():
             raise ValueError(f'Invalid numeric data in {file}')
         return v
+    return doc,array
+
+
+def read(file):
+    doc,array=decode(file)
     skin = doc['skins'][0]
     if [doc['nodes'][i]['name'] for i in skin['joints']]!=NAMES:
         raise ValueError(f'Joint order mismatch: {file}')

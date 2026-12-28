@@ -15,6 +15,7 @@ class Part:
         self.fingers = []
         self.hand = 'skin'                     # The material that holds the fingers.
         self.surfaces = defaultdict(list)
+        self.secondary_uv = defaultdict(list)
 
     def add(self, p, n, c, uv, tris, bind, mat):
         v = p.reshape(-1,3)
@@ -64,11 +65,24 @@ class Part:
             triangles += len(f)
             pbr = dict(metallicFactor=.6 if name=='gold' else 0,roughnessFactor=.68)
             mats.append(dict(name=name,doubleSided=True,pbrMetallicRoughness=pbr))
+            # Reserve alpha for a bind-space depth gradient on layered hair.
+            if name=='anime-hair':
+                c=np.column_stack((c,np.clip((v[:,2]+.08)/.18,0.,1.)))
             attrs = dict(POSITION=array(v,'VEC3',bounds=True),NORMAL=array(n,'VEC3'),
-                         COLOR_0=array(c,'VEC3'),TEXCOORD_0=array(uv,'VEC2'),
+                         COLOR_0=array(c,'VEC4' if c.shape[1]==4 else 'VEC3'),TEXCOORD_0=array(uv,'VEC2'),
                          JOINTS_0=array(j,'VEC4',5121),WEIGHTS_0=array(w,'VEC4'))
-            if name=='hair':
+            if name in ('hair','anime-hair'):
                 attrs['TEXCOORD_1'] = array(v[:,:2],'VEC2')
+            elif name in self.secondary_uv:
+                detail = np.concatenate(self.secondary_uv[name])
+                if detail.shape != uv.shape or not np.isfinite(detail).all():
+                    raise ValueError('Invalid secondary UV: '+name)
+                attrs['TEXCOORD_1'] = array(detail,'VEC2')
+            elif name in ('cards','fibres'):
+                # Planar coordinates for the frontal hair detail, excluded on the tail.
+                planar = (v[:,:2]-[0,1.5954])/[.26,.26]+.5
+                planar[:,1] -= np.clip(-v[:,2]*22,0,1)*2
+                attrs['TEXCOORD_1'] = array(planar,'VEC2')
             fingers = []
             if name==self.hand:
                 for side,digit,idx in self.fingers:
@@ -77,7 +91,8 @@ class Part:
             poses = {}
             for key,delta in zip(morph_names(self.name),deltas(self.name,v,j,w,name,fingers)):
                 target = dict(POSITION=array(delta,'VEC3',bounds=True))
-                if key in FIELDS and name=='face':
+                if (key in FIELDS or key=='Taper') and (name in ('face','dermis','porcelain','ink-face') or
+                                      (name=='anime-skin' and key!='Brows')):
                     target['NORMAL']=array(normal_delta(key,v,n,delta),'VEC3')
                 if fingers and key.startswith("Grip"):
                     # The additive pole/fan shapes build on the matching sword/shield fist.

@@ -9,7 +9,7 @@ SOCKETS = {
     'GripPole': ((-24.16,79.29,4.27),(-.121,.931,.34)),
     'GripFan': ((24.52,79.3,4.52),(.79,.52,.31)),
 }
-SOCKET_BY_PROP = {**dict.fromkeys(('saber','greatsword','dagger','hammer'),'GripR'),
+SOCKET_BY_PROP = {**dict.fromkeys(('saber','greatsword','dagger','hammer','jian'),'GripR'),
                   **dict.fromkeys(('staff','halberd','bow'),'GripPole'),
                   **dict.fromkeys(('shield','book'),'GripL'),'fan':'GripFan'}
 

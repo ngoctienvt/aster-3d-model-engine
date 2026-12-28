@@ -1,6 +1,7 @@
 extends RefCounted
 const Vision = preload("res://agent/vision.gd")
 const Slots = preload("res://character/slots.gd")
+const Cues = preload("res://agent/anime-cues.gd")
 const WEIGHTS = "res://agent/classifier.json"
 static var model := {}
 
@@ -31,6 +32,16 @@ static func load_model() -> bool:
 
 static func trained_choices() -> Dictionary:
     return model.labels.duplicate(true) if load_model() else {}
+
+static func image_choices() -> Dictionary:
+    var labels:=trained_choices()
+    for slot in Cues.LABELS:
+        if slot not in labels:
+            labels[slot]=[]
+        for piece in Cues.LABELS[slot]:
+            if piece in Slots.OPTIONS[slot] and piece not in labels[slot]:
+                labels[slot].append(piece)
+    return labels
 
 static func classify(features: PackedFloat32Array) -> Dictionary:
     if not load_model() or features.size()!=int(model.input):
@@ -66,6 +77,7 @@ static func classify(features: PackedFloat32Array) -> Dictionary:
     return {"choices":choices,"scores":scores}
 
 static func predict(image: Image) -> Dictionary:
+    var cues:=Cues.inspect(image)
     var input := Vision.features(image)
     if input.is_empty():
         return {}
@@ -124,9 +136,15 @@ static func predict(image: Image) -> Dictionary:
         gear.jewels="pins"
     if studio and key in ["tide","dawn"] and input.reference.long_hair and scores.hair<.6:
         gear.hair="cascade"
+    Cues.refine(cues,gear,colors,scores)
+    if cues.get("anime",false):
+        shape={"Height":165.,"Cranium":.31,"Frame":-.24,"Almond":.39}
+        key=""
+    var evidence: Dictionary=input.get("reference",{})
+    evidence.merge(cues,false)
     return {"outfit":Slots.fitted(gear,shape),"dyes":colors,"input":"image",
         "proportions":shape,"mode":"studio" if studio else "flat","preset_hint":key,
-        "height_source":"preset","scores":scores,"image_cues":input.get("reference",{})}
+        "height_source":"proposed" if key=="" else "preset","scores":scores,"image_cues":evidence}
 
 static func make(path: String) -> Dictionary:
     var img := Vision.load_image(path)

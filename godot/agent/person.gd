@@ -1,7 +1,7 @@
 extends RefCounted
 const Slots = preload("res://character/slots.gd")
 const Stature = preload("res://character/stature.gd")
-const FACES := {"lyra":"head","dahlia":"dahlia","mei":"mei","rhea":"rhea","kestrel":"kestrel",
+const FACES := {"anime":"anime","lyra":"head","dahlia":"dahlia","mei":"mei","rhea":"rhea","kestrel":"kestrel",
     "soren":"soren","piper":"piper","orion":"orion","iris":"iris"}
 const BUILDS := {
     "lean":{"Frame":-.66,"Build":-.16,"Waist":-.49},

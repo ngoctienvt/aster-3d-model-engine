@@ -1,6 +1,11 @@
 shader_type spatial;
 render_mode cull_disabled, ambient_light_disabled, specular_disabled;
+#include "res://character/anime-toon.gdshaderinc"
 uniform int layer = 0;
+uniform bool anime_style = false;
+uniform float shade_shift : hint_range(-1.,.9) = -.09;
+uniform float shade_toony : hint_range(0.,1.) = .90;
+uniform int fabric_steps : hint_range(1,8) = 3;
 uniform vec3 sunshine = vec3(-0.48, 0.64, 0.58);
 uniform vec4 iris : source_color = vec4(0.015,0.59,0.51,1.0);
 uniform vec4 dye_hair : source_color = vec4(0.0);
@@ -121,6 +126,19 @@ void fragment() {
             color+=vec3(.055,.087,.132)*edge_glow;
         }
     }
+    if(anime_style && (layer==0 || layer==3 || layer>=11)) {
+        float band = mtoonShade(d,1.,1.,shade_shift,shade_toony);
+        if(layer==3) {
+            float skin_cel = mtoonShade(d,1.,1.,.16,.68);
+            float form = smoothstep(-.38,.94,d);
+            shade = mix(form,skin_cel,.44);
+            shadow = vec3(.69,.47,.58);
+        } else {
+            float steps = fabricBands(d,1.,.28,.91,max(1,fabric_steps));
+            shade = mix(band,steps,.37);
+            shadow = vec3(.49,.46,.68);
+        }
+    }
     vec3 paint = color*mix(shadow,vec3(1.,.981,.995),shade)+vec3(.107,.125,.14)*edge;
     if(layer==4) paint = eye_paint(UV);
     if(layer==5 || layer==6) paint = color;
@@ -139,6 +157,17 @@ void fragment() {
         float glint = pow(max(0.,dot(reflect(-l,n),v)),18.);
         paint = 1.1*color+vec3(.26,.53,.67)*glint;
     }
+    if(anime_style && layer==3){
+        // Cylindrical form wrap, warm coral SSS terminator band and crisp silhouette rim.
+        float contour = pow(1.-clamp(f,0.,1.),1.55);
+        float sss = smoothstep(-.10,.20,d)*(1.-smoothstep(.20,.56,d));
+        float rim_lit = pow(1.-clamp(f,0.,1.),2.9)*smoothstep(-.05,.68,d);
+        vec3 pearl = mix(vec3(.74,.64,.79),vec3(1.,.96,.96),smoothstep(-.32,.84,d));
+        color *= pearl;
+        paint *= pearl*mix(vec3(1.,.98,.99),vec3(.74,.62,.84),contour*.92);
+        paint += color*vec3(1.0,.44,.40)*sss*.24;
+        paint += vec3(1.,.88,.88)*rim_lit*.20;
+    }
     // Keep a soft fill when a character is previewed outside a lit level.
     pigment = color;
     base_light = paint;
@@ -146,6 +175,7 @@ void fragment() {
     float satin = pow(1.-f,3.8)*smoothstep(-.38,.65,n.y);
     float makeup = (layer==4 || layer==5 || layer==6) ? .92 : .48;
     if(layer==1) makeup=.68;
+    if(anime_style && layer==3) makeup=.42;
     if(layer==4) makeup=.615;
     if(layer==8) makeup=.89;
     if(layer==7) makeup=.62;
@@ -218,6 +248,24 @@ void light() {
         float glint = pow(max(dot(n,normalize(LIGHT+VIEW)),0.),22.);
         light_color = base_light+vec3(.88,.76,.47)*glint;
         amount = .134;
+    }
+    if(anime_style && LIGHT_IS_DIRECTIONAL) {
+        if(layer==0 || layer==3 || layer>=11) {
+            float sh = layer==3 ? mix(.24,1.,self_shadow) : mix(.40,1.,self_shadow);
+            float lit = mtoonShade(ndl,sh,1.,layer==3 ? .14 : shade_shift,layer==3 ? .68 : shade_toony);
+            float steps = fabricBands(ndl,self_shadow,.27,.92,max(1,fabric_steps));
+            ramp = mix(lit,steps,layer==3 ? .06 : .39);
+            if(layer==3) {
+                float sss = smoothstep(-.08,.18,ndl)*(1.-smoothstep(.18,.52,ndl))*self_shadow;
+                light_color += pigment*vec3(.96,.42,.38)*sss*.30;
+            }
+            rim *= layer==3 ? .92 : 1.13;
+        }
+        if(layer==7 || layer==9) {
+            float glint = pow(max(dot(n,normalize(LIGHT+VIEW)),0.),31.);
+            vec3 tint = layer==7 ? vec3(1.,.84,.54) : vec3(.78,.92,1.);
+            light_color = base_light+tint*(.41*glint+.93*split_specular(glint));
+        }
     }
     vec3 painted = light_color*amount*(.13+.87*ramp)+vec3(.14,.167,.189)*rim;
     DIFFUSE_LIGHT += painted*LIGHT_COLOR*mix(.31,1.,self_shadow);

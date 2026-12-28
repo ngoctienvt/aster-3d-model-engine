@@ -70,7 +70,7 @@ def bake(part):
     values=visibility(p,n,triangles)
     for idx,(mat,piece) in enumerate(blocks):
         if mat not in ('ink','lashes','eyes','crystal'):
-            intensity=.56 if mat=='gold' else .94
+            intensity=.56 if mat in ('gold','ink-prop','ink-face') else .94
             ao=values[starts[idx]:starts[idx+1]]
             piece[2][:]*=1.-intensity*(1.-ao[:,None])
     return float(np.mean(values)),float(np.min(values))

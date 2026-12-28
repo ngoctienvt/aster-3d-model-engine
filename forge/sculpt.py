@@ -11,6 +11,14 @@ def displace(key,p):
     front=smooth((z-.009)/.036)
     delta=np.zeros_like(p)
     # Move the volume, not an isolated line: the lid and sclera follow the same field.
+    if key=='Taper':
+        # Reduce the breadth at the jaw angle and ease into a pointed chin.
+        # Preserve the mouth width. The ears and skull stay on the standard rig.
+        band=smooth((1.566-y)/.046)
+        lower=smooth((1.55-y)/.049)
+        delta[:,0]=-x*(.15*band+.234*lower)*(.9+.1*smooth(ax/.021))
+        delta[:,1]=.00825*smooth((1.593-y)/.091)
+        return delta
     if key=='Bridge':
         ridge=np.exp(-(x/.0112)**2-((y-1.578)/.028)**2)
         tip=np.exp(-(x/.0097)**2-((y-1.564)/.0106)**2)
