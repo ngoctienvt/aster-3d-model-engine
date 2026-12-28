@@ -3,6 +3,7 @@ import {
   ShaderMaterial, SkinnedMesh, Vector2, Vector3, MathUtils
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { checkContainer } from './container.js'
 import { vertexShader, fragmentShader } from './anime-shader.js'
 
 const layers = {
@@ -12,25 +13,6 @@ const layers = {
 }
 const unit = v => MathUtils.clamp(Number.isFinite(v) ? v : 0, 0, 1)
 const color = (value, fallback) => new Color(parseInt((value || fallback).replace(/^#/, ''), 16))
-
-// Reject external resources before GLTFLoader gets a chance to resolve their URLs.
-function checkContainer(buffer) {
-  if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < 28 || buffer.byteLength > 96 * 1024 * 1024) {
-    throw new Error('Expected an Aster GLB under 96 MiB')
-  }
-  const data = new DataView(buffer)
-  const end = data.getUint32(12, true) + 20
-  if (data.getUint32(0, true) !== 0x46546c67 || data.getUint32(4, true) !== 2 ||
-      data.getUint32(8, true) !== buffer.byteLength || end > buffer.byteLength || end > 2e6) {
-    throw new Error('Invalid GLB 2.0')
-  }
-  const doc = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, end - 20)))
-  if (doc.scenes?.[0]?.extras?.aster?.version !== 1 || doc.buffers?.length !== 1 ||
-      doc.buffers[0].uri != null || doc.images?.some(image => image.uri != null || image.mimeType !== 'image/png') ||
-      doc.extensionsUsed?.length || doc.nodes?.length > 128 || doc.skins?.[0]?.joints?.length !== 80) {
-    throw new Error('Only self-contained Aster characters are supported')
-  }
-}
 
 /** Load a generated binary glTF. The game owns its scene, renderer, camera and time step. */
 export async function loadCharacter(buffer) {
@@ -97,6 +79,7 @@ export async function loadCharacter(buffer) {
   const mixer = new AnimationMixer(scene)
   const animations = new Map(gltf.animations.map(clip => [clip.name, clip]))
   let active = null
+  let disposed = false
   function play(name, fade = .16) {
     if (!name) {
       mixer.stopAllAction()
@@ -104,6 +87,7 @@ export async function loadCharacter(buffer) {
       return
     }
     if (!animations.has(name)) throw new Error('Unknown clip ' + name)
+    if (!Number.isFinite(fade) || fade < 0) throw new RangeError('Use a non-negative fade in seconds')
     const next = mixer.clipAction(animations.get(name))
     if (next === active) return
     if (active) fade > 0 ? active.fadeOut(fade) : active.stop()
@@ -124,7 +108,7 @@ export async function loadCharacter(buffer) {
       for (const [key, value] of Object.entries(weights)) mesh.morphTargetInfluences[mesh.morphTargetDictionary[key]] = value
     }
     shared.blink.set(left + joy, right + joy)
-    shared.gaze.set(values.x || 0, values.y || 0).clampLength(0, 1)
+    shared.gaze.set(Number.isFinite(values.x) ? values.x : 0, Number.isFinite(values.y) ? values.y : 0).clampLength(0, 1)
     uniform.aperture.value = 1 + .34 * (profile.Eyes || 0) - .23 * (profile.EyeTilt || 0) - .18 * shared.almond + .31 * wide
     uniform.mouth.value = open
   }
@@ -138,6 +122,8 @@ export async function loadCharacter(buffer) {
     shared.head.set(...axes[0], ...axes[1], ...axes[2]).transpose()
   }
   function dispose() {
+    if (disposed) return
+    disposed = true
     mixer.stopAllAction()
     mixer.uncacheRoot(scene)
     scene.removeFromParent()

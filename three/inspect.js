@@ -4,6 +4,7 @@ import { loadCharacter } from './character.js'
 const renderer = new WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
 renderer.setSize(768,768)
 const gl = renderer.getContext()
+const timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
 const extension = gl.getExtension('WEBGL_debug_renderer_info')
 const gpu = gl.getParameter(extension ? extension.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
 const stage = new Scene()
@@ -12,6 +13,31 @@ const radians = Math.PI / 180
 let hero
 let camera
 let face
+let costs
+
+// Measure the character alone in a warmed viewport. A missing WebGL extension or
+// a disjoint clock means GPU cost is unknown. Never substitute CPU wall time.
+async function measuredFrame(name) {
+  const cost = { draws:renderer.info.render.calls, triangles:renderer.info.render.triangles, gpu_ms:null }
+  costs[name]=cost
+  if (!timer) return
+  const query=gl.createQuery()
+  if (!query) return
+  try {
+    gl.beginQuery(timer.TIME_ELAPSED_EXT,query)
+    renderer.render(stage,camera)
+    gl.endQuery(timer.TIME_ELAPSED_EXT)
+    gl.flush()
+    for (let i=0;i<12;i++) {
+      await new Promise(resolve=>requestAnimationFrame(resolve))
+      if (gl.getParameter(timer.GPU_DISJOINT_EXT)) return
+      if (gl.getQueryParameter(query,gl.QUERY_RESULT_AVAILABLE)) {
+        cost.gpu_ms=gl.getQueryParameter(query,gl.QUERY_RESULT)/1e6
+        return
+      }
+    }
+  } finally { gl.deleteQuery(query) }
+}
 
 function portrait(yaw = 0, pitch = 0, roll = 0, reference) {
   const q = new Quaternion().setFromEuler(new Euler(pitch*radians,yaw*radians,roll*radians,'ZXY')).invert()
@@ -41,6 +67,7 @@ function full(yaw=0) {
 async function shot(name, size=768) {
   hero.update()
   renderer.render(stage,camera)
+  if (name==='front' || name==='face0') await measuredFrame(name)
   if (gl.getError() !== gl.NO_ERROR || gl.isContextLost()) throw new Error('WebGL failure on '+name)
   let canvas=renderer.domElement
   if (size!==768) {
@@ -136,6 +163,7 @@ async function gallery(reference, draft) {
 }
 
 window.inspectCharacter=async (reference,draft) => {
+  costs={}
   const file=document.querySelector('input').files[0]
   hero=await loadCharacter(await file.arrayBuffer())
   stage.add(hero.scene)
@@ -160,7 +188,7 @@ window.inspectCharacter=async (reference,draft) => {
       }
     }
     const metrics={height_cm:hero.info.centimetres,skull_error_mm:Math.abs(high*1000-hero.info.centimetres*10),
-      sole_vertices:foot.length,worst_foot_mm:0,frames:0}
+      sole_vertices:foot.length,worst_foot_mm:0,frames:0,costs}
     if (!foot.length || !Number.isFinite(high)) throw new Error('Missing sole or head')
     for (const [name,clip] of hero.animations) {
       const heights=[]

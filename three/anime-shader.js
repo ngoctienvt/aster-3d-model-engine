@@ -96,15 +96,26 @@ vec3 eye(vec3 v, vec3 local) {
 vec3 hairColor(vec3 n, vec3 v, float nl, float edge) {
     float lower=smoothstep(.42,.98,st.y)*(1.-smoothstep(1.57,1.68,detail.y));
     vec3 base=mix(ink,tips,.76*lower);
-    float stepLight=smoothstep(-.08,.058,nl+.07*sin(st.x*6.28));
-    vec3 c=base*mix(vec3(.49,.42,.64),vec3(1.05,1.,1.01),stepLight);
-    float noise=texture2D(rampMap,vec2(fract(4.*st.x),.875)).r-.5;
-    float h=detail.y+.016*n.y+.026*v.y+.008*noise;
-    float strip=texture2D(rampMap,vec2(clamp((h-1.598)*20.,.0,1.),.12)).r;
-    float sweep=smoothstep(.54,.96,strip)*(.19+.81*smoothstep(.19,.86,dot(n,v)));
-    float filament=.58+.31*sin(182.*st.x+.35*sin(st.y*8.))+.2*noise;
-    float rim=smoothstep(.61,.66,edge)*smoothstep(-.06,.48,nl);
-    c+=mix(hair,vec3(.73,.79,1.),.55)*gloss*(sweep*filament*.55+.17*rim+.18*edge*stepLight);
+    float bright=smoothstep(.07,.68,dot(hair,vec3(.26,.61,.13)));
+    float ridge=1.-smoothstep(.45,1.,abs(st.x));
+    float plane=nl+.13*ridge-.08;
+    float stepLight=.76*smoothstep(.04,.18,plane)+.24*smoothstep(-.4,.9,plane);
+    vec3 shadow=mix(vec3(.49,.42,.64),vec3(.44,.52,.78),bright);
+    vec3 c=base*mix(shadow,vec3(1.05,1.,1.01),stepLight);
+    float phase=st.x*.29+detail.x*3.1+.04*sin(st.y*7.);
+    float coverage=1.-smoothstep(.011,.105,fwidth(phase));
+    float noise=(texture2D(rampMap,vec2(fract(phase),.875)).r-.5)*coverage;
+    float h=detail.y+.016*n.y+.026*v.y+.014*noise+.012*sin(44.*detail.x+.5);
+    float band=(h-1.626)*18.;
+    float strip=texture2D(rampMap,vec2(clamp(band,0.,1.),.125)).r;
+    float pick=texture2D(rampMap,vec2(clamp(band*1.87+.19,0.,1.),.375)).r;
+    float sweep=(.61*smoothstep(.54,.96,strip)+.39*smoothstep(.56,.97,pick))*
+        (.35+.65*ridge)*smoothstep(.15,.85,dot(n,v))*(1.-smoothstep(.25,.8,fwidth(band)));
+    float filament=.69+.28*noise+.22*sin(phase*73.+st.y)*coverage;
+    float rim=smoothstep(.44,.69,edge)*smoothstep(-.06,.48,nl);
+    c*=(.86+.14*ridge+.061*noise)*(1.-.16*bright);
+    c+=mix(sqrt(hair+.001),vec3(.73,.79,1.),.46)*gloss*
+        (sweep*filament*(.27+.18*stepLight)+.18*rim+.084*edge*stepLight);
     return c*(hood?.87:1.);
 }
 vec3 garment(vec3 n, vec3 v, float nl, float edge) {

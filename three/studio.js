@@ -50,6 +50,7 @@ function pause(value) {
   el('pause').setAttribute('aria-pressed',paused)
 }
 function reset() {
+  elapsed=0
   el('clip').value=reduced.matches?'':'Idle'
   el('light').value='key'
   el('face').value=''
@@ -153,8 +154,7 @@ function start() {
     if (!hero || document.hidden) return
     elapsed+=dt
     const face=el('face').value
-    const blink=Math.max(0,1-Math.abs(elapsed%4.7-3.1)*9)
-    hero.expression(face==='speak'?{open:.48+.41*Math.sin(elapsed*12)}:poses[face]||{blink})
+    hero.expression(face==='speak'?{open:.48+.41*Math.sin(elapsed*12)}:poses[face]||{})
     hero.light.set(...lights[el('light').value]).normalize()
     hero.update(dt)
     controls.update()
