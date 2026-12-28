@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 import unicodedata
 
-from anime_assets import verify_cut
+from anime_assets import verify_cut, SLOTS
+from anime_options import members
 
 LIBRARY=Path(__file__).with_name('atelier-data.json.gz')
 EXTRA={
@@ -42,12 +43,16 @@ def library():
 
 def validate(spec):
     data=library()
+    if not isinstance(spec,dict) or not {'outfit','dyes','proportions'}<=spec.keys():
+        raise ValueError('Incomplete character recipe')
+    if 'identity_seed' in spec and (type(spec['identity_seed'])!=int or not 0<=spec['identity_seed']<=2147483647):
+        raise ValueError('Invalid identity seed')
     shape=spec['proportions']
     outfit=spec['outfit']
     if not isinstance(outfit,dict) or set(outfit)!=set(data['slots']) or outfit['head']!='anime':
         raise ValueError('Expected all slots and an anime head')
     for slot,item in outfit.items():
-        if item not in data['slots'][slot]:
+        if not isinstance(item,str) or item not in data['slots'][slot]:
             raise ValueError('Invalid item in '+slot)
     if not isinstance(shape,dict) or not isinstance(spec['dyes'],dict):
         raise ValueError('Invalid proportions or dyes')
@@ -69,11 +74,24 @@ def validate(spec):
             raise ValueError('Invalid dye '+key)
     if 'design' in spec:
         design=spec['design']
-        if design.get('version')!=1:
+        if (not isinstance(design,dict) or type(design.get('version'))!=int or design['version']!=1
+                or not isinstance(design.get('art'),dict) or not isinstance(design.get('locks'),list)
+                or not isinstance(design.get('assets'),dict)):
             raise ValueError('Unknown design version')
-        verify_cut(design['cut'])
+        members(design['locks'])
+        verify_cut(design.get('cut'))
+        expected={'face_sdf':'anime-sdf',**{k:outfit[k] for k,v in SLOTS.items() if outfit[k] in v}}
+        if outfit['top'] in ('anime-coat','tide-silk') or 'skirt' in expected or 'train' in expected:
+            expected['brocade']='brocade'
+        if set(design['assets'])!=set(expected):
+            raise ValueError('Incomplete asset list')
+        for slot,record in design['assets'].items():
+            if (not isinstance(record,dict) or record.get('id')!=expected[slot]
+                    or not isinstance(record.get('rev'),str) or not re.fullmatch('[a-f0-9]{24}',record['rev'])
+                    or (slot in SLOTS and slot not in design['cut'])):
+                raise ValueError('Bad saved asset '+slot)
         for name in ('seed','pattern_seed'):
-            if type(design[name])!=int or not 0<=design[name]<=2147483647:
+            if type(design.get(name))!=int or not 0<=design[name]<=2147483647:
                 raise ValueError('Invalid seed')
         for k,v in design['art'].items():
             if k=='tips' and isinstance(v,str) and re.fullmatch('[0-9a-fA-F]{6}',v):
@@ -83,6 +101,10 @@ def validate(spec):
 
 
 def normalize(text):
+    text=unicodedata.normalize('NFC',text).lower()
+    for word,replacement in [('dễ thương','cute'),('thường','usual'),('trường','school'),('đào','peach'),
+                             ('đồ','outfit'),('ống','tube'),('đạo','path'),('bùa','talisman'),('cũng','too')]:
+        text=re.sub(r'\b'+word+r'\b',replacement,text)
     text=text.lower().replace('trưởng thành','adult').replace('pháp trượng','staff').replace('cầm','hold')
     text=text.replace('đ','d').replace('cằm','chin').replace('thương','spear').replace('cùng','and')
     return ''.join(k for k in unicodedata.normalize('NFD',text) if not unicodedata.combining(k))
@@ -115,6 +137,8 @@ def describe(prompt=''):
     data=library()
     text=normalize(prompt)
     words=' '+' '.join(re.findall('[a-z0-9]+',text))+' '
+    gear_words=re.sub(r'\bgiao linh\b','',words)
+    gear_words=re.sub(r'\b(no|without|khong) (\w+) (?:or|nor|hay|hoac) ',r'\1 \2 \1 ',gear_words)
     gear=dict.fromkeys(data['slots'],'')
     gear.update(body='body',head='anime',hair='anime-bob',top='anime-coat',skirt='anime-flare',
                 arms='sleeves',boots='riders')
@@ -123,12 +147,14 @@ def describe(prompt=''):
         return ' '+w+' ' in words
     for slot in sorted(set(EXTRA)|set(data['terms'])):
         choices={**data['terms'].get(slot,{}),**EXTRA.get(slot,{})}
-        hits=[(len(w),item) for item,terms in choices.items() for w in terms if has(w)]
+        hits=[(len(w),item) for item,terms in choices.items() for w in terms
+              if ' '+w+' ' in (gear_words if slot in ('weapon','offhand') else words)]
         if hits:
             gear[slot]=max(hits)[1]
             specified.add(slot)
     for slot,terms in data['remove'].items():
-        if any(has(prefix+' '+w) for w in terms for prefix in ('khong','khong co','bo','thao','no','without')):
+        prefixes=('khong','khong co','khong hold','khong mang','bo','thao','no','without','without a')
+        if any(' '+prefix+' '+w+' ' in gear_words for w in terms for prefix in prefixes):
             gear[slot]=''
             specified.add(slot)
     if gear['jewels']=='tide-veil' and 'hair' not in specified:

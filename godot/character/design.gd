@@ -9,8 +9,8 @@ const REGIONS={
     "eyes":["Eyes","EyeTilt","IrisSize","Almond","Spacing","Sockets","Brows","iris"],
     "nose":["Bridge"],"jaw":["Jaw","Chin","Cheeks","Taper"],"mouth":["Mouth","Smile"],
     "body":["Frame","Build","Waist","Height","NeckLength","NeckWidth","Legs","Cranium","Junior","Elder"],
-    "face":["head","skin"],"hair":["hair"],"jewels":["jewels"],"colors":["fabric","gold"],
-    "outfit":["top","skirt","boots","arms","train","belt","neck","pouch","shoulders","back","tail","fringe","facewear"],
+    "face":["head","skin"],"hair":["hair","fringe"],"jewels":["jewels"],"colors":["fabric","gold"],
+    "outfit":["top","skirt","boots","arms","train","belt","neck","pouch","shoulders","back","tail","facewear"],
     "equipment":["weapon","offhand"]}
 const FACE=["eyes","nose","jaw","mouth","face"]
 const MAPS={"face_sdf":"anime-sdf","brocade":"brocade"}

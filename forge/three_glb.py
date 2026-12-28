@@ -6,7 +6,7 @@ import re
 import struct
 import numpy as np
 from anime_assets import ROOT, STAGE, SLOTS
-from anime_input import validate
+from anime_input import library, validate
 from rig import NAMES, RIG
 from three_skin import nodes, motions, fit_mesh, pigment, EXPRESSION, stature
 from verify import decode
@@ -126,7 +126,7 @@ def part(buffer,path,spec,mat_ids):
     return result
 
 
-def assemble(spec,dest):
+def serialize(spec):
     validate(spec)
     files=sources(spec)
     profile=spec['proportions']
@@ -158,10 +158,15 @@ def assemble(spec,dest):
     doc=dict(asset={'version':'2.0','generator':'Aster Atelier'},scene=0,
              scenes=[dict(name='Aster',nodes=roots,extras={'aster':meta})],nodes=bones,meshes=meshes,
              skins=[skin],animations=motions(spec,buffer.add),materials=materials,images=images,textures=textures)
-    payload=buffer.encode(doc)
+    return buffer.encode(doc)
+
+
+def assemble(spec,dest):
+    payload=serialize(spec)
     dest=Path(dest)
     dest.parent.mkdir(parents=True,exist_ok=True)
     with dest.open('xb') as f:
         f.write(payload)
-    return dict(bytes=len(payload),sha256=sha256(payload).hexdigest(),bones=len(NAMES),parts=len(meshes),
-                expressions=EXPRESSION,animations=list(c['name'] for c in doc['animations']))
+    return dict(bytes=len(payload),sha256=sha256(payload).hexdigest(),bones=len(NAMES),
+                parts=sum(bool(v) for v in spec['outfit'].values()),expressions=EXPRESSION,
+                animations=list(library()['clips']))

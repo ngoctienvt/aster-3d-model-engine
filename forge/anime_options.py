@@ -8,9 +8,9 @@ from anime_assets import verify_cut
 
 FACE=tuple(REGIONS)
 GROUPS={**REGIONS,'mouth':('Mouth','Smile'),'body':('Height','Build','Frame','Cranium','Waist','Legs','NeckWidth','NeckLength','Junior','Elder'),
-        'colors':('fabric','gold'),'equipment':('weapon','offhand'),
-        'outfit':('top','skirt','boots','belt','arms','train','neck','pouch','shoulders','back','tail','facewear','fringe')}
-LOCKS=set(GROUPS)|{'face','hair','jewels',*GROUPS['outfit'],'weapon','offhand'}
+        'colors':('fabric','gold'),'equipment':('weapon','offhand'),'hair':('hair','fringe'),
+        'outfit':('top','skirt','boots','belt','arms','train','neck','pouch','shoulders','back','tail','facewear')}
+LOCKS=set(GROUPS)|{'face','fringe','jewels',*GROUPS['outfit'],'weapon','offhand'}
 PRESETS=[{'top':'anime-coat','arms':'sleeves','skirt':'anime-flare','boots':'riders'},
          {'top':'silk','arms':'bells','skirt':'lotus','boots':'greaves','belt':'belt'},
          {'top':'tide-silk','arms':'tide-sleeves','skirt':'tide-hem','boots':'tide-shoes','belt':'tide-cinch'}]
@@ -19,8 +19,8 @@ PRESETS=[{'top':'anime-coat','arms':'sleeves','skirt':'anime-flare','boots':'rid
 def members(groups):
     fields=set()
     for group in groups:
-        if group not in LOCKS:
-            raise ValueError('Unknown region '+group)
+        if not isinstance(group,str) or group not in LOCKS:
+            raise ValueError('Unknown region '+str(group))
         if group=='face':
             fields.update(members(FACE)|{'head','skin','face'})
         else:
@@ -94,6 +94,53 @@ def tips(colors):
     return ''.join('%02x'%min(255,round(.72*h+.36*t+13)) for h,t in zip(hue,tint))
 
 
+def variation(parent,groups,seed):
+    """Seed a new fit only for the requested dimensions. Keep equipment opt-in."""
+    from anime_assets import SLOTS
+    raw=deepcopy(parent)
+    raw['specified']=[s for s in raw['outfit'] if s not in ('head','body')]
+    allowed=members(groups)
+    rng=random.Random(seed)
+    for field in allowed&members(['face']):
+        raw['proportions'].pop(field,None)
+    if 'body' in groups:
+        raw['proportions'].update({k:round(rng.uniform(-.57,.57),3) for k in ('Frame','Build','Waist')})
+    if 'colors' in groups:
+        for key,values in [('fabric',['355889','81495c','236563','5d4893']),('gold',['eac077','c4d9f9','c8a094'])]:
+            raw['dyes'][key]=rng.choice([v for v in values if v!=raw['dyes'].get(key)])
+    # If a piece has a generator, style() varies its cut instead of replacing it.
+    for slot in sorted(allowed&raw['outfit'].keys()):
+        before=raw['outfit'][slot]
+        if before in SLOTS.get(slot,()):
+            continue
+        alternatives=[preset[slot] for preset in PRESETS if slot in preset and preset[slot]!=before]
+        if slot=='hair':
+            alternatives=list(SLOTS['hair'])
+        if slot in ('train','jewels') and slot in groups:
+            alternatives=list(SLOTS[slot])
+        if alternatives:
+            raw['outfit'][slot]=rng.choice(alternatives)
+    return raw
+
+
+def restrict_reference(source,parent,info,groups):
+    """Do not overwrite a known feature with a default from outside a second photo."""
+    cues=info['cues']
+    allowed=members(groups)
+    if allowed&{'weapon','offhand'} or (cues['frame']=='portrait' and allowed&members(['outfit'])):
+        raise ValueError('Reference does not show the requested region. Supply a clearer view or --set.')
+    if 'jewels' in allowed and not cues.get('jewels'):
+        raise ValueError('No confident ornament in the reference. Use --set jewels= to remove it.')
+    for slot in source['outfit']:
+        if slot not in cues or not cues[slot]:
+            source['outfit'][slot]=parent['outfit'][slot]
+    source['dyes']={**parent['dyes'],**cues['colors']}
+    if 'body' in groups:
+        if cues['frame']!='full':
+            raise ValueError('Use a full-body reference for body proportions')
+        source['proportions']={**parent['proportions'],**info['shape'],'Cranium':source['proportions']['Cranium']}
+
+
 def local_change(base,source,groups,cut,art,locks,edits,regenerate=True):
     """Return a new copy, preserving every part outside the requested regions."""
     spec=deepcopy(base)
@@ -139,10 +186,10 @@ def local_change(base,source,groups,cut,art,locks,edits,regenerate=True):
 
 def propose(spec,cut,locks,frame,ordinal,seed):
     """Keep the first proposal and count only distinct, permitted alternatives."""
-    fixed=members(locks)
     options=[(deepcopy(spec),deepcopy(cut))]
     if ordinal==0:
         return options[0]
+    fixed=members(locks)
     if frame=='portrait':
         choices=PRESETS[1:]+[{'train':'anime-streamers'},{'train':'train'}]
     elif frame=='text':

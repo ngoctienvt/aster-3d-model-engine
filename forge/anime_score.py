@@ -109,7 +109,11 @@ def comparison(directory,source,analysis):
 
 
 def loss(metrics):
-    occult=sum(max(0.,.60-min(row['near_pct'],row['combined_pct'])/100.) for row in metrics['visibility'].values())
+    occult=0.
+    for row in metrics['visibility'].values():
+        areas=(row['near_pct'],row['combined_pct'],row.get('near_pupil_pct'))
+        occult+=max(0.,.60-min(v for v in areas if v is not None)/100.)
+    occult+=sum(1. for item in metrics.get('coverage',{}).values() if item['warning'])
     nme=metrics['nme']
     if 'unavailable' in metrics and metrics['unavailable']!='reference lacks two clear eyes':
         return 10.+occult
@@ -120,7 +124,12 @@ def loss(metrics):
 def next_attempt(spec,cut,analysis,metrics,locks,tried):
     current,settings=deepcopy(spec),deepcopy(cut)
     blocked=members(locks)
-    if any(m['warning'] for m in metrics['visibility'].values()) and 'hair' not in blocked:
+    if (any(m['warning'] for m in metrics.get('coverage',{}).values()) and 'top' not in blocked
+            and 'top' not in tried and current['outfit']['top']=='anime-coat' and settings['top']['ease']<2.1):
+        settings['top']['ease']=min(2.1,settings['top']['ease']+.45)
+        return current,settings,'top','visible central torso under the coat'
+    if (any(m['warning'] for m in metrics['visibility'].values()) and 'hair' not in blocked
+            and current['outfit']['hair'].startswith('anime-')):
         clearance=settings['hair']['clearance']
         if clearance<2.6:
             settings['hair']['clearance']=min(2.6,clearance+.78)

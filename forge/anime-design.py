@@ -9,6 +9,7 @@ import time
 
 from anime_assets import ROOT, SLOTS, inherit
 from anime_options import initial, style, tips, brief, propose, local_change, members
+from anime_options import variation, restrict_reference
 from anime_run import Session, read_json, save_json, safe_name
 from anime_input import validate
 from three_session import ThreeSession, catalog
@@ -46,7 +47,7 @@ def options():
         p.error('Supply --image or --text')
     if not args.parent and (args.unlock or args.redo or args.edits or args.pick!=1):
         p.error('Select an existing design using --from before changing a region')
-    if set(args.unlock)&set(args.lock):
+    if members(args.unlock)&members(args.lock):
         p.error('Do not lock and unlock the same region')
     if args.parent and not args.redo and (args.image or args.text or args.edits or args.seed is not None):
         p.error('Use --redo to identify the region to replace')
@@ -63,13 +64,15 @@ def author(args):
     previous={}
     if args.parent:
         directory=ROOT/'characters'/args.parent
-        if not directory.resolve().is_relative_to((ROOT/'characters').resolve()):
+        if not directory.resolve().is_relative_to(ROOT) or not directory.resolve().is_relative_to((ROOT/'characters').resolve()):
             raise ValueError("Parent path outside characters")
         recipe=directory/f'v{args.pick}'/'recipe.json'
         if not recipe.resolve().is_relative_to(directory.resolve()):
             raise ValueError('Invalid recipe path')
         parent=read_json(recipe)
         validate(parent)
+        if 'design' not in parent:
+            raise ValueError('Select an existing Aster design with personal assets')
         previous=parent['design']
     locks=sorted((set(previous.get('locks',[]))-set(args.unlock))|set(args.lock))
     if members(locks)&members(args.redo):
@@ -100,11 +103,7 @@ def author(args):
         prompt=args.text if 'anime' in args.text.lower() else 'Anime, '+args.text
         raw=session.recognize('--text',prompt)
     else:
-        raw=deepcopy(parent)
-        raw['specified']=list(raw['outfit'])
-        if not args.edits:
-            for field in members(args.redo)&members(['face']):
-                raw['proportions'].pop(field,None)
+        raw=variation(parent,args.redo if not args.edits else [],seed)
     base=initial(raw,analysis,seed)
     cut,art=style(seed,analysis)
     art['tips']=tips(base['dyes'])
@@ -112,8 +111,15 @@ def author(args):
     if analysis:
         base['proportions'].update(analysis['shape'])
     if parent:
+        if analysis:
+            restrict_reference(base,parent,analysis,args.redo)
         base,cut,art=local_change(parent,base,args.redo,cut,art,locks,args.edits,
                                    bool(args.image or args.text or args.seed is not None or not args.edits))
+        if args.redo and not args.edits and not any(base[k]!=parent[k] for k in ('dyes','proportions','outfit')):
+            if art==previous['art'] and all(cut[k]==previous['cut'][k] for k,v in SLOTS.items() if base['outfit'][k] in v):
+                raise ValueError('No visible change. Use --set inside the requested region or provide a new source.')
+        if members(args.redo)&members(['face']):
+            base['identity_seed']=seed
     validate(base)
     save_json(session.source/'input.json',raw if args.text else {**base,'input':'image' if analysis else 'revision'})
     signs=brief(session.briefs,analysis,base,args.text,bool(args.parent and args.image))
@@ -156,6 +162,7 @@ def author(args):
         tried.add(region)
     if best:
         _,base,cut,selected,_=best
+        base.pop('design',None)  # A new outfit receives its own manifest after the cut is baked.
     else:
         selected=f'{args.parent}/v{args.pick}'
     jobs=[]
@@ -170,7 +177,18 @@ def author(args):
         measurements=comparison(directory,image,analysis)
         report=read_json(directory/'report.json')
         warnings=[k for k,v in measurements['visibility'].items() if v['warning']]
+        cover=[k for k,v in measurements['coverage'].items() if v['warning']]
+        alerts=[]
+        if warnings:
+            alerts.append('Check fringe and headpiece over the near eye at '+', '.join(warnings)+' degrees')
+        if cover:
+            alerts.append('Check the chest and coat clearance in '+', '.join(cover))
+        if measurements.get('unavailable'):
+            alerts.append(measurements['unavailable'])
+        if measurements.get('pin_distance') is not None and measurements['pin_distance']>.16:
+            alerts.append('Check hairpin at the temple, adjust jewels.high or choose a closer shape')
         results[label]={'summary':report['summary'],'visibility_alerts':warnings,'measurements':measurements,
+                        'review_alerts':alerts,
                         'decisions':{k:('generated' if k in SLOTS and name in SLOTS[k] else 'catalog')
                                      for k,name in spec['outfit'].items() if name},
                         'identity_review':'pending','finish_review':'pending'}
@@ -182,6 +200,7 @@ def author(args):
         stopped='local revision'
     summary={'version':1,'target':args.target,'source':'revision' if parent else 'image' if analysis else 'text',
              'request':args.text,'parent':args.parent,'picked':args.pick if parent else None,'seed':seed,'locks':locks,'signs':signs,'selected':selected,
+             'source_sha256':analysis['source_sha256'] if analysis else None,
              'stop_reason':stopped,'redo':args.redo,'edits':args.edits,'variants':results,'automatic_edits':max(0,len(history)-1),
              'seconds_to_export':round(time.monotonic()-start,2),'seconds_to_approval':None,
              'manual_edits':len(args.edits),'approved_first_attempt':None,

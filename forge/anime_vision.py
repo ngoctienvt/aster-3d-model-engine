@@ -11,7 +11,8 @@ TOOLS = Path(__file__).resolve().parents[1]/'.build'/'anime-tools'
 
 
 def read_image(source):
-    if str(source).startswith(('//','\\\\')) or source.suffix.lower() not in ('.png','.jpg','.jpeg','.webp'):
+    if (str(source).startswith(('//','\\\\')) or source.suffix.lower() not in ('.png','.jpg','.jpeg','.webp')
+            or ':' in str(source)[len(source.drive):]):
         raise ValueError("Expected a local PNG, JPEG or WebP")
     if not source.is_file() or source.stat().st_size>20*1024*1024:
         raise ValueError('Image missing or over 20 MiB')
@@ -156,7 +157,8 @@ def inspect(rgb,alpha,locked=None):
     long=tail.sum()>.57*scale**2
     if not fg.any():
         raise ValueError('No usable silhouette')
-    frame='portrait' if y.max()<3.75 else 'full' if y.max()>13. and y[fg].max()>11 else 'bust'
+    span_y=float(y[fg].max())
+    frame='portrait' if span_y<3.75 else 'full' if span_y>13. else 'bust'
     center=(abs(x)<.53)&(y>-.88)&(y<-.33)&fg
     forehead=1.-float(halo[center].mean()) if center.sum()>.13*scale**2 else 0.
     asymmetry=float(((halo&(x>0)&(y<0)).sum()-(halo&(x<0)&(y<0)).sum())/max(1,scale**2))

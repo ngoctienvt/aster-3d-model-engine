@@ -2,6 +2,7 @@ extends SceneTree
 # This file is copied into an empty probe project by make-kit.py.
 const Slots = preload("res://character/slots.gd")
 const Stature = preload("res://character/stature.gd")
+const Design = preload("res://character/design.gd")
 var failed := false
 
 func _initialize() -> void:
@@ -20,6 +21,12 @@ func verify() -> void:
         root.add_child(actor)
         if actor.equipment()!=info.outfit or actor.dyes!=info.dyes:
             failed=true
+        var record: Dictionary=info.get("design",{})
+        if not Design.valid(record) or actor.design.get("assets",{})!=record.get("assets",{}) or actor.design.get("locks",[])!=record.get("locks",[]):
+            failed=true
+        for slot in actor.worn:
+            if actor.worn[slot].mesh.resource_path!=Design.mesh_path(record,slot,info.outfit[slot]):
+                failed=true
         if absf(Stature.height(actor.proportions)-float(info.height_cm))>.001 or Stature.age(actor.proportions)!=info.age_group:
             failed=true
         if actor.rig.get_bone_count()!=info.bones or actor.rig.find_bone("Brush8")<0 or actor.rig.find_bone("Silk6")<0 or actor.player.autoplay!=&"Idle":
@@ -28,7 +35,11 @@ func verify() -> void:
             var mask: Texture2D=actor.materials["anime-skin"].get_shader_parameter("bang_sdf")
             if info.outfit.hair.begins_with("anime-") and (not mask or actor.materials["anime-eye"].get_shader_parameter("bang_sdf")!=mask):
                 failed=true
-            if mask and not mask.resource_path.begins_with("res://character/complexion/"):
+            var expected: String="res://character/complexion/"+info.outfit.hair+"-shadow.res"
+            var hair: Dictionary=record.get("assets",{}).get("hair",{})
+            if hair.get("id")==info.outfit.hair:
+                expected=Design.ROOT+hair.rev+"/"+hair.id+"-shadow.res"
+            if mask and mask.resource_path!=expected:
                 failed=true
             if not actor.mix_expression({"Happy":.45,"BlinkLeft":1.},Vector2(.45,.05)):
                 failed=true
@@ -48,7 +59,10 @@ func verify() -> void:
         var pos: float = actor.player.current_animation_position
         for slot in ["hair","weapon","offhand","facewear","skirt","top","tail","neck"]:
             for item in Slots.choices(slot,actor.proportions):
-                if not actor.equip(slot,item) or actor.player.current_animation_position!=pos:
+                var before: String=actor.equipment()[slot]
+                var locked: bool=Design.frozen(record,slot) and before!=item
+                var accepted: bool=actor.equip(slot,item)
+                if accepted==locked or actor.equipment()[slot]!=(before if locked else item) or actor.player.current_animation_position!=pos:
                     failed=true
         actor.free()
         print("KIT_SCENE ",sample," ",info.age_group," ",info.height_cm," cm")

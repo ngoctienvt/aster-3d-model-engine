@@ -137,7 +137,8 @@ def inherit(parent,folder,metrics,cache):
         local=folder/'assets'/name
         src=local if all((local/k).is_file() for k in names) else STAGE/rev
         files=[src/k for k in names]
-        if any(not p.resolve().is_relative_to(folder.resolve() if src==local else STAGE.resolve()) for p in files):
+        if any(p.is_symlink() or not p.resolve().is_relative_to(folder.resolve() if src==local else STAGE.resolve())
+               or not p.is_file() or p.stat().st_size>48*1024*1024 for p in files):
             raise ValueError('Unsafe asset path')
         publish(files,rev)
         cache[json.dumps([name,settings],sort_keys=True)]=(record,metrics.get(slot,{}))
@@ -181,7 +182,10 @@ def bake_assets(spec,cut,pattern_seed,art,locks,seed,stage,cache):
             folder=target/name
             folder.mkdir(exist_ok=True)
             source=STAGE/assets[slot]['rev']
-            for suffix in ('.png','.glb','-shadow.png'):
+            suffixes=['.glb'] if slot in SLOTS else ['.png']
+            if slot=='hair':
+                suffixes.append('-shadow.png')
+            for suffix in suffixes:
                 item=source/(name+suffix)
                 if item.is_file() and not (folder/item.name).exists():
                     shutil.copyfile(item,folder/item.name)
@@ -195,5 +199,5 @@ def bake_assets(spec,cut,pattern_seed,art,locks,seed,stage,cache):
         build('brocade','brocade',pattern_seed)
     spec['design']={'version':1,'assets':assets,'locks':locks,'art':art,'seed':seed,
                     'cut':cut,'pattern_seed':pattern_seed}
-    spec['identity_seed']=seed
+    spec.setdefault('identity_seed',seed)
     return details
