@@ -1,0 +1,747 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://character/wardrobe.gd" id="1_n288x"]
+[ext_resource type="ArrayMesh" path="res://character/parts/body.res" id="2_4saog"]
+[ext_resource type="Skin" path="res://character/parts/bind.res" id="3_vghhc"]
+[ext_resource type="Shader" path="res://character/edge.gdshader" id="4_nq1du"]
+[ext_resource type="Shader" path="res://character/toon.gdshader" id="5_frfcy"]
+[ext_resource type="Shader" path="res://character/portrait.gdshader" id="6_7oawu"]
+[ext_resource type="ArrayMesh" path="res://character/parts/belt.res" id="7_qgcrq"]
+[ext_resource type="ArrayMesh" path="res://character/parts/greaves.res" id="8_f3u73"]
+[ext_resource type="ArrayMesh" path="res://character/parts/lian.res" id="9_o60b0"]
+[ext_resource type="ArrayMesh" path="res://character/parts/silktail.res" id="10_r5wd0"]
+[ext_resource type="ArrayMesh" path="res://character/parts/silk.res" id="11_htkjt"]
+[ext_resource type="ArrayMesh" path="res://character/parts/bells.res" id="12_18cma"]
+[ext_resource type="ArrayMesh" path="res://character/parts/lotus.res" id="13_q208e"]
+[ext_resource type="ArrayMesh" path="res://character/parts/saber.res" id="14_umfc7"]
+[ext_resource type="AnimationLibrary" path="res://character/parts/motion.res" id="15_f12nk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_if73q"]
+render_priority = 0
+shader = ExtResource("4_nq1du")
+shader_parameter/ink = Color(0.22352941, 0.14901961, 0.25490198, 1)
+shader_parameter/thickness = 0.00074
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qa7wh"]
+resource_local_to_scene = true
+resource_name = "cloth"
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_if73q")
+shader = ExtResource("5_frfcy")
+shader_parameter/layer = 0
+shader_parameter/sunshine = Vector3(-0.48, 0.64, 0.58)
+shader_parameter/iris = Color(0.015, 0.59, 0.51, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_fabric = Color(0.12941177, 0.22352941, 0.2627451, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_gold = Color(0.6862745, 0.7294118, 0.7254902, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bfoxm"]
+resource_local_to_scene = true
+resource_name = "auricle"
+render_priority = 0
+shader = ExtResource("6_7oawu")
+shader_parameter/layer = 1
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/gaze = Vector2(0, 0)
+shader_parameter/complexion_mix = 0.0
+shader_parameter/scatter = 0.187
+shader_parameter/pores = 0.43
+shader_parameter/gloss = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rtrd6"]
+render_priority = 0
+shader = ExtResource("4_nq1du")
+shader_parameter/ink = Color(0.22352941, 0.14901961, 0.25490198, 1)
+shader_parameter/thickness = 0.00036
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_11ji7"]
+resource_local_to_scene = true
+resource_name = "gold"
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_rtrd6")
+shader = ExtResource("5_frfcy")
+shader_parameter/layer = 7
+shader_parameter/sunshine = Vector3(-0.48, 0.64, 0.58)
+shader_parameter/iris = Color(0.015, 0.59, 0.51, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_fabric = Color(0.12941177, 0.22352941, 0.2627451, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_gold = Color(0.6862745, 0.7294118, 0.7254902, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l2ojv"]
+resource_local_to_scene = true
+resource_name = "crystal"
+render_priority = 0
+shader = ExtResource("5_frfcy")
+shader_parameter/layer = 8
+shader_parameter/sunshine = Vector3(-0.48, 0.64, 0.58)
+shader_parameter/iris = Color(0.015, 0.59, 0.51, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_fabric = Color(0.12941177, 0.22352941, 0.2627451, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_gold = Color(0.6862745, 0.7294118, 0.7254902, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_txflf"]
+resource_local_to_scene = true
+resource_name = "ink"
+render_priority = 0
+shader = ExtResource("5_frfcy")
+shader_parameter/layer = 5
+shader_parameter/sunshine = Vector3(-0.48, 0.64, 0.58)
+shader_parameter/iris = Color(0.015, 0.59, 0.51, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_fabric = Color(0.12941177, 0.22352941, 0.2627451, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_gold = Color(0.6862745, 0.7294118, 0.7254902, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dh44c"]
+resource_local_to_scene = true
+resource_name = "dermis"
+render_priority = 0
+shader = ExtResource("6_7oawu")
+shader_parameter/layer = 0
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/gaze = Vector2(0, 0)
+shader_parameter/complexion_mix = 0.0
+shader_parameter/scatter = 0.187
+shader_parameter/pores = 0.43
+shader_parameter/gloss = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o25ik"]
+resource_local_to_scene = true
+resource_name = "cornea"
+render_priority = 0
+shader = ExtResource("6_7oawu")
+shader_parameter/layer = 2
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/gaze = Vector2(0, 0)
+shader_parameter/complexion_mix = 0.0
+shader_parameter/scatter = 0.187
+shader_parameter/pores = 0.43
+shader_parameter/gloss = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_27wvu"]
+resource_local_to_scene = true
+resource_name = "tear"
+render_priority = 0
+shader = ExtResource("6_7oawu")
+shader_parameter/layer = 4
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/gaze = Vector2(0, 0)
+shader_parameter/complexion_mix = 0.0
+shader_parameter/scatter = 0.187
+shader_parameter/pores = 0.43
+shader_parameter/gloss = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qsb2x"]
+resource_local_to_scene = true
+resource_name = "lid"
+render_priority = 0
+shader = ExtResource("6_7oawu")
+shader_parameter/layer = 3
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/gaze = Vector2(0, 0)
+shader_parameter/complexion_mix = 0.0
+shader_parameter/scatter = 0.187
+shader_parameter/pores = 0.43
+shader_parameter/gloss = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rs65l"]
+resource_local_to_scene = true
+resource_name = "fringe"
+render_priority = 0
+shader = ExtResource("6_7oawu")
+shader_parameter/layer = 5
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/gaze = Vector2(0, 0)
+shader_parameter/complexion_mix = 0.0
+shader_parameter/scatter = 0.187
+shader_parameter/pores = 0.43
+shader_parameter/gloss = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c7anq"]
+resource_local_to_scene = true
+resource_name = "brow"
+render_priority = 0
+shader = ExtResource("6_7oawu")
+shader_parameter/layer = 6
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/gaze = Vector2(0, 0)
+shader_parameter/complexion_mix = 0.0
+shader_parameter/scatter = 0.187
+shader_parameter/pores = 0.43
+shader_parameter/gloss = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfvu4"]
+resource_local_to_scene = true
+resource_name = "fibres"
+render_priority = 0
+shader = ExtResource("6_7oawu")
+shader_parameter/layer = 7
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/gaze = Vector2(0, 0)
+shader_parameter/complexion_mix = 0.0
+shader_parameter/scatter = 0.187
+shader_parameter/pores = 0.43
+shader_parameter/gloss = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vddtd"]
+resource_local_to_scene = true
+resource_name = "cards"
+render_priority = 0
+shader = ExtResource("6_7oawu")
+shader_parameter/layer = 8
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/gaze = Vector2(0, 0)
+shader_parameter/complexion_mix = 0.0
+shader_parameter/scatter = 0.187
+shader_parameter/pores = 0.43
+shader_parameter/gloss = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v3g4k"]
+resource_local_to_scene = true
+resource_name = "steel"
+render_priority = 0
+shader = ExtResource("5_frfcy")
+shader_parameter/layer = 9
+shader_parameter/sunshine = Vector3(-0.48, 0.64, 0.58)
+shader_parameter/iris = Color(0.015, 0.59, 0.51, 1)
+shader_parameter/dye_hair = Color(0.09803922, 0.078431375, 0.09803922, 1)
+shader_parameter/dye_fabric = Color(0.12941177, 0.22352941, 0.2627451, 1)
+shader_parameter/dye_iris = Color(0.32941177, 0.17254902, 0.09411765, 1)
+shader_parameter/dye_skin = Color(0.9607843, 0.84705883, 0.7490196, 1)
+shader_parameter/dye_gold = Color(0.6862745, 0.7294118, 0.7254902, 1)
+
+[node name="Character" type="Node3D" unique_id=844734769]
+process_priority = 8
+script = ExtResource("1_n288x")
+metadata/dyes = {
+"fabric": "213943",
+"gold": "afbab9",
+"hair": "191419",
+"iris": "542c18",
+"skin": "f5d8bf"
+}
+metadata/proportions = {
+"Cranium": -0.115,
+"Frame": -0.18,
+"Height": 169.0,
+"Legs": 0.21
+}
+
+[node name="Rig" type="Skeleton3D" parent="." unique_id=1230025548]
+transform = Transform3D(0.9637227, 0, 0, 0, 0.9637227, 0, 0, 0, 0.9637227, 0, 0.029507263, 0)
+bones/0/name = "Root"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/name = "Hips"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(0, 0.91, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/name = "Spine"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+bones/2/enabled = true
+bones/2/position = Vector3(0, 0.1, 0)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/2/scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/name = "Chest"
+bones/3/parent = 2
+bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+bones/3/enabled = true
+bones/3/position = Vector3(0, 0.18, 0)
+bones/3/rotation = Quaternion(0, 0, 0, 1)
+bones/3/scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/name = "Neck"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+bones/4/enabled = true
+bones/4/position = Vector3(0, 0.24, 0)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/4/scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/name = "Head"
+bones/5/parent = 4
+bones/5/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+bones/5/enabled = true
+bones/5/position = Vector3(0, 0.08, 0)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/5/scale = Vector3(0.95515, 0.95515, 0.95515)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/name = "Mane"
+bones/6/parent = 5
+bones/6/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.08)
+bones/6/enabled = true
+bones/6/position = Vector3(0, 0.01, -0.08)
+bones/6/rotation = Quaternion(0, 0, 0, 1)
+bones/6/scale = Vector3(1.0359645, 1.0359645, 1.0359645)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/name = "Ends"
+bones/7/parent = 6
+bones/7/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, -0.03)
+bones/7/enabled = true
+bones/7/position = Vector3(0, -0.28, -0.03)
+bones/7/rotation = Quaternion(0, 0, 0, 1)
+bones/7/scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/name = "PendantL"
+bones/8/parent = 5
+bones/8/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.06, 0.017)
+bones/8/enabled = true
+bones/8/position = Vector3(0.082, 0.06, 0.017)
+bones/8/rotation = Quaternion(0, 0, 0, 1)
+bones/8/scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/name = "PendantR"
+bones/9/parent = 5
+bones/9/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082, 0.06, 0.017)
+bones/9/enabled = true
+bones/9/position = Vector3(-0.082, 0.06, 0.017)
+bones/9/rotation = Quaternion(0, 0, 0, 1)
+bones/9/scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/name = "ClavicleL"
+bones/10/parent = 3
+bones/10/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.2, 0)
+bones/10/enabled = true
+bones/10/position = Vector3(0.05, 0.2, 0)
+bones/10/rotation = Quaternion(0, 0, 0, 1)
+bones/10/scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/name = "ArmL"
+bones/11/parent = 10
+bones/11/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.005, 0)
+bones/11/enabled = true
+bones/11/position = Vector3(0.12, -0.005, 0)
+bones/11/rotation = Quaternion(0, 0, 0, 1)
+bones/11/scale = Vector3(1.028728, 1.028728, 1.028728)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/name = "ElbowL"
+bones/12/parent = 11
+bones/12/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, -0.275, -0.017)
+bones/12/enabled = true
+bones/12/position = Vector3(0.05, -0.275, -0.017)
+bones/12/rotation = Quaternion(0, 0, 0, 1)
+bones/12/scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/name = "WristL"
+bones/13/parent = 12
+bones/13/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, -0.24, 0.04)
+bones/13/enabled = true
+bones/13/position = Vector3(0.04, -0.24, 0.04)
+bones/13/rotation = Quaternion(0, 0, 0, 1)
+bones/13/scale = Vector3(0.9720743, 0.9720743, 0.9720743)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/name = "ClavicleR"
+bones/14/parent = 3
+bones/14/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.2, 0)
+bones/14/enabled = true
+bones/14/position = Vector3(-0.05, 0.2, 0)
+bones/14/rotation = Quaternion(0, 0, 0, 1)
+bones/14/scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/name = "ArmR"
+bones/15/parent = 14
+bones/15/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, -0.005, 0)
+bones/15/enabled = true
+bones/15/position = Vector3(-0.12, -0.005, 0)
+bones/15/rotation = Quaternion(0, 0, 0, 1)
+bones/15/scale = Vector3(1.028728, 1.028728, 1.028728)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/name = "ElbowR"
+bones/16/parent = 15
+bones/16/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, -0.275, -0.017)
+bones/16/enabled = true
+bones/16/position = Vector3(-0.05, -0.275, -0.017)
+bones/16/rotation = Quaternion(0, 0, 0, 1)
+bones/16/scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/name = "WristR"
+bones/17/parent = 16
+bones/17/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, -0.24, 0.04)
+bones/17/enabled = true
+bones/17/position = Vector3(-0.04, -0.24, 0.04)
+bones/17/rotation = Quaternion(0, 0, 0, 1)
+bones/17/scale = Vector3(0.9720743, 0.9720743, 0.9720743)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/name = "Silk0"
+bones/18/parent = 3
+bones/18/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.26, -0.06)
+bones/18/enabled = true
+bones/18/position = Vector3(-0.07, 0.26, -0.06)
+bones/18/rotation = Quaternion(0, 0, 0, 1)
+bones/18/scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/name = "Silk1"
+bones/19/parent = 18
+bones/19/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, -0.03, -0.07)
+bones/19/enabled = true
+bones/19/position = Vector3(-0.08, -0.03, -0.07)
+bones/19/rotation = Quaternion(0, 0, 0, 1)
+bones/19/scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/name = "Silk2"
+bones/20/parent = 19
+bones/20/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.07, -0.05)
+bones/20/enabled = true
+bones/20/position = Vector3(-0.09, -0.07, -0.05)
+bones/20/rotation = Quaternion(0, 0, 0, 1)
+bones/20/scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
+bones/21/name = "Silk3"
+bones/21/parent = 20
+bones/21/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.11, -0.03)
+bones/21/enabled = true
+bones/21/position = Vector3(-0.06, -0.11, -0.03)
+bones/21/rotation = Quaternion(0, 0, 0, 1)
+bones/21/scale = Vector3(1, 1, 1)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/name = "Silk4"
+bones/22/parent = 21
+bones/22/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, -0.13, 0)
+bones/22/enabled = true
+bones/22/position = Vector3(-0.05, -0.13, 0)
+bones/22/rotation = Quaternion(0, 0, 0, 1)
+bones/22/scale = Vector3(1, 1, 1)
+bones/22/skin_scale = Vector3(1, 1, 1)
+bones/23/name = "Silk5"
+bones/23/parent = 22
+bones/23/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -0.11, 0.02)
+bones/23/enabled = true
+bones/23/position = Vector3(-0.07, -0.11, 0.02)
+bones/23/rotation = Quaternion(0, 0, 0, 1)
+bones/23/scale = Vector3(1, 1, 1)
+bones/23/skin_scale = Vector3(1, 1, 1)
+bones/24/name = "Silk6"
+bones/24/parent = 23
+bones/24/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -0.07, 0.01)
+bones/24/enabled = true
+bones/24/position = Vector3(-0.07, -0.07, 0.01)
+bones/24/rotation = Quaternion(0, 0, 0, 1)
+bones/24/scale = Vector3(1, 1, 1)
+bones/24/skin_scale = Vector3(1, 1, 1)
+bones/25/name = "ThighL"
+bones/25/parent = 1
+bones/25/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.088, -0.01, 0)
+bones/25/enabled = true
+bones/25/position = Vector3(0.088, -0.01, 0)
+bones/25/rotation = Quaternion(0, 0, 0, 1)
+bones/25/scale = Vector3(1.0378, 1.0378, 1.0378)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/name = "KneeL"
+bones/26/parent = 25
+bones/26/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022, -0.41, 0.015)
+bones/26/enabled = true
+bones/26/position = Vector3(0.022, -0.41, 0.015)
+bones/26/rotation = Quaternion(0, 0, 0, 1)
+bones/26/scale = Vector3(1, 1, 1)
+bones/26/skin_scale = Vector3(1, 1, 1)
+bones/27/name = "FootL"
+bones/27/parent = 26
+bones/27/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021, -0.4, -0.015)
+bones/27/enabled = true
+bones/27/position = Vector3(0.021, -0.4, -0.015)
+bones/27/rotation = Quaternion(0, 0, 0, 1)
+bones/27/scale = Vector3(0.96357685, 0.96357685, 0.96357685)
+bones/27/skin_scale = Vector3(1, 1, 1)
+bones/28/name = "TailL"
+bones/28/parent = 1
+bones/28/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.04, -0.09)
+bones/28/enabled = true
+bones/28/position = Vector3(0.11, 0.04, -0.09)
+bones/28/rotation = Quaternion(0, 0, 0, 1)
+bones/28/scale = Vector3(1, 1, 1)
+bones/28/skin_scale = Vector3(1, 1, 1)
+bones/29/name = "HemL"
+bones/29/parent = 28
+bones/29/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.27, -0.07)
+bones/29/enabled = true
+bones/29/position = Vector3(0.06, -0.27, -0.07)
+bones/29/rotation = Quaternion(0, 0, 0, 1)
+bones/29/scale = Vector3(1, 1, 1)
+bones/29/skin_scale = Vector3(1, 1, 1)
+bones/30/name = "ThighR"
+bones/30/parent = 1
+bones/30/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.088, -0.01, 0)
+bones/30/enabled = true
+bones/30/position = Vector3(-0.088, -0.01, 0)
+bones/30/rotation = Quaternion(0, 0, 0, 1)
+bones/30/scale = Vector3(1.0378, 1.0378, 1.0378)
+bones/30/skin_scale = Vector3(1, 1, 1)
+bones/31/name = "KneeR"
+bones/31/parent = 30
+bones/31/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022, -0.41, 0.015)
+bones/31/enabled = true
+bones/31/position = Vector3(-0.022, -0.41, 0.015)
+bones/31/rotation = Quaternion(0, 0, 0, 1)
+bones/31/scale = Vector3(1, 1, 1)
+bones/31/skin_scale = Vector3(1, 1, 1)
+bones/32/name = "FootR"
+bones/32/parent = 31
+bones/32/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.021, -0.4, -0.015)
+bones/32/enabled = true
+bones/32/position = Vector3(-0.021, -0.4, -0.015)
+bones/32/rotation = Quaternion(0, 0, 0, 1)
+bones/32/scale = Vector3(0.96357685, 0.96357685, 0.96357685)
+bones/32/skin_scale = Vector3(1, 1, 1)
+bones/33/name = "TailR"
+bones/33/parent = 1
+bones/33/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.04, -0.09)
+bones/33/enabled = true
+bones/33/position = Vector3(-0.11, 0.04, -0.09)
+bones/33/rotation = Quaternion(0, 0, 0, 1)
+bones/33/scale = Vector3(1, 1, 1)
+bones/33/skin_scale = Vector3(1, 1, 1)
+bones/34/name = "HemR"
+bones/34/parent = 33
+bones/34/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.27, -0.07)
+bones/34/enabled = true
+bones/34/position = Vector3(-0.06, -0.27, -0.07)
+bones/34/rotation = Quaternion(0, 0, 0, 1)
+bones/34/scale = Vector3(1, 1, 1)
+bones/34/skin_scale = Vector3(1, 1, 1)
+bones/35/name = "Brush0"
+bones/35/parent = 1
+bones/35/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.09)
+bones/35/enabled = true
+bones/35/position = Vector3(0, 0.03, -0.09)
+bones/35/rotation = Quaternion(0, 0, 0, 1)
+bones/35/scale = Vector3(1, 1, 1)
+bones/35/skin_scale = Vector3(1, 1, 1)
+bones/36/name = "Brush1"
+bones/36/parent = 35
+bones/36/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, -0.04, -0.1)
+bones/36/enabled = true
+bones/36/position = Vector3(0.01, -0.04, -0.1)
+bones/36/rotation = Quaternion(0, 0, 0, 1)
+bones/36/scale = Vector3(1, 1, 1)
+bones/36/skin_scale = Vector3(1, 1, 1)
+bones/37/name = "Brush2"
+bones/37/parent = 36
+bones/37/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.07, -0.08)
+bones/37/enabled = true
+bones/37/position = Vector3(0.03, -0.07, -0.08)
+bones/37/rotation = Quaternion(0, 0, 0, 1)
+bones/37/scale = Vector3(1, 1, 1)
+bones/37/skin_scale = Vector3(1, 1, 1)
+bones/38/name = "Brush3"
+bones/38/parent = 37
+bones/38/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, -0.08, -0.06)
+bones/38/enabled = true
+bones/38/position = Vector3(0.05, -0.08, -0.06)
+bones/38/rotation = Quaternion(0, 0, 0, 1)
+bones/38/scale = Vector3(1, 1, 1)
+bones/38/skin_scale = Vector3(1, 1, 1)
+bones/39/name = "Brush4"
+bones/39/parent = 38
+bones/39/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, -0.06, -0.04)
+bones/39/enabled = true
+bones/39/position = Vector3(0.08, -0.06, -0.04)
+bones/39/rotation = Quaternion(0, 0, 0, 1)
+bones/39/scale = Vector3(1, 1, 1)
+bones/39/skin_scale = Vector3(1, 1, 1)
+bones/40/name = "Brush5"
+bones/40/parent = 39
+bones/40/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.01, -0.02)
+bones/40/enabled = true
+bones/40/position = Vector3(0.1, -0.01, -0.02)
+bones/40/rotation = Quaternion(0, 0, 0, 1)
+bones/40/scale = Vector3(1, 1, 1)
+bones/40/skin_scale = Vector3(1, 1, 1)
+bones/41/name = "Brush6"
+bones/41/parent = 40
+bones/41/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.04, 0)
+bones/41/enabled = true
+bones/41/position = Vector3(0.09, 0.04, 0)
+bones/41/rotation = Quaternion(0, 0, 0, 1)
+bones/41/scale = Vector3(1, 1, 1)
+bones/41/skin_scale = Vector3(1, 1, 1)
+bones/42/name = "Brush7"
+bones/42/parent = 41
+bones/42/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.09, 0.01)
+bones/42/enabled = true
+bones/42/position = Vector3(0.06, 0.09, 0.01)
+bones/42/rotation = Quaternion(0, 0, 0, 1)
+bones/42/scale = Vector3(1, 1, 1)
+bones/42/skin_scale = Vector3(1, 1, 1)
+bones/43/name = "Brush8"
+bones/43/parent = 42
+bones/43/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.1, 0.02)
+bones/43/enabled = true
+bones/43/position = Vector3(0.02, 0.1, 0.02)
+bones/43/rotation = Quaternion(0, 0, 0, 1)
+bones/43/scale = Vector3(1, 1, 1)
+bones/43/skin_scale = Vector3(1, 1, 1)
+
+[node name="body" type="MeshInstance3D" parent="Rig" unique_id=1131756764]
+mesh = ExtResource("2_4saog")
+skin = ExtResource("3_vghhc")
+skeleton = NodePath("..")
+blend_shapes/Frame = -0.18
+blend_shapes/Build = 0.0
+blend_shapes/Waist = 0.0
+blend_shapes/Junior = 0.0
+blend_shapes/GripL = 0.0
+blend_shapes/GripR = 1.0
+blend_shapes/GripFan = 0.0
+blend_shapes/GripPole = 0.0
+surface_material_override/0 = SubResource("ShaderMaterial_qa7wh")
+surface_material_override/1 = SubResource("ShaderMaterial_bfoxm")
+metadata/slot = "body"
+
+[node name="belt" type="MeshInstance3D" parent="Rig" unique_id=405091580]
+mesh = ExtResource("7_qgcrq")
+skin = ExtResource("3_vghhc")
+skeleton = NodePath("..")
+blend_shapes/Frame = -0.18
+blend_shapes/Build = 0.0
+blend_shapes/Waist = 0.0
+blend_shapes/Junior = 0.0
+surface_material_override/0 = SubResource("ShaderMaterial_qa7wh")
+surface_material_override/1 = SubResource("ShaderMaterial_11ji7")
+surface_material_override/2 = SubResource("ShaderMaterial_l2ojv")
+surface_material_override/3 = SubResource("ShaderMaterial_txflf")
+metadata/slot = "belt"
+
+[node name="greaves" type="MeshInstance3D" parent="Rig" unique_id=1624805455]
+mesh = ExtResource("8_f3u73")
+skin = ExtResource("3_vghhc")
+skeleton = NodePath("..")
+blend_shapes/Frame = -0.18
+blend_shapes/Build = 0.0
+blend_shapes/Waist = 0.0
+blend_shapes/Junior = 0.0
+surface_material_override/0 = SubResource("ShaderMaterial_qa7wh")
+surface_material_override/1 = SubResource("ShaderMaterial_11ji7")
+surface_material_override/2 = SubResource("ShaderMaterial_l2ojv")
+surface_material_override/3 = SubResource("ShaderMaterial_txflf")
+metadata/slot = "boots"
+
+[node name="lian" type="MeshInstance3D" parent="Rig" unique_id=1532907703]
+mesh = ExtResource("9_o60b0")
+skin = ExtResource("3_vghhc")
+skeleton = NodePath("..")
+blend_shapes/Cheeks = 0.0
+blend_shapes/Eyes = 0.0
+blend_shapes/Jaw = 0.0
+blend_shapes/Blink = 0.0
+blend_shapes/BlinkEyes = 0.0
+blend_shapes/Bridge = 0.0
+blend_shapes/Sockets = 0.0
+blend_shapes/Spacing = 0.0
+blend_shapes/Mouth = 0.0
+blend_shapes/Chin = 0.0
+blend_shapes/Brows = 0.0
+blend_shapes/Smile = 0.0
+surface_material_override/0 = SubResource("ShaderMaterial_dh44c")
+surface_material_override/1 = SubResource("ShaderMaterial_bfoxm")
+surface_material_override/2 = SubResource("ShaderMaterial_o25ik")
+surface_material_override/3 = SubResource("ShaderMaterial_27wvu")
+surface_material_override/4 = SubResource("ShaderMaterial_qsb2x")
+surface_material_override/5 = SubResource("ShaderMaterial_rs65l")
+surface_material_override/6 = SubResource("ShaderMaterial_c7anq")
+metadata/slot = "head"
+
+[node name="silktail" type="MeshInstance3D" parent="Rig" unique_id=618789954]
+mesh = ExtResource("10_r5wd0")
+skin = ExtResource("3_vghhc")
+skeleton = NodePath("..")
+blend_shapes/Wings = 0.0
+blend_shapes/Quiver = 0.0
+surface_material_override/0 = SubResource("ShaderMaterial_lfvu4")
+surface_material_override/1 = SubResource("ShaderMaterial_vddtd")
+metadata/slot = "hair"
+
+[node name="silk" type="MeshInstance3D" parent="Rig" unique_id=1396729888]
+mesh = ExtResource("11_htkjt")
+skin = ExtResource("3_vghhc")
+skeleton = NodePath("..")
+blend_shapes/Frame = -0.18
+blend_shapes/Build = 0.0
+blend_shapes/Waist = 0.0
+blend_shapes/Junior = 0.0
+surface_material_override/0 = SubResource("ShaderMaterial_qa7wh")
+surface_material_override/1 = SubResource("ShaderMaterial_11ji7")
+surface_material_override/2 = SubResource("ShaderMaterial_l2ojv")
+surface_material_override/3 = SubResource("ShaderMaterial_txflf")
+metadata/slot = "top"
+
+[node name="bells" type="MeshInstance3D" parent="Rig" unique_id=2020779722]
+mesh = ExtResource("12_18cma")
+skin = ExtResource("3_vghhc")
+skeleton = NodePath("..")
+blend_shapes/Frame = -0.18
+blend_shapes/Build = 0.0
+blend_shapes/Waist = 0.0
+blend_shapes/Junior = 0.0
+blend_shapes/GripL = 0.0
+blend_shapes/GripR = 1.0
+blend_shapes/GripFan = 0.0
+blend_shapes/GripPole = 0.0
+surface_material_override/0 = SubResource("ShaderMaterial_qa7wh")
+surface_material_override/1 = SubResource("ShaderMaterial_11ji7")
+surface_material_override/2 = SubResource("ShaderMaterial_l2ojv")
+surface_material_override/3 = SubResource("ShaderMaterial_txflf")
+metadata/slot = "arms"
+
+[node name="lotus" type="MeshInstance3D" parent="Rig" unique_id=152235436]
+mesh = ExtResource("13_q208e")
+skin = ExtResource("3_vghhc")
+skeleton = NodePath("..")
+blend_shapes/Frame = -0.18
+blend_shapes/Build = 0.0
+blend_shapes/Waist = 0.0
+blend_shapes/Junior = 0.0
+surface_material_override/0 = SubResource("ShaderMaterial_qa7wh")
+surface_material_override/1 = SubResource("ShaderMaterial_11ji7")
+metadata/slot = "skirt"
+
+[node name="saber" type="MeshInstance3D" parent="Rig" unique_id=255197302]
+mesh = ExtResource("14_umfc7")
+skin = ExtResource("3_vghhc")
+skeleton = NodePath("..")
+blend_shapes/Frame = -0.18
+surface_material_override/0 = SubResource("ShaderMaterial_qa7wh")
+surface_material_override/1 = SubResource("ShaderMaterial_11ji7")
+surface_material_override/2 = SubResource("ShaderMaterial_l2ojv")
+surface_material_override/3 = SubResource("ShaderMaterial_txflf")
+surface_material_override/4 = SubResource("ShaderMaterial_v3g4k")
+metadata/slot = "weapon"
+
+[node name="Motion" type="AnimationPlayer" parent="." unique_id=2038603726]
+libraries/ = ExtResource("15_f12nk")
+autoplay = &"Idle"

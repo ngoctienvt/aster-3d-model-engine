@@ -1,0 +1,32 @@
+{
+  "outfit": {
+    "arms": "bells",
+    "back": "",
+    "belt": "belt",
+    "body": "body",
+    "boots": "greaves",
+    "facewear": "",
+    "hair": "buns",
+    "head": "anime",
+    "jewels": "pins",
+    "neck": "",
+    "offhand": "fan",
+    "pouch": "",
+    "shoulders": "",
+    "skirt": "lotus",
+    "tail": "",
+    "top": "silk",
+    "train": "",
+    "weapon": ""
+  },
+  "proportions": {
+    "Height": 163.0,
+    "Frame": -0.28,
+    "Cheeks": 0.23
+  },
+  "dyes": {
+    "fabric": "517a68",
+    "hair": "312b29",
+    "iris": "794532"
+  }
+}

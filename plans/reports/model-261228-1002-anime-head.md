@@ -1,0 +1,13 @@
+# Aster Anime · đầu và biểu cảm
+
+Đã sửa và kiểm tra trên Godot 4.8 stable Forward+ RTX 3060. Ba ảnh đầu mẫu của người dùng chỉ cho thấy chính diện. Dựng góc khuất từ sọ Aster. [So sánh cùng điều kiện](../../results/aster-anime/comparison.png), [giao diện](../../results/aster-anime/editor.png), [18 biểu cảm và nhân dạng](../../results/aster-anime/expressions.png).
+
+- Trước sửa dùng results/ngoc-lan/recipe.json, đầu Mei chỉ chớp hai mắt cùng lúc. [Đối chứng](../../logs/qa/anime-control/report.json) và anime-before cùng SHA256 ảnh mặt. Đầu anime dùng chung rig 44 xương và trường nhân dạng, mắt, mí và môi là dải bề mặt riêng. Không có khoang miệng giải phẫu. Dùng [hướng dẫn](../../docs/agent-guide.md) để sinh lại. Đổi head về mei để dùng mẫu cũ.
+- forge/check-anime.py bắt hai trường hợp 30 và 65 trong 128 tổ hợp có hướng mặt đảo sát sống mũi. Tách Brows khỏi trán và thu độ lõm vành tai ở hai cực. Sau sửa ba vỏ sọ và tai kín, 128 tổ hợp qua kiểm hướng, 12 kiểm tra độ khép mí qua. Đây là phép đo hình học, không đánh giá mỹ thuật tự động.
+- [Lan](../../results/anime-lan/character.tscn), [Mai](../../results/anime-mai/character.tscn), [Yên](../../results/anime-yen/character.tscn) đều qua 144 mẫu, lệch đỉnh sọ 0,047 mm và chân tối đa 1,25 mm. [Lan](../../logs/qa/anime-lan/report.json), [Mai](../../logs/qa/anime-mai/report.json), [Yên](../../logs/qa/anime-yen/report.json). Đầu 23.520 tam giác, 20 hình biến dạng, 8 bề mặt, chưa giảm chi tiết ở xa.
+- 184 GLB được kiểm tra. Godot kiểm tra 69 mục Anime trên GPU, wardrobe 4567, dynamics 8838, QA 48, fit và portrait không lỗi. Lượt sandbox không ghi được user://tests, chạy lại đủ quyền đạt. Dự án sạch phát hiện 8 công thức cũ thiếu fringe, make-kit.py thêm khóa rỗng cho bản đóng gói. [12 scene qua](../../results/aster-anime/clean-out.log) với [tài nguyên](../../release/Aster-Godot-4.8.zip).
+- Bản thử .build/Aster-Atelier.exe đã chạy snapshot. Giữ nguyên EXE phát hành. Còn tóc che mày ở góc nghiêng, độ rõ biểu cảm phụ thuộc kiểu tóc. Chưa duyệt mỹ thuật, đo FPS nhiều nhân vật hoặc kiểm mọi tổ hợp.
+
+## Ánh sáng khuôn mặt
+
+Tham khảo [ZaneAtega](https://github.com/ZaneAtega/Three-js-Anime-Shader/tree/9fbe00ebf16449e38cf55a1db37dca3fb1b2c879). Godot dùng hàm ranh giới sáng tối trên UV và hướng xương đầu, không đóng gói tài nguyên repo ngoài. [Trước và sau](../../results/aster-anime/light-pair.png) cùng góc, hàng dưới giảm bóng mũi cứng và điểm sáng giữa mặt khi ngược sáng. [Ba khuôn mặt](../../results/aster-anime/lighting.png) ở ba đèn. 69 kiểm tra GPU gồm quay riêng xương đầu. Mei giữ nguyên. Chưa đối chiếu trực tiếp chất lượng với demo Three.js.

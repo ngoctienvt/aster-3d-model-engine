@@ -64,6 +64,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Lỗi kiểm tra GLB' }
 
 ```powershell
 $Tests = [ordered]@{
+    'motion-test'   = '^MOTION_TEST failures=0$'
+    'contact-test'  = '^CONTACT_TEST errors=0$'
     'qa-test'       = '^QA_TEST_COMPLETE checked=[1-9]\d* failed=0$'
     'wardrobe-test' = '^TESTS_COMPLETE passed=[1-9]\d* failed=0$'
     'fit-test'      = '^FIT_COMPLETE failures=0$'

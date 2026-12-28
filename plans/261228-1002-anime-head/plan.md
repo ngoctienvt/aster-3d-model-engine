@@ -1,0 +1,2 @@
+Đầu Anime. Đối chiếu Mei trên công thức Ngọc Lan. Dựng lưới kín cho sọ và tai, mí và môi theo dải, shader riêng, biểu cảm, tích hợp catalog. Đo ba nhân dạng và mẫu cũ trên Godot 4.8, kiểm hình học, xem cận mặt. Rà phạm vi, lỗi biên, sửa và chạy lại. Giữ nguyên tài nguyên cũ.
+Đã soát đường xuất cũ và biến thể biên, sửa trán, tai và recipe fringe. Kiểm tra lại đạt. Xem [báo cáo](../reports/model-261228-1002-anime-head.md). Bản chạy thử trong .build, EXE cũ giữ nguyên.
