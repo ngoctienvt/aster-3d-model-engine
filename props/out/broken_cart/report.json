@@ -1,0 +1,22 @@
+{
+ "name": "broken_cart",
+ "source_triangles": 4462,
+ "open_edges": 0,
+ "hidden_faces_removed": 12,
+ "triangles": 568,
+ "shape_s": 7.4,
+ "bake_s": 1.1,
+ "bbox": [
+  6.6,
+  3.717,
+  1.617
+ ],
+ "min_z": -0.025,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 8.7,
+ "glb_mb": 0.34
+}

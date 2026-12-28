@@ -1,0 +1,22 @@
+{
+ "name": "standing_stone",
+ "source_triangles": 120,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 120,
+ "shape_s": 14.1,
+ "bake_s": 1.4,
+ "bbox": [
+  2.984,
+  2.076,
+  6.192
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "rock"
+ ],
+ "texture": 768,
+ "materials": 1,
+ "total_s": 15.7,
+ "glb_mb": 0.43
+}

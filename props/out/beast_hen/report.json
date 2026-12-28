@@ -1,0 +1,22 @@
+{
+ "name": "beast_hen",
+ "source_triangles": 2172,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 162,
+ "shape_s": 12.3,
+ "bake_s": 0.9,
+ "bbox": [
+  0.323,
+  0.788,
+  0.815
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "body"
+ ],
+ "texture": 256,
+ "materials": 1,
+ "total_s": 13.4,
+ "glb_mb": 0.08
+}

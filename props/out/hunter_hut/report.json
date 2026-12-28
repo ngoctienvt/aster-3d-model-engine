@@ -1,0 +1,22 @@
+{
+ "name": "hunter_hut",
+ "source_triangles": 7982,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 608,
+ "shape_s": 6.7,
+ "bake_s": 1.2,
+ "bbox": [
+  4.126,
+  4.501,
+  2.971
+ ],
+ "min_z": -0.03,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 8.2,
+ "glb_mb": 0.34
+}

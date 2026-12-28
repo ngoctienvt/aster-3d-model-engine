@@ -1,0 +1,22 @@
+{
+ "name": "house",
+ "source_triangles": 157212,
+ "open_edges": 0,
+ "hidden_faces_removed": 113,
+ "triangles": 1850,
+ "shape_s": 15.2,
+ "bake_s": 2.6,
+ "bbox": [
+  10.065,
+  8.239,
+  8.16
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "house"
+ ],
+ "texture": 1024,
+ "materials": 1,
+ "total_s": 18.3,
+ "glb_mb": 1.38
+}

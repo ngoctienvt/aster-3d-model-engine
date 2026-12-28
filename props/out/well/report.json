@@ -1,0 +1,22 @@
+{
+ "name": "well",
+ "source_triangles": 92770,
+ "open_edges": 0,
+ "hidden_faces_removed": 77,
+ "triangles": 2202,
+ "shape_s": 10.8,
+ "bake_s": 1.6,
+ "bbox": [
+  3.735,
+  3.08,
+  3.386
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "well"
+ ],
+ "texture": 768,
+ "materials": 1,
+ "total_s": 12.7,
+ "glb_mb": 0.84
+}

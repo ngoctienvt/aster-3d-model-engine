@@ -1,0 +1,22 @@
+{
+ "name": "tea_stall",
+ "source_triangles": 23850,
+ "open_edges": 0,
+ "hidden_faces_removed": 26,
+ "triangles": 2703,
+ "shape_s": 8.3,
+ "bake_s": 1.4,
+ "bbox": [
+  4.292,
+  2.35,
+  2.913
+ ],
+ "min_z": -0.0032,
+ "parts": [
+  "tea_stall"
+ ],
+ "texture": 768,
+ "materials": 1,
+ "total_s": 9.9,
+ "glb_mb": 0.89
+}

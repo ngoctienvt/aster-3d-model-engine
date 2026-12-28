@@ -1,0 +1,22 @@
+{
+ "name": "beast_crane_fly",
+ "source_triangles": 1564,
+ "open_edges": 0,
+ "hidden_faces_removed": 2,
+ "triangles": 124,
+ "shape_s": 10.9,
+ "bake_s": 1.0,
+ "bbox": [
+  2.55,
+  1.414,
+  0.318
+ ],
+ "min_z": -0.1429,
+ "parts": [
+  "body"
+ ],
+ "texture": 256,
+ "materials": 1,
+ "total_s": 12.1,
+ "glb_mb": 0.08
+}

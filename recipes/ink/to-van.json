@@ -1,0 +1,41 @@
+{
+  "id": "to-van",
+  "tier": "npc",
+  "body": {
+    "preset": "thieu-nien"
+  },
+  "face": {
+    "shape": "bau",
+    "eyes": "tron",
+    "brows": "ngang",
+    "nose": "nho",
+    "mouth": "cuoi-nhe",
+    "skin": "trang",
+    "iris": "ho-phach",
+    "age": 0,
+    "marks": [
+      "tan-nhang"
+    ]
+  },
+  "hair": {
+    "fringe": "mai-bang",
+    "back": "bui-doi",
+    "color": "nau-sam",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "dan-lang",
+    "palette": "cam-dat",
+    "print": "la-cay"
+  },
+  "props": {
+    "weapon": "",
+    "back": "ink-herb-basket",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "búi đôi, đeo gùi nhỏ",
+  "signature_near": "mặt bầu, tàn nhang"
+}

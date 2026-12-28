@@ -1,0 +1,22 @@
+{
+ "name": "rock",
+ "source_triangles": 116,
+ "open_edges": 0,
+ "hidden_faces_removed": 1,
+ "triangles": 114,
+ "shape_s": 26.1,
+ "bake_s": 1.1,
+ "bbox": [
+  3.303,
+  2.436,
+  1.933
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "rock"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 27.4,
+ "glb_mb": 0.23
+}

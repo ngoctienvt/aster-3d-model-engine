@@ -1,0 +1,23 @@
+{
+ "name": "tree_maple",
+ "source_triangles": 2596,
+ "open_edges": 0,
+ "hidden_faces_removed": 8,
+ "triangles": 642,
+ "shape_s": 5.5,
+ "bake_s": 1.5,
+ "bbox": [
+  9.924,
+  8.693,
+  7.89
+ ],
+ "min_z": -0.134,
+ "parts": [
+  "trunk",
+  "canopy"
+ ],
+ "texture": 768,
+ "materials": 2,
+ "total_s": 7.4,
+ "glb_mb": 2.16
+}

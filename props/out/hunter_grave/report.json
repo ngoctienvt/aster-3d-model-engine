@@ -1,0 +1,22 @@
+{
+ "name": "hunter_grave",
+ "source_triangles": 8122,
+ "open_edges": 0,
+ "hidden_faces_removed": 63,
+ "triangles": 1252,
+ "shape_s": 24.3,
+ "bake_s": 1.5,
+ "bbox": [
+  3.511,
+  3.501,
+  1.947
+ ],
+ "min_z": -0.045,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 26.1,
+ "glb_mb": 0.37
+}

@@ -1,0 +1,22 @@
+{
+ "name": "beast_crow",
+ "source_triangles": 1564,
+ "open_edges": 0,
+ "hidden_faces_removed": 2,
+ "triangles": 124,
+ "shape_s": 9.2,
+ "bake_s": 1.2,
+ "bbox": [
+  1.615,
+  0.897,
+  0.209
+ ],
+ "min_z": -0.0905,
+ "parts": [
+  "body"
+ ],
+ "texture": 256,
+ "materials": 1,
+ "total_s": 10.7,
+ "glb_mb": 0.07
+}

@@ -1,0 +1,22 @@
+{
+ "name": "bamboo_fallen",
+ "source_triangles": 2180,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 224,
+ "shape_s": 0.6,
+ "bake_s": 1.0,
+ "bbox": [
+  6.483,
+  2.654,
+  0.8
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 1.8,
+ "glb_mb": 0.23
+}

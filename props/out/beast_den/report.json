@@ -1,0 +1,22 @@
+{
+ "name": "beast_den",
+ "source_triangles": 746,
+ "open_edges": 0,
+ "hidden_faces_removed": 5,
+ "triangles": 310,
+ "shape_s": 39.5,
+ "bake_s": 1.5,
+ "bbox": [
+  6.561,
+  4.625,
+  3.772
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "rock"
+ ],
+ "texture": 768,
+ "materials": 1,
+ "total_s": 41.3,
+ "glb_mb": 0.59
+}

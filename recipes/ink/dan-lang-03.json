@@ -1,0 +1,39 @@
+{
+  "id": "dan-lang-03",
+  "tier": "villager",
+  "body": {
+    "preset": "map-lun"
+  },
+  "face": {
+    "shape": "trai-xoan",
+    "eyes": "m-hien",
+    "brows": "xech-du",
+    "nose": "to-bet",
+    "mouth": "cup",
+    "skin": "nga",
+    "iris": "ho-phach",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "mai-bang",
+    "back": "xoa-roi",
+    "color": "bac",
+    "streak": null,
+    "ornament": "khan-dau"
+  },
+  "beard": "quai-non",
+  "outfit": {
+    "robe": "dao-bao",
+    "palette": "dat-nau",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "dân làng 03",
+  "signature_near": "mặt dân làng 03"
+}

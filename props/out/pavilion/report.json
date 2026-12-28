@@ -1,0 +1,22 @@
+{
+ "name": "pavilion",
+ "source_triangles": 38856,
+ "open_edges": 0,
+ "hidden_faces_removed": 9,
+ "triangles": 624,
+ "shape_s": 8.5,
+ "bake_s": 2.1,
+ "bbox": [
+  6.47,
+  5.433,
+  5.122
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "body"
+ ],
+ "texture": 1024,
+ "materials": 1,
+ "total_s": 10.9,
+ "glb_mb": 1.1
+}

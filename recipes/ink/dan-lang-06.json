@@ -1,0 +1,39 @@
+{
+  "id": "dan-lang-06",
+  "tier": "villager",
+  "body": {
+    "preset": "nu-chuan"
+  },
+  "face": {
+    "shape": "tron",
+    "eyes": "lanh",
+    "brows": "bac-dai",
+    "nose": "to-bet",
+    "mouth": "nhech-mep",
+    "skin": "am",
+    "iris": "nau-tro",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "re-ngoi",
+    "back": "nua-bui",
+    "color": "xam",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "dao-bao",
+    "palette": "trang-lam",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "dân làng 06",
+  "signature_near": "mặt dân làng 06"
+}

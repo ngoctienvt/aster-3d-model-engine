@@ -1,0 +1,22 @@
+{
+ "name": "sect_gate_demonic",
+ "source_triangles": 94304,
+ "open_edges": 0,
+ "hidden_faces_removed": 115,
+ "triangles": 2347,
+ "shape_s": 7.0,
+ "bake_s": 2.1,
+ "bbox": [
+  12.329,
+  3.181,
+  6.853
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "sect_gate_demonic"
+ ],
+ "texture": 1024,
+ "materials": 1,
+ "total_s": 9.3,
+ "glb_mb": 1.39
+}

@@ -1,0 +1,45 @@
+{
+  "id": "doc-nhan",
+  "tier": "enemy",
+  "body": {
+    "preset": "nam-luc-luong"
+  },
+  "face": {
+    "shape": "goc-canh",
+    "eyes": "m-sau",
+    "brows": "ram",
+    "nose": "cao-goc",
+    "mouth": "cup",
+    "skin": "mat-ong",
+    "iris": "nau-tro",
+    "age": 2,
+    "marks": [
+      "bit-mat",
+      {
+        "id": "seo-mat",
+        "side": "left"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "vuot-nguoc",
+    "back": "quan-xoa",
+    "color": "nau-sam",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": "quai-non",
+  "outfit": {
+    "robe": "tho-san",
+    "palette": "muc-vang",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-bow",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "bịt một mắt, vai rộng, cung",
+  "signature_near": "sẹo dọc qua mắt"
+}

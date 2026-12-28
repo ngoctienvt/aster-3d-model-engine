@@ -1,0 +1,22 @@
+{
+ "name": "root_claw",
+ "source_triangles": 2856,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 264,
+ "shape_s": 10.6,
+ "bake_s": 1.6,
+ "bbox": [
+  3.582,
+  2.771,
+  3.479
+ ],
+ "min_z": -0.1728,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 12.6,
+ "glb_mb": 0.27
+}

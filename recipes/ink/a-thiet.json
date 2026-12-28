@@ -1,0 +1,39 @@
+{
+  "id": "a-thiet",
+  "tier": "npc",
+  "body": {
+    "preset": "nam-luc-luong"
+  },
+  "face": {
+    "shape": "tron",
+    "eyes": "m-hien",
+    "brows": "ram",
+    "nose": "gay-lech",
+    "mouth": "mim",
+    "skin": "ram-nang",
+    "iris": "den-muc",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "ruoi-tre",
+    "back": "duoi-ngua-nam",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "vo-phuc",
+    "palette": "dat-nau",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-dao",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "lực lưỡng, võ phục nâu, cầm đao (theo cốt truyện)",
+  "signature_near": "mũi gãy lệch"
+}

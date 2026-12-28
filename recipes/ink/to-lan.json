@@ -1,0 +1,44 @@
+{
+  "id": "to-lan",
+  "tier": "npc",
+  "body": {
+    "preset": "nu-chuan"
+  },
+  "face": {
+    "shape": "tron",
+    "eyes": "dao-hoa",
+    "brows": "cup-hien",
+    "nose": "nho",
+    "mouth": "cuoi-nhe",
+    "skin": "am",
+    "iris": "nau-dam",
+    "age": 1,
+    "marks": [
+      {
+        "id": "ruoi-ma",
+        "side": "right"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "mai-thua",
+    "back": "nua-bui",
+    "color": "nau-sam",
+    "streak": null,
+    "ornament": "khan-dau"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "duoc-su",
+    "palette": "dat-nau",
+    "print": "la-cay"
+  },
+  "props": {
+    "weapon": "",
+    "back": "ink-herb-basket",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "khăn đầu, đeo gùi thuốc",
+  "signature_near": "mắt hiền, nốt ruồi má"
+}

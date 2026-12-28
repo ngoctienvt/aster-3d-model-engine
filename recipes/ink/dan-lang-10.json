@@ -1,0 +1,39 @@
+{
+  "id": "dan-lang-10",
+  "tier": "villager",
+  "body": {
+    "preset": "nu-khoe"
+  },
+  "face": {
+    "shape": "tron",
+    "eyes": "phuong",
+    "brows": "mong-cong",
+    "nose": "to-bet",
+    "mouth": "cup",
+    "skin": "am",
+    "iris": "nau-dam",
+    "age": 2,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "mai-thua",
+    "back": "nua-bui",
+    "color": "xam",
+    "streak": null,
+    "ornament": "day-buoc"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "dan-lang",
+    "palette": "dat-nau",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "dân làng 10",
+  "signature_near": "mặt dân làng 10"
+}

@@ -104,7 +104,7 @@ def dump(objects, file):
     return int(sum(len(f) for f in faces))
 
 
-def unwrap(objects, size):
+def unwrap(objects, size, mark_sharp=True):
     for o in objects:
         select([o])
         mod = o.modifiers.new('tri', 'TRIANGULATE')
@@ -119,7 +119,8 @@ def unwrap(objects, size):
     bpy.ops.uv.pack_islands(rotate=True, rotate_method='AXIS_ALIGNED', shape_method='CONVEX', margin_method='FRACTION', margin=6 / size)
     # Hard shading only where the UV map is split, so the normal map has no seams.
     bpy.ops.mesh.mark_sharp(clear=True)
-    bpy.ops.uv.seams_from_islands(mark_seams=False, mark_sharp=True)
+    if mark_sharp:
+        bpy.ops.uv.seams_from_islands(mark_seams=False, mark_sharp=True)
     bpy.ops.object.mode_set(mode='OBJECT')
 
 
@@ -247,10 +248,114 @@ def hinge(spec, parts):
     bpy.context.scene.frame_set(0)
 
 
+def bake_ink(pairs, shows, size, cage, ao_distance=.45):
+    """Fast ink-wash bake: color + AO only, composited into a single painterly albedo map."""
+    scene = bpy.context.scene
+    scene.render.engine = 'CYCLES'
+    use_gpu(scene)
+    scene.cycles.use_denoising = False
+    scene.world = scene.world or bpy.data.worlds.new('World')
+    scene.world.light_settings.distance = ao_distance
+    canvas = bpy.data.materials.new('bake')
+    canvas.use_nodes = True
+    slot = canvas.node_tree.nodes.new('ShaderNodeTexImage')
+    canvas.node_tree.nodes.active = slot
+    maps = {}
+    for name, kind, samples in (('color', 'EMIT', 12), ('ao', 'AO', 48)):
+        start = time.time()
+        img = maps[name] = image(name, size // 2 if kind == 'AO' else size, name != 'color')
+        slot.image = img
+        scene.cycles.samples = samples
+        for show in shows.values():
+            show('color' if kind == 'EMIT' else None)
+        for i, (low, sources) in enumerate(pairs):
+            for l, s in pairs:
+                for o in [l, *s]:
+                    o.hide_render = l is not low
+            low.data.materials.clear()
+            low.data.materials.append(canvas)
+            select([low, *sources], low)
+            bpy.ops.object.bake(type=kind, use_selected_to_active=True, cage_extrusion=cage,
+                                max_ray_distance=cage * 4.5, use_clear=i == 0, margin=8)
+        print(f'BAKE {name} {time.time() - start:.1f}s', flush=True)
+    maps['ao'].scale(size, size)
+    return maps
+
+
+def material_ink(name, maps, size, folder, ao_strength=.42):
+    """Compact game material: albedo PNG with ink-tinted AO composited in, no normal/ORM maps."""
+    col = pixels(maps['color']).copy()
+    ao = pixels(maps['ao'])[:, 0:1]
+    # Smooth ink-wash crevice darkening: keep highlights clean, tint deep crevices cool-warm ink.
+    t = np.clip((ao - .12) / .82, 0., 1.)
+    t = t * t * (3. - 2. * t)
+    shade = (1. - ao_strength) + ao_strength * t
+    tint = np.array([[.82, .81, .86]], dtype=np.float32)
+    col[:, :3] = np.clip(col[:, :3] * (tint + (1. - tint) * t) * shade, 0., 1.)
+    out = image(name + '_color', size, linear=False)
+    out.pixels.foreach_set(col.ravel())
+    out.filepath_raw = str(folder / f'{name}_color.png')
+    out.file_format = 'PNG'
+    out.save()
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mat.use_backface_culling = True
+    t_tree = mat.node_tree
+    bsdf = next(n for n in t_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    bsdf.inputs['Roughness'].default_value = 1.0
+    n = t_tree.nodes.new('ShaderNodeTexImage')
+    n.image = out
+    t_tree.links.new(n.outputs[0], bsdf.inputs['Base Color'])
+    return mat
+
+
+def material_direct(name, tex_path, alpha=False):
+    """Secondary material pointing directly to a painted PNG (e.g. alpha foliage atlas)."""
+    img = bpy.data.images.load(str(tex_path), check_existing=True)
+    img.pack()
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mat.use_backface_culling = not alpha
+    t_tree = mat.node_tree
+    bsdf = next(n for n in t_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    bsdf.inputs['Roughness'].default_value = 1.0
+    n = t_tree.nodes.new('ShaderNodeTexImage')
+    n.image = img
+    t_tree.links.new(n.outputs['Color'], bsdf.inputs['Base Color'])
+    if alpha:
+        t_tree.links.new(n.outputs['Alpha'], bsdf.inputs['Alpha'])
+        if hasattr(mat, 'blend_method'):
+            mat.blend_method = 'CLIP'
+        if hasattr(mat, 'alpha_threshold'):
+            mat.alpha_threshold = 0.4
+    return mat
+
+
+def material_solid(name, spec):
+    """Named lightweight material for emissive/glow parts (e.g. lantern-glow)."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mat.use_backface_culling = True
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    bsdf.inputs['Base Color'].default_value = spec['color']
+    bsdf.inputs['Roughness'].default_value = spec.get('roughness', 0.9)
+    if 'emission' in spec:
+        bsdf.inputs['Emission Color'].default_value = spec['emission']
+        bsdf.inputs['Emission Strength'].default_value = spec.get('strength', 1.0)
+    return mat
+
+
+def bbox(objects):
+    pts = [o.matrix_world @ v.co for o in objects for v in o.data.vertices]
+    xs, ys, zs = [p.x for p in pts], [p.y for p in pts], [p.z for p in pts]
+    return [round(max(xs) - min(xs), 3), round(max(ys) - min(ys), 3), round(max(zs) - min(zs), 3)], round(min(zs), 4)
+
+
 def main(name, size=None):
     clock = time.time()
     recipe = importlib.import_module('recipes.' + name)
     size = size or recipe.TEXTURE
+    ink_mode = getattr(recipe, 'INK_MODE', False)
     folder = Path(os.environ.get('PROP_OUT', HERE / 'out')) / name
     folder.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -261,34 +366,75 @@ def main(name, size=None):
     recipe.build(light)
     library = materials.library()
     for part in detailed.parts.values():
+        if part.get('direct_tex') or part.get('solid_mat'):
+            continue
         for o in part['objects']:
             o.data.materials.append(library[o['mat']][0])
     source = [o for p in detailed.parts.values() for o in p['objects']]
     report = {'name': name, 'source_triangles': dump(source, folder / 'source.npz')}
-    report['open_edges'] = open_edges(o for p in light.parts.values() for o in p['objects'])
-    report['hidden_faces_removed'] = sum(cull_hidden(p['objects']) for p in light.parts.values())
+    cull_parts = [p for p in light.parts.values() if p.get('cull', True) and not p.get('direct_tex')]
+    report['open_edges'] = open_edges(o for p in cull_parts for o in p['objects'])
+    report['hidden_faces_removed'] = sum(cull_hidden(p['objects']) for p in cull_parts)
     low = {k: join(p['objects'], k) for k, p in light.parts.items()}
-    unwrap(list(low.values()), size)
+    baked_keys = [k for k, p in light.parts.items() if not p.get('direct_tex') and not p.get('solid_mat')]
+    direct_keys = [k for k, p in light.parts.items() if p.get('direct_tex')]
+    solid_keys = [k for k, p in light.parts.items() if p.get('solid_mat')]
+    if baked_keys:
+        mark_sharp = not (ink_mode and getattr(recipe, 'SMOOTH_NORMALS', True))
+        unwrap([low[k] for k in baked_keys], size, mark_sharp=mark_sharp)
+    for k in direct_keys + solid_keys:
+        select([low[k]])
+        mod = low[k].modifiers.new('tri', 'TRIANGULATE')
+        mod.keep_custom_normals = True
+        bpy.ops.object.modifier_apply(modifier='tri')
     report['triangles'] = dump(list(low.values()), folder / 'game.npz')
-    np.save(folder / 'uv.npy', uv_triangles(low.values()))
+    if baked_keys:
+        np.save(folder / 'uv.npy', uv_triangles([low[k] for k in baked_keys]))
     report['shape_s'] = round(time.time() - clock, 1)
-    pairs = [(low[k], [join(detailed.parts[k]['objects'], k + '_source')]) for k in low]
-    maps = bake(pairs, {k: v[1] for k, v in library.items()}, size, getattr(recipe, 'CAGE', CAGE))
+    mat_count = 0
+    if baked_keys:
+        pairs = [(low[k], [join(detailed.parts[k]['objects'], k + '_source')]) for k in baked_keys]
+        cage = getattr(recipe, 'CAGE', CAGE)
+        if ink_mode:
+            maps = bake_ink(pairs, {k: v[1] for k, v in library.items()}, size, cage,
+                            ao_distance=getattr(recipe, 'AO_DISTANCE', .45))
+            mat = material_ink(name, maps, size, folder, ao_strength=getattr(recipe, 'AO_STRENGTH', .42))
+        else:
+            maps = bake(pairs, {k: v[1] for k, v in library.items()}, size, cage)
+            mat = material(name, maps, size, folder)
+        mat_count += 1
+        for k in baked_keys:
+            low[k].data.materials.clear()
+            low[k].data.materials.append(mat)
+    for k in direct_keys:
+        p = light.parts[k]
+        dmat = material_direct(p.get('mat_name') or f'{name}_{k}', p['direct_tex'], alpha=p.get('alpha', False))
+        mat_count += 1
+        low[k].data.materials.clear()
+        low[k].data.materials.append(dmat)
+    for k in solid_keys:
+        p = light.parts[k]
+        smat = material_solid(p.get('mat_name') or f'{name}_{k}', p['solid_mat'])
+        mat_count += 1
+        low[k].data.materials.clear()
+        low[k].data.materials.append(smat)
     report['bake_s'] = round(time.time() - clock - report['shape_s'], 1)
-    mat = material(name, maps, size, folder)
     for key, obj in low.items():
-        obj.data.materials.clear()
-        obj.data.materials.append(mat)
         pivot = light.parts[key]['pivot']
         obj.data.transform(Matrix.Translation(-pivot))
         obj.location = pivot
     if hasattr(recipe, 'HINGE'):
         hinge(recipe.HINGE, low)
+    if ink_mode:
+        dims, min_z = bbox(list(low.values()))
+        report['bbox'] = dims
+        report['min_z'] = min_z
     select(list(low.values()))
-    bpy.ops.export_scene.gltf(filepath=str(folder / f'{name}.glb'), use_selection=True, export_tangents=True,
+    bpy.ops.export_scene.gltf(filepath=str(folder / f'{name}.glb'), use_selection=True,
+                              export_tangents=not ink_mode,
                               export_animation_mode='ACTIONS', export_yup=True)
-    report.update(parts=list(low), texture=size, materials=1, total_s=round(time.time() - clock, 1),
-                  glb_mb=round((folder / f'{name}.glb').stat().st_size / 1e6, 1))
+    report.update(parts=list(low), texture=size, materials=mat_count, total_s=round(time.time() - clock, 1),
+                  glb_mb=round((folder / f'{name}.glb').stat().st_size / 1e6, 2))
     (folder / 'report.json').write_text(json.dumps(report, indent=1))
     print('PROP', json.dumps(report))
 

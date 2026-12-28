@@ -1,0 +1,39 @@
+{
+  "id": "player-2",
+  "tier": "player",
+  "body": {
+    "preset": "nu-manh"
+  },
+  "face": {
+    "shape": "v-line",
+    "eyes": "dao-hoa",
+    "brows": "la-lieu",
+    "nose": "nho",
+    "mouth": "cuoi-nhe",
+    "skin": "trang",
+    "iris": "xanh-ngoc",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "mai-thua",
+    "back": "xoa-dai",
+    "color": "nau-sam",
+    "streak": null,
+    "ornament": "hoa-cai"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "dao-bao",
+    "palette": "thanh-moc",
+    "print": "hoa-mai"
+  },
+  "props": {
+    "weapon": "jian",
+    "back": "ink-scabbard",
+    "sheath": "ink-sheath",
+    "extra": []
+  },
+  "signature_far": "áo đạo lục nhạt, tóc xõa dài cài hoa",
+  "signature_near": "mắt đào hoa xanh ngọc"
+}

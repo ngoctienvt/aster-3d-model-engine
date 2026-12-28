@@ -4,14 +4,14 @@
  "open_edges": 0,
  "hidden_faces_removed": 59,
  "triangles": 1326,
- "shape_s": 20.4,
- "bake_s": 17.0,
+ "shape_s": 15.6,
+ "bake_s": 14.4,
  "parts": [
   "body",
   "lid"
  ],
  "texture": 2048,
  "materials": 1,
- "total_s": 38.7,
- "glb_mb": 10.6
+ "total_s": 30.2,
+ "glb_mb": 10.58
 }

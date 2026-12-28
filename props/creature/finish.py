@@ -240,10 +240,35 @@ def nose(spec, around=18, down=10):
     return v, n, f
 
 
-def main(name, folder, size=2048):
+def emit_map(spec, grid, v, f, uv, size):
+    """Optional emissive mask for glowing jade runes, meridians, and cores."""
+    emit_keys = set(getattr(spec, 'EMIT', ()))
+    if not emit_keys:
+        return None
+    tri, bary = np.full((size, size), -1), np.zeros((size, size, 3))
+    layers = np.zeros((size, size), np.int32)
+    texels(uv.astype(float), size, tri, bary, layers)
+    hit = tri >= 0
+    p = (v[f[tri[hit]]] * bary[hit][:, :, None]).sum(1).astype(np.float32)
+    p = grid.snap(p, 2).astype(np.float32)
+    colours = spec.COLORS
+    keep = dict(colours)
+    try:
+        colours.update({k: (keep[k] if k in emit_keys else np.zeros(3, np.float32)) for k in keep})
+        em = spec.paint(p)
+    finally:
+        colours.update(keep)
+    near = ndimage.distance_transform_edt(~hit, return_distances=False, return_indices=True)
+    img = np.zeros((size, size, 3), np.float32)
+    img[hit] = em
+    return img[near[0], near[1]][::-1]
+
+
+def main(name, folder, size=None):
     start = time.time()
     spec, out = load(name), Path(folder)
-    grid = Grid(spec, .005, out / 'grid.npy')
+    size = int(size or getattr(spec, 'TEX_SIZE', 2048))
+    grid = Grid(spec, getattr(spec, 'CELL', .005), out / 'grid.npy')
     m = np.load(out / 'light.npz')
     v = grid.snap(m['v'].astype(np.float32))
     v, ends = sharpen(spec, grid, v)
@@ -262,7 +287,19 @@ def main(name, folder, size=2048):
     for img, tag in zip(maps, ('color', 'normal', 'orm')):
         img = img if tag != 'orm' else img.reshape(size // 2, 2, size // 2, 2, 3).mean((1, 3))
         Image.fromarray((np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_{tag}.png', optimize=True)
-    Image.fromarray((np.clip(eye.picture(spec), 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_eye.png', optimize=True)
+    em_img = emit_map(spec, grid, v, f, uv, size)
+    if em_img is not None:
+        Image.fromarray((np.clip(em_img, 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_emit.png', optimize=True)
+    eye_pic = eye.picture(spec)
+    Image.fromarray((np.clip(eye_pic, 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_eye.png', optimize=True)
+    if spec.EYE.get('emit'):
+        e_em = np.zeros_like(eye_pic)
+        h_e, w_e = eye_pic.shape[:2]
+        # Glowing iris on the open eye (left half only), dark outside pupil/sclera edges.
+        left = eye_pic[:, :w_e // 2]
+        glow_mask = np.clip((left[:, :, 1] - left[:, :, 0] * .7) * 2.2, 0, 1)
+        e_em[:, :w_e // 2] = left * glow_mask[:, :, None]
+        Image.fromarray((np.clip(e_em, 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_eye_emit.png', optimize=True)
     wet = np.full((128, 256, 3), (1., .95, 0.))               # Eyes carry painted glints; only the nose corner shines.
     wet[:3, :3, 1] = surface.ROUGH['nose']
     Image.fromarray((wet * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_eye_orm.png', optimize=True)
@@ -295,6 +332,7 @@ def main(name, folder, size=2048):
     np.savez(out / 'game.npz', v=np.concatenate(V), n=np.concatenate(N), f=np.concatenate(F), uv=np.concatenate(UV),
              w=np.concatenate(W), m=np.concatenate(M))
     (out / 'rig.json').write_text(json.dumps({'name': spec.NAME, 'fitted': bool(spec.warp.lattices or spec.strokes), 'bones': rig, 'jaw_open': spec.JAW_OPEN, 'clips': getattr(spec, 'CLIPS', None),
+                                              'game_clips': getattr(spec, 'GAME_CLIPS', None),
                                               'springs': getattr(spec, 'SPRINGS', ()), 'tail_scale': getattr(spec, 'TAIL_SCALE', 1.),
                                               'lid_out': [float(x) for x in np.array(spec.EYE['out']) / np.linalg.norm(spec.EYE['out'])]}))
     print('FINISH', json.dumps({'turned_faces': folded, 'triangles': int(sum(map(len, F))), 'bones': len(rig), 'uv_used': round(float(used), 2), 'uv_overlap': round(float(twice), 4), 'tips_kept': len(ends),
@@ -311,4 +349,4 @@ def eye_white(img):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 2048)
+    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else None)

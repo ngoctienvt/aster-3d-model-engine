@@ -1,0 +1,22 @@
+{
+ "name": "giant_root",
+ "source_triangles": 2856,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 324,
+ "shape_s": 16.2,
+ "bake_s": 1.0,
+ "bbox": [
+  11.19,
+  4.561,
+  4.623
+ ],
+ "min_z": -0.583,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 17.5,
+ "glb_mb": 0.29
+}

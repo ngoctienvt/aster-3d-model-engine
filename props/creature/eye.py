@@ -17,7 +17,9 @@ def outline(t):
 
 def patch(spec, grid, rings=6, spokes=28, lift=None):
     """Fan of rings snapped to the head. Returns vertices, triangles and unit-box uv."""
+    global SLANT
     e = spec.EYE
+    SLANT = e.get('slant', .14)                  # Higher outer corners read as a glare.
     out = np.array(e['out'], float)
     out /= np.linalg.norm(out)
     side = np.cross([0, 0, 1], out)
@@ -55,12 +57,14 @@ def inside(u, v):
 
 def picture(spec, size=512):
     """Left half: open eye. Right half: closed lid."""
+    global SLANT
+    SLANT = spec.EYE.get('slant', .14)
     s = 3
     y, x = np.mgrid[0:size * s, 0:size * s].astype(np.float32)
     u, v = (x + .5) / (size * s) * 2 - 1, 1 - (y + .5) / (size * s) * 2
     u, v = u * 1.04, v * 1.04
     k = spec.COLORS
-    img = np.repeat(np.array([[k['tooth']]]), size * s, 0).repeat(size * s, 1).astype(np.float32)
+    img = np.repeat(np.array([[k[spec.EYE.get('ball', 'tooth')]]]), size * s, 0).repeat(size * s, 1).astype(np.float32)
 
     def lay(colour, amount):
         nonlocal img

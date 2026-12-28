@@ -1,0 +1,23 @@
+{
+ "name": "temple_core",
+ "source_triangles": 2360,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 724,
+ "shape_s": 7.7,
+ "bake_s": 1.0,
+ "bbox": [
+  3.156,
+  2.956,
+  3.173
+ ],
+ "min_z": 0.013,
+ "parts": [
+  "cage",
+  "jade_glow"
+ ],
+ "texture": 512,
+ "materials": 2,
+ "total_s": 8.9,
+ "glb_mb": 0.33
+}

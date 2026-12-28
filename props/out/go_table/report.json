@@ -1,0 +1,22 @@
+{
+ "name": "go_table",
+ "source_triangles": 2562,
+ "open_edges": 0,
+ "hidden_faces_removed": 8,
+ "triangles": 340,
+ "shape_s": 12.8,
+ "bake_s": 1.3,
+ "bbox": [
+  4.32,
+  2.1,
+  1.05
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 14.5,
+ "glb_mb": 0.27
+}

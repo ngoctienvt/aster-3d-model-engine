@@ -1,0 +1,41 @@
+{
+  "id": "dao-thu-bit-mat",
+  "tier": "enemy",
+  "body": {
+    "preset": "nam-chuan"
+  },
+  "face": {
+    "shape": "goc-canh",
+    "eyes": "m-du",
+    "brows": "xech-du",
+    "nose": "to-bet",
+    "mouth": "cup",
+    "skin": "ram-nang",
+    "iris": "den-muc",
+    "age": 1,
+    "marks": [
+      "khan-che"
+    ]
+  },
+  "hair": {
+    "fringe": "mai-ngan-lom-chom",
+    "back": "bui-nho",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "giap-nhe",
+    "palette": "xam-tro",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-dao",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "đao to, khăn che nửa mặt, giáp nhẹ",
+  "signature_near": "mày rậm xếch"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "vo-tran",
+  "tier": "npc",
+  "body": {
+    "preset": "nam-chuan"
+  },
+  "face": {
+    "shape": "dai",
+    "eyes": "m-sau",
+    "brows": "bac-dai",
+    "nose": "thang",
+    "mouth": "mim",
+    "skin": "mat-ong",
+    "iris": "nau-tro",
+    "age": 2,
+    "marks": [
+      "chu-sa"
+    ]
+  },
+  "hair": {
+    "fringe": "khong",
+    "back": "troc",
+    "color": "xam",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "ca-sa",
+    "palette": "cam-dat",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-staff",
+    "back": "",
+    "sheath": "",
+    "extra": [
+      "ink-beads"
+    ]
+  },
+  "signature_far": "đầu trọc, cà sa, chuỗi hạt",
+  "signature_near": "mày bạc dài, chấm chu sa"
+}

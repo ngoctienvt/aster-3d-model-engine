@@ -1,0 +1,39 @@
+{
+  "id": "lao-tan",
+  "tier": "npc",
+  "body": {
+    "preset": "map-lun"
+  },
+  "face": {
+    "shape": "tron",
+    "eyes": "m-cuoi",
+    "brows": "ram",
+    "nose": "to-bet",
+    "mouth": "cuoi-nhe",
+    "skin": "am",
+    "iris": "nau-dam",
+    "age": 2,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "vuot-nguoc",
+    "back": "bui-nho",
+    "color": "xam",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": "ria-mong",
+  "outfit": {
+    "robe": "thuong-nhan",
+    "palette": "cam-dat",
+    "print": "may"
+  },
+  "props": {
+    "weapon": "ink-fan",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "mập lùn, áo thương nhân cam đất",
+  "signature_near": "ria mỏng, mắt cười"
+}

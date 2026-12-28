@@ -1,0 +1,22 @@
+{
+ "name": "lotus",
+ "source_triangles": 7672,
+ "open_edges": 90,
+ "hidden_faces_removed": 0,
+ "triangles": 910,
+ "shape_s": 64.0,
+ "bake_s": 1.2,
+ "bbox": [
+  5.209,
+  4.37,
+  0.593
+ ],
+ "min_z": 0.07,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 65.5,
+ "glb_mb": 0.38
+}

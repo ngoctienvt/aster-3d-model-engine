@@ -1,0 +1,22 @@
+{
+ "name": "beast_squirrel",
+ "source_triangles": 952,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 88,
+ "shape_s": 30.9,
+ "bake_s": 1.0,
+ "bbox": [
+  0.22,
+  0.637,
+  0.534
+ ],
+ "min_z": 0.0459,
+ "parts": [
+  "body"
+ ],
+ "texture": 256,
+ "materials": 1,
+ "total_s": 32.1,
+ "glb_mb": 0.06
+}

@@ -1,0 +1,22 @@
+{
+ "name": "sect_gate_righteous",
+ "source_triangles": 105768,
+ "open_edges": 0,
+ "hidden_faces_removed": 106,
+ "triangles": 2316,
+ "shape_s": 7.1,
+ "bake_s": 2.0,
+ "bbox": [
+  12.28,
+  3.086,
+  6.54
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "sect_gate_righteous"
+ ],
+ "texture": 1024,
+ "materials": 1,
+ "total_s": 9.4,
+ "glb_mb": 1.43
+}

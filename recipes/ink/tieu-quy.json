@@ -1,0 +1,41 @@
+{
+  "id": "tieu-quy",
+  "tier": "npc",
+  "body": {
+    "preset": "thieu-nien"
+  },
+  "face": {
+    "shape": "bau",
+    "eyes": "m-kiem",
+    "brows": "xech-du",
+    "nose": "nho",
+    "mouth": "nhech-mep",
+    "skin": "tai",
+    "iris": "den-muc",
+    "age": 0,
+    "marks": [
+      "quang-tham"
+    ]
+  },
+  "hair": {
+    "fringe": "ruoi-tre",
+    "back": "xoa-roi",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "ma-giao",
+    "palette": "xam-tro",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-wooden-sword",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "thiếu niên, tóc lòa xòa rối",
+  "signature_near": "quầng thâm, cười nhếch"
+}

@@ -1,0 +1,22 @@
+{
+ "name": "stone_lantern",
+ "source_triangles": 2086,
+ "open_edges": 0,
+ "hidden_faces_removed": 9,
+ "triangles": 208,
+ "shape_s": 62.9,
+ "bake_s": 1.1,
+ "bbox": [
+  1.32,
+  1.143,
+  2.42
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 64.3,
+ "glb_mb": 0.26
+}

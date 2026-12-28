@@ -1,0 +1,23 @@
+{
+ "name": "tree_ancient",
+ "source_triangles": 2780,
+ "open_edges": 0,
+ "hidden_faces_removed": 20,
+ "triangles": 800,
+ "shape_s": 17.8,
+ "bake_s": 1.6,
+ "bbox": [
+  16.35,
+  16.373,
+  12.17
+ ],
+ "min_z": -0.2044,
+ "parts": [
+  "trunk",
+  "canopy"
+ ],
+ "texture": 768,
+ "materials": 2,
+ "total_s": 19.9,
+ "glb_mb": 2.45
+}

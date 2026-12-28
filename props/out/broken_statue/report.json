@@ -1,0 +1,22 @@
+{
+ "name": "broken_statue",
+ "source_triangles": 2696,
+ "open_edges": 0,
+ "hidden_faces_removed": 21,
+ "triangles": 566,
+ "shape_s": 37.2,
+ "bake_s": 1.2,
+ "bbox": [
+  4.228,
+  2.67,
+  2.817
+ ],
+ "min_z": -0.0672,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 38.7,
+ "glb_mb": 0.3
+}

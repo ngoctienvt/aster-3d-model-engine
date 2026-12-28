@@ -1,0 +1,41 @@
+{
+  "id": "tong-khach",
+  "tier": "npc",
+  "body": {
+    "preset": "nam-cao-gay"
+  },
+  "face": {
+    "shape": "hop-ma",
+    "eyes": "m-kiem",
+    "brows": "ngang",
+    "nose": "cao-goc",
+    "mouth": "nhech-mep",
+    "skin": "nga",
+    "iris": "xam-bac",
+    "age": 2,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "lech-trai",
+    "back": "duoi-ngua-nam",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": "de",
+  "outfit": {
+    "robe": "kiem-khach",
+    "palette": "tim-khoi",
+    "print": "song"
+  },
+  "props": {
+    "weapon": "ink-spear",
+    "back": "",
+    "sheath": "",
+    "extra": [
+      "ink-fan"
+    ]
+  },
+  "signature_far": "cao gầy, áo tím khói, thương và quạt",
+  "signature_near": "mắt hẹp, nhếch mép"
+}

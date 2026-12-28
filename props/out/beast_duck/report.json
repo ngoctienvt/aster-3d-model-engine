@@ -1,0 +1,22 @@
+{
+ "name": "beast_duck",
+ "source_triangles": 712,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 78,
+ "shape_s": 29.2,
+ "bake_s": 1.0,
+ "bbox": [
+  0.323,
+  0.881,
+  0.497
+ ],
+ "min_z": 0.0375,
+ "parts": [
+  "body"
+ ],
+ "texture": 256,
+ "materials": 1,
+ "total_s": 30.5,
+ "glb_mb": 0.06
+}

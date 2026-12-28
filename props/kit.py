@@ -15,9 +15,10 @@ class Kit:
         self.parts = {}
         self.part = None
 
-    def begin(self, part, pivot=(0, 0, 0)):
+    def begin(self, part, pivot=(0, 0, 0), direct_tex=None, alpha=False, mat_name=None, cull=True, solid_mat=None):
         self.part = part
-        self.parts[part] = dict(objects=[], pivot=Vector(pivot))
+        self.parts[part] = dict(objects=[], pivot=Vector(pivot), direct_tex=direct_tex,
+                                alpha=alpha, mat_name=mat_name, cull=cull, solid_mat=solid_mat)
 
     def _finish(self, bm, mat, wobble=0.0):
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -211,3 +212,312 @@ class Kit:
         bm.faces.new(rings[0])
         bm.faces.new(rings[-1][::-1])
         return self._finish(bm, mat)
+
+    def lathe(self, profile, mat, segs_hi=48, segs_lo=16, center=(0, 0, 0),
+              wobble=0.0, cap_bot=True, cap_top=True, closed=False, bevel=0.0, turn=None):
+        """Solid of revolution around Z. profile is a list of (radius, z) pairs."""
+        n = segs_hi if self.hi else segs_lo
+        bm = bmesh.new()
+        rings = []
+        for r, z in profile:
+            if r <= 1e-5:
+                rings.append([bm.verts.new((0.0, 0.0, z))])
+            else:
+                rings.append([bm.verts.new((r * math.cos(2 * math.pi * k / n),
+                                            r * math.sin(2 * math.pi * k / n), z)) for k in range(n)])
+        pairs = list(zip(rings, rings[1:])) + ([(rings[-1], rings[0])] if closed else [])
+        for a, b in pairs:
+            if len(a) == 1 and len(b) == 1:
+                continue
+            if len(a) == 1:
+                for k in range(n):
+                    bm.faces.new((a[0], b[(k + 1) % n], b[k]))
+            elif len(b) == 1:
+                for k in range(n):
+                    bm.faces.new((a[k], a[(k + 1) % n], b[0]))
+            else:
+                for k in range(n):
+                    bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
+        if not closed and cap_bot and len(rings[0]) > 2:
+            bm.faces.new(rings[0][::-1])
+        if not closed and cap_top and len(rings[-1]) > 2:
+            bm.faces.new(rings[-1])
+        self._soften(bm, bevel)
+        rot = turn or Matrix.Identity(4)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(center) @ rot, verts=bm.verts)
+        return self._finish(bm, mat, wobble)
+
+    def tube(self, points, radii, mat, segs_hi=24, segs_lo=8, cap_start=True,
+             cap_end=True, wobble=0.0, flute=None, subdiv_hi=3):
+        """Tapered tube swept along a 3D curve using parallel-transport frames."""
+        pts = [Vector(p) for p in points]
+        rads = [radii] * len(pts) if isinstance(radii, (int, float)) else list(radii)
+        if self.hi and subdiv_hi > 1 and len(pts) >= 3:
+            s_pts, s_rads = [], []
+            m = len(pts)
+            for i in range(m - 1):
+                p0 = pts[max(0, i - 1)]
+                p1, p2 = pts[i], pts[i + 1]
+                p3 = pts[min(m - 1, i + 2)]
+                r1, r2 = rads[i], rads[i + 1]
+                steps = subdiv_hi if i < m - 2 else subdiv_hi + 1
+                for s in range(steps):
+                    t = s / subdiv_hi
+                    t2, t3 = t * t, t * t * t
+                    p = 0.5 * ((2 * p1) + (-p0 + p2) * t
+                               + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2
+                               + (-p0 + 3 * p1 - 3 * p2 + p3) * t3)
+                    s_pts.append(p)
+                    s_rads.append(r1 + (r2 - r1) * t)
+            pts, rads = s_pts, s_rads
+        n = segs_hi if self.hi else segs_lo
+        bm = bmesh.new()
+        tangents = []
+        for i in range(len(pts)):
+            if i == 0:
+                t = pts[1] - pts[0]
+            elif i == len(pts) - 1:
+                t = pts[-1] - pts[-2]
+            else:
+                t = pts[i + 1] - pts[i - 1]
+            tangents.append(t.normalized() if t.length > 1e-6 else Vector((0, 0, 1)))
+        ref = Vector((1, 0, 0)) if abs(tangents[0].x) < 0.85 else Vector((0, 1, 0))
+        normal = (ref - tangents[0] * ref.dot(tangents[0])).normalized()
+        rings = []
+        total = max(1, len(pts) - 1)
+        for i, (p, r, t) in enumerate(zip(pts, rads, tangents)):
+            if i > 0:
+                rot = tangents[i - 1].rotation_difference(t)
+                normal = (rot @ normal).normalized()
+                normal = (normal - t * normal.dot(t)).normalized()
+            binorm = t.cross(normal).normalized()
+            u = i / total
+            ring = []
+            for k in range(n):
+                a = 2 * math.pi * k / n
+                rad = r * (flute(a, u) if flute else 1.0)
+                ring.append(bm.verts.new(p + (normal * math.cos(a) + binorm * math.sin(a)) * rad))
+            rings.append(ring)
+        for r0, r1 in zip(rings, rings[1:]):
+            for k in range(n):
+                bm.faces.new((r0[k], r0[(k + 1) % n], r1[(k + 1) % n], r1[k]))
+        if cap_start:
+            bm.faces.new(rings[0][::-1])
+        if cap_end:
+            bm.faces.new(rings[-1])
+        return self._finish(bm, mat, wobble)
+
+    def cloth(self, grid_fn, mat, nu_hi=36, nv_hi=24, nu_lo=12, nv_lo=8,
+              thick=0.024, wobble=0.0, detail_ripple=0.0):
+        """Closed solid draped cloth sheet evaluated from grid_fn(u, v) -> (x, y, z)."""
+        nu, nv = (nu_hi, nv_hi) if self.hi else (nu_lo, nv_lo)
+        pts = [[Vector(grid_fn(i / nu, j / nv)) for j in range(nv + 1)] for i in range(nu + 1)]
+        norms = [[Vector((0, 0, 1)) for _ in range(nv + 1)] for _ in range(nu + 1)]
+        for i in range(nu + 1):
+            for j in range(nv + 1):
+                du = pts[min(nu, i + 1)][j] - pts[max(0, i - 1)][j]
+                dv = pts[i][min(nv, j + 1)] - pts[i][max(0, j - 1)]
+                n = du.cross(dv)
+                norms[i][j] = n.normalized() if n.length > 1e-6 else Vector((0, 0, 1))
+        bm = bmesh.new()
+        half = thick * 0.5
+        top, bot = [], []
+        for i in range(nu + 1):
+            rt, rb = [], []
+            u = i / nu
+            for j in range(nv + 1):
+                v = j / nv
+                off = 0.0
+                if self.hi and detail_ripple:
+                    off = detail_ripple * math.sin(u * math.pi * 10 + math.sin(v * math.pi * 3)) * math.sin(v * math.pi)
+                p = pts[i][j] + norms[i][j] * off
+                rt.append(bm.verts.new(p + norms[i][j] * half))
+                rb.append(bm.verts.new(p - norms[i][j] * half))
+            top.append(rt)
+            bot.append(rb)
+        for i in range(nu):
+            for j in range(nv):
+                bm.faces.new((top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1]))
+                bm.faces.new((bot[i][j], bot[i][j + 1], bot[i + 1][j + 1], bot[i + 1][j]))
+        for i in range(nu):
+            bm.faces.new((top[i][0], bot[i][0], bot[i + 1][0], top[i + 1][0]))
+            bm.faces.new((top[i][nv], top[i + 1][nv], bot[i + 1][nv], bot[i][nv]))
+        for j in range(nv):
+            bm.faces.new((top[0][j], top[0][j + 1], bot[0][j + 1], bot[0][j]))
+            bm.faces.new((top[nu][j], bot[nu][j], bot[nu][j + 1], top[nu][j + 1]))
+        return self._finish(bm, mat, wobble)
+
+    def roof(self, center, size, mat, sag=0.14, eave_lift=0.14, thick=0.09,
+             tile_cols=16, ridge_mat=None, nu_lo=8, nv_lo=6):
+        """East Asian curved gabled roof (ridge along X, slopes along +/-Y).
+
+        center sits at the midpoint of the base eave plane; size = (width_x, depth_y, rise_z).
+        """
+        cx, cy, cz = center
+        wx, dy, hz = size
+        hx, hy = wx * 0.5, dy * 0.5
+
+        def surface(u, v):
+            # u in [0, 1] across X; v in [0, 1] from front eave (-Y) over ridge (0.5) to back eave (+Y)
+            sx = (u - 0.5) * 2.0
+            sy = (v - 0.5) * 2.0
+            t = abs(sy)                        # 0 at ridge, 1 at eave
+            curve = (1.0 - t) ** (1.0 + sag * 3.0)
+            corner = (sx * sx) * (t * t) * eave_lift
+            x = cx + sx * hx * (1.0 + 0.04 * (t * t) * (sx * sx))
+            y = cy + sy * hy
+            z = cz + hz * curve + corner
+            return (x, y, z)
+
+        shell = self.cloth(surface, mat, nu_hi=max(24, tile_cols * 2), nv_hi=28,
+                           nu_lo=nu_lo, nv_lo=nv_lo, thick=thick)
+        if self.hi:
+            # Sculpted ceramic pan-and-cover tile ridges baked onto the smooth curved shell.
+            rmat = ridge_mat or mat
+            for col in range(tile_cols + 1):
+                u = col / tile_cols
+                for side in (-1, 1):
+                    pts = []
+                    steps = 10
+                    for s in range(steps + 1):
+                        t = s / steps
+                        v = 0.5 + side * 0.5 * t
+                        p = Vector(surface(u, v))
+                        p.z += thick * 0.52 + 0.012
+                        pts.append(p)
+                    self.tube(pts, 0.036, mat, segs_hi=10, segs_lo=6, subdiv_hi=1)
+                    # Round drip-end tile medallion at the eave.
+                    end = pts[-1]
+                    self.rod(end + Vector((0, side * 0.01, -0.015)), (0, side, -0.35), 0.044, 0.05, rmat, bevel=0.006)
+            # Horizontal roof tile step rows across both slopes for crisp shadow bands.
+            for side in (-1, 1):
+                for row in range(1, 7):
+                    t = row / 7.0
+                    v = 0.5 + side * 0.5 * t
+                    pts = [Vector(surface(i / 10, v)) + Vector((0, 0, thick * 0.45)) for i in range(11)]
+                    self.tube(pts, 0.014, mat, segs_hi=6, segs_lo=4, subdiv_hi=1)
+        # Main ridge beam along the top crest (present in both hi and lo for silhouette!).
+        rpts = [Vector(surface(i / 8, 0.5)) + Vector((0, 0, thick * 0.6 + 0.05 + 0.04 * ((i / 4 - 1) ** 2))) for i in range(9)]
+        self.tube(rpts, [0.09 if i in (0, 8) else 0.068 for i in range(9)],
+                  ridge_mat or mat, segs_hi=14, segs_lo=6, subdiv_hi=2)
+        return shell
+
+    def stone(self, center, size, mat, cuts=8, seed=0, wobble=0.015, flat_bottom=True, turn=None, subdiv=2):
+        """Chipped, faceted weathered stone block. Uses identical base topology in hi/lo so bake rays never miss."""
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=0.58)
+        bmesh.ops.scale(bm, vec=size, verts=bm.verts)
+        for i in range(cuts):
+            a = (seed * 1.618 + i * 2.399963) % (2 * math.pi)
+            el = 0.15 + 0.65 * (((seed * 7 + i * 13) % 17) / 17.0)
+            n = Vector((math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el))).normalized()
+            dist = 0.40 + 0.08 * (((seed * 11 + i * 5) % 11) / 11.0)
+            co = Vector((n.x * size[0] * dist, n.y * size[1] * dist, n.z * size[2] * dist))
+            geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+            cut = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=n, clear_outer=True)['geom_cut']
+            edges = [e for e in cut if isinstance(e, bmesh.types.BMEdge)]
+            if edges:
+                bmesh.ops.contextual_create(bm, geom=edges)
+        if flat_bottom:
+            zmin = -size[2] * 0.45
+            geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+            cut = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0, 0, zmin), plane_no=(0, 0, -1), clear_outer=True)['geom_cut']
+            edges = [e for e in cut if isinstance(e, bmesh.types.BMEdge)]
+            if edges:
+                bmesh.ops.contextual_create(bm, geom=edges)
+            actual_min = min(v.co.z for v in bm.verts)
+            bmesh.ops.translate(bm, vec=(0, 0, -size[2] * 0.5 - actual_min), verts=bm.verts)
+        self._soften(bm, min(size) * 0.025)
+        rot = turn or Matrix.Identity(4)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(center) @ rot, verts=bm.verts)
+        return self._finish(bm, mat, wobble)
+
+    def crag(self, base_center, size, mat, sides=7, tiers=4, seed=0, lean=(0.0, 0.0),
+             tilt_top=0.22, wobble=0.02, turn=None):
+        """Layered angular Chinese shanshui rock/cliff formation with flat bottom at base_center.z.
+
+        Shares exact polyhedron skeleton between hi and lo (hi adds bevels & strata ridges) so bakes have 0 misses.
+        """
+        wx, wy, hz = size
+        rx, ry = wx * 0.5, wy * 0.5
+        bm = bmesh.new()
+        # Deterministic irregular angular rock footprint radii.
+        angles = [2 * math.pi * k / sides + 0.18 * math.sin(seed * 3.1 + k * 2.7) for k in range(sides)]
+        radii_base = [0.76 + 0.28 * (0.5 + 0.5 * math.sin(seed * 1.9 + k * 2.31)) for k in range(sides)]
+        rings = []
+        for t_idx in range(tiers + 1):
+            u = t_idx / tiers
+            # Stepped shanshui rock profile: broad anchored base, crisp terraced ledges, chiseled summit crest.
+            taper = (1.0 - 0.62 * (u ** 1.25)) * (1.0 - 0.08 * math.sin(u * math.pi * 3.0 + seed))
+            ox = lean[0] * (u ** 1.3)
+            oy = lean[1] * (u ** 1.3)
+            ring = []
+            for k, (a, rb) in enumerate(zip(angles, radii_base)):
+                # Subtle angular facet pinch per tier creates crisp stratified crag planes.
+                strata_var = 0.88 + 0.22 * (0.5 + 0.5 * math.cos(seed * 2.3 + k * 1.7 + t_idx * 1.4))
+                r = rb * taper * (1.0 if t_idx == 0 else strata_var)
+                x = ox + rx * r * math.cos(a)
+                y = oy + ry * r * math.sin(a)
+                # Keep bottom ring strictly flat at z=0; slant upper strata tiers for painterly mountain peak.
+                z = 0.0 if t_idx == 0 else hz * u * (1.0 + tilt_top * (math.cos(a - seed) * 0.5) * u)
+                ring.append(bm.verts.new((x, y, max(0.0, z))))
+            rings.append(ring)
+        for r0, r1 in zip(rings, rings[1:]):
+            for k in range(sides):
+                bm.faces.new((r0[k], r0[(k + 1) % sides], r1[(k + 1) % sides], r1[k]))
+        bm.faces.new(rings[0][::-1])
+        bm.faces.new(rings[-1])
+        if self.hi:
+            # Crisp hand-chiseled bevels along crag ridges so ink edge lines catch every rocky arris!
+            self._soften(bm, min(wx, wy, hz) * 0.022)
+        rot = turn or Matrix.Identity(4)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(base_center) @ rot, verts=bm.verts)
+        return self._finish(bm, mat, wobble)
+
+    def leaf_card(self, center, width, height, uv_rect, mat, yaw=0.0, pitch=0.0,
+                  roll=0.0, arch=0.18, droop=0.16, normal_center=None):
+        """Gently domed 2x2 alpha foliage card (8 tris) with explicit UVs and soft canopy normals."""
+        u0, v0, u1, v1 = uv_rect
+        bm = bmesh.new()
+        uv_layer = bm.loops.layers.uv.new('UVMap')
+        rot = Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Rotation(pitch, 4, 'X') @ Matrix.Rotation(roll, 4, 'Y')
+        grid = []
+        for i in range(3):
+            row = []
+            fx = (i - 1)             # -1, 0, +1
+            for j in range(3):
+                fy = (j - 1)         # -1, 0, +1
+                r2 = fx * fx + fy * fy
+                z = arch * (1.0 - 0.5 * r2) - droop * (0.25 * r2 * r2)
+                p = Vector((fx * width * 0.5, fy * height * 0.5, z))
+                row.append(bm.verts.new(Vector(center) + (rot @ p)))
+            grid.append(row)
+        us = (u0, (u0 + u1) * 0.5, u1)
+        vs = (v0, (v0 + v1) * 0.5, v1)
+        for i in range(2):
+            for j in range(2):
+                f = bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+                uvs = ((us[i], vs[j]), (us[i + 1], vs[j]), (us[i + 1], vs[j + 1]), (us[i], vs[j + 1]))
+                for loop, uv in zip(f.loops, uvs):
+                    loop[uv_layer].uv = uv
+        mesh = bpy.data.meshes.new(f'{self.part}_{mat}')
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.shade_smooth()
+        if normal_center is not None:
+            # Blend vertex normals radially outward/upward from canopy center so leaf clusters shade as soft clouds.
+            c = Vector(normal_center)
+            mesh.calc_normals_split() if hasattr(mesh, 'calc_normals_split') else None
+            loop_normals = []
+            for poly in mesh.polygons:
+                for li in poly.loop_indices:
+                    v = mesh.vertices[mesh.loops[li].vertex_index].co
+                    d = (v - c)
+                    d.z = max(0.35, d.z + 1.2)
+                    loop_normals.append(d.normalized())
+            mesh.normals_split_custom_set(loop_normals)
+        obj = bpy.data.objects.new(mesh.name, mesh)
+        obj['mat'] = mat
+        bpy.context.scene.collection.objects.link(obj)
+        self.parts[self.part]['objects'].append(obj)
+        return obj

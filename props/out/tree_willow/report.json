@@ -1,0 +1,23 @@
+{
+ "name": "tree_willow",
+ "source_triangles": 2284,
+ "open_edges": 0,
+ "hidden_faces_removed": 15,
+ "triangles": 627,
+ "shape_s": 9.3,
+ "bake_s": 2.1,
+ "bbox": [
+  6.899,
+  7.026,
+  7.029
+ ],
+ "min_z": -0.1876,
+ "parts": [
+  "trunk",
+  "canopy"
+ ],
+ "texture": 768,
+ "materials": 2,
+ "total_s": 11.7,
+ "glb_mb": 2.59
+}

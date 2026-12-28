@@ -1,0 +1,23 @@
+{
+ "name": "waterfall",
+ "source_triangles": 9546,
+ "open_edges": 0,
+ "hidden_faces_removed": 48,
+ "triangles": 2416,
+ "shape_s": 34.8,
+ "bake_s": 2.2,
+ "bbox": [
+  16.521,
+  11.394,
+  10.201
+ ],
+ "min_z": -0.13,
+ "parts": [
+  "rock",
+  "water"
+ ],
+ "texture": 1024,
+ "materials": 2,
+ "total_s": 37.4,
+ "glb_mb": 1.21
+}

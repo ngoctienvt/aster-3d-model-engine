@@ -1,0 +1,629 @@
+{
+ "character": "ink_wolf",
+ "model": "ink_wolf.glb",
+ "verdict": {
+  "passed": false,
+  "block": 3,
+  "fix": 9,
+  "note": 1
+ },
+ "cards": [
+  {
+   "id": "outline-side",
+   "where": "silhouette",
+   "view": "side",
+   "expect": ">= 0.93",
+   "seen": "0.794",
+   "measure": {
+    "overlap": 0.794
+   },
+   "severity": "block",
+   "lever": "props/fit/solve.py, then creature.py where fit.png stays red or blue"
+  },
+  {
+   "id": "skin-folded",
+   "where": "skin",
+   "view": "close",
+   "expect": "0 folded triangles",
+   "seen": "16",
+   "measure": {
+    "pieces": 14,
+    "open_edges": 0,
+    "folded": 16
+   },
+   "severity": "block",
+   "lever": "FLOW lines in model.log, thin blades in creature.py, unfold in props/creature/finish.py"
+  },
+  {
+   "id": "thin-fore.L",
+   "where": "fore.L",
+   "view": "all",
+   "expect": "thickness of the design",
+   "seen": "64% of it at fore.L@0.7",
+   "measure": {
+    "ratio": [
+     0.88,
+     0.64
+    ]
+   },
+   "severity": "block",
+   "lever": "ROUND in props/fit/solve.py, or the tube radius in creature.py"
+  },
+  {
+   "id": "colour-back-mane",
+   "where": "mane areas",
+   "view": "back",
+   "expect": "44% of the picture",
+   "seen": "53%",
+   "measure": {
+    "built": 0.529,
+    "drawn": 0.444
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "colour-front-cream",
+   "where": "cream areas",
+   "view": "front",
+   "expect": "56% of the picture",
+   "seen": "46%",
+   "measure": {
+    "built": 0.457,
+    "drawn": 0.559
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "colour-side-cream",
+   "where": "cream areas",
+   "view": "side",
+   "expect": "31% of the picture",
+   "seen": "18%",
+   "measure": {
+    "built": 0.182,
+    "drawn": 0.312
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "outline-back",
+   "where": "silhouette",
+   "view": "back",
+   "expect": ">= 0.93",
+   "seen": "0.859",
+   "measure": {
+    "overlap": 0.859
+   },
+   "severity": "fix",
+   "lever": "props/fit/solve.py, then creature.py where fit.png stays red or blue"
+  },
+  {
+   "id": "outline-front",
+   "where": "silhouette",
+   "view": "front",
+   "expect": ">= 0.93",
+   "seen": "0.857",
+   "measure": {
+    "overlap": 0.857
+   },
+   "severity": "fix",
+   "lever": "props/fit/solve.py, then creature.py where fit.png stays red or blue"
+  },
+  {
+   "id": "thin-foot.L",
+   "where": "foot.L",
+   "view": "all",
+   "expect": "thickness of the design",
+   "seen": "84% of it at foot.L@0.9",
+   "measure": {
+    "ratio": [
+     0.88,
+     0.84
+    ]
+   },
+   "severity": "fix",
+   "lever": "ROUND in props/fit/solve.py, or the tube radius in creature.py"
+  },
+  {
+   "id": "thin-head",
+   "where": "head",
+   "view": "all",
+   "expect": "thickness of the design",
+   "seen": "78% of it at head@0.7",
+   "measure": {
+    "ratio": [
+     0.78,
+     1.09
+    ]
+   },
+   "severity": "fix",
+   "lever": "ROUND in props/fit/solve.py, or the tube radius in creature.py"
+  },
+  {
+   "id": "thin-hock.L",
+   "where": "hock.L",
+   "view": "all",
+   "expect": "thickness of the design",
+   "seen": "77% of it at hock.L@0.3",
+   "measure": {
+    "ratio": [
+     0.85,
+     0.77
+    ]
+   },
+   "severity": "fix",
+   "lever": "ROUND in props/fit/solve.py, or the tube radius in creature.py"
+  },
+  {
+   "id": "thin-shin.L",
+   "where": "shin.L",
+   "view": "all",
+   "expect": "thickness of the design",
+   "seen": "83% of it at shin.L@0.9",
+   "measure": {
+    "ratio": [
+     0.85,
+     0.83
+    ]
+   },
+   "severity": "fix",
+   "lever": "ROUND in props/fit/solve.py, or the tube radius in creature.py"
+  },
+  {
+   "id": "sheet-height",
+   "where": "height",
+   "view": "all",
+   "expect": "same height in every drawing",
+   "seen": "3.6% apart",
+   "measure": {
+    "share": 0.0361
+   },
+   "severity": "note",
+   "lever": "redraw the design sheet"
+  }
+ ],
+ "facts": {
+  "outline": {
+   "front": 0.857,
+   "side": 0.794,
+   "back": 0.859
+  },
+  "landmarks": {
+   "front.eye": 0.0097,
+   "front.nose": 0.0046,
+   "side.eye": 0.0093,
+   "side.nose": 0.0094
+  },
+  "eye_gap": 0.066,
+  "tips": {
+   "designed": 2,
+   "lost": [],
+   "buried": []
+  },
+  "thickness": {
+   "hips@0.5": [
+    0.97,
+    1.21
+   ],
+   "hips@0.7": [
+    0.96,
+    1.01
+   ],
+   "hips@0.9": [
+    0.98,
+    1.16
+   ],
+   "chest@0.1": [
+    1.0,
+    1.16
+   ],
+   "chest@0.5": [
+    1.04,
+    1.2
+   ],
+   "chest@0.7": [
+    1.08,
+    1.23
+   ],
+   "chest@0.9": [
+    1.13,
+    1.33
+   ],
+   "neck@0.5": [
+    1.24,
+    1.09
+   ],
+   "neck@0.7": [
+    1.2,
+    1.15
+   ],
+   "head@0.3": [
+    0.96,
+    1.83
+   ],
+   "head@0.5": [
+    0.89,
+    0.9
+   ],
+   "head@0.7": [
+    0.78,
+    1.09
+   ],
+   "head@0.9": [
+    0.85,
+    0.89
+   ],
+   "tail1.L@0.3": [
+    0.95,
+    3.09
+   ],
+   "tail2.L@0.1": [
+    0.95,
+    1.27
+   ],
+   "tail2.L@0.3": [
+    1.98,
+    1.32
+   ],
+   "tail2.L@0.9": [
+    0.92,
+    0.96
+   ],
+   "tail3.L@0.1": [
+    0.92,
+    0.98
+   ],
+   "tail3.L@0.3": [
+    0.93,
+    0.98
+   ],
+   "tail3.L@0.5": [
+    0.94,
+    0.89
+   ],
+   "arm.L@0.3": [
+    1.94,
+    1.08
+   ],
+   "arm.L@0.5": [
+    0.98,
+    0.98
+   ],
+   "arm.L@0.7": [
+    0.95,
+    0.99
+   ],
+   "arm.L@0.9": [
+    0.93,
+    0.96
+   ],
+   "fore.L@0.1": [
+    0.91,
+    0.94
+   ],
+   "fore.L@0.3": [
+    0.92,
+    0.96
+   ],
+   "fore.L@0.5": [
+    0.91,
+    0.96
+   ],
+   "fore.L@0.7": [
+    0.88,
+    0.64
+   ],
+   "fore.L@0.9": [
+    0.94,
+    0.7
+   ],
+   "hand.L@0.1": [
+    0.99,
+    0.92
+   ],
+   "hand.L@0.3": [
+    1.07,
+    0.95
+   ],
+   "hand.L@0.5": [
+    1.07,
+    0.9
+   ],
+   "hand.L@0.7": [
+    0.96,
+    0.9
+   ],
+   "hand.L@0.9": [
+    0.91,
+    0.9
+   ],
+   "thigh.L@0.7": [
+    0.89,
+    1.16
+   ],
+   "thigh.L@0.9": [
+    0.9,
+    1.09
+   ],
+   "shin.L@0.1": [
+    0.87,
+    1.06
+   ],
+   "shin.L@0.3": [
+    0.88,
+    0.97
+   ],
+   "shin.L@0.5": [
+    0.86,
+    0.92
+   ],
+   "shin.L@0.7": [
+    0.86,
+    0.86
+   ],
+   "shin.L@0.9": [
+    0.85,
+    0.83
+   ],
+   "hock.L@0.1": [
+    0.87,
+    0.85
+   ],
+   "hock.L@0.3": [
+    0.85,
+    0.77
+   ],
+   "hock.L@0.5": [
+    0.88,
+    0.79
+   ],
+   "hock.L@0.7": [
+    0.88,
+    0.88
+   ],
+   "hock.L@0.9": [
+    0.92,
+    0.98
+   ],
+   "foot.L@0.1": [
+    0.93,
+    1.07
+   ],
+   "foot.L@0.3": [
+    0.96,
+    0.96
+   ],
+   "foot.L@0.5": [
+    1.0,
+    0.94
+   ],
+   "foot.L@0.7": [
+    0.89,
+    0.88
+   ],
+   "foot.L@0.9": [
+    0.88,
+    0.84
+   ]
+  },
+  "parts": 13,
+  "skin": {
+   "pieces": 14,
+   "open_edges": 0,
+   "folded": 16
+  },
+  "palette": {
+   "front": {
+    "body": {
+     "built": 0.261,
+     "drawn": 0.225
+    },
+    "mane": {
+     "built": 0.241,
+     "drawn": 0.171
+    },
+    "cream": {
+     "built": 0.457,
+     "drawn": 0.559
+    },
+    "jade_glow": {
+     "built": 0.003,
+     "drawn": 0.0
+    },
+    "horn": {
+     "built": 0.007,
+     "drawn": 0.016
+    },
+    "horn_dark": {
+     "built": 0.007,
+     "drawn": 0.005
+    },
+    "flame": {
+     "built": 0.007,
+     "drawn": 0.02
+    },
+    "nose": {
+     "built": 0.005,
+     "drawn": 0.0
+    },
+    "mouth": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tongue": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tooth": {
+     "built": 0.001,
+     "drawn": 0.004
+    },
+    "claw": {
+     "built": 0.007,
+     "drawn": 0.0
+    },
+    "line": {
+     "built": 0.003,
+     "drawn": 0.0
+    }
+   },
+   "side": {
+    "body": {
+     "built": 0.421,
+     "drawn": 0.346
+    },
+    "mane": {
+     "built": 0.353,
+     "drawn": 0.3
+    },
+    "cream": {
+     "built": 0.182,
+     "drawn": 0.312
+    },
+    "jade_glow": {
+     "built": 0.016,
+     "drawn": 0.0
+    },
+    "horn": {
+     "built": 0.003,
+     "drawn": 0.012
+    },
+    "horn_dark": {
+     "built": 0.004,
+     "drawn": 0.002
+    },
+    "flame": {
+     "built": 0.018,
+     "drawn": 0.022
+    },
+    "nose": {
+     "built": 0.001,
+     "drawn": 0.0
+    },
+    "mouth": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tongue": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tooth": {
+     "built": 0.0,
+     "drawn": 0.006
+    },
+    "claw": {
+     "built": 0.002,
+     "drawn": 0.0
+    },
+    "line": {
+     "built": 0.0,
+     "drawn": 0.0
+    }
+   },
+   "back": {
+    "body": {
+     "built": 0.358,
+     "drawn": 0.389
+    },
+    "mane": {
+     "built": 0.529,
+     "drawn": 0.444
+    },
+    "cream": {
+     "built": 0.071,
+     "drawn": 0.119
+    },
+    "jade_glow": {
+     "built": 0.003,
+     "drawn": 0.0
+    },
+    "horn": {
+     "built": 0.0,
+     "drawn": 0.004
+    },
+    "horn_dark": {
+     "built": 0.0,
+     "drawn": 0.003
+    },
+    "flame": {
+     "built": 0.038,
+     "drawn": 0.04
+    },
+    "nose": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "mouth": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tongue": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tooth": {
+     "built": 0.0,
+     "drawn": 0.001
+    },
+    "claw": {
+     "built": 0.001,
+     "drawn": 0.0
+    },
+    "line": {
+     "built": 0.0,
+     "drawn": 0.0
+    }
+   }
+  },
+  "budget": {
+   "triangles": 8320,
+   "surfaces": 2,
+   "bones": 32,
+   "clips": [
+    "Bite",
+    "Death",
+    "Howl",
+    "Hurt",
+    "Idle-loop",
+    "Run-loop",
+    "Walk-loop"
+   ],
+   "megabytes": 1.91,
+   "maps": {
+    "normal": true,
+    "orm": true
+   },
+   "without_uv": 0
+  },
+  "sheet": {
+   "height": 0.0361,
+   "eye": 0.016,
+   "nose": 0.012
+  },
+  "drawn_yaw": {
+   "side": {
+    "yaw": 82,
+    "overlap": 0.803,
+    "slide": 0.0
+   }
+  }
+ },
+ "limits": {
+  "outline_goal": 0.93,
+  "outline_block": 0.8,
+  "landmark_fix": 0.02,
+  "landmark_block": 0.04,
+  "sheet_drift": 0.03,
+  "yaw_drift": 12,
+  "triangles_block": 40000,
+  "folded_block": 8,
+  "thin_fix": 0.85,
+  "thin_block": 0.72,
+  "colour_fix": 0.08,
+  "colour_block": 0.15
+ }
+}

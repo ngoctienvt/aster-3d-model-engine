@@ -1,0 +1,43 @@
+{
+  "id": "chu-binh",
+  "tier": "npc",
+  "body": {
+    "preset": "map-lun",
+    "Height": 161.0,
+    "Waist": 0.35
+  },
+  "face": {
+    "shape": "tron",
+    "eyes": "m-hien",
+    "brows": "cup-hien",
+    "nose": "to-bet",
+    "mouth": "cuoi-nhe",
+    "skin": "mat-ong",
+    "iris": "nau-dam",
+    "age": 1,
+    "marks": [
+      "tan-nhang"
+    ]
+  },
+  "hair": {
+    "fringe": "ruoi-tre",
+    "back": "ngan-ram",
+    "color": "nau-sam",
+    "streak": null,
+    "ornament": "khan-dau"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "dan-lang",
+    "palette": "thanh-moc",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-staff",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "thấp, tay áo xắn, khăn đầu",
+  "signature_near": "tàn nhang, mặt tròn"
+}

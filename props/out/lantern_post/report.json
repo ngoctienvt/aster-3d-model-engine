@@ -1,0 +1,23 @@
+{
+ "name": "lantern_post",
+ "source_triangles": 2624,
+ "open_edges": 0,
+ "hidden_faces_removed": 11,
+ "triangles": 446,
+ "shape_s": 0.6,
+ "bake_s": 1.0,
+ "bbox": [
+  0.62,
+  0.722,
+  3.48
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "post",
+  "globe"
+ ],
+ "texture": 512,
+ "materials": 2,
+ "total_s": 1.8,
+ "glb_mb": 0.24
+}

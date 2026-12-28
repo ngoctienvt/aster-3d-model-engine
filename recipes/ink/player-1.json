@@ -1,0 +1,39 @@
+{
+  "id": "player-1",
+  "tier": "player",
+  "body": {
+    "preset": "nam-chuan"
+  },
+  "face": {
+    "shape": "goc-canh",
+    "eyes": "m-kiem",
+    "brows": "kiem",
+    "nose": "thang",
+    "mouth": "mim",
+    "skin": "nga",
+    "iris": "xanh-lam",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "lech-trai",
+    "back": "duoi-ngua-nam",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": "vong-tran"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "tong-mon",
+    "palette": "trang-lam",
+    "print": "may"
+  },
+  "props": {
+    "weapon": "jian",
+    "back": "ink-scabbard",
+    "sheath": "ink-sheath",
+    "extra": []
+  },
+  "signature_far": "đồng phục trắng lam, đuôi ngựa nam, vòng trán",
+  "signature_near": "mắt xanh lam, mặt góc cạnh"
+}

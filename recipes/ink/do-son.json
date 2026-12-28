@@ -1,0 +1,44 @@
+{
+  "id": "do-son",
+  "tier": "npc",
+  "body": {
+    "preset": "nam-chuan"
+  },
+  "face": {
+    "shape": "goc-canh",
+    "eyes": "m-kiem",
+    "brows": "ram",
+    "nose": "cao-goc",
+    "mouth": "cup",
+    "skin": "ram-nang",
+    "iris": "nau-dam",
+    "age": 2,
+    "marks": [
+      {
+        "id": "seo-co",
+        "side": "left"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "ruoi-tre",
+    "back": "ngan-ram",
+    "color": "nau-sam",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": "quai-non",
+  "outfit": {
+    "robe": "tho-san",
+    "palette": "dat-nau",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-bow",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "áo da thú thợ săn, cầm cung",
+  "signature_near": "râu quai nón, sẹo cổ"
+}

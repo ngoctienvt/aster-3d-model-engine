@@ -1,0 +1,23 @@
+{
+ "name": "tree_2",
+ "source_triangles": 3048,
+ "open_edges": 0,
+ "hidden_faces_removed": 18,
+ "triangles": 888,
+ "shape_s": 6.3,
+ "bake_s": 1.1,
+ "bbox": [
+  12.403,
+  9.592,
+  10.941
+ ],
+ "min_z": -0.0762,
+ "parts": [
+  "trunk",
+  "canopy"
+ ],
+ "texture": 512,
+ "materials": 2,
+ "total_s": 7.6,
+ "glb_mb": 0.92
+}

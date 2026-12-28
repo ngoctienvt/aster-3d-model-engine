@@ -1,0 +1,22 @@
+{
+ "name": "stele_bamboo",
+ "source_triangles": 8712,
+ "open_edges": 0,
+ "hidden_faces_removed": 1,
+ "triangles": 166,
+ "shape_s": 0.7,
+ "bake_s": 1.2,
+ "bbox": [
+  2.859,
+  1.05,
+  7.213
+ ],
+ "min_z": -0.0101,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 2.2,
+ "glb_mb": 0.28
+}

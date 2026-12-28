@@ -1,0 +1,22 @@
+{
+ "name": "herb_stall",
+ "source_triangles": 35792,
+ "open_edges": 0,
+ "hidden_faces_removed": 99,
+ "triangles": 2192,
+ "shape_s": 8.4,
+ "bake_s": 1.8,
+ "bbox": [
+  3.921,
+  2.3,
+  2.916
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "herb_stall"
+ ],
+ "texture": 768,
+ "materials": 1,
+ "total_s": 10.5,
+ "glb_mb": 0.86
+}

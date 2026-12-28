@@ -1,0 +1,22 @@
+{
+ "name": "root_stump",
+ "source_triangles": 1396,
+ "open_edges": 0,
+ "hidden_faces_removed": 13,
+ "triangles": 266,
+ "shape_s": 18.7,
+ "bake_s": 1.1,
+ "bbox": [
+  2.077,
+  1.999,
+  2.248
+ ],
+ "min_z": -0.0568,
+ "parts": [
+  "root_stump"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 20.1,
+ "glb_mb": 0.33
+}

@@ -1,0 +1,23 @@
+{
+ "name": "arena_pillar",
+ "source_triangles": 3210,
+ "open_edges": 0,
+ "hidden_faces_removed": 12,
+ "triangles": 646,
+ "shape_s": 6.4,
+ "bake_s": 1.4,
+ "bbox": [
+  3.071,
+  2.36,
+  8.619
+ ],
+ "min_z": -0.1192,
+ "parts": [
+  "pillar",
+  "jade_glow"
+ ],
+ "texture": 768,
+ "materials": 2,
+ "total_s": 8.1,
+ "glb_mb": 0.6
+}

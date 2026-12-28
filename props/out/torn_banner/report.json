@@ -1,0 +1,22 @@
+{
+ "name": "torn_banner",
+ "source_triangles": 5880,
+ "open_edges": 0,
+ "hidden_faces_removed": 1,
+ "triangles": 630,
+ "shape_s": 6.8,
+ "bake_s": 1.1,
+ "bbox": [
+  2.739,
+  1.172,
+  4.698
+ ],
+ "min_z": -0.09,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 8.2,
+ "glb_mb": 0.3
+}

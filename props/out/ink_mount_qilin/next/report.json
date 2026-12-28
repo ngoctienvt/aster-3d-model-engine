@@ -1,0 +1,738 @@
+{
+ "character": "ink_mount_qilin",
+ "model": "ink_mount_qilin.glb",
+ "verdict": {
+  "passed": false,
+  "block": 2,
+  "fix": 11,
+  "note": 0
+ },
+ "cards": [
+  {
+   "id": "colour-back-jade",
+   "where": "jade areas",
+   "view": "back",
+   "expect": "0% of the picture",
+   "seen": "22%",
+   "measure": {
+    "built": 0.216,
+    "drawn": 0.001
+   },
+   "severity": "block",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "colour-front-mist",
+   "where": "mist areas",
+   "view": "front",
+   "expect": "25% of the picture",
+   "seen": "8%",
+   "measure": {
+    "built": 0.077,
+    "drawn": 0.254
+   },
+   "severity": "block",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "colour-back-mist",
+   "where": "mist areas",
+   "view": "back",
+   "expect": "31% of the picture",
+   "seen": "18%",
+   "measure": {
+    "built": 0.184,
+    "drawn": 0.309
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "colour-side-ivory",
+   "where": "ivory areas",
+   "view": "side",
+   "expect": "25% of the picture",
+   "seen": "11%",
+   "measure": {
+    "built": 0.111,
+    "drawn": 0.246
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "colour-side-mane",
+   "where": "mane areas",
+   "view": "side",
+   "expect": "8% of the picture",
+   "seen": "20%",
+   "measure": {
+    "built": 0.198,
+    "drawn": 0.078
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "colour-side-mist",
+   "where": "mist areas",
+   "view": "side",
+   "expect": "28% of the picture",
+   "seen": "14%",
+   "measure": {
+    "built": 0.139,
+    "drawn": 0.285
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "colour-side-saddle",
+   "where": "saddle areas",
+   "view": "side",
+   "expect": "0% of the picture",
+   "seen": "12%",
+   "measure": {
+    "built": 0.118,
+    "drawn": 0.0
+   },
+   "severity": "fix",
+   "lever": "paint() in creature.py"
+  },
+  {
+   "id": "outline-back",
+   "where": "silhouette",
+   "view": "back",
+   "expect": ">= 0.93",
+   "seen": "0.813",
+   "measure": {
+    "overlap": 0.813
+   },
+   "severity": "fix",
+   "lever": "props/fit/solve.py, then creature.py where fit.png stays red or blue"
+  },
+  {
+   "id": "outline-front",
+   "where": "silhouette",
+   "view": "front",
+   "expect": ">= 0.93",
+   "seen": "0.818",
+   "measure": {
+    "overlap": 0.818
+   },
+   "severity": "fix",
+   "lever": "props/fit/solve.py, then creature.py where fit.png stays red or blue"
+  },
+  {
+   "id": "outline-side",
+   "where": "silhouette",
+   "view": "side",
+   "expect": ">= 0.93",
+   "seen": "0.811",
+   "measure": {
+    "overlap": 0.811
+   },
+   "severity": "fix",
+   "lever": "props/fit/solve.py, then creature.py where fit.png stays red or blue"
+  },
+  {
+   "id": "skin-folded",
+   "where": "skin",
+   "view": "close",
+   "expect": "0 folded triangles",
+   "seen": "7",
+   "measure": {
+    "pieces": 8,
+    "open_edges": 0,
+    "folded": 7
+   },
+   "severity": "fix",
+   "lever": "FLOW lines in model.log, thin blades in creature.py, unfold in props/creature/finish.py"
+  },
+  {
+   "id": "thin-shin.L",
+   "where": "shin.L",
+   "view": "all",
+   "expect": "thickness of the design",
+   "seen": "79% of it at shin.L@0.5",
+   "measure": {
+    "ratio": [
+     0.79,
+     0.94
+    ]
+   },
+   "severity": "fix",
+   "lever": "ROUND in props/fit/solve.py, or the tube radius in creature.py"
+  },
+  {
+   "id": "thin-thigh.L",
+   "where": "thigh.L",
+   "view": "all",
+   "expect": "thickness of the design",
+   "seen": "83% of it at thigh.L@0.9",
+   "measure": {
+    "ratio": [
+     0.83,
+     1.11
+    ]
+   },
+   "severity": "fix",
+   "lever": "ROUND in props/fit/solve.py, or the tube radius in creature.py"
+  }
+ ],
+ "facts": {
+  "outline": {
+   "front": 0.818,
+   "side": 0.811,
+   "back": 0.813
+  },
+  "landmarks": {},
+  "eye_gap": 0.093,
+  "tips": {
+   "designed": 2,
+   "lost": [],
+   "buried": []
+  },
+  "thickness": {
+   "head@0.5": [
+    1.0,
+    1.01
+   ],
+   "head@0.7": [
+    1.05,
+    1.53
+   ],
+   "head@0.9": [
+    0.95,
+    0.94
+   ],
+   "tail1@0.5": [
+    1.69,
+    1.81
+   ],
+   "tail1@0.7": [
+    1.02,
+    1.11
+   ],
+   "tail1@0.9": [
+    0.96,
+    1.1
+   ],
+   "tail2@0.1": [
+    0.96,
+    1.17
+   ],
+   "tail2@0.3": [
+    0.97,
+    2.67
+   ],
+   "tail3@0.7": [
+    0.94,
+    1.19
+   ],
+   "tail3@0.9": [
+    0.94,
+    1.14
+   ],
+   "tail4@0.1": [
+    0.94,
+    1.05
+   ],
+   "tail4@0.3": [
+    0.94,
+    1.1
+   ],
+   "tail4@0.5": [
+    0.96,
+    1.15
+   ],
+   "tail4@0.7": [
+    0.95,
+    1.21
+   ],
+   "tail4@0.9": [
+    0.91,
+    1.22
+   ],
+   "arm.L@0.7": [
+    0.99,
+    1.0
+   ],
+   "arm.L@0.9": [
+    0.97,
+    1.0
+   ],
+   "fore.L@0.1": [
+    0.96,
+    1.0
+   ],
+   "fore.L@0.3": [
+    0.96,
+    1.01
+   ],
+   "fore.L@0.5": [
+    0.94,
+    1.01
+   ],
+   "fore.L@0.7": [
+    0.96,
+    1.02
+   ],
+   "fore.L@0.9": [
+    0.95,
+    1.02
+   ],
+   "hand.L@0.1": [
+    0.98,
+    1.0
+   ],
+   "hand.L@0.3": [
+    0.98,
+    1.02
+   ],
+   "hand.L@0.5": [
+    0.98,
+    1.03
+   ],
+   "hand.L@0.7": [
+    0.97,
+    1.09
+   ],
+   "hand.L@0.9": [
+    0.98,
+    1.02
+   ],
+   "thigh.L@0.5": [
+    1.94,
+    1.08
+   ],
+   "thigh.L@0.7": [
+    0.88,
+    1.1
+   ],
+   "thigh.L@0.9": [
+    0.83,
+    1.11
+   ],
+   "shin.L@0.1": [
+    0.8,
+    1.1
+   ],
+   "shin.L@0.3": [
+    0.8,
+    0.98
+   ],
+   "shin.L@0.5": [
+    0.79,
+    0.94
+   ],
+   "shin.L@0.7": [
+    0.81,
+    0.92
+   ],
+   "shin.L@0.9": [
+    0.82,
+    0.95
+   ],
+   "hock.L@0.1": [
+    0.87,
+    0.94
+   ],
+   "hock.L@0.3": [
+    0.88,
+    0.95
+   ],
+   "hock.L@0.5": [
+    0.9,
+    0.94
+   ],
+   "hock.L@0.7": [
+    0.94,
+    0.94
+   ],
+   "hock.L@0.9": [
+    0.95,
+    0.94
+   ],
+   "foot.L@0.1": [
+    0.94,
+    0.96
+   ],
+   "foot.L@0.3": [
+    0.94,
+    1.08
+   ],
+   "foot.L@0.5": [
+    0.95,
+    0.99
+   ],
+   "foot.L@0.7": [
+    0.98,
+    0.95
+   ],
+   "foot.L@0.9": [
+    0.97,
+    0.9
+   ]
+  },
+  "parts": 7,
+  "skin": {
+   "pieces": 8,
+   "open_edges": 0,
+   "folded": 7
+  },
+  "palette": {
+   "front": {
+    "slate": {
+     "built": 0.248,
+     "drawn": 0.182
+    },
+    "mist": {
+     "built": 0.077,
+     "drawn": 0.254
+    },
+    "ivory": {
+     "built": 0.398,
+     "drawn": 0.379
+    },
+    "ink": {
+     "built": 0.038,
+     "drawn": 0.0
+    },
+    "mane": {
+     "built": 0.094,
+     "drawn": 0.041
+    },
+    "saddle": {
+     "built": 0.007,
+     "drawn": 0.0
+    },
+    "gold": {
+     "built": 0.035,
+     "drawn": 0.026
+    },
+    "gold_dark": {
+     "built": 0.014,
+     "drawn": 0.012
+    },
+    "hoof": {
+     "built": 0.06,
+     "drawn": 0.004
+    },
+    "antler": {
+     "built": 0.007,
+     "drawn": 0.06
+    },
+    "jade": {
+     "built": 0.013,
+     "drawn": 0.013
+    },
+    "jade_glow": {
+     "built": 0.005,
+     "drawn": 0.0
+    },
+    "nose": {
+     "built": 0.001,
+     "drawn": 0.0
+    },
+    "mouth": {
+     "built": 0.001,
+     "drawn": 0.0
+    },
+    "tongue": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tooth": {
+     "built": 0.0,
+     "drawn": 0.028
+    },
+    "line": {
+     "built": 0.0,
+     "drawn": 0.0
+    }
+   },
+   "side": {
+    "slate": {
+     "built": 0.295,
+     "drawn": 0.265
+    },
+    "mist": {
+     "built": 0.139,
+     "drawn": 0.285
+    },
+    "ivory": {
+     "built": 0.111,
+     "drawn": 0.246
+    },
+    "ink": {
+     "built": 0.026,
+     "drawn": 0.009
+    },
+    "mane": {
+     "built": 0.198,
+     "drawn": 0.078
+    },
+    "saddle": {
+     "built": 0.118,
+     "drawn": 0.0
+    },
+    "gold": {
+     "built": 0.039,
+     "drawn": 0.028
+    },
+    "gold_dark": {
+     "built": 0.007,
+     "drawn": 0.001
+    },
+    "hoof": {
+     "built": 0.0,
+     "drawn": 0.001
+    },
+    "antler": {
+     "built": 0.02,
+     "drawn": 0.048
+    },
+    "jade": {
+     "built": 0.044,
+     "drawn": 0.004
+    },
+    "jade_glow": {
+     "built": 0.002,
+     "drawn": 0.0
+    },
+    "nose": {
+     "built": 0.0,
+     "drawn": 0.001
+    },
+    "mouth": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tongue": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tooth": {
+     "built": 0.0,
+     "drawn": 0.033
+    },
+    "line": {
+     "built": 0.0,
+     "drawn": 0.0
+    }
+   },
+   "back": {
+    "slate": {
+     "built": 0.28,
+     "drawn": 0.339
+    },
+    "mist": {
+     "built": 0.184,
+     "drawn": 0.309
+    },
+    "ivory": {
+     "built": 0.138,
+     "drawn": 0.184
+    },
+    "ink": {
+     "built": 0.025,
+     "drawn": 0.013
+    },
+    "mane": {
+     "built": 0.062,
+     "drawn": 0.085
+    },
+    "saddle": {
+     "built": 0.003,
+     "drawn": 0.0
+    },
+    "gold": {
+     "built": 0.003,
+     "drawn": 0.006
+    },
+    "gold_dark": {
+     "built": 0.01,
+     "drawn": 0.007
+    },
+    "hoof": {
+     "built": 0.074,
+     "drawn": 0.006
+    },
+    "antler": {
+     "built": 0.004,
+     "drawn": 0.028
+    },
+    "jade": {
+     "built": 0.216,
+     "drawn": 0.001
+    },
+    "jade_glow": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "nose": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "mouth": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tongue": {
+     "built": 0.0,
+     "drawn": 0.0
+    },
+    "tooth": {
+     "built": 0.0,
+     "drawn": 0.02
+    },
+    "line": {
+     "built": 0.0,
+     "drawn": 0.0
+    }
+   }
+  },
+  "budget": {
+   "triangles": 12306,
+   "surfaces": 2,
+   "bones": 29,
+   "clips": [
+    "Idle-loop",
+    "Run-loop",
+    "Walk-loop"
+   ],
+   "megabytes": 1.74,
+   "maps": {
+    "normal": true,
+    "orm": true
+   },
+   "without_uv": 0
+  },
+  "sheet": {
+   "height": 0.0097
+  },
+  "drawn_yaw": {
+   "side": {
+    "yaw": 88,
+    "overlap": 0.813,
+    "slide": 0.0
+   }
+  }
+ },
+ "limits": {
+  "outline_goal": 0.93,
+  "outline_block": 0.8,
+  "landmark_fix": 0.02,
+  "landmark_block": 0.04,
+  "sheet_drift": 0.03,
+  "yaw_drift": 12,
+  "triangles_block": 40000,
+  "folded_block": 8,
+  "thin_fix": 0.85,
+  "thin_block": 0.72,
+  "colour_fix": 0.08,
+  "colour_block": 0.15
+ },
+ "own_design": {
+  "limit": 0.85,
+  "against": {
+   "azure_dragon": {
+    "front": 0.591,
+    "side": 0.425,
+    "three-quarter": 0.49
+   },
+   "dusk_wolf": {
+    "front": 0.61,
+    "side": 0.497,
+    "three-quarter": 0.617
+   },
+   "ink_bamboo_elder": {
+    "front": 0.417,
+    "side": 0.33,
+    "three-quarter": 0.572
+   },
+   "ink_bamboo_fighter": {
+    "front": 0.499,
+    "side": 0.121,
+    "three-quarter": 0.295
+   },
+   "ink_bamboo_mage": {
+    "front": 0.424,
+    "side": 0.137,
+    "three-quarter": 0.405
+   },
+   "ink_bamboo_sword": {
+    "front": 0.493,
+    "side": 0.127,
+    "three-quarter": 0.308
+   },
+   "ink_bone_matron": {
+    "front": 0.155,
+    "side": 0.376,
+    "three-quarter": 0.339
+   },
+   "ink_brood": {
+    "front": 0.178,
+    "side": 0.377,
+    "three-quarter": 0.32
+   },
+   "ink_chaos_spirit": {
+    "front": 0.172,
+    "side": 0.392,
+    "three-quarter": 0.346
+   },
+   "ink_fox_spirit": {
+    "front": 0.381,
+    "side": 0.369,
+    "three-quarter": 0.517
+   },
+   "ink_grove_guard": {
+    "front": 0.278,
+    "side": 0.521,
+    "three-quarter": 0.549
+   },
+   "ink_mount_three_tail_fox": {
+    "front": 0.534,
+    "side": 0.53,
+    "three-quarter": 0.398
+   },
+   "ink_reed": {
+    "front": 0.51,
+    "side": 0.109,
+    "three-quarter": 0.23
+   },
+   "ink_seed": {
+    "front": 0.326,
+    "side": 0.37,
+    "three-quarter": 0.603
+   },
+   "ink_stone_giant": {
+    "front": 0.117,
+    "side": 0.449,
+    "three-quarter": 0.383
+   },
+   "ink_tree_king": {
+    "front": 0.143,
+    "side": 0.357,
+    "three-quarter": 0.337
+   },
+   "ink_wolf": {
+    "front": 0.713,
+    "side": 0.539,
+    "three-quarter": 0.65
+   },
+   "ink_wood_god": {
+    "front": 0.15,
+    "side": 0.353,
+    "three-quarter": 0.337
+   },
+   "jade_tiger": {
+    "front": 0.448,
+    "side": 0.441,
+    "three-quarter": 0.548
+   }
+  },
+  "own_design": true
+ }
+}

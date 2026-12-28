@@ -1,0 +1,23 @@
+{
+ "name": "tree_orchard",
+ "source_triangles": 1188,
+ "open_edges": 0,
+ "hidden_faces_removed": 3,
+ "triangles": 369,
+ "shape_s": 4.0,
+ "bake_s": 1.3,
+ "bbox": [
+  5.896,
+  5.384,
+  4.652
+ ],
+ "min_z": -0.0716,
+ "parts": [
+  "trunk",
+  "canopy"
+ ],
+ "texture": 768,
+ "materials": 2,
+ "total_s": 5.6,
+ "glb_mb": 2.54
+}

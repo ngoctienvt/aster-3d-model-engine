@@ -1,0 +1,44 @@
+{
+  "id": "tran-mac",
+  "tier": "npc",
+  "body": {
+    "preset": "nam-chuan"
+  },
+  "face": {
+    "shape": "vuong",
+    "eyes": "m-kiem",
+    "brows": "kiem",
+    "nose": "thang",
+    "mouth": "mim",
+    "skin": "am",
+    "iris": "den-muc",
+    "age": 1,
+    "marks": [
+      {
+        "id": "seo-may",
+        "side": "left"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "vuot-nguoc",
+    "back": "bui-nho",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "tong-mon",
+    "palette": "thanh-moc",
+    "print": "truc"
+  },
+  "props": {
+    "weapon": "jian",
+    "back": "ink-scabbard",
+    "sheath": "ink-sheath",
+    "extra": []
+  },
+  "signature_far": "tóc búi nhỏ, đồng phục Thanh Mộc, kiếm lưng",
+  "signature_near": "sẹo cắt đuôi mày"
+}

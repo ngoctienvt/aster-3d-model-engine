@@ -1,0 +1,22 @@
+{
+ "name": "scarecrow",
+ "source_triangles": 8788,
+ "open_edges": 0,
+ "hidden_faces_removed": 20,
+ "triangles": 288,
+ "shape_s": 29.1,
+ "bake_s": 1.4,
+ "bbox": [
+  1.902,
+  1.221,
+  2.452
+ ],
+ "min_z": -0.002,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 30.8,
+ "glb_mb": 0.28
+}

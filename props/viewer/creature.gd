@@ -2,7 +2,10 @@ extends SceneTree
 # Usage after --import: --script res://creature.gd -- model C:/abs/output [film]
 const STILLS := [["hero","Idle",0.,-32.,8.,3.0,.62],["front","Idle",0.,0.,3.,3.0,.62],["side","Idle",0.,-90.,3.,3.1,.62],["back","Idle",0.,-145.,12.,3.1,.62],
 	["face","Idle",.2,-25.,2.,1.5,.86],["blink","Idle",.73,-25.,2.,1.5,.86],["walk","Walk",.15,-75.,5.,3.2,.60],["run","Run",.10,-75.,5.,3.2,.60],
-	["run2","Run",.55,-75.,5.,3.2,.60],["bite","Bite",.36,-55.,5.,3.2,.60],["howl","Howl",.55,-60.,2.,3.3,.66],["hurt","Hurt",.25,-40.,6.,3.1,.58],["swipe","Swipe",.32,-28.,5.,3.2,.60],["strike","Swipe",.50,-28.,5.,3.2,.60],["roar","Roar",.50,-35.,3.,3.2,.62],["game","Walk",.4,-40.,28.,6.5,.5]]
+	["run2","Run",.55,-75.,5.,3.2,.60],["bite","Bite",.36,-55.,5.,3.2,.60],["howl","Howl",.55,-60.,2.,3.3,.66],["hurt","Hurt",.25,-40.,6.,3.1,.58],
+	["swipe","Swipe",.32,-28.,5.,3.2,.60],["strike","Swipe",.50,-28.,5.,3.2,.60],["roar","Roar",.50,-35.,3.,3.2,.62],
+	["attack","Attack",.48,-40.,6.,3.2,.60],["spell","Spell",.52,-32.,6.,3.3,.62],["death","Death",.92,-45.,14.,3.4,.52],
+	["game","Walk",.4,-40.,28.,6.5,.5]]
 const FILM := [["Idle",-32.,72],["Walk",-60.,60],["Run",-60.,45],["Bite",-60.,34],["Swipe",-28.,34],["Howl",-55.,84],["Roar",-35.,66],["Hurt",-40.,24]]
 var cam := Camera3D.new()
 var player: AnimationPlayer
@@ -57,7 +60,12 @@ func run() -> void:
 	var stats := {"triangles":0,"surfaces":0,"bones":0,"lods":[]}
 	var ink := ShaderMaterial.new()
 	ink.shader = load("res://outline.gdshader")
+	var box := AABB()
+	var first_box := true
 	for item: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+		var b := item.get_aabb()
+		box = b if first_box else box.merge(b)
+		first_box = false
 		for i in item.mesh.get_surface_count():
 			var old := item.mesh.surface_get_material(i) as StandardMaterial3D
 			var mat := ShaderMaterial.new()
@@ -99,11 +107,12 @@ func run() -> void:
 				root.get_texture().get_image().save_jpg(args[1].path_join("f%04d.jpg" % n),.92)
 				n += 1
 	else:
+		var h_scale := 1.0 if box.size.y <= 1.4 else (box.size.y / 1.18)
 		for s: Array in STILLS:
 			if not clips.has(s[1]):
 				continue
 			pose(s[1],s[2])
-			look(s[3],s[4],s[5],s[6])
+			look(s[3],s[4],s[5]*h_scale,s[6]*h_scale)
 			for i in 3:
 				await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png(args[1].path_join(s[0]+".png"))

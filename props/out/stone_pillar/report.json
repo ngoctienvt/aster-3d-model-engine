@@ -1,0 +1,22 @@
+{
+ "name": "stone_pillar",
+ "source_triangles": 1404,
+ "open_edges": 0,
+ "hidden_faces_removed": 1,
+ "triangles": 306,
+ "shape_s": 39.1,
+ "bake_s": 1.1,
+ "bbox": [
+  2.07,
+  2.023,
+  3.657
+ ],
+ "min_z": -0.0425,
+ "parts": [
+  "stone_pillar"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 40.4,
+ "glb_mb": 0.29
+}

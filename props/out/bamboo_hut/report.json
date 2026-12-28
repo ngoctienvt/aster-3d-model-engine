@@ -1,0 +1,22 @@
+{
+ "name": "bamboo_hut",
+ "source_triangles": 36348,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 884,
+ "shape_s": 13.6,
+ "bake_s": 1.2,
+ "bbox": [
+  4.062,
+  3.568,
+  5.235
+ ],
+ "min_z": -0.0136,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 15.1,
+ "glb_mb": 0.37
+}

@@ -1,0 +1,31 @@
+{
+  "image": "design.jpg",
+  "pixels_per_metre": 580,
+  "floor": 831,
+  "views": [
+    {
+      "name": "front",
+      "yaw": 0,
+      "centre": 204,
+      "span": [0, 405],
+      "above": 0.0,
+      "symmetric": true
+    },
+    {
+      "name": "side",
+      "yaw": 90,
+      "centre": 885,
+      "span": [405, 1380],
+      "above": 0.14,
+      "why_above": "far hooves are drawn slightly staggered below ankle height"
+    },
+    {
+      "name": "back",
+      "yaw": 180,
+      "centre": 1559,
+      "span": [1380, 1774],
+      "above": 0.0,
+      "symmetric": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+ "name": "pond",
+ "source_triangles": 7520,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 2306,
+ "shape_s": 24.3,
+ "bake_s": 1.7,
+ "bbox": [
+  9.35,
+  8.939,
+  0.515
+ ],
+ "min_z": -0.13,
+ "parts": [
+  "rock",
+  "water"
+ ],
+ "texture": 1024,
+ "materials": 2,
+ "total_s": 26.3,
+ "glb_mb": 0.96
+}

@@ -1,0 +1,39 @@
+{
+  "id": "xa-thu-ao-xam",
+  "tier": "enemy",
+  "body": {
+    "preset": "nu-manh"
+  },
+  "face": {
+    "shape": "v-line",
+    "eyes": "lanh",
+    "brows": "ngang",
+    "nose": "nho",
+    "mouth": "mim",
+    "skin": "tai",
+    "iris": "xam-bac",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "mai-thua",
+    "back": "duoi-ngua",
+    "color": "xam",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "sat-thu",
+    "palette": "xam-tro",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-bow",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "áo xám sát thủ, cung dài",
+  "signature_near": "mắt hẹp lạnh"
+}

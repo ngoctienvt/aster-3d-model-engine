@@ -1,0 +1,22 @@
+{
+ "name": "bridge",
+ "source_triangles": 216408,
+ "open_edges": 0,
+ "hidden_faces_removed": 54,
+ "triangles": 1700,
+ "shape_s": 6.7,
+ "bake_s": 3.1,
+ "bbox": [
+  14.568,
+  6.447,
+  1.701
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "bridge"
+ ],
+ "texture": 1024,
+ "materials": 1,
+ "total_s": 10.1,
+ "glb_mb": 1.35
+}

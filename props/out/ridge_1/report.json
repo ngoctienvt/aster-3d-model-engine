@@ -1,0 +1,22 @@
+{
+ "name": "ridge_1",
+ "source_triangles": 302,
+ "open_edges": 0,
+ "hidden_faces_removed": 5,
+ "triangles": 292,
+ "shape_s": 42.6,
+ "bake_s": 1.7,
+ "bbox": [
+  9.994,
+  5.111,
+  7.438
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "rock"
+ ],
+ "texture": 768,
+ "materials": 1,
+ "total_s": 44.8,
+ "glb_mb": 0.59
+}

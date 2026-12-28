@@ -1,0 +1,23 @@
+{
+ "name": "spider_web",
+ "source_triangles": 672,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 72,
+ "shape_s": 0.5,
+ "bake_s": 1.0,
+ "bbox": [
+  4.139,
+  0.31,
+  3.714
+ ],
+ "min_z": -0.0141,
+ "parts": [
+  "body",
+  "silk"
+ ],
+ "texture": 512,
+ "materials": 2,
+ "total_s": 1.8,
+ "glb_mb": 0.19
+}

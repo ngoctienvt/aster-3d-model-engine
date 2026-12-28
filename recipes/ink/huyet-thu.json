@@ -1,0 +1,45 @@
+{
+  "id": "huyet-thu",
+  "tier": "enemy",
+  "body": {
+    "preset": "nam-cao-gay"
+  },
+  "face": {
+    "shape": "dai",
+    "eyes": "m-sau",
+    "brows": "xech-du",
+    "nose": "cao-goc",
+    "mouth": "nhech-mep",
+    "skin": "tai",
+    "iris": "do-tham",
+    "age": 2,
+    "marks": [
+      "tai-nhot",
+      {
+        "id": "dang-huyet",
+        "side": "both"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "ruoi-tre",
+    "back": "xoa-roi",
+    "color": "do-huyet",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "sat-thu",
+    "palette": "huyet-dang",
+    "print": "day-leo"
+  },
+  "props": {
+    "weapon": "ink-chain",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "tóc xõa rối đỏ huyết, áo sát thủ huyết đằng",
+  "signature_near": "hình xăm đỏ hai má, mặt tái"
+}

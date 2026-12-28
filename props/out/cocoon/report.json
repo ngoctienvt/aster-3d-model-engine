@@ -1,0 +1,22 @@
+{
+ "name": "cocoon",
+ "source_triangles": 5412,
+ "open_edges": 0,
+ "hidden_faces_removed": 12,
+ "triangles": 420,
+ "shape_s": 9.0,
+ "bake_s": 1.2,
+ "bbox": [
+  4.38,
+  3.373,
+  2.339
+ ],
+ "min_z": -0.0391,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 10.6,
+ "glb_mb": 0.33
+}

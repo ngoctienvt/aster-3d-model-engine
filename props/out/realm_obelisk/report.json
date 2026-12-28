@@ -1,0 +1,23 @@
+{
+ "name": "realm_obelisk",
+ "source_triangles": 1656,
+ "open_edges": 0,
+ "hidden_faces_removed": 0,
+ "triangles": 500,
+ "shape_s": 8.6,
+ "bake_s": 1.1,
+ "bbox": [
+  3.089,
+  2.821,
+  7.5
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "obelisk",
+  "realm_glow"
+ ],
+ "texture": 512,
+ "materials": 2,
+ "total_s": 10.0,
+ "glb_mb": 0.3
+}

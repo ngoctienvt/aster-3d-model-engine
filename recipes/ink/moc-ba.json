@@ -1,0 +1,41 @@
+{
+  "id": "moc-ba",
+  "tier": "npc",
+  "body": {
+    "preset": "gia-cong"
+  },
+  "face": {
+    "shape": "dai",
+    "eyes": "m-sau",
+    "brows": "bac-dai",
+    "nose": "thang",
+    "mouth": "gia",
+    "skin": "mat-ong",
+    "iris": "nau-tro",
+    "age": 3,
+    "marks": [
+      "nep-tran"
+    ]
+  },
+  "hair": {
+    "fringe": "vuot-nguoc",
+    "back": "bui-nho",
+    "color": "bac",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": "ba-chom-dai",
+  "outfit": {
+    "robe": "dan-lang",
+    "palette": "dat-nau",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-staff",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "lưng khom, tóc bạc, chống trượng",
+  "signature_near": "nếp nhăn sâu"
+}

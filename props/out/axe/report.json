@@ -4,13 +4,13 @@
  "open_edges": 0,
  "hidden_faces_removed": 49,
  "triangles": 800,
- "shape_s": 0.7,
- "bake_s": 8.8,
+ "shape_s": 0.8,
+ "bake_s": 7.9,
  "parts": [
   "axe"
  ],
  "texture": 2048,
  "materials": 1,
- "total_s": 10.8,
- "glb_mb": 6.5
+ "total_s": 8.9,
+ "glb_mb": 6.51
 }

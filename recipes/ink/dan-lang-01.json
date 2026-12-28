@@ -1,0 +1,39 @@
+{
+  "id": "dan-lang-01",
+  "tier": "villager",
+  "body": {
+    "preset": "nam-chuan"
+  },
+  "face": {
+    "shape": "bau",
+    "eyes": "m-du",
+    "brows": "bac-dai",
+    "nose": "thang",
+    "mouth": "cuoi-nhe",
+    "skin": "trang",
+    "iris": "den-muc",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "mai-thua",
+    "back": "ngan-ram",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": "day-buoc"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "tong-mon",
+    "palette": "dat-nau",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "dân làng 01",
+  "signature_near": "mặt dân làng 01"
+}

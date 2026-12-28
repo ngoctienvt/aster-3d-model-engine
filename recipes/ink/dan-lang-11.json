@@ -1,0 +1,39 @@
+{
+  "id": "dan-lang-11",
+  "tier": "villager",
+  "body": {
+    "preset": "gia-cong"
+  },
+  "face": {
+    "shape": "trai-xoan",
+    "eyes": "m-kiem",
+    "brows": "bac-dai",
+    "nose": "cao-goc",
+    "mouth": "trai-tim",
+    "skin": "ram-nang",
+    "iris": "nau-tro",
+    "age": 3,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "re-ngoi",
+    "back": "quan-xoa",
+    "color": "bac",
+    "streak": null,
+    "ornament": "khan-dau"
+  },
+  "beard": "ria-mong",
+  "outfit": {
+    "robe": "dan-lang",
+    "palette": "thanh-moc",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "dân làng 11",
+  "signature_near": "mặt dân làng 11"
+}

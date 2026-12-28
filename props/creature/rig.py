@@ -1,5 +1,9 @@
 """Skin, skeleton and clips -> GLB: blender -b --factory-startup -P rig.py -- OUT_DIR"""
+import importlib
+import inspect
 import json
+import os
+import re
 import sys
 from pathlib import Path
 import bpy
@@ -8,11 +12,13 @@ from mathutils import Matrix, Quaternion, Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.dont_write_bytecode = True
-import motion                # noqa: E402
 
 out = Path(sys.argv[sys.argv.index('--') + 1])
 info = json.loads((out / 'rig.json').read_text())
 name = info['name']
+motion_mod = info.get('motion_module', 'motion')
+motion = importlib.import_module(motion_mod)
+game_out = os.environ.get('GAME_OUT', '')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.scene.render.fps = motion.FPS
 g = np.load(out / 'game.npz')
@@ -50,12 +56,18 @@ def picture(label, file, maps=None):
             node.image.colorspace_settings.name = 'Non-Color'
             return node.outputs[0]
         bump, split = t.nodes.new('ShaderNodeNormalMap'), t.nodes.new('ShaderNodeSeparateColor')
-        if 'normal' in maps:
+        if 'normal' in maps and Path(maps['normal']).is_file():
             t.links.new(plain('normal'), bump.inputs['Color'])
             t.links.new(bump.outputs[0], bsdf.inputs['Normal'])
-        t.links.new(plain('orm'), split.inputs[0])
-        t.links.new(split.outputs[1], bsdf.inputs['Roughness'])
-        t.links.new(split.outputs[2], bsdf.inputs['Metallic'])
+        if 'orm' in maps and Path(maps['orm']).is_file():
+            t.links.new(plain('orm'), split.inputs[0])
+            t.links.new(split.outputs[1], bsdf.inputs['Roughness'])
+            t.links.new(split.outputs[2], bsdf.inputs['Metallic'])
+        if 'emit' in maps and Path(maps['emit']).is_file():
+            etex = t.nodes.new('ShaderNodeTexImage')
+            etex.image = bpy.data.images.load(str(maps['emit']))
+            t.links.new(etex.outputs[0], bsdf.inputs['Emission Color'])
+            bsdf.inputs['Emission Strength'].default_value = 1.0
     return mat
 
 
@@ -66,8 +78,17 @@ def skin(arm):
     mesh.polygons.foreach_set('material_index', g['m'].astype(np.int32))
     mesh.shade_smooth()
     mesh.normals_split_custom_set_from_vertices(g['n'].tolist())
-    mesh.materials.append(picture(name + '_skin', out / f'{name}_color.png', {k: out / f'{name}_{k}.png' for k in ('normal', 'orm')}))
-    mesh.materials.append(picture(name + '_eye', out / f'{name}_eye.png', {'orm': out / f'{name}_eye_orm.png'}))
+    skin_label = 'ink-creature' if game_out else (name + '_skin')
+    eye_label = 'ink-creature-eye' if game_out else (name + '_eye')
+    skin_maps = {k: out / f'{name}_{k}.png' for k in ('normal', 'orm') if (out / f'{name}_{k}.png').is_file()}
+    if (out / f'{name}_emit.png').is_file():
+        skin_maps['emit'] = out / f'{name}_emit.png'
+    mesh.materials.append(picture(skin_label, out / f'{name}_color.png', skin_maps))
+    if info.get('has_eye', True) and (out / f'{name}_eye.png').is_file():
+        eye_maps = {'orm': out / f'{name}_eye_orm.png'}
+        if (out / f'{name}_eye_emit.png').is_file():
+            eye_maps['emit'] = out / f'{name}_eye_emit.png'
+        mesh.materials.append(picture(eye_label, out / f'{name}_eye.png', eye_maps))
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     for i, row in enumerate(info['bones']):
@@ -152,9 +173,12 @@ def posed(rows, clip, count, loop):
     """Local turn and shift of every bone for each frame, and the worst planted foot error in mm."""
     head = {r[0]: Vector(r[2]) for r in rows}
     parent = {r[0]: r[1] for r in rows}
+    is_quad = motion_mod == 'motion'
+    takes_info = len(inspect.signature(clip).parameters) >= 2
     slide, rows_out, drive = [], [], {b: [] for b in info.get('springs', ())}
     for f in range(count + 1):
-        now = clip((f % count if loop else f) / count)
+        phase = (f % count if loop else f) / count
+        now = clip(phase, info) if takes_info else clip(phase)
         if 'neck2' in head and 'neck' in now['turn']:              # A long neck shares its turn between two bones.
             half = tuple(x * .5 for x in now['turn']['neck'])
             now = {**now, 'turn': {**now['turn'], 'neck': half, 'neck2': half}}
@@ -165,7 +189,7 @@ def posed(rows, clip, count, loop):
             up = D[parent[b]] if parent[b] else Matrix.Identity(4)
             if b == 'hips':
                 move = Vector(now.get('hips', (0, 0, 0)))
-            if b == 'jaw':
+            if b == 'jaw' and is_quad:
                 t = rx(-info['jaw_open'] * (1.09 - turn.get('jaw', 0.)))
             elif b[:3] == 'lid':
                 s = 1 if b.endswith('L') else -1
@@ -175,7 +199,15 @@ def posed(rows, clip, count, loop):
                 x, y, z = (np.radians(v) for v in turn[b])
                 x *= info.get('tail_scale', 1.) if b[:4] == 'tail' else 1.
                 t = Matrix.Rotation(z, 4, 'Z') @ Matrix.Rotation(y, 4, 'Y') @ Matrix.Rotation(x, 4, 'X')
-            elif b[:-2] in ('arm', 'thigh'):
+            elif b.startswith('tail') and is_quad:
+                m = re.search(r'(\d+)', b)
+                base_tail = f'tail{m.group(1)}' if m else ''
+                if base_tail in turn:
+                    x, y, z = (np.radians(v) for v in turn[base_tail])
+                    x *= info.get('tail_scale', 1.)
+                    fan = 1.0 if b.endswith('.L') else (-1.0 if b.endswith('.R') else 0.0)
+                    t = Matrix.Rotation(z + fan * 0.06 * x, 4, 'Z') @ Matrix.Rotation(y, 4, 'Y') @ Matrix.Rotation(x, 4, 'X')
+            elif is_quad and b[:-2] in ('arm', 'thigh'):
                 front, tag = b.startswith('arm'), b[-2:]
                 chain = ('arm', 'fore', 'hand') if front else ('thigh', 'shin', 'hock', 'foot')
                 ahead, high, toe = place.get(('front' if front else 'hind') + tag, (0, 0, 0))
@@ -194,7 +226,7 @@ def posed(rows, clip, count, loop):
             t = local.get(b, t)
             local[b], shift[b] = t, move
             D[b] = up @ Matrix.Translation(move) @ about(head[b], t)
-            if b[:-2] in ('hand', 'foot'):
+            if is_quad and b[:-2] in ('hand', 'foot'):
                 want = place.get(('front' if b.startswith('hand') else 'hind') + b[-2:], (0, 0, 0))
                 if want[1] == 0 and want[2] == 0:
                     got = D[b] @ head[b]
@@ -215,8 +247,20 @@ def animate(arm):
     arm.animation_data_create()
     for p in arm.pose.bones:
         p.rotation_mode = 'QUATERNION'
-    for label, (clip, count, loop) in ((c, motion.LIBRARY[c]) for c in info.get('clips') or motion.CLIPS):
-        act = bpy.data.actions.new(label + ('-loop' if loop else ''))
+    if game_out:
+        gmap = info.get('game_clips') or {
+            'stand': 'Idle',
+            'walk': 'Walk',
+            'attack': 'Attack' if 'Attack' in motion.LIBRARY else 'Bite',
+            'spell': 'Spell' if 'Spell' in motion.LIBRARY else 'Howl',
+            'death': 'Death',
+        }
+        plan = [(gname, motion.LIBRARY[src]) for gname, src in gmap.items() if src and src in motion.LIBRARY]
+    else:
+        plan = [(c, motion.LIBRARY[c]) for c in (info.get('clips') or motion.CLIPS)]
+    for label, (clip, count, loop) in plan:
+        act_name = label if game_out else (label + ('-loop' if loop else ''))
+        act = bpy.data.actions.new(act_name)
         act.use_fake_user = True
         arm.animation_data.action = act
         last = {}
@@ -238,7 +282,9 @@ body = skin(arm)
 animate(arm)
 for o in (arm, body):
     o.select_set(True)
-bpy.ops.export_scene.gltf(filepath=str(out / f'{name}.glb'), use_selection=True, export_animation_mode='ACTIONS',
+dest = Path(game_out) if game_out else (out / f'{name}.glb')
+dest.parent.mkdir(parents=True, exist_ok=True)
+bpy.ops.export_scene.gltf(filepath=str(dest), use_selection=True, export_animation_mode='ACTIONS',
                           export_yup=True, export_force_sampling=True, export_optimize_animation_size=True, export_def_bones=False)
-print('RIG', json.dumps({'triangles': len(g['f']), 'bones': len(info['bones']), 'clips': [a.name for a in bpy.data.actions],
-                         'glb_mb': round((out / f'{name}.glb').stat().st_size / 1e6, 2)}))
+print('RIG', json.dumps({'file': str(dest), 'triangles': len(g['f']), 'bones': len(info['bones']), 'clips': [a.name for a in bpy.data.actions],
+                         'glb_mb': round(dest.stat().st_size / 1e6, 2)}))

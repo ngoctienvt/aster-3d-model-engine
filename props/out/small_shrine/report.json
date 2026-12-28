@@ -1,0 +1,22 @@
+{
+ "name": "small_shrine",
+ "source_triangles": 23166,
+ "open_edges": 0,
+ "hidden_faces_removed": 41,
+ "triangles": 386,
+ "shape_s": 73.8,
+ "bake_s": 1.4,
+ "bbox": [
+  2.417,
+  2.162,
+  2.672
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 75.4,
+ "glb_mb": 0.33
+}

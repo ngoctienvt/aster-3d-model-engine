@@ -1,0 +1,22 @@
+{
+ "name": "moon_stone",
+ "source_triangles": 1200,
+ "open_edges": 0,
+ "hidden_faces_removed": 7,
+ "triangles": 457,
+ "shape_s": 34.9,
+ "bake_s": 1.9,
+ "bbox": [
+  10.956,
+  5.076,
+  8.522
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "rock"
+ ],
+ "texture": 1024,
+ "materials": 1,
+ "total_s": 37.0,
+ "glb_mb": 1.0
+}

@@ -1,0 +1,22 @@
+{
+ "name": "beast_monkey",
+ "source_triangles": 2712,
+ "open_edges": 0,
+ "hidden_faces_removed": 2,
+ "triangles": 222,
+ "shape_s": 7.7,
+ "bake_s": 0.9,
+ "bbox": [
+  0.691,
+  0.942,
+  1.018
+ ],
+ "min_z": 0.0158,
+ "parts": [
+  "body"
+ ],
+ "texture": 256,
+ "materials": 1,
+ "total_s": 8.9,
+ "glb_mb": 0.11
+}

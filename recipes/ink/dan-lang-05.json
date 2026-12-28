@@ -1,0 +1,39 @@
+{
+  "id": "dan-lang-05",
+  "tier": "villager",
+  "body": {
+    "preset": "gia-cong"
+  },
+  "face": {
+    "shape": "v-line",
+    "eyes": "m-sau",
+    "brows": "bac-dai",
+    "nose": "cao-goc",
+    "mouth": "cup",
+    "skin": "mat-ong",
+    "iris": "ho-phach",
+    "age": 3,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "mai-bang",
+    "back": "xoa-roi",
+    "color": "bac",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": "de",
+  "outfit": {
+    "robe": "dao-bao",
+    "palette": "thanh-moc",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "dân làng 05",
+  "signature_near": "mặt dân làng 05"
+}

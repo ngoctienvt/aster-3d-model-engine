@@ -1,0 +1,22 @@
+{
+ "name": "beast_heron",
+ "source_triangles": 2220,
+ "open_edges": 0,
+ "hidden_faces_removed": 2,
+ "triangles": 164,
+ "shape_s": 10.2,
+ "bake_s": 1.2,
+ "bbox": [
+  0.285,
+  1.149,
+  1.497
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "body"
+ ],
+ "texture": 256,
+ "materials": 1,
+ "total_s": 11.6,
+ "glb_mb": 0.08
+}

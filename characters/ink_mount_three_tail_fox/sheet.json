@@ -1,0 +1,31 @@
+{
+  "image": "design.jpg",
+  "pixels_per_metre": 567,
+  "floor": 699,
+  "views": [
+    {
+      "name": "front",
+      "yaw": 0,
+      "centre": 258,
+      "span": [0, 524],
+      "above": 0.0,
+      "symmetric": true
+    },
+    {
+      "name": "side",
+      "yaw": 90,
+      "centre": 990,
+      "span": [524, 1635],
+      "above": 0.14,
+      "why_above": "far paws are slightly staggered below wrist height"
+    },
+    {
+      "name": "back",
+      "yaw": 180,
+      "centre": 1892,
+      "span": [1635, 2172],
+      "above": 0.0,
+      "symmetric": true
+    }
+  ]
+}

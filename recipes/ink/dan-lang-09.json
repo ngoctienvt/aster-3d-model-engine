@@ -1,0 +1,39 @@
+{
+  "id": "dan-lang-09",
+  "tier": "villager",
+  "body": {
+    "preset": "nam-cao-gay"
+  },
+  "face": {
+    "shape": "goc-canh",
+    "eyes": "m-phuong",
+    "brows": "la-lieu",
+    "nose": "cao-goc",
+    "mouth": "gia",
+    "skin": "am",
+    "iris": "nau-dam",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "re-ngoi",
+    "back": "quan-xoa",
+    "color": "xam",
+    "streak": null,
+    "ornament": "khan-dau"
+  },
+  "beard": "quai-non",
+  "outfit": {
+    "robe": "vo-phuc",
+    "palette": "trang-lam",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "dân làng 09",
+  "signature_near": "mặt dân làng 09"
+}

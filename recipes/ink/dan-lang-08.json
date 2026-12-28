@@ -1,0 +1,39 @@
+{
+  "id": "dan-lang-08",
+  "tier": "villager",
+  "body": {
+    "preset": "nu-khoe"
+  },
+  "face": {
+    "shape": "vuong",
+    "eyes": "dao-hoa",
+    "brows": "ngang",
+    "nose": "to-bet",
+    "mouth": "cuoi-nhe",
+    "skin": "nga",
+    "iris": "den-muc",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "hai-loc-dai",
+    "back": "bui-doi",
+    "color": "xam",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "dan-lang",
+    "palette": "trang-lam",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "dân làng 08",
+  "signature_near": "mặt dân làng 08"
+}

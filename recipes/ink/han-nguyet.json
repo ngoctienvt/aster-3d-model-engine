@@ -1,0 +1,44 @@
+{
+  "id": "han-nguyet",
+  "tier": "npc",
+  "body": {
+    "preset": "nu-manh"
+  },
+  "face": {
+    "shape": "v-line",
+    "eyes": "lanh",
+    "brows": "mong-cong",
+    "nose": "nho",
+    "mouth": "mim",
+    "skin": "trang",
+    "iris": "xanh-lam",
+    "age": 1,
+    "marks": [
+      {
+        "id": "hoa-dien",
+        "color": "3c89b8"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "hai-loc-dai",
+    "back": "bui-cao-tram",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": "tram-ngoc"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "dao-bao",
+    "palette": "trang-lam",
+    "print": "may"
+  },
+  "props": {
+    "weapon": "jian",
+    "back": "ink-scabbard",
+    "sheath": "ink-sheath",
+    "extra": []
+  },
+  "signature_far": "búi cao cài trâm ngọc, áo trắng lam",
+  "signature_near": "mắt lạnh, hoa điền xanh"
+}

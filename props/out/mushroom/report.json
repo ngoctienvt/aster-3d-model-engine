@@ -1,0 +1,22 @@
+{
+ "name": "mushroom",
+ "source_triangles": 2640,
+ "open_edges": 50,
+ "hidden_faces_removed": 0,
+ "triangles": 550,
+ "shape_s": 40.3,
+ "bake_s": 1.3,
+ "bbox": [
+  2.55,
+  2.149,
+  1.65
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 42.0,
+ "glb_mb": 0.3
+}

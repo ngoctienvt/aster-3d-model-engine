@@ -1,0 +1,23 @@
+{
+ "name": "tree_pine",
+ "source_triangles": 2460,
+ "open_edges": 0,
+ "hidden_faces_removed": 12,
+ "triangles": 661,
+ "shape_s": 5.4,
+ "bake_s": 1.5,
+ "bbox": [
+  10.142,
+  7.585,
+  9.114
+ ],
+ "min_z": -0.1251,
+ "parts": [
+  "trunk",
+  "canopy"
+ ],
+ "texture": 768,
+ "materials": 2,
+ "total_s": 7.2,
+ "glb_mb": 2.15
+}

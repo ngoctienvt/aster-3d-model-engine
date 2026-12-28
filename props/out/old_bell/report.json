@@ -1,0 +1,22 @@
+{
+ "name": "old_bell",
+ "source_triangles": 3468,
+ "open_edges": 0,
+ "hidden_faces_removed": 4,
+ "triangles": 528,
+ "shape_s": 5.4,
+ "bake_s": 1.1,
+ "bbox": [
+  3.5,
+  1.24,
+  3.33
+ ],
+ "min_z": -0.05,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 6.7,
+ "glb_mb": 0.27
+}

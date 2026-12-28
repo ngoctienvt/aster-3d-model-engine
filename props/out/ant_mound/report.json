@@ -1,0 +1,22 @@
+{
+ "name": "ant_mound",
+ "source_triangles": 1528,
+ "open_edges": 0,
+ "hidden_faces_removed": 12,
+ "triangles": 256,
+ "shape_s": 19.9,
+ "bake_s": 1.1,
+ "bbox": [
+  2.717,
+  2.08,
+  2.5
+ ],
+ "min_z": 0.0,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 21.3,
+ "glb_mb": 0.27
+}

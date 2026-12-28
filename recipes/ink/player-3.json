@@ -1,0 +1,39 @@
+{
+  "id": "player-3",
+  "tier": "player",
+  "body": {
+    "preset": "nam-cao-gay"
+  },
+  "face": {
+    "shape": "vuong",
+    "eyes": "m-hien",
+    "brows": "ngang",
+    "nose": "cao-goc",
+    "mouth": "cuoi-nhe",
+    "skin": "am",
+    "iris": "nau-dam",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "lech-trai",
+    "back": "bui-nho",
+    "color": "nau-do",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "vo-phuc",
+    "palette": "muc-vang",
+    "print": "song"
+  },
+  "props": {
+    "weapon": "ink-dao",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "võ phục mực vàng, tóc nâu đỏ búi nhỏ",
+  "signature_near": "mắt hiền, sống mũi cao"
+}

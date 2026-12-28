@@ -1,0 +1,32 @@
+{
+  "image": "design.jpg",
+  "pixels_per_metre": 517,
+  "floor": 991,
+  "views": [
+    {
+      "name": "front",
+      "yaw": 0,
+      "centre": 230,
+      "span": [17, 444],
+      "above": 0.0,
+      "symmetric": true,
+      "landmarks": {"eye": [248, 146], "nose": [230, 178]}
+    },
+    {
+      "name": "side",
+      "yaw": 90,
+      "centre": 600,
+      "span": [473, 727],
+      "above": 0.0,
+      "landmarks": {"eye": [556, 146], "nose": [540, 178]}
+    },
+    {
+      "name": "back",
+      "yaw": 180,
+      "centre": 947,
+      "span": [745, 1149],
+      "above": 0.0,
+      "symmetric": true
+    }
+  ]
+}

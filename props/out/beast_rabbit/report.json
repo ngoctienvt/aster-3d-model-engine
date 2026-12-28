@@ -1,0 +1,22 @@
+{
+ "name": "beast_rabbit",
+ "source_triangles": 1760,
+ "open_edges": 0,
+ "hidden_faces_removed": 1,
+ "triangles": 133,
+ "shape_s": 17.7,
+ "bake_s": 1.2,
+ "bbox": [
+  0.342,
+  0.761,
+  0.6
+ ],
+ "min_z": 0.0648,
+ "parts": [
+  "body"
+ ],
+ "texture": 256,
+ "materials": 1,
+ "total_s": 19.2,
+ "glb_mb": 0.08
+}

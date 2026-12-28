@@ -1,0 +1,44 @@
+{
+  "id": "ta-vo-hoan",
+  "tier": "npc",
+  "body": {
+    "preset": "nam-chuan",
+    "Height": 181.0,
+    "Frame": 0.15,
+    "Build": 0.25
+  },
+  "face": {
+    "shape": "hop-ma",
+    "eyes": "m-du",
+    "brows": "xech-du",
+    "nose": "cao-goc",
+    "mouth": "nhech-mep",
+    "skin": "tai",
+    "iris": "do-tham",
+    "age": 2,
+    "marks": [
+      "quang-tham"
+    ]
+  },
+  "hair": {
+    "fringe": "hai-loc-dai",
+    "back": "xoa-roi",
+    "color": "den-muc",
+    "streak": "lon-do",
+    "ornament": null
+  },
+  "beard": "ria-mong",
+  "outfit": {
+    "robe": "ma-giao",
+    "palette": "huyet-dang",
+    "print": "day-leo"
+  },
+  "props": {
+    "weapon": "ink-chain",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "tóc xõa rối có lọn đỏ, áo rách một vai, tay quấn gai",
+  "signature_near": "ria mỏng, má hóp"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "player-4",
+  "tier": "player",
+  "body": {
+    "preset": "nu-khoe"
+  },
+  "face": {
+    "shape": "tron",
+    "eyes": "tron",
+    "brows": "mong-cong",
+    "nose": "nho",
+    "mouth": "day",
+    "skin": "am",
+    "iris": "vang-kim",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "mai-bang",
+    "back": "nua-bui",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": "day-buoc"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "tong-mon",
+    "palette": "cam-dat",
+    "print": "la-cay"
+  },
+  "props": {
+    "weapon": "ink-spear",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "đồng phục cam đất, mái bằng, cầm thương",
+  "signature_near": "mắt tròn ánh vàng"
+}

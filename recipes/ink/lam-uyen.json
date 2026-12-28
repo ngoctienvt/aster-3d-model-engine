@@ -1,0 +1,44 @@
+{
+  "id": "lam-uyen",
+  "tier": "npc",
+  "body": {
+    "preset": "nu-chuan"
+  },
+  "face": {
+    "shape": "trai-xoan",
+    "eyes": "tron",
+    "brows": "cup-hien",
+    "nose": "nho",
+    "mouth": "cuoi-nhe",
+    "skin": "nga",
+    "iris": "nau-dam",
+    "age": 1,
+    "marks": [
+      {
+        "id": "ruoi-moi",
+        "side": "left"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "mai-thua",
+    "back": "nua-bui",
+    "color": "nau-sam",
+    "streak": null,
+    "ornament": "day-buoc"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "tong-mon",
+    "palette": "thanh-moc",
+    "print": "la-cay"
+  },
+  "props": {
+    "weapon": "jian",
+    "back": "ink-scabbard",
+    "sheath": "ink-sheath",
+    "extra": []
+  },
+  "signature_far": "nửa búi, dải lụa dài, đồng phục lục",
+  "signature_near": "nốt ruồi khóe môi"
+}

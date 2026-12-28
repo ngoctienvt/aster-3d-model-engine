@@ -1,0 +1,45 @@
+{
+  "id": "luc-thanh-ha",
+  "tier": "hero",
+  "body": {
+    "preset": "nu-chuan",
+    "Height": 168.0,
+    "Cranium": -0.12,
+    "Legs": 1.0,
+    "Frame": -0.6
+  },
+  "face": {
+    "shape": "trai-xoan",
+    "eyes": "hanh",
+    "brows": "la-lieu",
+    "nose": "nho",
+    "mouth": "cuoi-nhe",
+    "skin": "nga",
+    "iris": "ho-phach",
+    "age": 1,
+    "marks": []
+  },
+  "hair": {
+    "fringe": "re-ngoi",
+    "back": "duoi-ngua",
+    "color": "nau-sam",
+    "streak": null,
+    "ornament": "day-buoc"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "kiem-khach",
+    "palette": "muc-vang",
+    "print": "truc"
+  },
+  "props": {
+    "weapon": "jian",
+    "back": "ink-scabbard",
+    "sheath": "ink-sheath",
+    "extra": [
+      "ink-gourd"
+    ]
+  },
+  "signature_far": "đuôi ngựa cao, áo mực viền vàng, hồ lô",
+  "signature_near": "mắt hổ phách"
+}

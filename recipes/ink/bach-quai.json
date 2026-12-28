@@ -1,0 +1,46 @@
+{
+  "id": "bach-quai",
+  "tier": "npc",
+  "body": {
+    "preset": "gia-cong"
+  },
+  "face": {
+    "shape": "hop-ma",
+    "eyes": "m-mu",
+    "brows": "bac-dai",
+    "nose": "thang",
+    "mouth": "gia",
+    "skin": "xam-nhat",
+    "iris": "trang-duc",
+    "age": 3,
+    "marks": [
+      {
+        "id": "bot-do",
+        "side": "right"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "hai-loc-dai",
+    "back": "xoa-roi",
+    "color": "trang",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": "bac-dai",
+  "outfit": {
+    "robe": "dan-lang",
+    "palette": "xam-tro",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-staff",
+    "back": "",
+    "sheath": "",
+    "extra": [
+      "ink-gourd"
+    ]
+  },
+  "signature_far": "tóc trắng xõa, áo tả tơi xám tro",
+  "signature_near": "mắt đục mù, bớt đỏ thái dương"
+}

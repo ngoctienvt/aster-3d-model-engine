@@ -1,0 +1,41 @@
+{
+  "id": "hong-da",
+  "tier": "npc",
+  "body": {
+    "preset": "nu-khoe"
+  },
+  "face": {
+    "shape": "v-line",
+    "eyes": "dao-hoa",
+    "brows": "mong-cong",
+    "nose": "nho",
+    "mouth": "trai-tim",
+    "skin": "nga",
+    "iris": "do-tham",
+    "age": 1,
+    "marks": [
+      "ke-mat-do"
+    ]
+  },
+  "hair": {
+    "fringe": "lech-trai",
+    "back": "tet-lech",
+    "color": "nau-do",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "ma-giao",
+    "palette": "huyet-dang",
+    "print": "hoa-mai"
+  },
+  "props": {
+    "weapon": "ink-fan",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "tóc tết lệch, áo đỏ sẫm ma giáo",
+  "signature_near": "kẻ mắt đỏ"
+}

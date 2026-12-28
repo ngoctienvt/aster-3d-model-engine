@@ -117,8 +117,52 @@ def roar(t):
     return dict(turn=turn, hips=(0, .02 * dip - .015 * up, -.045 * dip - .035 * up))
 
 
+def death(t):
+    """Collapse onto belly/side, head drops, legs tuck, tail goes limp. Non-looping."""
+    fall = ease(t, .05, .58)
+    settle = ease(t, .45, .92)
+    jolt = bump(t, 0, .10, .14, .28)
+    turn = {
+        'hips': (8 * fall + 4 * settle, 26 * fall + 18 * settle, 6 * fall),
+        'chest': (12 * fall - 6 * jolt, 18 * fall + 10 * settle, -5 * fall),
+        'neck': (26 * fall + 12 * settle - 14 * jolt, 10 * fall, 12 * fall),
+        'head': (22 * fall + 16 * settle - 10 * jolt, 16 * fall, 14 * fall),
+        'jaw': .55 * jolt + .25 * fall,
+        'ear.L': (-42 * fall, 0, 0), 'ear.R': (-42 * fall, 0, 0),
+    }
+    turn.update({f'tail{k}': (-18 * fall - 6 * settle, 8 * fall, 10 * fall) for k in (1, 2, 3, 4)})
+    feet = {
+        'front.L': (-.08 * fall, .04 * jolt, 30 * fall),
+        'front.R': (.06 * fall, .02 * jolt, 25 * fall),
+        'hind.L': (.08 * fall, 0, -24 * fall),
+        'hind.R': (-.04 * fall, 0, -20 * fall),
+    }
+    return dict(turn=turn, hips=(.05 * fall, .04 * fall, -.30 * fall - .06 * settle), feet=feet, blink=ease(t, .15, .45))
+
+
+def rear_swipe(t):
+    """Heavy bear-like rear up on hind legs, then smash both forepaws down."""
+    rear = bump(t, 0, .36, .44, .60)
+    slam = bump(t, .48, .62, .72, .96)
+    turn = {
+        'hips': (-34 * rear + 10 * slam, 0, 4 * rear - 4 * slam),
+        'chest': (-22 * rear + 18 * slam, 0, 8 * rear - 10 * slam),
+        'neck': (14 * rear - 12 * slam, 0, 0),
+        'head': (16 * rear - 10 * slam, 0, 0),
+        'jaw': 1.2 * rear + 1.4 * slam,
+        'ear.L': (-28 * (rear + slam), 0, 0), 'ear.R': (-28 * (rear + slam), 0, 0),
+    }
+    turn.update({f'tail{k}': (-12 * rear + 6 * slam, 0, 6 * S(TAU * 2 * t) * slam) for k in (1, 2, 3, 4)})
+    feet = {
+        'front.L': (-.08 * rear - .16 * slam, .36 * rear + .04 * S(np.pi * np.clip((t - .62) / .28, 0, 1)), -30 * rear + 12 * slam),
+        'front.R': (-.06 * rear - .14 * slam, .30 * rear, -26 * rear + 10 * slam),
+    }
+    return dict(turn=turn, hips=(0, .06 * rear - .10 * slam, .06 * rear - .10 * slam), feet=feet)
+
+
 # Clip name: function, frames, looping.
 LIBRARY = {'Idle': (idle, 72, True), 'Walk': (walk, 30, True), 'Run': (run, 15, True),
          'Bite': (bite, 30, False), 'Howl': (howl, 84, False), 'Hurt': (hurt, 20, False),
-           'Swipe': (swipe, 30, False), 'Roar': (roar, 66, False)}
+           'Swipe': (swipe, 30, False), 'Roar': (roar, 66, False),
+           'Death': (death, 36, False), 'RearSwipe': (rear_swipe, 34, False)}
 CLIPS = ('Idle', 'Walk', 'Run', 'Bite', 'Howl', 'Hurt')

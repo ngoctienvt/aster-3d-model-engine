@@ -1,0 +1,22 @@
+{
+ "name": "waterwheel",
+ "source_triangles": 5812,
+ "open_edges": 0,
+ "hidden_faces_removed": 17,
+ "triangles": 640,
+ "shape_s": 16.4,
+ "bake_s": 1.2,
+ "bbox": [
+  6.409,
+  2.4,
+  4.22
+ ],
+ "min_z": -0.11,
+ "parts": [
+  "body"
+ ],
+ "texture": 512,
+ "materials": 1,
+ "total_s": 18.0,
+ "glb_mb": 0.38
+}

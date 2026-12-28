@@ -1,0 +1,48 @@
+{
+  "id": "mac-sat",
+  "tier": "npc",
+  "body": {
+    "preset": "nam-luc-luong"
+  },
+  "face": {
+    "shape": "vuong",
+    "eyes": "m-du",
+    "brows": "ram",
+    "nose": "cao-goc",
+    "mouth": "cup",
+    "skin": "mat-ong",
+    "iris": "nau-dam",
+    "age": 1,
+    "marks": [
+      {
+        "id": "seo-ma",
+        "side": "left"
+      },
+      {
+        "id": "dang-huyet",
+        "side": "right"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "khong",
+    "back": "ngan-ram",
+    "color": "den-muc",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "vo-phuc",
+    "palette": "huyet-dang",
+    "print": "day-leo"
+  },
+  "props": {
+    "weapon": "ink-dao",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "lực lưỡng, tóc ngắn, võ phục huyết đằng",
+  "signature_near": "sẹo chéo má, dây leo đỏ"
+}

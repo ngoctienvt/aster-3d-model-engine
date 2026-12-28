@@ -1,0 +1,44 @@
+{
+  "id": "cot-nuong",
+  "tier": "npc",
+  "body": {
+    "preset": "nu-manh"
+  },
+  "face": {
+    "shape": "goc-canh",
+    "eyes": "phuong",
+    "brows": "xech-du",
+    "nose": "thang",
+    "mouth": "son-sam",
+    "skin": "tai",
+    "iris": "tim-khoi",
+    "age": 2,
+    "marks": [
+      {
+        "id": "ruoi-mat",
+        "side": "left"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "hai-loc-dai",
+    "back": "bui-cao-tram",
+    "color": "bac",
+    "streak": null,
+    "ornament": "tram-xuong"
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "suon-xam",
+    "palette": "tim-khoi",
+    "print": "day-leo"
+  },
+  "props": {
+    "weapon": "ink-umbrella",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "búi bạc rất to, trâm xương, cầm ô",
+  "signature_near": "môi tím sẫm, nốt ruồi dưới mắt"
+}

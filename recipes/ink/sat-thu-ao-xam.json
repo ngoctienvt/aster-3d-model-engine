@@ -1,0 +1,44 @@
+{
+  "id": "sat-thu-ao-xam",
+  "tier": "enemy",
+  "body": {
+    "preset": "nam-cao-gay"
+  },
+  "face": {
+    "shape": "goc-canh",
+    "eyes": "m-kiem",
+    "brows": "kiem",
+    "nose": "thang",
+    "mouth": "mim",
+    "skin": "tai",
+    "iris": "xam-bac",
+    "age": 1,
+    "marks": [
+      {
+        "id": "seo-moi",
+        "side": "left"
+      }
+    ]
+  },
+  "hair": {
+    "fringe": "lech-trai",
+    "back": "ngan-ram",
+    "color": "xam",
+    "streak": null,
+    "ornament": null
+  },
+  "beard": null,
+  "outfit": {
+    "robe": "sat-thu",
+    "palette": "xam-tro",
+    "print": "tron"
+  },
+  "props": {
+    "weapon": "ink-dao",
+    "back": "",
+    "sheath": "",
+    "extra": []
+  },
+  "signature_far": "áo xám sát thủ, đao",
+  "signature_near": "sẹo khóe môi"
+}
