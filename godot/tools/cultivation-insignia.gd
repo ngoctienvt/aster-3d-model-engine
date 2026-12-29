@@ -9,10 +9,10 @@ var sides := 8
 var bind := -1
 var colors := PackedStringArray()
 
-func segment(center: Vector3, axis: Vector3, bottom: float, top: float, color: String, depth := 1.) -> void:
+func segment(center: Vector3, axis: Vector3, bottom: float, top: float, color: String, depth := 1., rounded := false) -> void:
     var cylinder := CylinderMesh.new()
     cylinder.radial_segments = sides
-    cylinder.rings = 0
+    cylinder.rings = 4 if rounded else 0
     cylinder.height = axis.length()
     cylinder.bottom_radius = bottom
     cylinder.top_radius = top
@@ -23,6 +23,15 @@ func segment(center: Vector3, axis: Vector3, bottom: float, top: float, color: S
     var bones := PackedInt32Array()
     var weights := PackedFloat32Array()
     for index in vertices.size():
+        if rounded and absf(normals[index].y) < .8:
+            var height := 2. * vertices[index].y / cylinder.height
+            var taper := sqrt(1. - .84 * height * height)
+            vertices[index].x *= taper
+            vertices[index].z *= taper
+            normals[index] = Vector3(normals[index].x * taper, height * .56, normals[index].z * taper).normalized()
+        elif rounded:
+            vertices[index].x *= .4
+            vertices[index].z *= .4
         vertices[index].z *= depth
         normals[index].z /= depth
         normals[index] = normals[index].normalized()
@@ -70,7 +79,7 @@ func scroll() -> void:
 
 func wicker(rig: Skeleton3D, skin: Skin) -> void:
     attach(rig,skin,"Chest")
-    var center := Vector3(-.19,1.015,.19)
+    var center := Vector3(-.263,1.029,.243)
     sides = 8
     for index in 6:
         var rise := .13 + .17 * index
@@ -92,13 +101,13 @@ func sprig(rig: Skeleton3D, skin: Skin, level: String) -> void:
     attach(rig,skin,"Chest")
     sides = 3
     var stem := Vector3(.222,1.155,.212)
-    var growth := Vector3(.072,.247,.018)
+    var growth := Vector3(.099,.275,.018)
     segment(stem+growth*.5,growth,.006,.003,"436842")
     for index in (5 if level == "near" else 2):
         var axis := Vector3(.073 if index%2 else -.071,.061,.022)
         var base := stem + growth*(.22+.145*index)
-        segment(base+axis*.25,axis*.5,.003,.024,"497438")
-        segment(base+axis*.75,axis*.5,.024,.002,"92ac4d")
+        segment(base+axis*.25,axis*.5,.004,.034,"286f48")
+        segment(base+axis*.75,axis*.5,.034,.002,"a8c758")
 
 func equip(actor: Node3D, rig: Skeleton3D, skin: Skin, job: String, level: String) -> void:
     if actor.has_meta("trade_palette"):
@@ -159,32 +168,39 @@ func attach(rig: Skeleton3D, skin: Skin, bone: String) -> void:
 func trade(rig: Skeleton3D, skin: Skin, job: String, level: String, dye: Dictionary) -> void:
     sides = 4 if level == "far" else 10
     attach(rig,skin,"Chest")
+    for direction in [-1.,1.]:
+        var lapel := Vector3(direction*.162,.242,-.088)
+        var crossing := Vector3(direction*.045,1.322,.132 + direction*.009)
+        segment(crossing,lapel,.031,.033,dye.trim,.36)
+        segment(crossing+Vector3(-direction*.024,.0,.011),lapel,.008,.009,PAPER,.5)
     if job in ["disciple_healer","disciple_scholar"]:
         var healer := job == "disciple_healer"
         for signum in [-1.,1.]:
-            segment(Vector3(signum*.046,1.294,.109),Vector3(signum*.198,.275,-.085),.027,.031,dye.trim,.39)
             if level == "near":
                 segment(Vector3(signum*.079,.655,.159),Vector3(-signum*.062,.805,-.09),.027,.021,dye.trim,.34)
                 segment(Vector3(signum*.104,.246,.198),Vector3.UP*.08,.011,.006,dye.accent)
         segment(Vector3(0,1.054,.008),Vector3.UP*.093,.194,.184,dye.pants if healer else dye.trim,.84)
     if job == "disciple_scholar":
-        var axis := Vector3(.29,.69,0)
+        var axis := Vector3(.405,.76,0)
         var center := Vector3(.07,1.265,-.196)
-        segment(center,axis,.076,.076,dye.leather)
+        segment(center,axis,.087,.087,PAPER)
         for end in [-.43,.43]:
-            segment(center+axis*end,axis*.052,.081,.081,dye.hair)
-        segment(center,axis*.122,.084,.084,dye.belt)
+            segment(center+axis*end,axis*.068,.093,.093,dye.hair)
+        segment(center,axis*.122,.095,.095,dye.belt)
         attach(rig,skin,"Head")
-        sides = 4
-        segment(Vector3(0,1.77,0),Vector3.UP*.18,.165,.209,dye.hair)
-        segment(Vector3(0,1.713,0),Vector3.UP*.032,.176,.18,dye.trim)
+        sides = 6 if level == "far" else 10
+        segment(Vector3(0,1.765,-.025),Vector3.UP*.165,.142,.107,dye.hair,.84)
+        segment(Vector3(0,1.703,-.025),Vector3.UP*.034,.15,.145,dye.trim,.88)
+        segment(Vector3(0,1.792,-.028),Vector3.RIGHT*.345,.013,.017,PAPER)
     elif job == "disciple_healer":
         segment(Vector3(-.078,1.216,.167),Vector3(.29,.476,-.072),.016,.016,dye.leather,.48)
         attach(rig,skin,"Hips")
-        segment(Vector3(-.218,.947,.201),Vector3.UP*.214,.104,.11,dye.leather)
-        segment(Vector3(-.218,1.026,.201),Vector3.UP*.041,.116,.113,dye.belt)
-        segment(Vector3(-.218,1.,.31),Vector3.BACK*.022,.039,.038,dye.accent)
-        segment(Vector3(-.218,.931,.307),Vector3.UP*.09,.014,.014,dye.cloth)
+        segment(Vector3(-.252,.947,.201),Vector3.UP*.238,.122,.1,dye.leather,1.,true)
+        segment(Vector3(-.252,1.026,.201),Vector3.UP*.035,.089,.077,dye.belt)
+        segment(Vector3(-.252,1.091,.201),Vector3.UP*.12,.078,.055,"c78946",1.,true)
+        segment(Vector3(-.252,1.151,.201),Vector3.UP*.046,.036,.038,dye.accent)
+        segment(Vector3(-.252,1.,.31),Vector3.BACK*.022,.039,.038,dye.accent)
+        segment(Vector3(-.252,.931,.307),Vector3.UP*.09,.014,.014,dye.cloth)
     else:
         var smith := job == "disciple_smith"
         for side in [-1.,1.]:
@@ -195,10 +211,10 @@ func trade(rig: Skeleton3D, skin: Skin, job: String, level: String, dye: Diction
         segment(Vector3(0,1.146,.157),Vector3.UP*.265,.179,.142,dye.trim,.31)
         attach(rig,skin,"Hips")
         var apron := Vector3(0,.805,.201)
-        segment(apron,Vector3.UP*.424,.228,.168,dye.trim,.27)
-        segment(apron-Vector3.UP*.204,Vector3.UP*.025,.23,.23,dye.accent,.27)
+        segment(apron,Vector3.UP*.424,.208,.168,dye.trim,.27)
+        segment(apron-Vector3.UP*.204,Vector3.UP*.035,.211,.211,dye.accent,.27)
         sides = 4 if level == "far" else 8
-        segment(Vector3(0,1.012,.018),Vector3.UP*.091,.224,.213,dye.belt,.88)
+        segment(Vector3(0,1.012,.018),Vector3.UP*.108,.224,.213,dye.belt,.94)
         if level == "near":
             segment(Vector3(.094,.846,.267),Vector3(.035,-.302,0),.035,.048,dye.belt,.37)
             segment(Vector3(.09,1.015,.217),Vector3.BACK*.082,.046,.038,dye.belt)
@@ -225,18 +241,18 @@ func trade(rig: Skeleton3D, skin: Skin, job: String, level: String, dye: Diction
                 var shoulder := rig.get_bone_parent(elbow)
                 var upper := rig.get_bone_global_rest(shoulder).origin-rig.get_bone_global_rest(elbow).origin
                 attach(rig,skin,rig.get_bone_name(shoulder))
-                segment(rig.get_bone_global_rest(elbow).origin+upper*.58,upper*.96,.073,.098,dye.skin if smith else dye.cloth)
+                segment(rig.get_bone_global_rest(elbow).origin+upper*.57,upper*1.19,.083,.108,dye.skin if smith else dye.cloth,1.,true)
                 attach(rig,skin,"Elbow"+suffix)
                 var wrist := rig.get_bone_global_rest(rig.find_bone("Wrist"+suffix)).origin
                 var forearm := rig.get_bone_global_rest(rig.find_bone("Elbow"+suffix)).origin-wrist
-                segment(wrist+forearm*.48,forearm*.83,.048,.071,dye.hair if smith else dye.leather)
+                segment(wrist+forearm*.48,forearm*.94,.054,.078,dye.hair if smith else dye.leather,1.,true)
                 segment(wrist+forearm*.86,forearm*.11,.073,.074,dye.accent)
         attach(rig,skin,"WristR")
         var grip := rig.get_bone_global_rest(rig.find_bone("WristR")) * Vector3(0,-.084,.018)
         var axis := Vector3(-.137,-.458,.089)
         grip += axis*.18
         segment(grip,axis,.024,.028,dye.leather)
-        segment(grip+axis*.405,Vector3(.312,-.088,0),.087 if smith else .064,.075 if smith else .06,dye.hair if smith else dye.accent)
+        segment(grip+axis*.405,Vector3(.268,-.075,0),.077 if smith else .064,.068 if smith else .06,dye.hair if smith else dye.accent)
         segment(grip+axis*.405,Vector3(.064,.015,0),.093 if smith else .069,.091 if smith else .069,dye.belt)
         if smith:
             attach(rig,skin,"Head")
