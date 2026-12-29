@@ -67,13 +67,17 @@ func scroll() -> void:
 
 func wicker(rig: Skeleton3D, skin: Skin) -> void:
     attach(rig,skin,"Chest")
-    var center := Vector3(-.112,1.015,.261)
-    sides = 12
-    for index in 3:
-        var rise := .24 + .37 * index
-        var radius := (.085 + .042 * rise) * 1.42 * (.78 + .29 * sin(rise * 2.05))
-        segment(center + Vector3.UP * (-.146 + rise * .224),Vector3.UP*.014,radius+.009,radius+.012,"d19855")
+    var center := Vector3(-.19,1.015,.19)
+    sides = 8
+    for index in 6:
+        var rise := .13 + .17 * index
+        var radius := .141 + .061 * rise
+        segment(center + Vector3.UP * (-.146 + rise * .224),Vector3.UP*.024,radius,radius+.006,"e2a862" if index%2 else "96512b")
     sides = 3
+    for index in 10:
+        var angle := TAU * index / 10.
+        var radial := Vector3(cos(angle),0.,sin(angle))
+        segment(center + radial*.177 - Vector3.UP*.037,Vector3.UP*.207 + radial*.056,.008,.009,"b87539")
     for offset in [Vector3(.053,.166,.089),Vector3(-.024,.196,.106)]:
         for petal in 5:
             var angle := TAU * petal / 5.
@@ -81,12 +85,26 @@ func wicker(rig: Skeleton3D, skin: Skin) -> void:
             segment(center + offset + axis*.5,axis,.006,.012,"fff0ce")
         segment(center+offset,Vector3.BACK*.024,.013,.011,"e99932")
 
+func sprig(rig: Skeleton3D, skin: Skin, level: String) -> void:
+    attach(rig,skin,"Chest")
+    sides = 3
+    var stem := Vector3(.222,1.155,.212)
+    var growth := Vector3(.072,.247,.018)
+    segment(stem+growth*.5,growth,.006,.003,"436842")
+    for index in (5 if level == "near" else 2):
+        var axis := Vector3(.073 if index%2 else -.071,.061,.022)
+        var base := stem + growth*(.22+.145*index)
+        segment(base+axis*.25,axis*.5,.003,.024,"497438")
+        segment(base+axis*.75,axis*.5,.024,.002,"92ac4d")
+
 func equip(actor: Node3D, rig: Skeleton3D, skin: Skin, job: String, level: String) -> void:
     if job.begins_with("npc_"):
         sides = 5 if level == "far" else 12
         npc(rig, skin, job)
-    elif job == "disciple_herbalist" and level == "near" and actor.has_meta("field_style"):
-        wicker(rig,skin)
+    elif job == "disciple_herbalist" and actor.has_meta("field_style"):
+        if level == "near":
+            wicker(rig,skin)
+        sprig(rig,skin,level)
     elif job not in ["disciple_carpenter","disciple_healer","disciple_scholar"]:
         return
     sides = 7 if level == "far" else 16
