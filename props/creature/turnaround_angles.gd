@@ -89,6 +89,8 @@ func _run():
 				collar.material_override.albedo_color=Color('277568')
 				collar.visible=true
 			var clip={'beast_wolf': 'bite', 'boss_stone_deer': 'sweep', 'boss_rain_crane': 'rain_mark', 'boss_ember_tiger': 'pounce','acs_boss_long':'sweep','MiniLong':'sweep','MiniFeng':'fly','acs_boss_feng':'wing_storm','acs_boss_zhulong':'breath','Panda':'attack','Tiger':'attack','Cat':'attack','Bear':'attack','Boar':'attack'}.get(id,'skill')
+			if not player.has_animation(clip) and player.has_animation('attack'):
+				clip='attack'
 			pivot.rotation_degrees=Vector3(-32,225,0)
 			if id=='boss_stone_deer':
 				for frame in [1.0,1.4,1.65]:

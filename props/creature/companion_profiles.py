@@ -65,7 +65,9 @@ def joint(info,point,joints):
     along=(view['centre']-depth*scale-left)/(right-left)
     level=height*scale/(bottom-top)
     body=info['body']
-    if info.get('wild') and 'tail' in joints and along>{'panther':.81,'feline':.84,'ursine':1.1,'tusked':.94}[body]:return 'tail'
+    if info.get('wild') and 'tail' in joints:
+        from wild_profiles import tail_start
+        if along>tail_start[body] or (body=='ophidian' and along>.68 and level>.72):return 'tail'
     if 'tail' in joints and ((body=='vulpine' and along>.48) or (body=='hound' and along>.7 and level>.63)):return 'tail'
     if along<(.23 if body=='squat' else .25) and level>.36:return 'head'
     if level<(.29 if body=='squat' else .43):return 'leg'+('2' if lateral>0 else '0')+('2' if along<.53 else '0')
