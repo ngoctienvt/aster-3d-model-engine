@@ -19,6 +19,9 @@ def section(info,along,height,flank,width,scale,lateral):
     fraction=(along*scale-left)/(right-left)
     level=height*scale/(bottom-top)
     body=info['body']
+    if info.get('wild'):
+        from wild_profiles import section as wild_section
+        return wild_section(body,fraction,level,flank,width,lateral)
     limit,spread,girth={'squat':(.32,78,33),'bear':(.44,58,41),'hound':(.41,32,14),'vulpine':(.45,16,8)}[body]
     offset=np.zeros_like(width)
     if body=='squat':
@@ -62,6 +65,7 @@ def joint(info,point,joints):
     along=(view['centre']-depth*scale-left)/(right-left)
     level=height*scale/(bottom-top)
     body=info['body']
+    if info.get('wild') and 'tail' in joints and along>{'panther':.81,'feline':.84,'ursine':1.1,'tusked':.94}[body]:return 'tail'
     if 'tail' in joints and ((body=='vulpine' and along>.48) or (body=='hound' and along>.7 and level>.63)):return 'tail'
     if along<(.23 if body=='squat' else .25) and level>.36:return 'head'
     if level<(.29 if body=='squat' else .43):return 'leg'+('2' if lateral>0 else '0')+('2' if along<.53 else '0')
