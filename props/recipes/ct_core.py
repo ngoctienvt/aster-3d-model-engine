@@ -38,11 +38,11 @@ def build(k):
     # 3 Peak medallions (Thanh Truc, Thien Kiem, Huyen Co) spaced 120 deg apart + inlaid spokes.
     for i in range(3):
         a = math.radians(-90 + i * 120)
-        mx, my = 0.48 * math.cos(a), 0.48 * math.sin(a)
-        k.lathe([(0.125, 0.235), (0.125, 0.285), (0.10, 0.295), (0.0, 0.295)],
+        mx, my = 0.50 * math.cos(a), 0.50 * math.sin(a)
+        k.lathe([(0.178, 0.235), (0.178, 0.285), (.16, 0.295), (0.0, 0.295)],
                 'ql_gold', segs_hi=20, segs_lo=10, center=(mx, my, 0.0), closed=True)
-        k.lathe([(.103, .294), (.103, .308)], 'ql_iron', center=(mx, my, 0), segs_lo=18)
-        emblem(k, i, (mx, my, .319), .096)
+        k.lathe([(.153, .294), (.153, .318)], 'ql_iron', center=(mx, my, 0), segs_lo=18)
+        emblem(k, i, (mx, my, .336), .148)
         sx0, sy0 = 0.30 * math.cos(a), 0.30 * math.sin(a)
         sx1, sy1 = 0.40 * math.cos(a), 0.40 * math.sin(a)
         k.tube([(sx0, sy0, 0.255), (sx1, sy1, 0.255)], 0.022, 'ql_gold', segs_hi=10, segs_lo=5)
