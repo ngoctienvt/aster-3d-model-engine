@@ -29,7 +29,12 @@ func run() -> void:
     var shared: AnimationLibrary
     var measurements := {}
     for level in ["near", "far"]:
-        var actor = load(BASE + level + ".scn").instantiate()
+        var args := OS.get_cmdline_user_args()
+        var folder := BASE
+        if args.size() > 2 and args[2].is_valid_identifier():
+            folder = BASE.trim_suffix("disciple_herbalist/").path_join(args[2]) + "/"
+        var actor = load(folder + level + ".scn").instantiate()
+        var base_dye: String = actor.phong_color.to_html(false)
         root.add_child(actor)
         var rig: Skeleton3D = actor.get_node("Rig")
         var player: AnimationPlayer = actor.get_node("Motion")
@@ -97,7 +102,7 @@ func run() -> void:
         if DisplayServer.get_name() != "headless":
             var previous: Image
             for index in 11:
-                var dye: String = ["277568", "426593", "ae562e"][index] if index < 3 else "277568"
+                var dye: String = ["277568", "426593", "ae562e"][index] if index < 3 else base_dye
                 actor.phong_color = Color(dye)
                 camera.size = 6.8 if index < 3 else 48.
                 camera.rotation_degrees = Vector3(0,25,0) if index < 3 else Vector3(-45,45*(index-3),0)
@@ -111,7 +116,7 @@ func run() -> void:
                 var width := 580 if index < 3 else 112
                 var crop := image.get_region(Rect2i((image.get_width()-width)/2,(image.get_height()-width)/2,width,width))
                 check(crop.save_png(OS.get_cmdline_user_args()[0].path_join(level+str(index)+".png")) == OK, "capture")
-        if level == "far" and DisplayServer.get_name() != "headless" and OS.get_cmdline_user_args().size() > 1:
+        if level == "far" and DisplayServer.get_name() != "headless" and OS.get_cmdline_user_args().size() > 1 and not args[1].is_empty():
             var locations := [-5.0, 0.0, 5.0]
             var names := ["ct_well", "ct_stove", "ct_store"]
             for index in names.size():

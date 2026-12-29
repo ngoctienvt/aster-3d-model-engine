@@ -5,3 +5,5 @@ Từ gốc engine, dựng near và far theo mục Scene nhẹ trong docs/agent-g
 Trong project trống, chép characters vào assets/cultivation-together/. Chạy qua build-slot.py với `--path <project> --resolution 1920x1080 --audio-driver Dummy --script <đường-dẫn-tuyệt-đối-tới-cultivation-package-test.gd> -- <thư-mục-ảnh-có-sẵn>`. Dùng `--headless` để chỉ đo rig và chuyển động. Test dành riêng cho Thanh Trúc.
 
 Chọn near.scn hoặc far.scn khi instantiate. `lod` ghi nhận mức đã chọn, không thay lưới khi gán. Gán `phong_color` trên node gốc; gọi `get_node("Motion").play("Idle")` hoặc `play("Walk")`. Mỗi instance có pose và vật liệu riêng, dùng chung định nghĩa Rig, bind, clip và texture tối đa 512 px.
+
+Để kiểm một nghề khác, truyền sau `--` lần lượt thư mục ảnh, thư mục nhà mẫu (chuỗi rỗng nếu bỏ qua), ID như `disciple_smith`. Kiểm lại mọi nghề sau khi ghép `shared/`. Profile nhẹ thu mắt trên UV đầu mực, mở rộng giỏ lá và kiếm chéo, ưu tiên cổ và tay áo vải ở far. Dùng cùng Height, Legs và Cranium cho các scene chung rig.
