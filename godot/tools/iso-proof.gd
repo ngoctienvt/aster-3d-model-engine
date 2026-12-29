@@ -58,6 +58,29 @@ func _collect_parts(node: Node, out: Array) -> void:
 		_collect_parts(child, out)
 
 
+func _lighting_stats(tile: Image) -> Dictionary:
+	if tile.get_format() != Image.FORMAT_RGBA8:
+		tile.convert(Image.FORMAT_RGBA8)
+	var pixels := tile.get_data()
+	var peak := [0, 0, 0]
+	var median := []
+	for channel in range(3):
+		var maximum := 0
+		for offset in range(channel, pixels.size(), 4):
+			maximum = maxi(maximum, pixels[offset])
+		peak[channel] = maximum
+		var sample := PackedByteArray()
+		for row in range(8, 40):
+			for column in range(8, 40):
+				sample.append(pixels[(row * TILE_W + column) * 4 + channel])
+		sample.sort()
+		median.append(sample[sample.size() >> 1])
+	var clipped: bool = peak.max() == 255
+	if clipped:
+		push_warning("ISO_PROOF_CLIPPED max_rgb=%s" % [peak])
+	return {"ground_median_rgb": median, "max_rgb": peak, "clipped": clipped}
+
+
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() < 2:
@@ -78,33 +101,28 @@ func _run() -> void:
 
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#F5EDD6")
+	env.background_color = Color(0.88, 0.89, 0.79, 1.0)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("#F5EDD6")
-	env.ambient_light_energy = 0.62
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.ambient_light_color = Color(0.86, 0.91, 0.96, 1.0)
+	env.ambient_light_energy = 0.55
+	env.tonemap_mode = Environment.TONE_MAPPER_REINHARDT
+	env.tonemap_white = 1.5
+	env.tonemap_exposure = 1.136
 
 	var we := WorldEnvironment.new()
 	we.environment = env
 	vp.add_child(we)
 
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-48.0, -35.0, 0.0)
-	sun.light_color = Color("#FFF7E4")
-	sun.light_energy = 1.15
+	sun.rotation_degrees = Vector3(-55.0, -35.0, 0.0)
+	sun.light_energy = 1.0
+	sun.light_color = Color("#FFEFD2")
 	sun.shadow_enabled = true
 	vp.add_child(sun)
-
-	var fill := DirectionalLight3D.new()
-	fill.rotation_degrees = Vector3(-25.0, 145.0, 0.0)
-	fill.light_color = Color("#CFE6E2")
-	fill.light_energy = 0.35
-	vp.add_child(fill)
 
 	# Warm paper-sand ground disc for contact shadow readability.
 	var ground := MeshInstance3D.new()
 	var gmesh := PlaneMesh.new()
-	gmesh.size = Vector2(18.0, 18.0)
 	var gmat := StandardMaterial3D.new()
 	gmat.albedo_color = Color("#E7D5AD")
 	gmat.roughness = 0.96
@@ -118,6 +136,7 @@ func _run() -> void:
 
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.keep_aspect = Camera3D.KEEP_WIDTH
 	cam.position = Vector3(0.0, 0.0, 24.0)
 	cam.near = 0.1
 	cam.far = 120.0
@@ -156,10 +175,13 @@ func _run() -> void:
 		var span := maxf(maxf(box.size.x, box.size.z) * 1.48, box.size.y * 1.55)
 		pivot.position = Vector3(center.x, maxf(0.25, center.y * 0.85), center.z)
 		cam.size = maxf(2.1, span)
+		ground.position = Vector3(center.x, 0.0, center.z)
+		gmesh.size = Vector2.ONE * (cam.size * 2.0 + pivot.position.y * 2.0)
 
 		await process_frame
 		await process_frame
 		tiles.append(vp.get_texture().get_image())
+		var lighting := [_lighting_stats(tiles.back())]
 
 		var roof := _find_node_ci(inst, "roof")
 		var has_roof := roof != null
@@ -168,11 +190,13 @@ func _run() -> void:
 			await process_frame
 			await process_frame
 			tiles.append(vp.get_texture().get_image())
+			lighting.append(_lighting_stats(tiles.back()))
 
 		report.append({
 			"file": path.get_file(),
 			"ok": true,
 			"parts": parts,
+			"lighting": lighting,
 			"has_roof_cutaway": has_roof,
 			"aabb_size": [snapped(box.size.x, 0.001), snapped(box.size.y, 0.001), snapped(box.size.z, 0.001)],
 			"min_y": snapped(box.position.y, 0.001),
@@ -184,11 +208,9 @@ func _run() -> void:
 		var cols := mini(4, tiles.size())
 		var rows := int(ceili(float(tiles.size()) / float(cols)))
 		var sheet := Image.create(cols * TILE_W, rows * TILE_H, false, Image.FORMAT_RGBA8)
-		sheet.fill(Color("#F5EDD6"))
+		sheet.fill(env.background_color)
 		for i in range(tiles.size()):
 			var tile := tiles[i]
-			if tile.get_format() != Image.FORMAT_RGBA8:
-				tile.convert(Image.FORMAT_RGBA8)
 			var cx := (i % cols) * TILE_W
 			var cy := int(i / cols) * TILE_H
 			sheet.blit_rect(tile, Rect2i(0, 0, TILE_W, TILE_H), Vector2i(cx, cy))
