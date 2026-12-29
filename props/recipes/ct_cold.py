@@ -21,6 +21,20 @@ def build(kit):
     kit.slab((0, 0, 1.81), (1.38, 1.06, .14), 'ql_tile_trim')
     kit.slab((0, 0, 1.895), (1.23, .92, .06), 'ql_stone')
     kit.lathe([(.427, 1.92), (.41, 1.97)], 'ql_tile_trim', segs_lo=8)
+    for side in (-1, 1):
+        for level in (.31, 1.02, 1.64):
+            kit.slab((side*.6, 0, level), (.052, .8, .065), 'ql_wood', bevel=.012)
+        for offset in (-.29, .29):
+            kit.slab((side*.6, offset, .965), (.046, .045, 1.32), 'ql_wood_dark')
+        for direction in (-1, 1):
+            for height in (.46, .94):
+                kit.tube([(side*.622, 0, height), (side*.622, direction*.2, .7)],
+                         .023, 'ql_jade', segs_lo=6)
+        kit.slab((side*.278, -.442, 1), (.49, .046, 1.39), 'ql_wood', bevel=.018)
+        for height in (.42, 1.02, 1.58):
+            kit.slab((side*.278, -.475, height), (.5, .04, .066), 'ql_wood_dark')
+        kit.slab((side*.277, .5, .48), (.41, .03, .046), 'ql_tile_trim')
+    kit.lotus_inlay((0, 0, 1.974), .39, 'ql_stone', petals=6)
     kit.begin('glow', solid_mat={'color': (.35, .75, .78, 1), 'emission': (.15, .46, .59, 1), 'strength': .55})
     kit.lathe([(.19, 1.97), (.15, 2.09), (.018, 2.32)], 'ql_jade', segs_lo=6)
     for east, north in ((.54, 0), (.28, .38), (.28, -.38)):

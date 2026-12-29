@@ -48,5 +48,14 @@ def build(k):
     k.lathe([(0.0, 0.365), (0.032, 0.365), (0.042, 0.44), (0.0, 0.43)],
             'ql_jade', segs_hi=14, segs_lo=8, center=(0.36, -1.30, 0.0), closed=True)
 
+    for side in (-1, 1):
+        k.slab((side*.49, -.27, .639), (.044, 1.28, .024), 'ql_jade', bevel=.006)
+        k.slab((side*.547, 1.04, .972), (.102, .144, .31), 'ql_wood', bevel=.016)
+        k.lathe([(.079, 1.118), (.062, 1.176), (.02, 1.208)], 'ql_wood_light',
+                center=(side*.547, 1.04, 0), segs_lo=8)
+    for level in (-.825, .283):
+        k.slab((0, level, .643), (.979, .068, .019), 'ql_jade')
+    k.lotus_inlay((0, -.27, .649), .337, 'ql_tile_trim', petals=6, width=.015)
+    k.slab((0, 1.04, 1.06), (1.14, .14, .075), 'ql_wood_light', bevel=.018)
     k.begin('quilt', mat_name='ct-peak-mask', solid_mat={'color': (.91, .85, .67, 1), 'roughness': .95})
     k.slab((0, -.27, .58), (1.08, 1.36, .12), 'ql_plaster', bevel=.032)

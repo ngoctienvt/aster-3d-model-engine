@@ -612,6 +612,32 @@ class Kit:
         bmesh.ops.transform(bm, matrix=Matrix.Translation(center), verts=bm.verts)
         return self._finish(bm, mat, wobble)
 
+    def lotus_inlay(self, center, radius, mat, petals=8, width=.017):
+        cx, cy, level = center
+        for index in range(petals):
+            angle = math.tau * index / petals
+            points = [(cx + radius * span * math.cos(angle + offset / petals),
+                       cy + radius * span * math.sin(angle + offset / petals), level)
+                      for span, offset in ((.23, 0), (.64, -1.7), (1, 0), (.64, 1.7), (.29, .2))]
+            self.tube(points, width, mat, segs_lo=4, segs_hi=8, subdiv_hi=1)
+
+    def tile_panel(self, size, height, columns=10, rows=8):
+        width, depth = size
+        def surface(across, along):
+            return ((across - .5) * width, (along - .5) * depth, height*.5)
+
+        shell = self.cloth(surface, 'ql_tile', nu_hi=columns*2, nv_hi=rows*2,
+                           nu_lo=2, nv_lo=2, thick=height)
+        if self.hi:
+            grid = shell.data.attributes.new('tile_grid', 'FLOAT_VECTOR', 'POINT')
+            for vertex in shell.data.vertices:
+                across, along = divmod(vertex.index // 2, rows*2 + 1)
+                grid.data[vertex.index].vector = (across*.5, along*.5, 1.)
+        for index in range(columns):
+            offset = width * ((index + .5) / columns - .5)
+            self.tube([(offset, -depth/2, height), (offset, depth/2, height)],
+                      .029, 'ql_tile_trim', segs_lo=6, segs_hi=10)
+
     def stone_plinth(self, cells, span, top, tufts):
         """Qinglu paving with inset joints and clipped, staggered edges."""
         rng = random.Random(317)
