@@ -42,7 +42,7 @@ def cards(kit, alias, species, clusters, seed, limit=.745):
     for center, radius, count in clusters:
         if species == 1 and alias in ('a','b','c') and count == 0:
             tip, heading = center
-            for offset, slope in ((-.85,.57),(.06,.84),(.93,.38)):
+            for offset, slope in ((-.64,.72),(.06,1.01),(.76,.55)):
                 yaw = heading+offset
                 pos = Vector(tip)+Vector((cos(yaw)*cos(slope),sin(yaw)*cos(slope),-sin(slope)))*radius*.41
                 card = kit.leaf_card(pos,radius,radius*.86,(.75,.25,1,.5),'spray',yaw=yaw,roll=slope,
@@ -58,9 +58,9 @@ def cards(kit, alias, species, clusters, seed, limit=.745):
             for axis in (0,1):
                 bound = limit-radius*.74
                 center[axis] = max(-bound,min(bound,center[axis]))
-            for angle in (center.z*3,):
+            for angle in (center.z*3,center.z*3+1.67):
                 kit.leaf_card(center, radius, radius, (.75,.75,1,1), 'spray', yaw=angle,
-                              pitch=.18, arch=.024, droop=.016, normal_center=Vector(center)-Vector((0,0,.2)))
+                              pitch=.18 if angle == center.z*3 else -.69, arch=.024, droop=.016, normal_center=Vector(center)-Vector((0,0,.2)))
             continue
         count = max(2, round(count*.76))
         for index in range(count):
@@ -131,15 +131,15 @@ def tree(kit, alias, variant, autumn=False):
             kit.tube([base,elbow,tip],[.055,.033,.014],'ql_bark_ink',7,4)
         fork = elbow.lerp(tip,.58) + depth*(.16 if tier%2 else -.16) + Vector((0,0,.06))
         kit.tube([elbow,fork],[.024,.007],'ql_bark_ink',5,3)
-        clusters.append((tip,.44 if autumn else (.35,.37,.3,.42,.34,.44)[tier],6 if autumn else 11))
+        clusters.append((tip,.365 if autumn else (.35,.37,.3,.42,.34,.44)[tier],6 if autumn else 11))
         clusters.append((fork,.295 if autumn else .26,2 if autumn else 5))
         if autumn:
             for side in ((-1,1) if tier in (0,3,4) else (1,)):
                 offset = (.17,.10,-.11,.21,-.15,.12)[tier] * side
-                lift = (.095,.15,.038,-.045,.115,.055)[tier] + side*.062
-                fruit = tip - lateral*across*.22 + lateral*side*.126 + depth*offset + Vector((0,0,lift))
+                lift = (.036,.071,-.02,-.06,.055,.013)[tier] + side*.034
+                fruit = tip - lateral*across*.19 + lateral*side*.144 + depth*offset + Vector((0,0,lift-.084))
                 kit.tube([tip,fruit+Vector((0,0,.042))],[.014,.008],'ql_bark_ink',4,3)
-                berry = kit.lathe([(0,-.062),(.047,-.048),(.068,-.009),(.064,.025),(.041,.052),(0,.061)],'ql_kaki',16,5,center=fruit)
+                berry = kit.lathe([(0,-.088),(.081,-.071),(.108,-.014),(.103,.041),(.068,.077),(0,.086)],'ql_kaki',16,5,center=fruit)
                 for face in berry.data.polygons:
                     face.use_smooth = True
     cards(kit,alias,2 if autumn else 0,clusters,variant+13)

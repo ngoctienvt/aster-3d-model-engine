@@ -27,7 +27,7 @@ def build(kit):
                 for step in range(3):
                     point = grow(peak,angle+2.8,.09+step*.089,-peak.z*(.17+step*.22))
                     kit.crag(point,(width*(.49-.08*step),depth*.31,.151-.027*step),
-                             'ql_soil' if step!=1 else 'ql_iron',sides=5,tiers=2,seed=index+step,lean=(.072,-.041),tilt_top=.73,wobble=.001)
+                             'ql_rust' if step!=1 else 'ql_iron',sides=5,tiers=2,seed=index+step,lean=(.072,-.041),tilt_top=.73,wobble=.001)
         for chip in range(7):
             kit.crag(grow((0,0,0),chip*2.4,.536,0),(.28,.23,.106+.043*(chip%3)),
                      'ql_rust' if chip%3 else 'ql_soil',sides=5,tiers=2,seed=chip,wobble=.001)

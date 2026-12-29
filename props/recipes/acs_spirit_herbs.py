@@ -1,6 +1,6 @@
 from recipes.acs_grove import *
 from math import sin, cos
-from recipes.ct_botany import folded_leaf
+from recipes.ct_botany import folded_leaf, curved_blade
 import bmesh
 
 NAME = 'acs_spirit_herbs'
@@ -59,6 +59,13 @@ def build(kit):
                 for bud in range(4): kit.pine_pad(grow(tip,bud*2.4,.094,.065*(bud%2)),.138,.138,.206,MILK,4,8,.001)
             elif name=='ginseng':
                 for bud in range(7): mass(kit,grow(tip,bud*2.4,.113,.08*(bud%2)),.081,.13,RED,bud)
+            elif name=='lotus':
+                for layer, count in enumerate((8,6,5)):
+                    for petal in range(count):
+                        yaw = petal*tau/count+layer*.47
+                        curved_blade(kit,grow(tip,yaw,.026,.024*layer),yaw,.49-.137*layer,
+                                     .108+.104*layer+.025*sin(3*yaw),.178-.029*layer,MILK,True)
+                mass(kit,grow(tip,0,0,.27),.104,.14,OCHRE)
             elif name!='mint':
                 reach, colors = {'lotus':(.52,[MILK,RED,MILK]),'ice_flower':(.47,[BLUE,MILK]),'magic_herb':(.28,[JADE,BLUE]),'warm_herb':(.26,[RED,OCHRE])}[name]
                 for layer in range(2):

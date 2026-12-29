@@ -58,23 +58,27 @@ def render(folder):
             if species == 1 and variant == 3:
                 start = center + Vector((-.41,0,0))
                 petal(start,center+Vector((.28,0,0)),.012,.015,.004,colors[0],colors[1])
-                for index, offset in enumerate((.35,-.4,.26,-.32,.15,-.18,.02)):
-                    base = start+Vector((index*.084,0,.02))
-                    tip = center+Vector((.11+.051*index,offset,.045))
-                    petal(base,tip,.068,.039,.015,colors[(0,1,2,1,0,2,1)[index]],colors[4])
+                for index, offset in enumerate((.23,-.32,.21,-.27,.14,-.18,.02)):
+                    base = start+Vector((index*.073,0,.02))
+                    tip = center+Vector((.08+.059*index,offset,.045))
+                    petal(base,tip,.034,.039,.015,colors[(0,1,2,1,0,2,1)[index]],colors[4])
                 continue
             if species == 3 and variant == 3:
                 pink, blush, gold = map(pigment, ('e8b4b0', 'bd526b', 'ffaf09'))
-                for index in range(5):
-                    angle = index*2*pi/5
-                    radial = Vector((cos(angle),sin(angle),0))
-                    petal(center,center+radial*.46,.139,.023,.008,pink,blush)
-                    petal(center+Vector((0,0,.08)),center+radial*.182+Vector((0,0,.08)),.088,.018,.003,gold,gold)
+                for bloom in range(9):
+                    angle = bloom*2.4
+                    origin = center + Vector((cos(angle),sin(angle),0))*(.112*bloom**.5)
+                    origin.z = bloom*.055
+                    for index in range(6):
+                        yaw = angle+index*pi/3
+                        radial = Vector((cos(yaw),sin(yaw),0))
+                        petal(origin,origin+radial*(.108+.012*(bloom%3)),.06,.014,.004,pink,blush)
+                    petal(origin+Vector((-.024,0,.03)),origin+Vector((.024,0,.03)),.021,.002,.001,gold,gold)
                 continue
             if species == 2 and variant == 3:
                 colors = list(map(pigment, ('493b22','594524','83622e','bc8637','e0b95f')))
             for spray in range((8, 2, 5, 5)[species]):
-                angle = spray*2.4+variant
+                angle = (spray-3.5)*.39+variant if species == 0 else spray*2.4+variant
                 origin = center + Vector((cos(angle), sin(angle), 0))*rng.uniform(.06,.215)
                 origin.z = spray*.035
                 petal(center, origin, .009, .006, .003, colors[0], colors[0])
