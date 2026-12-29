@@ -451,7 +451,13 @@ def main(name, size=None):
         report['footprint'] = list(recipe.FOOTPRINT)
         report['tile_span'] = float(getattr(recipe, 'TILE_SPAN', 1.5))
         report['max_eave_overhang'] = float(getattr(recipe, 'MAX_EAVE_OVERHANG', 0.375))
-    select(list(low.values()))
+    markers = []
+    for label, position in getattr(recipe, 'MARKERS', {}).items():
+        marker = bpy.data.objects.new(label, None)
+        marker.location = position
+        bpy.context.scene.collection.objects.link(marker)
+        markers.append(marker)
+    select(list(low.values()) + markers)
     bpy.ops.export_scene.gltf(filepath=str(folder / f'{name}.glb'), use_selection=True,
                               export_tangents=not ink_mode,
                               export_animation_mode='ACTIONS', export_yup=True)
