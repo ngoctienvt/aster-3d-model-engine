@@ -5,15 +5,7 @@ from motion_frost_wolf import REST,pose,DURATION
 from combat_ik import RigPose, euler_mat
 
 
-def build(deer,far,out):
-    name='boss_stone_deer' if deer else 'beast_wolf'
-    size=2.6 if deer else .9
-    folder=out/(name+'_lod_'+('far' if far else 'near'))
-    folder.mkdir(exist_ok=True,parents=True)
-    joints={key:np.array(rest)*size for key,(parent,rest) in REST.items()}
-    parts=[]
-    ink,slate,jade,ivory,sand,clay,reed,foam='263334 40605D 288477 F5EDD6 D4BD8B A26A43 78965C 72ADA4'.split()
-    coat=slate if deer else sand
+def shell_builder(parts,size,far):
     def part(bone,start,end,radius,color,tip=None,depth=1,mask=False):
         start,end=np.array(start),np.array(end)
         axis=end-start
@@ -35,6 +27,19 @@ def build(deer,far,out):
                 if index==len(rings)-1:faces.append([first,second,len(rings)*count+1])
         verts.append(end)
         parts.append([bone,color,(np.array(verts)*size).tolist(),faces,mask])
+    return part
+
+
+def build(deer,far,out):
+    name='boss_stone_deer' if deer else 'beast_wolf'
+    size=2.6 if deer else .9
+    folder=out/(name+'_lod_'+('far' if far else 'near'))
+    folder.mkdir(exist_ok=True,parents=True)
+    joints={key:np.array(rest)*size for key,(parent,rest) in REST.items()}
+    parts=[]
+    ink,slate,jade,ivory,sand,clay,reed,foam='263334 40605D 288477 F5EDD6 D4BD8B A26A43 78965C 72ADA4'.split()
+    coat=slate if deer else sand
+    part=shell_builder(parts,size,far)
     part('spine',(0,.71,-.64),(0,.78,.56),.267 if deer else .226,coat,depth=1.09)
     part('hips',(0,.55,-.4),(0,.965,-.34),.24,coat)
     part('chest',(0,.49,.31),(0,1,.35),.29 if deer else .24,coat)
