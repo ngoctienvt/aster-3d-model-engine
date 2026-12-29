@@ -234,6 +234,8 @@ func reduce_surface(mesh: ArrayMesh, surface: int, budget: int, output: ArrayMes
         field_surface(arrays, piece, surface)
         if outline:
             outline.fit(arrays,piece,surface)
+    elif outline:
+        outline.fit_trade(arrays,piece,surface)
     var faces := collapse(arrays[Mesh.ARRAY_VERTEX],arrays[Mesh.ARRAY_INDEX],budget,mesh.surface_get_name(surface)!="ink-prop")
     var shapes := mesh.surface_get_blend_shape_arrays(surface)
     var remap := {}
@@ -267,7 +269,7 @@ func save(root: Window, file: String, recipe: String, lod: String) -> int:
         return 1
     actor.player.stop()
     field_style = spec.get("id", "") in ["disciple_herbalist", "disciple_swordsman"]
-    if field_style:
+    if field_style or spec.get("outline",false):
         actor.set_meta("field_style",true)
         if spec.get("outline",false):
             var sheet = JSON.parse_string(FileAccess.get_file_as_string(recipe.get_base_dir().path_join("sheet.json")))
@@ -275,6 +277,9 @@ func save(root: Window, file: String, recipe: String, lod: String) -> int:
                 push_error("Missing three-view outline")
                 return 1
             outline = preload("res://tools/disciple-outline.gd").new(sheet)
+            if not field_style:
+                outline.trade_cut = spec.id.trim_prefix("disciple_")
+                actor.set_meta("trade_palette",sheet.palette)
     swordsman = spec.get("id", "") == "disciple_swordsman"
     if field_style and not swordsman:
         var skin: Skin = actor.worn.body.skin
@@ -324,6 +329,10 @@ func save(root: Window, file: String, recipe: String, lod: String) -> int:
                 budget -= 175 if lod == "near" else 64
             if outline and slot == "back" and surface == 0:
                 budget -= 165 if lod == "near" else 54
+            if outline and not field_style and lod == "far" and slot == "skirt":
+                budget -= 48
+            if spec.get("id","") in ["disciple_smith","disciple_carpenter","npc_archer"] and slot in ["top","arms","hair","skirt"]:
+                budget -= 28 if lod == "far" else 55
             var actual := reduce_surface(mesh,surface,budget,output,spec.outfit[slot])
             output.surface_set_name(surface,mesh.surface_get_name(surface))
             print(slot," ",materials.back().resource_name," ",mesh.surface_get_array_index_len(surface)/3," -> ",actual," target ",budget)

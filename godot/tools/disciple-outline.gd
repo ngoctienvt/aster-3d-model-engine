@@ -1,5 +1,6 @@
 extends RefCounted
 
+var trade_cut := ""
 var palette: Dictionary
 var front: Array
 var side: Array
@@ -127,6 +128,67 @@ func fit(arrays: Array, piece: String, surface: int) -> void:
             shade = trim
         if piece == "ink-field-basket" and surface == 0 and shade.r > shade.g and point.y < 1.11:
             shade = Color(palette.basket).srgb_to_linear()*clampf(shade.r*2.,.54,1.4)
+        points[index] = point
+        colors[index] = shade
+    arrays[Mesh.ARRAY_VERTEX] = points
+    arrays[Mesh.ARRAY_COLOR] = colors
+
+func fit_trade(arrays: Array, piece: String, surface: int) -> void:
+    var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+    var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+    var robe := piece.begins_with("ink-skirt-")
+    var sleeve := piece.begins_with("ink-arms-")
+    if not (robe or sleeve or piece.begins_with("ink-top-") or piece.begins_with("ink-belt-")):
+        return
+    var cloth := Color(palette.cloth).srgb_to_linear()
+    var trim := Color(palette.trim).srgb_to_linear()
+    var artisan := trade_cut in ["smith","carpenter"]
+    var smith := trade_cut == "smith"
+    for index in points.size():
+        var point := points[index]
+        var fall := 1. - smoothstep(.4,1.,point.y)
+        var shade := colors[index]
+        if robe:
+            point.x *= lerpf(1.,clampf((front[3]+rear[3])/.95,.93,1.18),fall)
+            point.z *= lerpf(1.,clampf(side[3]/.36,.98,1.16),fall)
+            if artisan:
+                var puff := smoothstep(.26,.48,point.y) * (1. - smoothstep(.59,.89,point.y))
+                point.x = points[index].x * (1.04 + .21 * puff)
+                point.z = points[index].z * (1.1 + .38 * puff)
+            else:
+                point.y -= (.09 if trade_cut == "scholar" else .046) * fall
+        if sleeve:
+            point.x *= lerpf(1.,clampf(front[1]/.45,.98,1.09),smoothstep(.95,1.34,point.y))
+        if piece.begins_with("ink-belt-") and surface == 0:
+            shade = Color(.012,.18,.17)
+        elif (robe and (point.y < .32 or (point.z > .09 and absf(point.x) < .047))) or (sleeve and point.y < .99):
+            shade = trim
+        elif piece.begins_with("ink-top-") and point.z > .06 and point.y < 1.24 and front[1] > .4:
+            shade = trim
+        elif shade.r > .25:
+            shade = cloth * clampf(shade.r * 1.32,.67,1.08)
+        if robe or sleeve:
+            arrays[Mesh.ARRAY_TEX_UV][index].x += 40.
+        if artisan and not robe:
+            point.x *= (1.17 if smith else 1.13) + (.24 if smith else .21) * smoothstep(1.04,1.37,point.y)
+            point.z *= 1.17
+        if robe:
+            shade = trim if point.y < .21 else cloth
+            if artisan:
+                shade = Color(palette.pants if point.y > .36 else palette.belt).srgb_to_linear()
+            if not artisan and point.z > .04 and absf(absf(point.x)-.105) < .028:
+                shade = trim
+        elif sleeve and artisan:
+            shade = Color(palette.skin).srgb_to_linear() if smith or point.y < 1.08 else cloth
+            if smith and point.y < 1.04:
+                shade = Color(palette.hair).srgb_to_linear() if point.y < 1. else Color(palette.accent).srgb_to_linear()
+        elif sleeve:
+            shade = trim if point.y < .91 else cloth
+            point.z *= .72
+        elif piece.begins_with("ink-top-"):
+            shade = cloth
+        elif piece.begins_with("ink-belt-"):
+            shade = Color(.012,.18,.17) if surface == 0 else Color(palette.accent).srgb_to_linear()
         points[index] = point
         colors[index] = shade
     arrays[Mesh.ARRAY_VERTEX] = points
