@@ -188,7 +188,10 @@ def section_field(folder,info):
         flank = distance[info['floor']-level,depth-left,None]
         width = cap.copy()
         offset = np.zeros_like(width)
-        if info['body']=='serpent':
+        if info['body']=='drake':
+            from sky_profiles import drake_section
+            flank,width,offset=drake_section(along,height,flank,width,lateral/scale,info['young'])
+        elif info['body']=='serpent':
             width=np.minimum(width, np.maximum(4,flank*1.05+9))
             legs=((along<315)|((along>459)&(along<610))) & (height<np.where(along<315,54,49))
             offset=np.where(legs,32*np.clip((54-height)/14,0,1),0)
@@ -227,7 +230,10 @@ def section_field(folder,info):
 
 
 def sculpt(folder,info):
-    if 'sections' in info:
+    if info['body']=='fan':
+        from sky_profiles import fan_field
+        volume,origin,step=fan_field(folder,info)
+    elif 'sections' in info:
         volume,origin,step = section_field(folder,info)
     else:
         volume,origin,step = solve(folder,info)
@@ -254,4 +260,9 @@ def sculpt(folder,info):
     elif info['body']=='bird':
         points[:,1]+=unit*3*np.sin((levels-174)/12)*np.clip((levels-170)/15,0,1)
         points[:,0]*=1+.1*np.clip((levels-95)/15,0,1)*np.clip((174-levels)/15,0,1)
+    if 'dimension' in info:
+        factor=info['dimension']/np.ptp(points[:,info['axis']])
+        points*=factor
+        info['pixels_per_metre']/=float(factor)
+        (folder/'sheet.json').write_text(json.dumps(info,indent=2))
     np.savez(folder/'dense.npz',v=points,f=faces)
