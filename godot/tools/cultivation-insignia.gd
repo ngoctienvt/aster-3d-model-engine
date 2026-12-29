@@ -43,7 +43,7 @@ func logs() -> void:
         segment(center+axis*.504,axis*.009,.068,.068,PAPER)
         segment(center-axis*.504,axis*.009,.071,.071,PAPER)
     for offset in [-.27,.27]:
-        segment(Vector3(-.245,1.538,-.03)+axis*offset,axis*.055,.172,.172,INK)
+        segment(Vector3(-.245,1.538,-.03)+axis*offset,axis*.095,.175,.175,"288477")
 
 func medicine() -> void:
     var point := Vector3(.303,.99,.18)

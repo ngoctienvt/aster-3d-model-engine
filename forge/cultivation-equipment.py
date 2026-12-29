@@ -118,9 +118,11 @@ for name in ['wood','stone','water','grain','herb','ore','crystal','ingot','crat
         for pos,height in [(-.085,-.06),(.085,-.06),(0,.085)]:
             rod(wood,(-.39,height,pos),(.39,height,pos),.083);rod(straw,(.39,height,pos),(.396,height,pos),.069)
         for side in [-.21,.21]: rod(ink,(side,0,0),(side+.038,0,0),.175,sides=10)
-    if name in ['stone','ore','crystal']:
+    if name=='stone':
+        pole(iron,-.117,.032,.154,.205,7);pole(blue,.032,.106,.205,.118,7)
+    if name in ['ore','crystal']:
         for side in [-1,0,1]:
-            point=(side*.115,(.29 if name=='crystal' else .135)-abs(side)*.066,.042*side);base=(side*.083,-.119,0)
+            point=(side*.115,(.29 if name=='crystal' else .176)-abs(side)*.066,.042*side);base=(side*.083,-.119,0)
             rod(iron if name!='crystal' else jade,base,point,.089,.071,5)
             rod(dict(stone=blue,ore=gold,crystal=linen)[name],point,(side*.154,point[1]+(.13 if name=='crystal' else .044),point[2]),.071,.005 if name=='crystal' else .05,5)
     if name=='water':

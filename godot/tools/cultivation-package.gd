@@ -41,7 +41,7 @@ func relocate(material: Material) -> void:
                     key = material.resource_name + "-" + str(uniform.name) + ".res"
                 if not textures.has(key):
                     var image: Image = texture.get_image()
-                    var ratio := minf(1., 512. / maxi(image.get_width(), image.get_height()))
+                    var ratio := minf(1., (768. if uniform.name == &"mountain" else 512.) / maxi(image.get_width(), image.get_height()))
                     image.resize(roundi(image.get_width()*ratio), roundi(image.get_height()*ratio), Image.INTERPOLATE_LANCZOS)
                     image.generate_mipmaps()
                     var copy := ImageTexture.create_from_image(image)
