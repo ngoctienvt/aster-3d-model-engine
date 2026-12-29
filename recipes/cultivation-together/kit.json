@@ -1,0 +1,20 @@
+{
+  "collection": "cultivation-together",
+  "style": "Thuy Mac Thanh Luc Diem Kim (Godot 4.8 Forward+, 1.5m XZ grid, Y=0 ground)",
+  "assets": [],
+  "blenderProps": [
+    { "id": "ct_core",       "size": 512, "category": "building", "footprint": [1, 1] },
+    { "id": "ct_well",       "size": 512, "category": "building", "footprint": [1, 1] },
+    { "id": "ct_stove",      "size": 768, "category": "building", "footprint": [2, 1] },
+    { "id": "ct_store",      "size": 768, "category": "building", "footprint": [2, 2] },
+    { "id": "ct_bed",        "size": 512, "category": "building", "footprint": [1, 2] },
+    { "id": "ct_gate",       "size": 512, "category": "building", "footprint": [2, 2] },
+    { "id": "ct_tree_pine",  "size": 512, "category": "nature",   "footprint": [1, 1] },
+    { "id": "ct_rock_gray",  "size": 512, "category": "nature",   "footprint": [1, 1] },
+    { "id": "ct_iron_ore",   "size": 512, "category": "nature",   "footprint": [1, 1] },
+    { "id": "ct_ling_stone", "size": 512, "category": "nature",   "footprint": [1, 1] },
+    { "id": "ct_wheat_crop", "size": 512, "category": "nature",   "footprint": [1, 1] },
+    { "id": "ct_lab",        "size": 768, "category": "building", "footprint": [2, 2] },
+    { "id": "ct_forge",      "size": 768, "category": "building", "footprint": [2, 2] }
+  ]
+}
