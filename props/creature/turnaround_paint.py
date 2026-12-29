@@ -56,7 +56,9 @@ def finish(work,name,lod,rig_source):
     choice=np.where(abs(direction[:,2])>abs(direction[:,0])*2.5 + .26,np.where(direction[:,2]>0,0,2),1);uv=[]
     centers=tri.mean(1)*scale/(image.shape[1]/750)
     choice[:]=1
-    if info['body']=='quadruped':
+    if info['body']=='fan':
+        choice[:]=np.where(direction[:,2]>=0,0,2)
+    elif info['body']=='quadruped':
         choice[(centers[:,2]>90)&(direction[:,2]>.24)&(centers[:,1]>91)]=0
     else:
         choice[(centers[:,2]>130)&((direction[:,2]>.48)|(abs(centers[:,0])>26))&(centers[:,1]>115)]=0
@@ -64,12 +66,18 @@ def finish(work,name,lod,rig_source):
         pos=basis@maps[view][index];pixel=np.rint(pos).astype(int);origin=(index%count*edge,index//count*edge);col,row=origin
         atlas[row:row+edge,col:col+edge]=image[pixel[:,1].clip(0,len(image)-1),pixel[:,0].clip(0,image.shape[1]-1)].reshape(edge,edge,3)
         uv.append(((np.array([[2,2],[edge-3,2],[2,edge-3]])+.5+origin)/size).tolist())
+    if lod=='far' and info['body'] in ('fan','drake'):
+        size=512
+        atlas=cv2.resize(atlas,(size,size))
     out=work/(name+'_lod_'+lod);out.mkdir(exist_ok=True);cv2.imwrite(str(out/'paint.png'),atlas)
     data=json.loads((rig_source/(name+'_lod_'+lod)/'skin.json').read_text());joints=list(data['joints']);weights=[]
     fit_strikes(data)
     for lateral,height,depth in points:
         side='.L' if lateral>0 else '.R';level=height*scale/699;forward=depth*scale/699
-        if info['body']=='serpent':
+        if info['body'] in ('fan','drake'):
+            from sky_profiles import sky_joint
+            key=sky_joint(info,(lateral,height,depth),joints)
+        elif info['body']=='serpent':
             key='head' if depth>3.4 and height>4.25 else 'coil'+str(int(np.clip(round((5.2-depth)/.8),0,18)))
         elif depth< -1.39 and abs(lateral)<.21 and height<1.35:
             key='tail1' if height>1 else 'tail2' if height>.44 else 'tail3'

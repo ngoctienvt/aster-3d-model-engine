@@ -16,11 +16,12 @@ func capture():
     for id in OS.get_cmdline_user_args():
         var actor = load('res://assets/cultivation-together/creatures/'+id+'/near.scn').instantiate()
         current_scene.add_child(actor)
-        actor.global_position = center + camera.global_basis.x * (-5 if id==OS.get_cmdline_user_args()[0] else 3) + Vector3.UP * .12
+        actor.global_position = center + Vector3.UP * .12 + camera.global_basis.x * (2.8 if id.begins_with('Mini') else 0.0)
         actor.rotate_y(PI)
         actor.get_node('AnimationPlayer').play('idle')
-    for frame in 15:
-        await RenderingServer.frame_post_draw
-    print('CAPTURE SIZE ',camera.size)
-    root.get_texture().get_image().save_png('res://turnaround.png')
+        for frame in 15:
+            await RenderingServer.frame_post_draw
+        print('CAPTURE SIZE ',camera.size,id)
+        root.get_texture().get_image().save_png('res://turnaround_'+id+'.png')
+        actor.free()
     quit()

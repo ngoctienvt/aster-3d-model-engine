@@ -11,6 +11,9 @@ assets=work/'assets/cultivation-together'
 assets.mkdir(exist_ok=True,parents=True)
 recipes={'boss_ember_tiger':('quadruped',[154,600],370,2.04,94,[(212,6),(240,32),(275,57),(340,83),(415,65),(479,51),(566,70),(622,51),(652,20),(757,21)],'guard61'),
          'acs_boss_long':('serpent',[125,636],385,6.78,75,[(178,6),(210,14),(240,29),(280,34),(346,31),(420,29),(531,23),(600,21),(664,14),(723,23),(810,5)],'sky60')}
+if 'sky' in sys.argv:
+    from sky_profiles import profiles
+    recipes=profiles
 names=list(recipes)
 crests={
     'boss_ember_tiger':[
@@ -36,7 +39,9 @@ if 'build' in sys.argv:
     for name,(body,cuts,center,height,radius,sections,rig) in recipes.items():
         folder=work/name
         info=register(plan/'concepts'/(name+'.png'),folder,cuts,center,height,body)
-        info.update(radius=radius,sections=sections,crests=crests[name])
+        info.update(radius=radius,sections=sections,crests=crests.get(name,[]))
+        if body in ('fan','drake'):
+            info.update(young=name.startswith('Mini'),dimension=height,axis=2 if name.startswith('Mini') else 0 if body=='fan' else 1)
         (folder/'sheet.json').write_text(json.dumps(info,indent=2))
         sculpt(folder,info)
     run('reduce',slot+[blender,'-b','--factory-startup','--python-exit-code','1','-P',base/'turnaround_reduce.py','--',work])
@@ -48,13 +53,20 @@ for file in ['turnaround_pack.gd','turnaround_angles.gd']:shutil.copy(base/file,
 for house in ['ct_well','ct_stove','ct_store']:shutil.copy(game/(house+'.glb'),assets)
 if 'pack' in sys.argv:
     run('pack',slot+[godot,'--headless','--path',work,'--script','res://turnaround_pack.gd','--',*names])
-    for name in names:shutil.copytree(assets/'creatures'/name,dest/'creatures'/name,dirs_exist_ok=True)
-    run('check',[sys.executable,'-X','utf8',plan/'check-asset-list.py','--root',dest,'--only',','.join(names)])
+    ids=[]
+    for name in names:
+        group='acs_mini_beasts' if name.startswith('Mini') else name
+        target=dest/'creatures'/group
+        target.mkdir(exist_ok=True,parents=True)
+        for scene in (assets/'creatures'/name).glob('*.scn'):
+            shutil.copy(scene,target/(('MiniFeng_' if name=='MiniFeng' else '')+scene.name))
+        if group not in ids:ids.append(group)
+    run('check',[sys.executable,'-X','utf8',plan/'check-asset-list.py','--root',dest,'--only',','.join(ids)])
 if 'angles' in sys.argv:run('angles',slot+[godot,'--path',work,'--resolution','768x768','--audio-driver','Dummy','--quit-after','500','--script','res://turnaround_angles.gd','--',*names])
 if 'game' in sys.argv:
     local=work.with_name(work.name+'game')
     shutil.copytree(game.parents[1],local,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git','*.csproj.user'))
-    for name in names:shutil.copytree(dest/'creatures'/name,local/'assets/cultivation-together/creatures'/name,dirs_exist_ok=True)
+    for name in names:shutil.copytree(assets/'creatures'/name,local/'assets/cultivation-together/creatures'/name,dirs_exist_ok=True)
     shutil.copy(base/'turnaround_game.gd',local)
     run('game',slot+[godot,'--path',local,'--disable-vsync','--resolution','1920x1080','--audio-driver','Dummy','--quit-after','500','--script','res://turnaround_game.gd','--',*names])
     run('proof',[sys.executable,base/'turnaround_proof.py',work,local,plan/'runs'/dest.name,*names])

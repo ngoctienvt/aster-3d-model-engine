@@ -69,6 +69,7 @@ func _run():
 			var rect=piece.global_transform*piece.mesh.get_aabb()
 			box=box.merge(rect) if box.has_surface() else rect
 		pivot.position=box.get_center()
+		if not house:pivot.position.z=-pivot.position.z
 		camera.size=box.size.length()*.96
 		if not house:
 			var idle = model.get_node('AnimationPlayer')
@@ -87,7 +88,7 @@ func _run():
 				var collar=model.find_child('PhongMask')
 				collar.material_override.albedo_color=Color('277568')
 				collar.visible=true
-			var clip={'beast_wolf': 'bite', 'boss_stone_deer': 'sweep', 'boss_rain_crane': 'rain_mark', 'boss_ember_tiger': 'pounce','acs_boss_long':'sweep'}[id]
+			var clip={'beast_wolf': 'bite', 'boss_stone_deer': 'sweep', 'boss_rain_crane': 'rain_mark', 'boss_ember_tiger': 'pounce','acs_boss_long':'sweep','MiniLong':'sweep','MiniFeng':'fly','acs_boss_feng':'wing_storm','acs_boss_zhulong':'breath'}[id]
 			pivot.rotation_degrees=Vector3(-32,225,0)
 			if id=='boss_stone_deer':
 				for frame in [1.0,1.4,1.65]:

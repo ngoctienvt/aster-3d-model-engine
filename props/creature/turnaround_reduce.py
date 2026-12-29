@@ -1,7 +1,8 @@
 import bpy, numpy as np, pathlib, bmesh
 for folder in pathlib.Path(__import__('sys').argv[-1]).glob('*/dense.npz'):
     source=np.load(folder)
-    for lod,limit in [('near',14800),('far',3900)]:
+    young=folder.parent.name.startswith('Mini')
+    for lod,limit in [('near',5900 if young else 14800),('far',1500 if young else 3900)]:
         mesh=bpy.data.meshes.new('body')
         mesh.from_pydata(source['v'].tolist(),[],source['f'].tolist())
         obj=bpy.data.objects.new('body',mesh)
