@@ -1210,5 +1210,35 @@
     "triangles": 20816,
     "surfaces": 1,
     "bytes": 1011024
+  },
+  "ink-field-sleeves": {
+    "vertices": 3870,
+    "triangles": 6952,
+    "surfaces": 1,
+    "bytes": 674980
+  },
+  "ink-field-skirt": {
+    "vertices": 6314,
+    "triangles": 11648,
+    "surfaces": 1,
+    "bytes": 790356
+  },
+  "ink-field-shoes": {
+    "vertices": 754,
+    "triangles": 952,
+    "surfaces": 1,
+    "bytes": 103388
+  },
+  "ink-field-ties": {
+    "vertices": 972,
+    "triangles": 1664,
+    "surfaces": 1,
+    "bytes": 84388
+  },
+  "ink-field-basket": {
+    "vertices": 3931,
+    "triangles": 6216,
+    "surfaces": 2,
+    "bytes": 397692
   }
 }

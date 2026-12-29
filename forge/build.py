@@ -5,6 +5,7 @@ import logging
 import time
 from glb import Part
 import armour
+import ink_field
 import mantle
 import anatomy
 import lotus
@@ -117,6 +118,11 @@ PARTS = {
     'ink-fan': ink_props_lib.prop_fan, 'ink-umbrella': ink_props_lib.prop_umbrella,
     'ink-chain': ink_props_lib.prop_chain, 'ink-herb-basket': ink_props_lib.prop_herb_basket,
     'ink-bow': ink_props_lib.prop_bow, 'ink-beads': ink_props_lib.prop_beads,
+    'ink-field-sleeves': ink_field.sleeves,
+    'ink-field-skirt': ink_field.skirt,
+    'ink-field-shoes': ink_field.shoes,
+    'ink-field-ties': ink_field.ties,
+    'ink-field-basket': ink_field.basket,
     'ink-robe': ink_robe.robe, 'ink-sleeves': ink_robe.sleeves, 'ink-coat': ink_robe.coat,
     'ink-gown': ink_robe.skirt, 'ink-sash': ink_robe.sash, 'ink-boots': ink_robe.boots,
     'ink-scabbard': ink_props.scabbard, 'ink-sheath': lambda p: ink_props.scabbard(p,False),

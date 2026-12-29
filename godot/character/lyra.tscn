@@ -214,11 +214,11 @@ shader_parameter/dye_iris = Color(0, 0, 0, 0)
 shader_parameter/dye_skin = Color(0, 0, 0, 0)
 shader_parameter/dye_gold = Color(0, 0, 0, 0)
 
-[node name="Lyra" type="Node3D" unique_id=2092763749]
+[node name="Lyra" type="Node3D" unique_id=1278371038]
 process_priority = 8
 script = ExtResource("1_67qpw")
 
-[node name="Rig" type="Skeleton3D" parent="." unique_id=1178122538]
+[node name="Rig" type="Skeleton3D" parent="." unique_id=1645603388]
 bones/0/name = "Root"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -860,7 +860,7 @@ bones/79/rotation = Quaternion(-0.0055945683, -0.013172704, -0.003324247, 0.9998
 bones/79/scale = Vector3(1, 1, 1)
 bones/79/skin_scale = Vector3(1, 1, 1)
 
-[node name="body" type="MeshInstance3D" parent="Rig" unique_id=355777567]
+[node name="body" type="MeshInstance3D" parent="Rig" unique_id=1930068492]
 mesh = ExtResource("2_kjqup")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -877,7 +877,7 @@ surface_material_override/0 = SubResource("ShaderMaterial_0b5lk")
 surface_material_override/1 = SubResource("ShaderMaterial_o0mdp")
 metadata/slot = "body"
 
-[node name="head" type="MeshInstance3D" parent="Rig" unique_id=843982799]
+[node name="head" type="MeshInstance3D" parent="Rig" unique_id=1166220756]
 mesh = ExtResource("6_ahg6x")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -900,7 +900,7 @@ surface_material_override/3 = SubResource("ShaderMaterial_atxmk")
 surface_material_override/4 = SubResource("ShaderMaterial_0y7i5")
 metadata/slot = "head"
 
-[node name="cascade" type="MeshInstance3D" parent="Rig" unique_id=260340593]
+[node name="cascade" type="MeshInstance3D" parent="Rig" unique_id=427547200]
 mesh = ExtResource("7_bbooq")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -909,7 +909,7 @@ blend_shapes/Quiver = 0.0
 surface_material_override/0 = SubResource("ShaderMaterial_7gg8l")
 metadata/slot = "hair"
 
-[node name="compass" type="MeshInstance3D" parent="Rig" unique_id=1390693616]
+[node name="compass" type="MeshInstance3D" parent="Rig" unique_id=1052530864]
 mesh = ExtResource("8_j6oe7")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -919,7 +919,7 @@ surface_material_override/2 = SubResource("ShaderMaterial_wqlyw")
 surface_material_override/3 = SubResource("ShaderMaterial_0y7i5")
 metadata/slot = "jewels"
 
-[node name="tunic" type="MeshInstance3D" parent="Rig" unique_id=1439736832]
+[node name="tunic" type="MeshInstance3D" parent="Rig" unique_id=48891865]
 mesh = ExtResource("9_g6o8x")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -933,7 +933,7 @@ surface_material_override/2 = SubResource("ShaderMaterial_wqlyw")
 surface_material_override/3 = SubResource("ShaderMaterial_0y7i5")
 metadata/slot = "top"
 
-[node name="cloud" type="MeshInstance3D" parent="Rig" unique_id=570680468]
+[node name="cloud" type="MeshInstance3D" parent="Rig" unique_id=2081614798]
 mesh = ExtResource("10_0fcyh")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -951,7 +951,7 @@ surface_material_override/2 = SubResource("ShaderMaterial_wqlyw")
 surface_material_override/3 = SubResource("ShaderMaterial_0y7i5")
 metadata/slot = "arms"
 
-[node name="aegis" type="MeshInstance3D" parent="Rig" unique_id=1654709081]
+[node name="aegis" type="MeshInstance3D" parent="Rig" unique_id=250635156]
 mesh = ExtResource("11_8b5h2")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -965,7 +965,7 @@ surface_material_override/2 = SubResource("ShaderMaterial_wqlyw")
 surface_material_override/3 = SubResource("ShaderMaterial_0y7i5")
 metadata/slot = "shoulders"
 
-[node name="pleats" type="MeshInstance3D" parent="Rig" unique_id=488125782]
+[node name="pleats" type="MeshInstance3D" parent="Rig" unique_id=2054179640]
 mesh = ExtResource("12_tm5dc")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -979,7 +979,7 @@ surface_material_override/2 = SubResource("ShaderMaterial_wqlyw")
 surface_material_override/3 = SubResource("ShaderMaterial_0y7i5")
 metadata/slot = "skirt"
 
-[node name="belt" type="MeshInstance3D" parent="Rig" unique_id=1856655297]
+[node name="belt" type="MeshInstance3D" parent="Rig" unique_id=2041343820]
 mesh = ExtResource("13_ii8nr")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -993,7 +993,7 @@ surface_material_override/2 = SubResource("ShaderMaterial_wqlyw")
 surface_material_override/3 = SubResource("ShaderMaterial_0y7i5")
 metadata/slot = "belt"
 
-[node name="train" type="MeshInstance3D" parent="Rig" unique_id=659407757]
+[node name="train" type="MeshInstance3D" parent="Rig" unique_id=941742940]
 mesh = ExtResource("14_vu4b6")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -1005,7 +1005,7 @@ surface_material_override/0 = SubResource("ShaderMaterial_0b5lk")
 surface_material_override/1 = SubResource("ShaderMaterial_mom64")
 metadata/slot = "train"
 
-[node name="greaves" type="MeshInstance3D" parent="Rig" unique_id=857057011]
+[node name="greaves" type="MeshInstance3D" parent="Rig" unique_id=1391550324]
 mesh = ExtResource("15_fcvxl")
 skin = ExtResource("3_gb8kl")
 skeleton = NodePath("..")
@@ -1019,6 +1019,6 @@ surface_material_override/2 = SubResource("ShaderMaterial_wqlyw")
 surface_material_override/3 = SubResource("ShaderMaterial_0y7i5")
 metadata/slot = "boots"
 
-[node name="Motion" type="AnimationPlayer" parent="." unique_id=1149064916]
+[node name="Motion" type="AnimationPlayer" parent="." unique_id=629898538]
 libraries/ = ExtResource("16_wp75a")
 autoplay = &"Idle"

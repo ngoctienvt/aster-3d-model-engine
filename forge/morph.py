@@ -7,7 +7,7 @@ HEADS = {'wolf','head','dahlia','mei','rhea','kestrel','soren','iris','orion','p
 HAIR = {
     'swept','coiled','glasses','bob','cascade','crop','ponytail','buns','pins','compass','circlet','visor','mask','hood','knight-helm','lotus-pin',
     'anime-cascade','anime-buns','anime-bob','anime-mist','anime-plait','anime-swept','anime-hairdeck','anime-pin','tide-veil',
-    'ink-tail','ink-ribbon',
+    'ink-tail','ink-ribbon','ink-field-ties',
     'ink-fringe-re-ngoi','ink-fringe-mai-thua','ink-fringe-mai-bang','ink-fringe-lech-trai','ink-fringe-vuot-nguoc','ink-fringe-hai-loc-dai','ink-fringe-ruoi-tre',
     'ink-hair-duoi-ngua','ink-hair-xoa-dai','ink-hair-nua-bui','ink-hair-bui-doi','ink-hair-bui-cao-tram','ink-hair-tet-lech',
     'ink-hair-quan-xoa','ink-hair-bui-nho','ink-hair-duoi-ngua-nam','ink-hair-xoa-roi','ink-hair-ngan-ram','ink-hair-troc',
@@ -24,9 +24,9 @@ HAIR = {
 GEAR = {'saber','greatsword','staff','halberd','hammer','cutter','bow','dagger','shield','focus',
         'quiver','satchel','wings','fan','book','lance','knight-sword','knight-shield','jade-pendant',
         'ink-gourd','ink-scabbard','ink-sheath','jian',
-        'ink-wooden-sword','ink-dao','ink-spear','ink-staff','ink-fan','ink-umbrella','ink-chain','ink-herb-basket','ink-bow','ink-beads'}
+        'ink-wooden-sword','ink-dao','ink-spear','ink-staff','ink-fan','ink-umbrella','ink-chain','ink-herb-basket','ink-field-basket','ink-bow','ink-beads'}
 GRIP = {'tide-sleeves','gauntlets','body','cloud','ember','bells','bracers','plate-arms','sleeves','gloves','knight-arms','drape',
-        'ink-sleeves','ink-arms-dao-bao','ink-arms-tong-mon','ink-arms-vo-phuc','ink-arms-dan-lang','ink-arms-ca-sa','ink-arms-ma-giao','ink-arms-suon-xam'}
+        'ink-sleeves','ink-field-sleeves','ink-arms-dao-bao','ink-arms-tong-mon','ink-arms-vo-phuc','ink-arms-dan-lang','ink-arms-ca-sa','ink-arms-ma-giao','ink-arms-suon-xam'}
 
 
 def targets(name):
@@ -46,7 +46,7 @@ def targets(name):
     if name in HAIR:
         return []
     if name in GEAR:
-        return ['Frame','Build'] if name in {'satchel','quiver','jade-pendant','ink-gourd','ink-scabbard','ink-sheath','ink-herb-basket','ink-beads'} else ['Frame']
+        return ['Frame','Build'] if name in {'satchel','quiver','jade-pendant','ink-gourd','ink-scabbard','ink-sheath','ink-herb-basket','ink-field-basket','ink-beads'} else ['Frame']
     keys=['Frame','Build','Waist','Junior']
     if name in GRIP:
         keys+=['GripL','GripR','GripFan','GripPole']
@@ -77,7 +77,7 @@ def deltas(name, p, j, w, material=None, fingers=()):
             yield morph(key,p,material)
             continue
         d = np.zeros_like(p)
-        if key=='Frame' and name in GEAR and name not in {'satchel','quiver','wings','jade-pendant','ink-gourd','ink-scabbard','ink-sheath','ink-herb-basket','ink-beads'}:
+        if key=='Frame' and name in GEAR and name not in {'satchel','quiver','wings','jade-pendant','ink-gourd','ink-scabbard','ink-sheath','ink-herb-basket','ink-field-basket','ink-beads'}:
             d[:,0] = (.031 if name in {'shield','fan','book','knight-shield'} else -.031)
             d[:,2] = .0034
         elif key=='NeckWidth':

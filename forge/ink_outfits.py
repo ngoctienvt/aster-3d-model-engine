@@ -40,7 +40,7 @@ def _tunic(obj, y_bot=105.0, y_top=144.2, gap=1.15, c0=IVORY_SHADE, c1=IVORY, co
                 piping(obj, pts, 1.85, out, CORE, 40, .15, above=max(132.0 if s < 0 else 118.0, covered[1] if covered else 0))
 
 
-def _sleeves(obj, y_low=92.0, flare=1.0, droop=12.0, c0=IVORY_SHADE, c1=IVORY, cuff_gold=True, rolled=False, bracer=False, bracer_ink=INK):
+def _sleeves(obj, y_low=92.0, flare=1.0, droop=12.0, c0=IVORY_SHADE, c1=IVORY, cuff_gold=True, rolled=False, bracer=False, bracer_ink=INK, cuff_band=None):
     for s in SIDES:
         bind = limb(s)
         u, v = grid(44, 28)
@@ -58,6 +58,8 @@ def _sleeves(obj, y_low=92.0, flare=1.0, droop=12.0, c0=IVORY_SHADE, c1=IVORY, c
         p[..., 2] -= t * 1.6 * out * flare
         rise = y - low
         c = mix(c0, c1, .55 + .35 * v)
+        if cuff_band is not None:
+            c = mix(c, cuff_band, 1 - smooth((rise - 3.5) / .6))
         if bracer:
             c = mix(c, bracer_ink, smooth((105.0 - y) / 3.0))
         uv = vec(u * 2., 1.03 - rise / 22.) if (cuff_gold and not rolled) else plain(p)

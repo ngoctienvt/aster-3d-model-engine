@@ -167,6 +167,8 @@ Khi sửa công thức, giữ cấu trúc `outfit`, `dyes`, `proportions`. Dùng
 
 Với `ink-cloth`, đặt `dyes.fabric` bằng RGB sáu chữ số. Dải ngọc và cổ chéo `ink-robe` đổi màu theo sắc độ vải; nền giấy ấm, phần quần tối và chỉ kim tuyến không lấy màu Phong. Mask dựa trên màu đỉnh và UV của thư viện ink hiện tại. Bỏ khóa `fabric` để dùng lại bảng màu gốc. Khi chạy game, sao chép `actor.dyes.duplicate()`, sửa khóa rồi gọi `actor.set_dyes(bang_mau)` vì hàm thay cả bảng.
 
+Đồ đi hái thuốc: xem `recipes/cultivation-together/ct-disciple-thanh-truc.json`. Các mảnh `ink-field-sleeves`, `ink-field-skirt`, `ink-field-shoes`, `ink-field-ties`, `ink-field-basket` lần lượt dùng ở `arms`, `skirt`, `boots`, `jewels`, `back`. Đổi `fabric` cho viền tay, tà và dây tóc; giỏ và giày giữ màu riêng. Không cần thay preset `ink`.
+
 ## 5. Đưa vào game
 
 Gói này chứa nhân vật lắp rời và cảnh mẫu. Để thử nhanh, tạo dự án 3D trống trong Godot 4.8 Forward+ rồi làm như sau.
