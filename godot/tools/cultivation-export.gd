@@ -210,6 +210,10 @@ func field_surface(arrays: Array, piece: String, surface: int) -> void:
                 point.x = .236 + diagonal.x * 1.65 - diagonal.y * .39
                 point.y = 1.033 + diagonal.y * .82
                 point.z = .125 + (point.z + (.159 if surface == 0 else .142)) * 1.71 + .93 * diagonal.y
+                if outline:
+                    point.x = -.06 + diagonal.x * 2.45 - .99 * diagonal.y
+                    point.y = 1.237 + .78 * diagonal.y
+                    point.z = -.235 + (point.z - .125 - .93 * diagonal.y) * 1.45 + .19 * diagonal.y
                 if surface == 0 and colors[index].r < .11:
                     colors[index] = Color(.013,.044,.085)
             else:
@@ -221,11 +225,15 @@ func field_surface(arrays: Array, piece: String, surface: int) -> void:
     arrays[Mesh.ARRAY_COLOR] = colors
     arrays[Mesh.ARRAY_TEX_UV] = coords
 
+var outline: RefCounted
+
 func reduce_surface(mesh: ArrayMesh, surface: int, budget: int, output: ArrayMesh, piece: String) -> int:
     var arrays := mesh.surface_get_arrays(surface)
     style_surface(arrays, piece, surface)
     if field_style:
         field_surface(arrays, piece, surface)
+        if outline:
+            outline.fit(arrays,piece,surface)
     var faces := collapse(arrays[Mesh.ARRAY_VERTEX],arrays[Mesh.ARRAY_INDEX],budget,mesh.surface_get_name(surface)!="ink-prop")
     var shapes := mesh.surface_get_blend_shape_arrays(surface)
     var remap := {}
@@ -261,6 +269,12 @@ func save(root: Window, file: String, recipe: String, lod: String) -> int:
     field_style = spec.get("id", "") in ["disciple_herbalist", "disciple_swordsman"]
     if field_style:
         actor.set_meta("field_style",true)
+        if spec.get("outline",false):
+            var sheet = JSON.parse_string(FileAccess.get_file_as_string(recipe.get_base_dir().path_join("sheet.json")))
+            if not sheet is Dictionary or not sheet.has("palette") or sheet.get("views",[]).size() != 3:
+                push_error("Missing three-view outline")
+                return 1
+            outline = preload("res://tools/disciple-outline.gd").new(sheet)
     swordsman = spec.get("id", "") == "disciple_swordsman"
     if field_style and not swordsman:
         var skin: Skin = actor.worn.body.skin
@@ -308,6 +322,8 @@ func save(root: Window, file: String, recipe: String, lod: String) -> int:
                 budget = 260
             if field_style and not swordsman and slot == "arms":
                 budget -= 175 if lod == "near" else 64
+            if outline and slot == "back" and surface == 0:
+                budget -= 165 if lod == "near" else 54
             var actual := reduce_surface(mesh,surface,budget,output,spec.outfit[slot])
             output.surface_set_name(surface,mesh.surface_get_name(surface))
             print(slot," ",materials.back().resource_name," ",mesh.surface_get_array_index_len(surface)/3," -> ",actual," target ",budget)
