@@ -1,5 +1,49 @@
 extends SceneTree
 
+const SPIRITS = {
+    'acs_boss_long':['7CE8FF',Vector2(4.8,12.0),true],
+    'acs_boss_feng':['FF9A3C',Vector2(9.2,5.5),true],
+    'acs_boss_zhulong':['F5C45E',Vector2(4.6,11.6),true],
+    'boss_ember_tiger':['FF7E3A',Vector2(2.25,4.4),false],
+    'boss_rain_crane':['8ED4E6',Vector2(1.9,2.9),true],
+    'boss_stone_deer':['7ED6A8',Vector2(3.1,5.0),false]
+}
+
+static func add_presence(actor,paint,outline):
+    var profile = SPIRITS[actor.name]
+    paint.resource_local_to_scene = true
+    paint.shader.code = paint.shader.code.replace('uniform int layer', 'uniform vec4 sun_color : source_color;\nuniform int layer').replace('pigment = color;', """
+        float dorsal = smoothstep(-.55,.8,n.y);
+        color = max(vec3(0.),(color-.12)*1.12+.12)*mix(.63,1.12,dorsal);
+        pigment = color;
+    """).replace('EMISSION=color*', """
+        float rim = pow(clamp(1.-f,0.,1.),2.6)*(.17+.32*dorsal);
+        EMISSION=sun_color.rgb*(rim+.065*dorsal*smoothstep(.25,.8,max(color.r,color.g)))+color*""")
+    paint.set_shader_parameter('sun_color',Color(profile[0]))
+    if actor.name=='acs_boss_zhulong':
+        paint.shader.code = paint.shader.code.replace('rim+.065','rim*1.55+.18')
+    outline.set_shader_parameter('ink',Color('431F20' if actor.name=='boss_ember_tiger' else '152631'))
+    outline.set_shader_parameter('thickness',.016 if profile[1].length()>8 else .010)
+    if actor.has_node('BossShadow'): return
+    var shadow = MeshInstance3D.new()
+    shadow.name = 'BossShadow'
+    shadow.mesh = PlaneMesh.new()
+    shadow.mesh.size = profile[1]/actor.scale.x
+    shadow.position = Vector3(.18,.03,.27) if profile[2] else Vector3(0,.03,0)
+    shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    var wash = ShaderMaterial.new()
+    wash.shader = Shader.new()
+    wash.shader.code = """shader_type spatial;
+        render_mode unshaded, depth_draw_never, cull_disabled;
+        void fragment(){
+            float radius=length(UV*2.-1.);
+            ALBEDO=vec3(.018,.014,.025);
+            ALPHA=.43*(1.-smoothstep(.05,1.,radius));
+        }"""
+    shadow.material_override = wash
+    actor.add_child(shadow)
+    shadow.owner = actor
+
 func prepare(id, prefix):
     if DirAccess.make_dir_recursive_absolute(prefix) != OK:
         return false
@@ -126,26 +170,14 @@ func bake(id,lod,texture_folder):
     var source=Image.load_from_file(ProjectSettings.globalize_path(folder+'paint.png'))
     source.generate_mipmaps()
     var texture_prefix=texture_folder+('MiniFeng_' if id=='MiniFeng' else '')
-    var texture=ResourceLoader.load(texture_prefix+'hide.png') as Texture2D
-    if lod=='far' and texture and texture.get_image().get_data()!=source.get_data():
+    var separate = SPIRITS.has(id) and FileAccess.file_exists(texture_prefix+'hide_near.png')
+    var texture=ResourceLoader.load(texture_prefix+('hide_near.png' if separate and lod=='near' else 'hide.png')) as Texture2D
+    if not separate and lod=='far' and texture and texture.get_image().get_data()!=source.get_data():
         texture=ResourceLoader.load(texture_prefix+'hide_far.png') as Texture2D
-    if not texture or texture.get_image().get_size()!=source.get_size() or texture.get_image().get_data()!=source.get_data():
+    if not texture or texture.get_size()!=Vector2(source.get_size()) or (not separate and texture.get_image().get_data()!=source.get_data()):
         actor.free()
         return false
-    var toon = Shader.new()
-    toon.code = FileAccess.get_file_as_string('res://toon.gdshader').replace('uniform int layer', 'uniform sampler2D hide_map : source_color, filter_linear_mipmap;\nuniform int layer').replace('vec3 color = COLOR.rgb;', 'vec3 color = texture(hide_map, UV).rgb;')
-    toon.code = toon.code.replace("EMISSION=fill;", "EMISSION=color*mix(vec3(.29,.32,.40),vec3(.49,.49,.48),step(.20,d)); ROUGHNESS=1.; SPECULAR=0.;")
-    toon.code = toon.code.replace("DIFFUSE_LIGHT += painted*LIGHT_COLOR*mix(.31,1.,self_shadow);", "float tone=.055+.095*step(.05,ndl)+.115*step(.59,ndl); DIFFUSE_LIGHT += pigment*tone*LIGHT_COLOR*mix(.34,1.,step(.45,self_shadow));")
-    var ink = Shader.new()
-    ink.code = FileAccess.get_file_as_string('res://ink-line.gdshader')
-    var paint = ShaderMaterial.new()
-    paint.shader = toon
-    paint.set_shader_parameter('hide_map',texture)
-    paint.set_shader_parameter('anime_style',true)
-    var outline = ShaderMaterial.new()
-    outline.shader = ink
-    outline.set_shader_parameter('thickness',.0038 if wolf else .0042)
-    paint.next_pass = outline
+    var paint = make_paint(actor,texture,wolf)
     shell.material_override=paint
     if wolf:
         var anchor = BoneAttachment3D.new()
@@ -196,7 +228,7 @@ func bake(id,lod,texture_folder):
         if clip in ['day_shift','night_shift']:
             var track=action.add_track(Animation.TYPE_VALUE)
             action.track_set_path(track,str(actor.get_path_to(shell))+':material_override:shader_parameter/sun_color')
-            var colors=[Color('DCB568'),Color('72ADA4')]
+            var colors=[Color('F5C45E'),Color('6BD6CC')]
             if clip=='day_shift':colors.reverse()
             action.track_insert_key(track,.64,colors[0])
             action.track_insert_key(track,.8,colors[1])
@@ -224,3 +256,21 @@ func bake(id,lod,texture_folder):
     print(id,' ',lod,' ',rig.get_bone_count(),' bones ',player.get_animation_list())
     sample.free()
     return true
+
+static func make_paint(actor,texture,wolf):
+    var toon = Shader.new()
+    toon.code = FileAccess.get_file_as_string('res://toon.gdshader').replace('uniform int layer', 'uniform sampler2D hide_map : source_color, filter_linear_mipmap;\nuniform int layer').replace('vec3 color = COLOR.rgb;', 'vec3 color = texture(hide_map, UV).rgb;')
+    toon.code = toon.code.replace("EMISSION=fill;", "EMISSION=color*mix(vec3(.29,.32,.40),vec3(.49,.49,.48),step(.20,d)); ROUGHNESS=1.; SPECULAR=0.;")
+    toon.code = toon.code.replace("DIFFUSE_LIGHT += painted*LIGHT_COLOR*mix(.31,1.,self_shadow);", "float tone=.055+.095*step(.05,ndl)+.115*step(.59,ndl); DIFFUSE_LIGHT += pigment*tone*LIGHT_COLOR*mix(.34,1.,step(.45,self_shadow));")
+    var ink = Shader.new()
+    ink.code = FileAccess.get_file_as_string('res://ink-line.gdshader')
+    var paint = ShaderMaterial.new()
+    paint.shader = toon
+    paint.set_shader_parameter('hide_map',texture)
+    paint.set_shader_parameter('anime_style',true)
+    var outline = ShaderMaterial.new()
+    outline.shader = ink
+    outline.set_shader_parameter('thickness',.0038 if wolf else .0042)
+    paint.next_pass = outline
+    if SPIRITS.has(str(actor.name)): add_presence(actor,paint,outline)
+    return paint

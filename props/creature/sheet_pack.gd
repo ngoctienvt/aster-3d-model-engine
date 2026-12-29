@@ -11,6 +11,38 @@ func build():
             bake(id,lod)
     quit()
 
+func jade_ridge(mesh,arrays):
+    var facets = SurfaceTool.new()
+    facets.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var vertices = arrays[Mesh.ARRAY_VERTEX]
+    for depth in [-.29,-.15,-.01,.13,.27]:
+        var best = -INF
+        var source = 0
+        for index in vertices.size():
+            var point = vertices[index]
+            if point.y>1.02: continue
+            var score = point.y-2.5*abs(point.z-depth)-1.8*abs(point.x)
+            if score>best:
+                best = score
+                source = index
+        var base = vertices[source]-Vector3.UP*.055
+        var tip = base+Vector3(.035,.24+depth*.19,-.095)
+        for side in 5:
+            var first = base+Vector3.RIGHT.rotated(Vector3.UP,TAU*side/5.)*.092
+            var second = base+Vector3.RIGHT.rotated(Vector3.UP,TAU*(side+1)/5.)*.092
+            for position in [first,tip,second]:
+                facets.set_bones(arrays[Mesh.ARRAY_BONES].slice(source*4,source*4+4))
+                facets.set_weights(arrays[Mesh.ARRAY_WEIGHTS].slice(source*4,source*4+4))
+                facets.set_color(Color('B1FFDC') if position==tip else Color('207461'))
+                facets.add_vertex(position)
+    facets.generate_normals()
+    var jade = StandardMaterial3D.new()
+    jade.vertex_color_use_as_albedo = true
+    jade.cull_mode = BaseMaterial3D.CULL_DISABLED
+    jade.roughness = .82
+    facets.set_material(jade)
+    facets.commit(mesh)
+
 func bake(id,lod):
     var document = GLTFDocument.new()
     var state = GLTFState.new()
@@ -27,6 +59,25 @@ func bake(id,lod):
     var scale_factor = .9/.79 if wolf else 2.6/.82
     actor.scale = Vector3.ONE * scale_factor
     actor.rotation.y = PI
+    if id=='boss_stone_deer' and FileAccess.file_exists('res://turnaround_pack.gd'):
+        var packer = load('res://turnaround_pack.gd')
+        var piece = rig.find_children('*','MeshInstance3D',true,false)[0]
+        var carved = ArrayMesh.new()
+        for surface in piece.mesh.get_surface_count():
+            var arrays = piece.mesh.surface_get_arrays(surface)
+            var vertices = arrays[Mesh.ARRAY_VERTEX]
+            for index in vertices.size():
+                var point = vertices[index]
+                var lift = smoothstep(.59,.93,point.y)*smoothstep(.02,.38,point.z)
+                point.y += .085*lift
+                point.z -= .034*lift
+                vertices[index] = point
+            arrays[Mesh.ARRAY_VERTEX] = vertices
+            carved.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+            var path = BASE+id+('/hide' if surface==0 else '/hide_2')+('_near' if lod=='near' else '')+'.png'
+            carved.surface_set_material(surface,packer.make_paint(actor,load(path),false))
+        jade_ridge(carved,carved.surface_get_arrays(0))
+        piece.mesh = carved
     var originals = {}
     for source in player.get_animation_list():
         originals[str(source).to_lower().trim_suffix('-loop').trim_suffix('_loop')] = player.get_animation(source)
@@ -94,7 +145,7 @@ func bake(id,lod):
     player.pause()
     var packed = PackedScene.new()
     assert(packed.pack(actor)==OK)
-    assert(ResourceSaver.save(packed,prefix+lod+'.scn')==OK)
+    assert(ResourceSaver.save(packed,prefix+lod+'.scn',ResourceSaver.FLAG_COMPRESS)==OK)
     actor.free()
     var sample = ResourceLoader.load(prefix+lod+'.scn','',ResourceLoader.CACHE_MODE_IGNORE).instantiate()
     root.add_child(sample)
