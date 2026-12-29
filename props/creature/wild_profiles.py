@@ -7,7 +7,49 @@ profiles={
     'Boar':('tusked',[196,554],390,1.14,100,[(0,12),(.07,23),(.2,46),(.35,75),(.5,89),(.74,79),(.89,55),(.95,9),(1,4)],'fauna62')}
 
 
+pasture={
+    'Cattle':('zebu',[178,562],375,1.54,100,[(0,8),(.07,24),(.16,32),(.31,76),(.48,67),(.64,61),(.82,71),(.94,45),(.969,6),(1,7)],'fauna62'),
+    'Fei':('ophidian',[183,562],364,1.52,95,[(0,7),(.09,26),(.19,40),(.32,70),(.53,51),(.72,66),(.83,45),(.86,10),(1,9)],'fauna62'),
+    'Lushu':('courser',[184,555],350,1.79,63,[(0,6),(.09,19),(.18,28),(.26,50),(.46,39),(.64,51),(.73,34),(.82,24),(1,4)],'fauna62'),
+    'Rabbit':('hare',[195,518],355,.58,70,[(0,4),(.09,19),(.18,26),(.28,43),(.48,35),(.71,48),(.85,39),(.93,15),(1,5)],'fauna62')}
+
+tail_start={'panther':.81,'feline':.84,'ursine':1.1,'tusked':.94,'zebu':.952,'ophidian':.862,'courser':.744,'hare':.913}
+
+
+def pasture_section(body,fraction,level,flank,width,lateral):
+    knee,spread,girth,front,rear={
+        'zebu':(.30,43,14,.332,.816), 'ophidian':(.33,45,16,.27,.747),
+        'courser':(.41,24,9,.26,.667), 'hare':(.34,29,10,.255,.826)}[body]
+    tail=(fraction>tail_start[body])
+    if body=='ophidian':tail=tail|((fraction>.68)&(level>.72))
+    if body=='zebu':tail=tail|((fraction>.942)&(level<.64))
+    blend=np.clip((knee+.09-level)/.14,0,1)
+    offset=np.where(tail,0,spread*blend)
+    width=np.where(tail,np.minimum(width,24 if body=='courser' else 12),width*(1-blend)+girth*blend*(1+.25*(level<.06)))
+    if level<knee+.035:
+        paired=(fraction>.5) if body in ('zebu','hare') else np.ones_like(fraction,dtype=bool)
+        if body=='hare':
+            paired=np.zeros_like(fraction,dtype=bool)
+            offset=np.where(fraction>.5,40*blend,18*blend)
+            width=np.where(fraction>.5,width*1.19,width)
+        split=np.where(fraction<.5,front,rear)
+        side=np.where(fraction<split,-1,1)*lateral
+        flank=np.where(paired&~tail,np.minimum(flank,side+max(0,level-knee+.05)*580),flank)
+    if body in ('hare','courser'):
+        ear=np.clip((level-(.74 if body=='hare' else .93))/(.26 if body=='hare' else .07),0,1)
+        tips=fraction<.42
+        offset=np.where(tips,offset+np.sqrt(ear)*(29 if body=='hare' else 16),offset)
+        width=np.where(tips,width*(1-min(1,ear*4))+min(1,ear*4)*(11 if body=='hare' else 6),width)
+    elif level>.845:
+        if level>.922:
+            flank=np.where((fraction<.30)&(fraction>.125),np.minimum(flank,(.927-level)*300),flank)
+        width=np.where(fraction<.31,np.minimum(width,max(4,32-(level-.845)*230)),width)
+    return flank,np.maximum(width,2),offset
+
+
 def section(body,fraction,level,flank,width,lateral):
+    if body in ('zebu','ophidian','courser','hare'):
+        return pasture_section(body,fraction,level,flank,width,lateral)
     shoulder,spread,girth,ear,tail,split={
         'panther':(.46,32,19,.91,.806,.665),
         'feline':(.42,17,10,.70,.842,.8),

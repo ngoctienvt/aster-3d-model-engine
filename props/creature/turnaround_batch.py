@@ -21,8 +21,13 @@ if 'companions' in sys.argv:
 if 'wild' in sys.argv:
     from wild_profiles import profiles
     recipes=profiles
+    if 'pasture' in sys.argv:
+        from wild_profiles import pasture
+        recipes=pasture
 names=list(recipes)
 crests={
+    'Cattle':[[(258,322,17,13),(264,343,45,10),(274,363,62,7),(289,368,65,4),(298,362,51,1.8)]],
+    'Fei':[[(257,329,20,13),(256,353,55,12),(262,381,75,9),(279,394,81,6),(297,401,67,2)]],
     'Boar':[[(108,318,29,10),(115,306,44,8),(129,302,49,5),(147,310,47,1.8)]],
     'boss_ember_tiger':[
         [(226,277,0,43),(235,300,0,39)],
