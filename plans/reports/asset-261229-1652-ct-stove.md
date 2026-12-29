@@ -1,0 +1,9 @@
+# ct_stove · ASSET · 29/12/2026
+
+- Nguồn sửa: `props/recipes/ct_stove.py`. ENGINE: không đổi. GLB: `props/out/ct_stove/ct_stove.glb` (3.07 MB, một vật liệu). Không đồng bộ sang game.
+- Mẫu: assets.png trên giữa, qinglu-flat.png, characters.png. Trước: `ct_well-after.png` hai ô phải. Sau: `ct_stove-after.png` hai ô trái, đối chứng giếng bên phải. Mặt sau không có mẫu.
+- Hai đầu hồi phẳng cao 2,01 m tại y=±0,44 m, vượt mặt ngói khoảng 1,88 m. Thay bằng giằng gỗ, chuyển xà chắn tầm nhìn vào roof; thêm chân đá, bếp vòm, than màu đỏ vàng (không phải đèn), củi, xửng, chảo, mũ ống, rổ và ớt. Lát sân 6×3.
+- Blender 5.2.2: `blender -b --factory-startup --python-exit-code 1 -P props/forge.py -- ct_stove`; `py -3.13 props/check.py ct_stove` (Python mặc định thiếu numpy). Lượt 1: 2674 tam giác, 1024 px, trung vị 0,8 px/cm. Lượt 2: 2048 px, chồng 22 px ở rổ. Lượt 3: tách vành rổ, 1792 px để gần giếng (1,5 px/cm). Log: `props/out/ct_stove/stove-pass3.log`.
+- `props/out/ct_stove/check.json`: {"name": "ct_stove", "triangles": 2754, "outline_pct": {"front": 99.51, "side": 99.49, "back": 99.51, "top": 99.49}, "zero_area": 0, "open_edges": 0, "uv_used_pct": 55.7, "uv_overlap_px": 0, "px_per_cm": [1.5, 1.6, 1.7], "size_cm": [350.8, 186.2, 270.4], "issues": [], "footprint_cells": [2, 1], "grounded_ok": true, "footprint_ok": true}
+- `report.json`: thân [2.94, 1.46, 2.704] m, ô 2×1 × 1,5 m, min_z=0.0. Mái [3.508, 1.862, 0.936] m, nhô tối đa 0,254 m so với lưới (giới hạn 0,375 m).
+- Godot 4.8 mono, `--path godot --resolution 1280x960 --audio-driver Dummy --script res://tools/iso-proof.gd --` với đường dẫn tuyệt đối ảnh sau, GLB bếp và GLB giếng theo thứ tự. `ct_stove-after.png.json`: {"aabb_size": [3.508, 2.704, 1.862], "file": "ct_stove.glb", "has_roof_cutaway": true, "min_y": 0.0, "ok": true, "parts": ["body", "roof"]}. Chưa thử đêm, mưa, zoom xa. Hoàn tác riêng bằng recipe gốc rồi dựng lại.
