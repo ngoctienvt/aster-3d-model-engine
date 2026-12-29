@@ -89,6 +89,9 @@ if __name__ == '__main__':
     n0 = grid.normal(v)[0]
     np.savez(out / 'dense.npz', v=v.astype(np.float32), f=f, region=regions(spec, v.astype(np.float32), n0))
     # A look at the design before any retopology: skin plus finely cut eye patches.
+    if getattr(spec, 'BODY', 'quadruped') == 'static':
+        print('STATIC', health)
+        sys.exit(0)
     p, t, uv, n = eye.patch(spec, grid, 60, 160)
     ec = eye.sample(eye.picture(spec, 256), uv, 0)
     flip = np.array([-1, 1, 1])
