@@ -14,6 +14,10 @@ recipes={'boss_ember_tiger':('quadruped',[154,600],370,2.04,94,[(212,6),(240,32)
 if 'sky' in sys.argv:
     from sky_profiles import profiles
     recipes=profiles
+sources={}
+if 'companions' in sys.argv:
+    from companion_profiles import profiles,sources
+    recipes=profiles
 names=list(recipes)
 crests={
     'boss_ember_tiger':[
@@ -38,10 +42,14 @@ def run(label,args):
 if 'build' in sys.argv:
     for name,(body,cuts,center,height,radius,sections,rig) in recipes.items():
         folder=work/name
-        info=register(plan/'concepts'/(name+'.png'),folder,cuts,center,height,body)
+        info=register(plan/'concepts'/(sources.get(name,name)+'.png'),folder,cuts,center,height,body)
         info.update(radius=radius,sections=sections,crests=crests.get(name,[]))
         if body in ('fan','drake'):
             info.update(young=name.startswith('Mini'),dimension=height,axis=2 if name.startswith('Mini') else 0 if body=='fan' else 1)
+        if 'companions' in sys.argv:
+            info.update(companion=True,source=sources.get(name,name),mantle=name.startswith('LsPanda'),compact=name=='LsPandaXiu',limits=[5900,1460] if name=='Panda' else [7900,1950])
+            if body=='drake':info.update(far_depth_scale=0.33,limits=[7900,1998])
+            if body in ('fan','drake'):info.update(young=True,axis=0 if body=='fan' else 1)
         (folder/'sheet.json').write_text(json.dumps(info,indent=2))
         sculpt(folder,info)
     run('reduce',slot+[blender,'-b','--factory-startup','--python-exit-code','1','-P',base/'turnaround_reduce.py','--',work])
@@ -56,13 +64,15 @@ if 'pack' in sys.argv:
     ids=[]
     for name in names:
         group='acs_mini_beasts' if name.startswith('Mini') else name
+        if 'companions' in sys.argv:group=('acs_wild_beasts/' if name=='Panda' else 'acs_lingshou/')+name
         target=dest/'creatures'/group
         target.mkdir(exist_ok=True,parents=True)
         for scene in (assets/'creatures'/name).glob('*.scn'):
             shutil.copy(scene,target/(('MiniFeng_' if name=='MiniFeng' else '')+scene.name))
         if group not in ids:ids.append(group)
+    if 'companions' in sys.argv:ids=['acs_lingshou']
     run('check',[sys.executable,'-X','utf8',plan/'check-asset-list.py','--root',dest,'--only',','.join(ids)])
-if 'angles' in sys.argv:run('angles',slot+[godot,'--path',work,'--resolution','768x768','--audio-driver','Dummy','--quit-after','500','--script','res://turnaround_angles.gd','--',*names])
+if 'angles' in sys.argv:run('angles',slot+[godot,'--path',work,'--resolution','768x768','--audio-driver','Dummy','--quit-after','1600','--script','res://turnaround_angles.gd','--',*names])
 if 'game' in sys.argv:
     local=work.with_name(work.name+'game')
     shutil.copytree(game.parents[1],local,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git','*.csproj.user'))
