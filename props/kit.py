@@ -656,14 +656,15 @@ class Kit:
                 px = max(-cols // 2 + 1, min(cols // 2 - 1, round(px / pitch))) * pitch
             self.stone((px + .069, py, top + .019), (.118, .09, .075), 'ql_stone',
                        seed=seed, cuts=0, subdiv=1, wobble=0, flat_bottom=False)
-            for blade in range(11):
+            for blade in range(20):
                 angle = blade * 2.4 + seed
-                reach = rng.uniform(.065, .137)
-                height = rng.uniform(.075, .165)
+                reach = rng.uniform(.075, min(.19, cols * pitch / 2 - abs(px) - .01,
+                                                rows * pitch / 2 - abs(py) - .01))
+                height = rng.uniform(.16, .265) - .42 * (reach - .075)
                 points = [(px + math.cos(angle) * reach * spread,
                            py + math.sin(angle) * reach * spread, top + height * rise)
-                          for spread, rise in ((.32, -.22), (.54, .57), (1., 1.))]
-                self.tube(points, [.019, .027, .004], 'ql_bamboo', segs_hi=4, segs_lo=4)
+                          for spread, rise in ((.32, -.15), (.57, .62), (1., 1.))]
+                self.tube(points, [.024, .034, .005], 'ql_bamboo', segs_hi=4, segs_lo=4)
 
     def sack(self, center, size, mat, turn=None, wobble=0.008, tie_mat=None):
         """Plump cinched grain/rice sack resting cleanly at center.z."""
