@@ -419,6 +419,7 @@ def qinglu_library():
         'ql_water': ink_water('ql_water'),
         'ql_pine': ink_pigment('ql_pine', _hex('#285679'), _hex('#288477'), _hex('#559E84'), edge_amt=.34, ao_amt=.48),
         'ql_bamboo': ink_pigment('ql_bamboo', _hex('#4E6E3C'), _hex('#78965C'), _hex('#9AB57C'), edge_amt=.30, ao_amt=.44),
+        'ql_grass': ink_pigment('ql_grass', _hex('#67854C'), _hex('#8CA968'), _hex('#B2C989'), edge_amt=.24, ao_amt=.20),
         'ql_wheat': ink_pigment('ql_wheat', _hex('#A6833A'), _hex('#D4AF5A'), _hex('#EAD084'), edge_amt=.26, ao_amt=.40),
         'ql_soil': ink_pigment('ql_soil', _hex('#5C4B33'), _hex('#856F4D'), _hex('#A8916A'), edge_amt=.24, ao_amt=.46),
         'ql_iron': ink_pigment('ql_iron', _hex('#263334'), _hex('#3E4A4D'), _hex('#5C6B6E'), edge_amt=.38, ao_amt=.48),

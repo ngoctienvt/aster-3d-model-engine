@@ -664,7 +664,7 @@ class Kit:
                 points = [(px + math.cos(angle) * reach * spread,
                            py + math.sin(angle) * reach * spread, top + height * rise)
                           for spread, rise in ((.32, -.15), (.57, .62), (1., 1.))]
-                self.tube(points, [.024, .034, .005], 'ql_bamboo', segs_hi=4, segs_lo=4)
+                self.tube(points, [.024, .034, .005], 'ql_grass', segs_hi=4, segs_lo=4)
 
     def sack(self, center, size, mat, turn=None, wobble=0.008, tie_mat=None):
         """Plump cinched grain/rice sack resting cleanly at center.z."""
