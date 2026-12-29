@@ -22,6 +22,12 @@ static func apply_variant(actor: Node3D, seed_value: int, sex: String) -> int:
     hair.mesh = mesh
     hair.set_surface_override_material(0,paint)
     var face: Dictionary = data.faces[sex][index / 12]
+    var broad: bool = face.Jaw > 0.
+    head.scale = Vector3(1.105 if broad else .94,1.,1.04 if broad else .99)
+    hair.scale.x = head.scale.x
+    var fringe := rig.find_child("ink-fringe-*",false,false) as MeshInstance3D
+    if fringe:
+        fringe.scale.x = head.scale.x
     for shape in face:
         head.set_blend_shape_value(head.find_blend_shape_by_name(shape),face[shape])
     for part in rig.get_children():

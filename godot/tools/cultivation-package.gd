@@ -102,6 +102,8 @@ func package() -> void:
             part.skin = skin
             for surface in part.mesh.get_surface_count():
                 relocate(part.get_surface_override_material(surface))
+        if source.has_meta("trade_palette"):
+            actor.set_meta("trade_palette",source.get_meta("trade_palette"))
         if source.has_meta("field_style"):
             actor.set_meta("field_style",true)
         preload("res://tools/cultivation-insignia.gd").new().equip(actor, instance, skin, args[1], level)

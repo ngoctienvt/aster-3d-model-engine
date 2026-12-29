@@ -77,6 +77,8 @@ for name in ['axe','pickaxe','hammer','hoe','sickle','bucket','ladle','pestle']:
         pole(wood,-.45,-.16,.14,.18,12);pole(ink,-.42,-.39,.15,.154,12);pole(iron,-.19,-.155,.183,.187,12);pole(blue,-.155,-.15,.157,sides=12)
         sweep(ink,[(-.18,-.18,0),(-.14,-.03,0),(-.07,0,0),(.07,0,0),(.14,-.03,0),(.18,-.18,0)],.014);continue
     pole(wood,-.21,.47,.022,.026);pole(ink,-.11,.09,.026);pole(gold,.36,.395,.031)
+    for height in [-.102,.066,.317]:
+        pole(straw,height,height+.018,.028,sides=6)
     if name=='axe':
         rod(iron,(-.08,.44,0),(.16,.44,0),.055,.132,8,.36);rod(blue,(.16,.44,0),(.205,.44,0),.132,.14,8,.34)
     if name=='hammer':
@@ -88,16 +90,29 @@ for name in ['axe','pickaxe','hammer','hoe','sickle','bucket','ladle','pestle']:
         rod(iron,(-.04,.45,0),(.14,.42,0),.038);box(iron,(.15,.345,0),(.044,.18,.175));box(blue,(.15,.25,0),(.038,.031,.19))
     if name=='sickle':
         arc=[(0,.43,0),(.11,.49,0),(.23,.45,0),(.29,.36,0),(.28,.26,0),(.19,.17,0)]
-        sweep(blue,arc[:-1],.044,.3);rod(linen,arc[-2],arc[-1],.044,.003,6,.3)
+        rings=[]
+        for index,center in enumerate(arc):
+            tangent=np.subtract(arc[min(index+1,len(arc)-1)],arc[max(index-1,0)])
+            normal=np.cross(tangent,[0,0,1]);normal/=np.linalg.norm(normal)
+            width=[.033,.049,.053,.046,.032,.002][index]
+            rings.append([center+normal*offset+[0,0,depth] for offset,depth in [(width,0),(0,.014),(-width,0),(0,-.014)]])
+        loft(blue,rings)
     if name=='ladle':
         rod(wood,(0,.54,-.07),(0,.54,.025),.047,.112,12);rod(straw,(0,.54,.025),(0,.54,.032),.1,sides=12)
     if name=='pestle': pole(straw,.29,.51,.035,.084);pole(iron,.51,.56,.084,.064)
 export('hand_tools',500)
 for name in ['wood_sword','steel_sword','bell','bow','arrow','spear']:
     item(name)
+    if name not in ['arrow','bell']:
+        for height in [-.115,-.071,-.027,.017,.061]:
+            pole(straw,height,height+.015,.033,sides=6)
     if 'sword' in name:
         pole(ink,-.16,.115,.027);pole(gold,-.18,-.145,.036);box(iron,(0,.12,0),(.24,.037,.058));pole(gold,.125,.17,.052,flat=.6)
-        metal=name=='steel_sword';pole(blue if metal else wood,.166,.86,.046,.038,4,.35);pole(linen if metal else straw,.86,.998,.038,.002,4,.35)
+        if name=='steel_sword':
+            pole(blue,.166,.92,.064,.041,4,.31);pole(linen,.92,1.08,.041,.002,4,.31)
+            box(gold,(0,.123,0),(.34,.021,.065))
+        else:
+            pole(wood,.166,.732,.056,.055,8,.46);pole(straw,.732,.783,.055,.032,8,.46)
         rod(red,(0,-.17,0),(.081,-.31,0),.01,.021)
     if name=='bell':
         pole(ink,-.16,.06,.022);pole(gold,-.46,-.36,.194,.143,12);pole(gold,-.36,-.165,.143,.097,12);pole(iron,-.44,-.411,.191,.18,12);pole(red,-.515,-.46,.039,.045);pole(jade,-.23,-.2,.119,.113,12)
@@ -120,11 +135,15 @@ for name in ['wood','stone','water','grain','herb','ore','crystal','ingot','crat
         for side in [-.21,.21]: rod(ink,(side,0,0),(side+.038,0,0),.175,sides=10)
     if name=='stone':
         pole(iron,-.117,.032,.154,.205,7);pole(blue,.032,.106,.205,.118,7)
-    if name in ['ore','crystal']:
+    if name=='ore':
+        pole(ink,-.129,.024,.181,.235,7);pole(iron,.024,.141,.235,.123,7)
+        for offset in [-.112,.031,.127]:
+            rod(gold,(offset,.034,.083),(offset,.153-abs(offset)*.37,.147),.069,.047,5)
+    if name=='crystal':
         for side in [-1,0,1]:
-            point=(side*.115,(.29 if name=='crystal' else .176)-abs(side)*.066,.042*side);base=(side*.083,-.119,0)
-            rod(iron if name!='crystal' else jade,base,point,.089,.071,5)
-            rod(dict(stone=blue,ore=gold,crystal=linen)[name],point,(side*.154,point[1]+(.13 if name=='crystal' else .044),point[2]),.071,.005 if name=='crystal' else .05,5)
+            point=(side*.115,.36-abs(side)*.152,.042*side);base=(side*.083,-.119,0)
+            rod(jade,base,point,.089,.071,5)
+            rod(linen,point,(side*.154,point[1]+.13,point[2]),.071,.005,5)
     if name=='water':
         pole(blue,-.19,.083,.116,.181,12);pole(jade,.083,.17,.181,.078,12);pole(iron,.17,.23,.077,.079);pole(wood,.23,.265,.05);pole(straw,-.046,.003,.157,.169,12)
     if name=='grain':
@@ -136,7 +155,12 @@ for name in ['wood','stone','water','grain','herb','ore','crystal','ingot','crat
     if name=='ingot':
         loft(blue,[[[side*length,height,depth*width] for side,depth in [(-1,-1),(1,-1),(1,1),(-1,1)]] for height,length,width in [(-.091,.242,.115),(.065,.191,.085),(.084,.172,.067)]])
         box(linen,(0,.085,0),(.31,.003,.097))
+    if name=='ingot':
+        rod(gold,(0,.084,0),(0,.097,0),.045,.039,4)
     if name=='crate':
+        for side in [-1,1]:
+            for height in [-.09,.09]:
+                box(ink,(side*.222,height,0),(.008,.011,.363))
         box(wood,(0,0,0),(.44,.38,.39))
         for side in [-1,1]:
             for height in [-.16,.16]: box(straw,(0,height,side*.2),(.48,.045,.04))
@@ -147,24 +171,27 @@ for name in ['wear_warm_coat','wear_armor']:
     def band(color,*profile):
         loft(color,[[[np.cos(angle)*wide,height,np.sin(angle)*deep+.012] for angle in np.arange(16)*np.pi/8] for height,wide,deep in profile])
     coat=name.endswith('coat')
-    band(wood if coat else iron,(.961,.194,.163),(1.096,.169,.144),(1.32,.207,.174),(1.394,.212,.144),(1.446,.092,.089))
-    band(ink,(1.04,.19,.161),(1.112,.187,.158))
-    band(straw if coat else gold,(.954,.199,.166),(.99,.197,.165))
+    band(wood if coat else iron,(.694 if coat else .921,.294,.284),(1.096,.239,.229),(1.32,.267,.235),(1.394,.255,.194),(1.446,.092,.089))
+    band(ink,(1.02,.262,.257),(1.112,.25,.237))
+    band(straw if coat else gold,(.69 if coat else .92,.299,.288),(.74 if coat else .96,.292,.279))
+    for side in [-1,1]:
+        for height in [1.129,1.196,1.263]:
+            rod(straw if coat else gold,(side*.089,height,.178),(side*.089,height,.201),.017,.014,6)
     if coat:
-        band(linen,(1.329,.251,.191),(1.397,.249,.182),(1.465,.123,.12))
-        for side in [-1,1]:rod(straw,(side*.201,1.375,.062),(side*.034,1.23,.183),.051,.037)
+        band(linen,(1.338,.273,.232),(1.407,.232,.189),(1.452,.133,.119))
+        for side in [-1,1]:rod(straw,(side*.201,1.375,.158),(side*.034,1.23,.264),.051,.037)
     else:
         for idx in range(3):
             height=1.118+idx*.069
-            band(ink,(height,.2+idx*.011,.181+idx*.006),(height+.049,.19+idx*.011,.174+idx*.006))
+            band(ink,(height,.249+idx*.011,.244+idx*.006),(height+.049,.242+idx*.011,.239+idx*.006))
         for side in [-1,1]:
-            rod(iron,(side*.174,1.414,0),(side*.25,1.317,0),.087,.105,8,1.19)
-            rod(gold,(side*.246,1.329,0),(side*.258,1.313,0),.109,.11,8,1.2)
+            rod(iron,(side*.174,1.414,0),(side*.293,1.317,0),.087,.105,8,1.19)
+            rod(gold,(side*.28,1.329,0),(side*.298,1.313,0),.109,.11,8,1.2)
     for side in [-1,1]:
-        rod(jade,(side*.13,1.398,.15),(side*.027,1.088,.19),.043,.038,4,.48)
+        rod(jade,(side*.13,1.398,.188),(side*.027,1.088,.28),.043,.038,4,.48)
         rod(jade,(side*.085,1.446,.058),(side*.236,1.401,.055),.046,.041,6,1.32)
-    rod(gold,(0,1.24,.19),(0,1.24,.212),.056,.049,4)
-    rod(ink,(0,1.24,.212),(0,1.24,.216),.031,sides=4)
+    rod(gold,(0,1.24,.268),(0,1.24,.291),.056,.049,4)
+    rod(ink,(0,1.24,.291),(0,1.24,.298),.031,sides=4)
 export('wear',1500)
 (work/'report.json').write_text(json.dumps(report,indent=2))
 print({name:(row['triangles'],row['issues']) for name,row in report.items()})

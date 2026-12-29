@@ -46,7 +46,20 @@ def measure(source, folder, cuts, samples):
     path.write_text(json.dumps(data,indent=2))
     print(source.name,views,palette)
 
-if __name__=='__main__':
+def measure_trades(concepts, work):
+    charts = {
+        'carpenter': ([0,575,942,1536], [(304,61),(300,106),(170,280),(234,569),(266,412),(238,804),(361,209),(316,731)]),
+        'healer': ([0,571,936,1536], [(322,76),(322,140),(332,637),(277,684),(340,373),(313,938),(247,481),(324,408)]),
+        'scholar': ([0,554,956,1536], [(308,67),(310,140),(388,700),(249,711),(288,354),(283,981),(395,201),(341,261)]),
+        'smith': ([0,632,1145,1774], [(355,29),(357,98),(388,197),(341,554),(320,361),(241,670),(369,283),(334,186)])}
+    for role, (cuts, points) in charts.items():
+        name = 'disciple_' + role
+        samples = dict(zip(['hair','skin','cloth','trim','belt','pants','leather','accent'],points))
+        measure(concepts/(name+'.png'),work/name,cuts,samples)
+
+if __name__=='__main__' and '--trades' in sys.argv:
+    measure_trades(Path(sys.argv[1]),Path(sys.argv[2]))
+elif __name__=='__main__':
     concepts,work=map(Path,sys.argv[1:])
     measure(concepts/'disciple_herbalist.png',work/'disciple_herbalist',[0,675,1090,1774],dict(hair=(385,42),skin=(383,112),cloth=(397,456),trim=(346,665),belt=(366,494),pants=(327,731),basket=(465,359)))
     measure(concepts/'disciple_swordsman.png',work/'disciple_swordsman',[0,550,970,1536],dict(hair=(301,57),skin=(304,125),cloth=(342,484),trim=(297, 279),gold=(404, 711),belt=(254,365),pants=(201,839),ridge=(356,668)))
