@@ -91,8 +91,17 @@ def build(k):
     for height in (.44, 1.03):
         for offset in (-.24, .24):
             k.slab((rx, ry + offset, height), (.62, .052, .045), 'ql_wood_x')
+    for height, pigment in ((1.13, 'ql_cinnabar'), (.54, 'ql_wheat')):
+        for index in range(7):
+            angle = math.tau*index/7
+            k.lathe([(.044,height-.018),(.055,height+.021),(.027,height+.059)], pigment,
+                    center=(rx+.144*math.cos(angle),ry+.144*math.sin(angle),0),segs_hi=6,segs_lo=6)
+    for offset in (-.29,0,.29):
+        for height in (.45,.77,1.09):
+            k.slab((offset,.454,height),(.265,.09,.28),'ql_wood_x')
+            k.slab((offset,.39,height),(.089,.05,.045),'ql_iron')
     k.begin('roof')
-    k.roof((0.0, 0.26, 1.76), (2.78, 2.24, 0.84), 'ql_tile',
+    k.roof((0.0, 0.26, 1.76), (2.78, 2.02, 0.84), 'ql_tile',
            sag=0.16, eave_lift=0.15, thick=0.08, tile_cols=18,
            nu_lo=10, nv_lo=8)
     for side in (-1, 1):
