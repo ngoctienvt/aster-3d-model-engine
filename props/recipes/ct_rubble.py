@@ -22,6 +22,6 @@ def build(kit):
             radius = (.16+.36*(index%5)/4)*size
             height = .18+.09*(index%4)
             box((radius*math.cos(angle), radius*math.sin(angle), height/2), (.29, .22, height), ['ql_stone', 'ql_tile', 'ql_stone_dark'][index%3], turn=Matrix.Rotation(angle, 4, 'Z'), wobble=.002)
-        kit.lathe([(.47*size, 0), (.41*size, .14), (.13*size, .33)], 'ql_soil', segs_lo=9)
+        kit.lathe([(.47*size, 0), (.41*size, .14), (.13*size, .33)], 'ql_soil', segs_lo=24)
         for side in (-1, 1):
             box((0, side*.19, .4), (size*.98, .14, .14), 'ql_wood', turn=Matrix.Rotation(side*.6, 4, 'Z'))

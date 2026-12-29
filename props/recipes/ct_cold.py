@@ -22,6 +22,6 @@ def build(kit):
     kit.slab((0, 0, 1.895), (1.23, .92, .06), 'ql_stone')
     kit.lathe([(.343, 1.92), (.32, 1.97)], 'ql_tile', segs_lo=8)
     kit.begin('glow', solid_mat={'color': (.35, .75, .78, 1), 'emission': (.15, .46, .59, 1), 'strength': .55})
-    kit.lathe([(.27, 1.97), (.21, 2.06), (.018, 2.19)], 'ql_jade', segs_lo=6)
+    kit.lathe([(.31, 1.97), (.24, 2.09), (.018, 2.32)], 'ql_jade', segs_lo=6)
     for side in (-1, 1):
         kit.tube([(0, .53, 1.14), (side*.19, .53, 1.35), (0, .53, 1.56)], .038, 'ql_jade', segs_lo=5)
