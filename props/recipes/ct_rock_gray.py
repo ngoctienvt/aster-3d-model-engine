@@ -1,22 +1,22 @@
-from recipes.ct_botany import grow
+from math import cos, sin
 
 NAME = 'ct_rock_gray'
-TEXTURE = 512
+TEXTURE = 1024
 INK_MODE = True
-SMOOTH_NORMALS = True
-CAGE = 0.018
-AO_DISTANCE = .32
-AO_STRENGTH = .39
 FOOTPRINT = (1, 1)
 MAX_EAVE_OVERHANG = 0
+CAGE = .035
 
 
 def build(kit):
     for variant, alias in enumerate('abc'):
         kit.begin(alias)
-        for piece in range(3+variant):
-            center = grow((0,0,0),variant*2.1+piece*1.62,.11 if piece==0 else .427,0)
-            width = [.97,.49,.32,.42,.26][piece]
-            height = width*(.71+.124*variant)
-            kit.stone((*center.xy,height*.5),(width,width*.85,height),'ql_stone_dark' if piece not in (0,2) else 'ql_stone',
-                      cuts=2 if piece==0 else 0,wobble=0,subdiv=2)
+        for piece, width in enumerate((.99,.58,.39,.24,.18)):
+            angle = variant*2.1+piece*1.58
+            distance = .04 if not piece else .35
+            center = (distance*cos(angle),distance*sin(angle),0)
+            rock = kit.crag(center,(width,width*.83,width*(.68+.18*variant)),
+                     'ql_river_crag',
+                     sides=6,tiers=2,seed=variant*7+piece,lean=(.105,-.052),wobble=0,tilt_top=.12)
+            for face in rock.data.polygons:
+                face.use_smooth = False

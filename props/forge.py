@@ -460,10 +460,13 @@ def main(name, size=None):
         marker.location = position
         bpy.context.scene.collection.objects.link(marker)
         markers.append(marker)
+    export_options = {}
+    if hasattr(recipe, 'prepare_export'):
+        export_options = recipe.prepare_export(low, join)
     select(list(low.values()) + markers)
     bpy.ops.export_scene.gltf(filepath=str(folder / f'{name}.glb'), use_selection=True,
                               export_tangents=not ink_mode,
-                              export_animation_mode='ACTIONS', export_yup=True)
+                              export_animation_mode='ACTIONS', export_yup=True, **export_options)
     report.update(parts=list(low), texture=size, materials=mat_count, total_s=round(time.time() - clock, 1),
                   glb_mb=round((folder / f'{name}.glb').stat().st_size / 1e6, 2))
     (folder / 'report.json').write_text(json.dumps(report, indent=1))

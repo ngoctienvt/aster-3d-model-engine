@@ -400,6 +400,12 @@ def _ql_veined_stone(name, base_hex, dark_hex, light_hex, vein_hex, vein_scale=4
     # Sparse crisp mineral vein band around noise value 0.5
     vn = g.noise(g.place((vein_scale, vein_scale, vein_scale * 1.3)), 1., 4., .60)
     dist = g.math('ABSOLUTE', g.math('SUBTRACT', vn, .50))
+    if name == 'ql_river_crag':
+        axes = g.node('SeparateXYZ', {'Vector': g.node('NewGeometry').outputs['Position']}).outputs
+        slope = g.math('ADD', g.math('MULTIPLY', axes['X'], .76), g.math('MULTIPLY', axes['Y'], .46))
+        band = g.math('ADD', slope, g.math('MULTIPLY', axes['Z'], .48))
+        warped = g.math('ADD', band, g.math('MULTIPLY', strata, .21))
+        dist = g.math('ABSOLUTE', g.math('SUBTRACT', warped, .37))
     vein_mask = g.ramp(dist, [(0.0, (1, 1, 1)), (vein_width, (.8, .8, .8)), (vein_width * 2.2, (0, 0, 0))])
     color = g.mix(vein_mask, color, _hex(vein_hex) + (1.,))
     return _ink_grade(g, color, edge_r=.018, edge_amt=.46, ao_dist=.18, ao_amt=.50, top_lift=.07,
@@ -419,6 +425,8 @@ def qinglu_library():
         'ql_plaster': ink_cloth('ql_plaster', _hex('#D9CCB0'), _hex('#F5EDD6'), _hex('#FCF7E8')),
         'ql_stone': ink_stone('ql_stone', _hex('#9E8D68'), _hex('#C4B186'), _hex('#DDD0AA'), moss_h=.24),
         'ql_stone_dark': ink_stone('ql_stone_dark', _hex('#3C4A49'), _hex('#586B69'), _hex('#768A86'), moss_h=.26),
+        'ql_kaki': ink_pigment('ql_kaki', _hex('#FF4712'), _hex('#FF6014'), _hex('#FFAC37'), edge_amt=.04, ao_amt=.02),
+        'ql_river_crag': _ql_veined_stone('ql_river_crag', '#639F92', '#244B54', '#C2D9A7', '#FFD37A', vein_scale=.72, vein_width=.004, moss_h=.29),
         'ql_jade': _ql_veined_stone('ql_jade', '#288477', '#285679', '#49A898', '#72ADA4', vein_scale=3.2, vein_width=0.03, moss_h=.22),
         'ql_jade_gold': _ql_veined_stone('ql_jade_gold', '#288477', '#285679', '#4EB09F', '#DCB568', vein_scale=4.5, vein_width=0.042, moss_h=.18),
         'ql_ore': _ql_veined_stone('ql_ore', '#444A4D', '#263334', '#636B6E', '#C47B46', vein_scale=4.8, vein_width=0.065, moss_h=.16),
