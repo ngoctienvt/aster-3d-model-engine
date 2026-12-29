@@ -4,7 +4,7 @@ Reads `recipes/<collection>/kit.json`, optimizes all Marmor & Blender GLBs (opaq
 Normal/ORM -> optimized lossless PNG, 4-byte aligned BIN), copies into `--dest`, and emits `manifest.json`.
 
 Usage:
-  python props/sync_environment.py <collection> --dest <target_dir> [--only id1,id2] [--budget-mb 25]
+  python props/sync_environment.py <collection> --dest <target_dir> [--only id1,id2] [--merge] [--budget-mb 25]
 """
 import argparse
 import hashlib
@@ -114,11 +114,33 @@ def optimize_glb(src: Path, dst: Path, jpeg_quality: int = 88, max_data_dim: int
     )
 
 
+def retained_assets(manifest_path: Path, collection: str) -> dict:
+    if not manifest_path.exists():
+        return {}
+    previous = json.loads(manifest_path.read_text(encoding='utf-8'))
+    if (not isinstance(previous, dict) or previous.get('schema') != 1
+            or previous.get('collection') != collection or not isinstance(previous.get('assets'), list)):
+        raise ValueError('Incompatible manifest schema or collection')
+    retained = {}
+    for entry in previous['assets']:
+        asset_id = entry.get('id') if isinstance(entry, dict) else None
+        if not isinstance(asset_id, str) or not asset_id or entry.get('file') != f'{asset_id}.glb':
+            raise ValueError('Invalid manifest asset ID or filename')
+        filename = entry['file']
+        if any(char in filename for char in '/\\:') or '\x00' in filename:
+            raise ValueError('Expected a local GLB filename')
+        target = manifest_path.parent / filename
+        if target.is_file() and not target.is_symlink():
+            retained[asset_id] = dict(entry, bytes=target.stat().st_size, sha256=sha256_file(target))
+    return retained
+
+
 def main():
     p = argparse.ArgumentParser(description='Sync & optimize Marmor + Blender environment pack into target game folder')
     p.add_argument('collection', help='Collection folder under recipes/ (e.g. ice-cathedral)')
     p.add_argument('--dest', type=Path, required=True)
     p.add_argument('--only', help='Comma-separated asset IDs to sync')
+    p.add_argument('--merge', action='store_true', help='Keep existing files in the manifest and replace matching IDs')
     p.add_argument('--budget-mb', type=float, default=25.0)
     args = p.parse_args()
     only = set(args.only.split(',')) if args.only else None
@@ -129,6 +151,12 @@ def main():
     blender_out = ENGINE_ROOT / 'props' / 'out'
     args.dest.mkdir(parents=True, exist_ok=True)
 
+    manifest_path = args.dest / 'manifest.json'
+    if args.merge:
+        try:
+            retained = retained_assets(manifest_path, args.collection)
+        except (ValueError, OSError) as error:
+            p.error(f'Cannot merge manifest: {error}')
     assets = []
     if marmor_out.exists():
         for rep_path in sorted(marmor_out.glob('*/*.json')):
@@ -166,6 +194,9 @@ def main():
             'parts': rep.get('parts', []),
         })
 
+    if args.merge:
+        retained.update((asset['id'], asset) for asset in assets)
+        assets = list(retained.values())
     total_bytes = sum(a['bytes'] for a in assets)
     budget_bytes = int(args.budget_mb * 1024 * 1024)
     manifest = {
@@ -174,7 +205,7 @@ def main():
         'count': len(assets), 'totalBytes': total_bytes, 'totalMB': round(total_bytes / (1024 * 1024), 3),
         'budgetMB': args.budget_mb, 'withinBudget': total_bytes <= budget_bytes, 'assets': assets,
     }
-    (args.dest / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     print(json.dumps({
         'collection': args.collection, 'dest': str(args.dest),
         'count': manifest['count'], 'totalMB': manifest['totalMB'], 'withinBudget': manifest['withinBudget'],
