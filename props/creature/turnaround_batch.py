@@ -18,8 +18,12 @@ sources={}
 if 'companions' in sys.argv:
     from companion_profiles import profiles,sources
     recipes=profiles
+if 'wild' in sys.argv:
+    from wild_profiles import profiles
+    recipes=profiles
 names=list(recipes)
 crests={
+    'Boar':[[(108,318,29,10),(115,306,44,8),(129,302,49,5),(147,310,47,1.8)]],
     'boss_ember_tiger':[
         [(226,277,0,43),(235,300,0,39)],
         [(243,286,29,14),(266,282,36,10),(272,285,37,6)],
@@ -44,6 +48,7 @@ if 'build' in sys.argv:
         folder=work/name
         info=register(plan/'concepts'/(sources.get(name,name)+'.png'),folder,cuts,center,height,body)
         info.update(radius=radius,sections=sections,crests=crests.get(name,[]))
+        if 'wild' in sys.argv:info.update(companion=True,wild=True,limits=[5900,1460])
         if body in ('fan','drake'):
             info.update(young=name.startswith('Mini'),dimension=height,axis=2 if name.startswith('Mini') else 0 if body=='fan' else 1)
         if 'companions' in sys.argv:
@@ -65,12 +70,14 @@ if 'pack' in sys.argv:
     for name in names:
         group='acs_mini_beasts' if name.startswith('Mini') else name
         if 'companions' in sys.argv:group=('acs_wild_beasts/' if name=='Panda' else 'acs_lingshou/')+name
+        if 'wild' in sys.argv:group='acs_wild_beasts/'+name
         target=dest/'creatures'/group
         target.mkdir(exist_ok=True,parents=True)
         for scene in (assets/'creatures'/name).glob('*.scn'):
             shutil.copy(scene,target/(('MiniFeng_' if name=='MiniFeng' else '')+scene.name))
         if group not in ids:ids.append(group)
     if 'companions' in sys.argv:ids=['acs_lingshou']
+    if 'wild' in sys.argv:ids=['acs_wild_beasts']
     run('check',[sys.executable,'-X','utf8',plan/'check-asset-list.py','--root',dest,'--only',','.join(ids)])
 if 'angles' in sys.argv:run('angles',slot+[godot,'--path',work,'--resolution','768x768','--audio-driver','Dummy','--quit-after','1600','--script','res://turnaround_angles.gd','--',*names])
 if 'game' in sys.argv:

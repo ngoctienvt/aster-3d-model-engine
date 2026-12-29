@@ -74,6 +74,15 @@ def finish(work,name,lod,rig_source):
             choice[:]=1
             if info['body']=='hound':choice[(along<.25)&(direction[:,2]>.52)]=0
         if info['body']=='bear':choice[(along>.27)&(along<.8)]=1
+        if info.get('wild'):
+            choice[:]=1
+            choice[(along<.21)&(direction[:,2]>.54)]=0
+            if info['body']=='tusked':
+                tusks=(along<.145)&(abs(centers[:,0])>24)&(centers[:,1]>79)&(centers[:,1]<117)
+                pigment=image[345:443,665:730].reshape(-1,3)
+                ivory=pigment[(pigment.min(1)>149)&(pigment.max(1)<254)]
+                if not len(ivory):raise ValueError("Missing tusk pigment")
+
     elif info['body']=='quadruped':
         choice[(centers[:,2]>90)&(direction[:,2]>.24)&(centers[:,1]>91)]=0
     else:
@@ -81,6 +90,7 @@ def finish(work,name,lod,rig_source):
     for index,view in enumerate(choice):
         pos=basis@maps[view][index];pixel=np.rint(pos).astype(int);origin=(index%count*edge,index//count*edge);col,row=origin
         atlas[row:row+edge,col:col+edge]=image[pixel[:,1].clip(0,len(image)-1),pixel[:,0].clip(0,image.shape[1]-1)].reshape(edge,edge,3)
+        if info['body']=='tusked' and tusks[index]:atlas[row:row+edge,col:col+edge]=np.median(ivory,axis=0)
         uv.append(((np.array([[2,2],[edge-3,2],[2,edge-3]])+.5+origin)/size).tolist())
     if lod=='far' and (info.get('companion') or info['body'] in ('fan','drake')):
         size=512
