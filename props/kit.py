@@ -4,6 +4,7 @@ Units are metres, Z up, front faces -Y (becomes +Z in Godot). Vertices are writt
 world space so the procedural materials share one coordinate system.
 """
 import math
+import random
 import bmesh
 import bpy
 from mathutils import Matrix, Vector, noise
@@ -611,20 +612,89 @@ class Kit:
         bmesh.ops.transform(bm, matrix=Matrix.Translation(center), verts=bm.verts)
         return self._finish(bm, mat, wobble)
 
-    def sack(self, center, size, mat, turn=None, wobble=0.008):
+    def stone_plinth(self, cells, span, top, tufts):
+        """Qinglu paving with inset joints and clipped, staggered edges."""
+        rng = random.Random(317)
+        cols, rows = (count * 4 for count in cells)
+        pitch = span / 4
+        for row in range(rows):
+            left = -cols * pitch / 2
+            for col in range(cols):
+                right = (col + 1 - cols / 2) * pitch
+                if col < cols - 1:
+                    right += pitch * rng.uniform(-.21, .21)
+                front = (row - rows / 2) * pitch + .006
+                back = front + pitch - .012
+                west, east = left + .006, right - .006
+                left = right
+                if not col:
+                    west += rng.uniform(.01, .07)
+                if col == cols - 1:
+                    east -= rng.uniform(.01, .07)
+                if not row:
+                    front += rng.uniform(.01, .07)
+                if row == rows - 1:
+                    back -= rng.uniform(.01, .07)
+                cut = rng.uniform(.024, .055)
+                outline = [(west+cut, front), (east-cut, front), (east, front+cut),
+                           (east, back-cut), (east-cut, back), (west+cut, back),
+                           (west, back-cut), (west, front+cut)]
+                bm = bmesh.new()
+                height = top + rng.uniform(-.005, .005)
+                bottom, rim = [[bm.verts.new((px, py, level)) for px, py in outline]
+                               for level in (0., height)]
+                bm.faces.new(bottom[::-1])
+                bm.faces.new(rim)
+                for index in range(8):
+                    bm.faces.new((bottom[index-1], bottom[index], rim[index], rim[index-1]))
+                self._soften(bm, .009)
+                self._finish(bm, 'ql_stone')
+        for seed, (px, py) in enumerate(tufts):
+            if cols * pitch / 2 - abs(px) < rows * pitch / 2 - abs(py):
+                py = max(-rows // 2 + 1, min(rows // 2 - 1, round(py / pitch))) * pitch
+            else:
+                px = max(-cols // 2 + 1, min(cols // 2 - 1, round(px / pitch))) * pitch
+            self.stone((px + .069, py, top + .019), (.118, .09, .075), 'ql_stone',
+                       seed=seed, cuts=0, subdiv=1, wobble=0, flat_bottom=False)
+            for blade in range(11):
+                angle = blade * 2.4 + seed
+                reach = rng.uniform(.065, .137)
+                height = rng.uniform(.075, .165)
+                points = [(px + math.cos(angle) * reach * spread,
+                           py + math.sin(angle) * reach * spread, top + height * rise)
+                          for spread, rise in ((.32, -.22), (.54, .57), (1., 1.))]
+                self.tube(points, [.019, .027, .004], 'ql_bamboo', segs_hi=4, segs_lo=4)
+
+    def sack(self, center, size, mat, turn=None, wobble=0.008, tie_mat=None):
         """Plump cinched grain/rice sack resting cleanly at center.z."""
         rx, ry, hz = size[0] * 0.5, size[1] * 0.5, size[2]
-        prof = [
-            (0.0, 0.0), (0.78, 0.0), (1.02, hz * 0.25), (0.96, hz * 0.58),
-            (0.72, hz * 0.78), (0.34, hz * 0.86), (0.52, hz * 1.0), (0.0, hz * 0.96),
-        ]
-        n = 20 if self.hi else 8
+        prof = [(0., .86, .03), (.105, 1., .055), (.24, .95, .035), (.47, .99, .045),
+                (.67, .86, .075), (.78, .56, .14), (.85, .205, .05),
+                (.90, .23, .12), (.97, .43, .22)]
+        n = 24 if self.hi else 16
         bm = bmesh.new()
         rings = []
-        for r, z in prof[1:-1]:
-            ring = [bm.verts.new((rx * r * math.cos(2 * math.pi * i / n),
-                                  ry * r * math.sin(2 * math.pi * i / n), z)) for i in range(n)]
+        rot = turn or Matrix.Identity(4)
+        for level, radius, depth in prof:
+            ring = []
+            for index in range(n):
+                angle = math.tau * index / n
+                cosine, sine = math.cos(angle), math.sin(angle)
+                fold = math.sin(6 * angle + level * 3)
+                scale = radius * (1 + depth * fold + .045 * math.sin(3 * angle))
+                scale /= (cosine**4 + sine**4)**.25
+                ripple = .025 * (fold if level > .9 else sine) if level else 0.
+                ring.append(bm.verts.new((rx * (scale * cosine + .19 * level**2),
+                                          ry * scale * sine, hz * (level + ripple))))
             rings.append(ring)
+        if tie_mat:
+            knot = Vector(center) + rot @ Vector((rx * .145, 0., hz * .865))
+            self.lathe([(.23 * rx, -.034 * hz), (.31 * rx, 0.), (.24 * rx, .036 * hz)],
+                       tie_mat, center=knot, turn=rot, segs_hi=12, segs_lo=8)
+            for side in (-1, 1):
+                tail = [knot + rot @ Vector((side * rx * offset, -ry * reach, -hz * drop))
+                        for offset, reach, drop in ((0., .24, 0.), (.15, .56, .045), (.24, .81, .15))]
+                self.tube(tail, .055 * rx, tie_mat, segs_hi=6, segs_lo=4)
         for r0, r1 in zip(rings, rings[1:]):
             for i in range(n):
                 j = (i + 1) % n
