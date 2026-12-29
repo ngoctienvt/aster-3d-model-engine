@@ -1,56 +1,30 @@
 extends SceneTree
 
-const PACK_PNG = """
-import json, sys
-from PIL import Image
-source, output = sys.argv[1:]
-image = Image.open(source).convert('RGB')
-width, height = image.size
-cut = height // 3
-best = []
-for grid in range(2, 17):
-    seen = {}
-    copies = []
-    for row in range(grid):
-        for col in range(grid):
-            left, right = col * width // grid, (col + 1) * width // grid
-            top, bottom = [cut + index * (height - cut) // grid for index in (row, row + 1)]
-            tile = image.crop((left, top, right, bottom))
-            key = (tile.size, tile.tobytes())
-            if key in seen:
-                copies.append([*seen[key], *tile.size, left, top])
-            else:
-                seen[key] = (left, top)
-    if sum(item[2]*item[3] for item in copies) > sum(item[2]*item[3] for item in best):
-        best = copies
-for _, _, wide, high, left, top in best:
-    image.paste(0, (left, top, left + wide, top + high))
-image.save(output, optimize=True)
-print(json.dumps(best))
-"""
-
-const LOAD_MAPS = """
-extends Node3D
-func _notification(what):
-    if what != NOTIFICATION_SCENE_INSTANTIATED:
-        return
-    var material = $Skeleton3D.get_child(0).material_override
-    for key in get_meta('maps'):
-        var entry = get_meta('maps')[key]
-        var image = Image.load_from_file(entry[0]) if FileAccess.file_exists(entry[0]) else load(entry[0]).get_image()
-        if image.has_mipmaps():
-            image.clear_mipmaps()
-        image.convert(Image.FORMAT_RGB8)
-        var atlas = image.duplicate()
-        for rect in entry[1]:
-            atlas.blit_rect(image, Rect2i(rect[0],rect[1],rect[2],rect[3]),Vector2i(rect[4],rect[5]))
-        if get_meta('far'):
-            atlas.resize(atlas.get_width()/2,atlas.get_height()/2,Image.INTERPOLATE_LANCZOS)
-        atlas.generate_mipmaps()
-        material.set_shader_parameter(key,ImageTexture.create_from_image(atlas))
-"""
-
-var maps = {}
+func prepare(id, prefix):
+    if DirAccess.make_dir_recursive_absolute(prefix) != OK:
+        return false
+    var near = Image.load_from_file(ProjectSettings.globalize_path('res://'+id+'_lod_near/paint.png'))
+    var far = Image.load_from_file(ProjectSettings.globalize_path('res://'+id+'_lod_far/paint.png'))
+    if not near or not far:
+        return false
+    var images = {'hide.png': near}
+    if near.get_size() != far.get_size() or near.get_data() != far.get_data():
+        images['hide_far.png'] = far
+    for file in images:
+        var path = prefix + ('MiniFeng_' if id=='MiniFeng' else '') + file
+        if images[file].save_png(path) != OK:
+            return false
+        var config = ConfigFile.new()
+        if FileAccess.file_exists(path+'.import') and config.load(path+'.import') != OK:
+            return false
+        config.set_value('remap','importer','texture')
+        config.set_value('params','compress/mode',0)
+        config.set_value('params','mipmaps/generate',true)
+        config.set_value('params','process/fix_alpha_border',false)
+        config.set_value('params','detect_3d/compress_to',0)
+        if config.save(path+'.import') != OK:
+            return false
+    return true
 
 func vec(values):
     return Vector3(values[0],values[1],values[2])
@@ -59,9 +33,28 @@ func _initialize():
     build.call_deferred()
 
 func build():
-    for id in OS.get_cmdline_user_args():
+    var args = OS.get_cmdline_user_args()
+    var preparing = args.has('--prepare')
+    if preparing:
+        args.remove_at(args.find('--prepare'))
+    for entry in args:
+        var id = entry.get_slice('=',0)
+        var group = entry.get_slice('=',1) if '=' in entry else id
+        var prefix = 'res://assets/cultivation-together/creatures/'+group+'/'
+        if not id.is_valid_filename() or Array(group.split('/')).any(func(part): return not part.is_valid_filename() or part in ['.','..']):
+            quit(1)
+            return
+        if preparing:
+            if not prepare(id,prefix):
+                push_error('Cannot prepare '+id)
+                quit(1)
+                return
+            continue
         for lod in ['near','far']:
-            bake(id,lod)
+            if not bake(id,lod,prefix):
+                push_error('Check prepared textures and run --import for '+id)
+                quit(1)
+                return
     quit()
 
 func make_surface(data,band):
@@ -86,7 +79,7 @@ func make_surface(data,band):
     surface.generate_tangents()
     return surface.commit()
 
-func bake(id,lod):
+func bake(id,lod,texture_folder):
     var folder='res://'+id+'_lod_'+lod+'/'
     var data=JSON.parse_string(FileAccess.get_file_as_string(folder+'skin.json'))
     var actor=Node3D.new()
@@ -128,10 +121,17 @@ func bake(id,lod):
         band.material_override=StandardMaterial3D.new()
         band.material_override.resource_local_to_scene=true
     var wolf=id=='beast_wolf'
-    var texture=Image.load_from_file(folder+'paint.png')
-    texture.generate_mipmaps()
     var prefix='res://assets/cultivation-together/creatures/'+id+'/'
     DirAccess.make_dir_recursive_absolute(prefix)
+    var source=Image.load_from_file(ProjectSettings.globalize_path(folder+'paint.png'))
+    source.generate_mipmaps()
+    var texture_prefix=texture_folder+('MiniFeng_' if id=='MiniFeng' else '')
+    var texture=ResourceLoader.load(texture_prefix+'hide.png') as Texture2D
+    if lod=='far' and texture and texture.get_image().get_data()!=source.get_data():
+        texture=ResourceLoader.load(texture_prefix+'hide_far.png') as Texture2D
+    if not texture or texture.get_image().get_size()!=source.get_size() or texture.get_image().get_data()!=source.get_data():
+        actor.free()
+        return false
     var toon = Shader.new()
     toon.code = FileAccess.get_file_as_string('res://toon.gdshader').replace('uniform int layer', 'uniform sampler2D hide_map : source_color, filter_linear_mipmap;\nuniform int layer').replace('vec3 color = COLOR.rgb;', 'vec3 color = texture(hide_map, UV).rgb;')
     toon.code = toon.code.replace("EMISSION=fill;", "EMISSION=color*mix(vec3(.29,.32,.40),vec3(.49,.49,.48),step(.20,d)); ROUGHNESS=1.; SPECULAR=0.;")
@@ -140,7 +140,7 @@ func bake(id,lod):
     ink.code = FileAccess.get_file_as_string('res://ink-line.gdshader')
     var paint = ShaderMaterial.new()
     paint.shader = toon
-    paint.set_shader_parameter('hide_map',ImageTexture.create_from_image(texture))
+    paint.set_shader_parameter('hide_map',texture)
     paint.set_shader_parameter('anime_style',true)
     var outline = ShaderMaterial.new()
     outline.shader = ink
@@ -205,7 +205,7 @@ func bake(id,lod):
     var packed=PackedScene.new()
     var result=packed.pack(actor)
     assert(result==OK)
-    result=ResourceSaver.save(packed,prefix+lod+'.scn')
+    result=ResourceSaver.save(packed,prefix+lod+'.scn',ResourceSaver.FLAG_COMPRESS)
     assert(result==OK)
     actor.free()
     var sample=ResourceLoader.load(prefix+lod+'.scn','',ResourceLoader.CACHE_MODE_IGNORE).instantiate()
@@ -223,3 +223,4 @@ func bake(id,lod):
         player.stop()
     print(id,' ',lod,' ',rig.get_bone_count(),' bones ',player.get_animation_list())
     sample.free()
+    return true
