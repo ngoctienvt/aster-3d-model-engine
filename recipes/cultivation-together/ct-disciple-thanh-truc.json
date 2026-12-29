@@ -24,16 +24,16 @@
     "shoulders": "",
     "skirt": "ink-skirt-tong-mon",
     "tail": "",
-    "top": "ink-top-duoc-su",
+    "top": "ink-robe",
     "train": "",
     "weapon": ""
   },
   "proportions": {
     "Build": 0.0,
-    "Cranium": 0.35,
+    "Cranium": 1.0,
     "Frame": -0.15,
     "Height": 165.0,
-    "Legs": -0.25,
+    "Legs": -1.0,
     "Waist": -0.10
   }
 }
