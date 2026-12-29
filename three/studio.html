@@ -11,14 +11,14 @@
 <header>
   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 1 23 15 35 6 26 18 39 20 26 23 34 34 23 26 20 39 17 26 5 34 14 23 1 20 14 18 5 6 17 15Z"/><path fill="var(--base)" d="m20 14 4 6-4 6-4-6z"/></svg>Aster Atelier</div>
   <div class="files"><button id="open">Mở GLB</button><input type="file" id="file" accept=".glb" hidden>
-  <button id="save" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải GLB</button></div>
+  <button id="save" title="Tải nhân vật gốc, không kèm phụ kiện rời" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải GLB</button></div>
 </header>
 <main>
   <div id="stage">
     <canvas aria-label="Nhân vật 3D, kéo để xoay, cuộn để thu phóng" tabindex="0"></canvas>
     <output id="message" aria-live="polite">Đang chuẩn bị nhân vật…</output>
     <div class="camera" role="group" aria-label="Khung hình">
-      <button id="full" aria-pressed="true">Toàn thân</button><button id="head" aria-pressed="false">Cận mặt</button>
+      <button id="full" aria-pressed="true">Toàn thân</button><button id="head" aria-pressed="false">Cận mặt</button><button id="rear" aria-pressed="false">Sau lưng</button>
     </div>
     <div class="hint">Kéo để xoay · Cuộn để thu phóng</div>
   </div>
@@ -30,6 +30,8 @@
       <div id="looks"></div>
     </section>
     <section class="controls">
+      <label id="items" hidden>Phụ kiện<select id="item"><option value="">Không dùng</option></select></label>
+      <label id="actions" hidden>Động tác phụ kiện<select id="action"></select></label>
       <label>Chuyển động<select id="clip"><option value="">Đứng yên</option><option value="Idle">Nghỉ</option><option value="Walk">Đi bộ</option><option value="Salute">Chào</option></select></label>
       <label>Biểu cảm<select id="face"><option value="">Trung tính</option><option value="smile">Cười</option><option value="wink">Nháy mắt</option><option value="speak">Nói</option><option value="joy">Vui</option><option value="blink">Nhắm mắt</option></select></label>
       <label>Ánh sáng<select id="light"><option value="key">Chếch trái</option><option value="side">Bên phải</option><option value="rim">Ngược sáng</option></select></label>
@@ -38,6 +40,8 @@
   </aside>
 </main>
 <script id="designs" type="application/json">[]</script>
+<script id="motion" type="application/json">""</script>
+<script id="assets" type="application/json">/* ASSETS */</script>
 <script>/* STUDIO */</script>
 </body>
 </html>

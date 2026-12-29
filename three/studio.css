@@ -34,6 +34,7 @@ canvas:focus-visible { outline-offset:-4px }
 #stage:has(#head[aria-pressed=true]) .hint { display:none }
 .camera,.hint,#message { position:absolute }
 .camera { top:var(--g);left:var(--g);gap:0 }
+.camera button { border-radius:0 }
 .camera button:first-child { border-radius:var(--radius) 0 0 var(--radius) }
 .camera button:last-child { border-radius:0 var(--radius) var(--radius) 0 }
 .hint { bottom:var(--m);left:var(--g);font-size:var(--small);color:var(--sub);pointer-events:none }
@@ -61,6 +62,7 @@ select { display:block;font-size:var(--body);width:100%;margin-top:var(--xs);col
   main { display:block;height:auto }
   #stage { height:max(396px,60dvh);padding-top:calc(var(--hit) + var(--m)) }
   .camera { left:50%;transform:translateX(-50%);top:var(--s);font-size:var(--small) }
+  .camera button { padding-inline:var(--s) }
   aside { padding:var(--g);padding-bottom:max(var(--l),env(safe-area-inset-bottom)) }
   section { margin-top:var(--g);padding-top:var(--g) }
   aside section:first-of-type { display:flex;align-items:center;justify-content:space-between;gap:var(--s) }

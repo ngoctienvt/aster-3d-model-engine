@@ -32,6 +32,22 @@ export function checkContainer(buffer) {
     Object.values(info.dyes).every(v => typeof v === 'string' && /^#?[a-f\d]{6}$/i.test(v)) &&
     Object.entries(info.art).every(([k,v]) => k === 'tips' ? typeof v === 'string' && /^[a-f\d]{6}$/i.test(v)
       : Number.isFinite(v) && v >= 0 && v <= 1), 'material or profile')
+  if (info.hairMaterial != null) {
+    const hm = info.hairMaterial
+    requireField(record(hm) && Number.isSafeInteger(hm.version) && hm.version >= 1, 'hairMaterial version')
+    if (hm.version === 1) {
+      const hex = v => typeof v === 'string' && /^#[a-f\d]{6}$/i.test(v)
+      const unitVal = v => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1
+      requireField(typeof hm.preset === 'string' && ['source', 'dye', 'gradient'].includes(hm.colorMode) &&
+        hex(hm.rootColor) && hex(hm.baseColor) && hex(hm.tipColor) &&
+        ['tipStart','strandDetail','specularStrength','specularWidth','rimStrength','occlusion','transmission']
+          .every(k => unitVal(hm[k])), 'hairMaterial')
+    }
+  }
+  if (info.hairPhysics != null) {
+    requireField(typeof info.hairPhysics === 'string' &&
+      ['short-hair', 'medium-hair', 'long-hair', 'none'].includes(info.hairPhysics), 'hairPhysics')
+  }
   requireField(Array.isArray(doc.bufferViews) && doc.bufferViews.length <= 4096 &&
     Array.isArray(doc.accessors) && doc.accessors.length <= 4096, 'buffers')
   for (const view of doc.bufferViews) {
@@ -44,9 +60,10 @@ export function checkContainer(buffer) {
     requireField(!accessor.sparse && !accessor.byteOffset && index(accessor.count) && index(accessor.bufferView) &&
       stride * accessor.count === doc.bufferViews[accessor.bufferView]?.byteLength, 'accessor')
   }
-  const maps = {face_sdf:[512,512],ramp:[512,16],brocade:[768,768],shadow:[768,768]}
+  const maps = {face_sdf:[512,512],ramp:[512,16],brocade:[768,768],shadow:[768,768],hair_strand:[512,512]}
   const required = ['face_sdf','ramp','brocade']
   if (info.slots.hair?.startsWith('anime-')) required.push('shadow')
+  if (info.slots.hair === 'anime-hairdeck' && info.maps.hair_strand !== undefined) required.push('hair_strand')
   requireField(Array.isArray(doc.images) && doc.images.length === required.length &&
     doc.textures?.length === required.length && Object.keys(info.maps).length === required.length, 'maps')
   for (const name of required) {

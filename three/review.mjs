@@ -8,7 +8,7 @@ import { REVISION } from 'three'
 
 const [name,...labels]=process.argv.slice(2)
 if (!/^[a-z][a-z0-9-]{0,41}$/.test(name ?? '') || !labels.length || labels.length>40 ||
-    labels.some(k=> !/^(?:v[1-9]\d?|try[0-4])$/.test(k))) throw new Error('Expected a design id and revision labels')
+    labels.some(k=> !/^(?:v[1-9]\d?|try(?:[0-9]|1[0-9]|2[01]))$/.test(k))) throw new Error('Expected a design id and revision labels')
 const root=await realpath(process.cwd())
 const file=async (dir,...keys)=>{
   const base=await realpath(join(root,dir))

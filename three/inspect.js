@@ -1,4 +1,4 @@
-import { Scene, WebGLRenderer, OrthographicCamera, PerspectiveCamera, Vector3, Quaternion, Euler } from 'three'
+import { Scene, WebGLRenderer, OrthographicCamera, PerspectiveCamera, Vector3, Quaternion, Euler, Box3 } from 'three'
 import { loadCharacter } from './character.js'
 
 const renderer = new WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
@@ -94,6 +94,9 @@ async function gallery(reference, draft) {
       portrait(yaw,pitch,roll,{size:[span,span],camera:{...reference.camera,center:[span/2,span/2]}})
       await shot('detail')
     }
+    hero.hairMask(true)
+    await shot('hairmask')
+    hero.hairMask(false)
     hero.expression()
   }
   const gear=['weapon','offhand'].map(k=>hero.parts.get(k)).filter(Boolean)
@@ -117,6 +120,25 @@ async function gallery(reference, draft) {
   hero.skinMask(false)
   if (!draft) {
     await shot('game',158)
+    if (hero.info.slots.hair==='anime-hairdeck' || hero.meshes.some(m=>m.material.name==='figure')) {
+      const box = new Box3().setFromObject(hero.parts.get('hair'),true)
+      box.expandByObject(hero.parts.get('head'),true)
+      const center = box.getCenter(new Vector3()), size = box.getSize(new Vector3())
+      const span = .55*Math.max(Math.hypot(size.x,size.z),size.y)
+      for (const yaw of [0,35,90,180]) {
+        camera = new OrthographicCamera(-span,span,span,-span,.01,10)
+        camera.rotation.y = yaw*radians
+        camera.position.set(0,0,3).applyQuaternion(camera.quaternion).add(center)
+        await shot('hair'+yaw)
+      }
+      full()
+    }
+    if (hero.meshes.some(m=>m.material.name==='figure')) {
+      full(45)
+      await shot('turn')
+      full(90)
+      await shot('profile')
+    }
     full(180)
     await shot('rear')
     portrait(0,-14)

@@ -22,12 +22,23 @@ try{
   await page.waitForFunction(()=>!document.querySelector('#save').disabled)
   const count=await page.locator('#looks button').count()
   assert.ok(count===1 || count===3)
+  const solar=process.argv[3]==='--solar'
+  const equip=async value=>{
+    await page.selectOption('#item',value)
+    await page.waitForFunction(()=>!document.querySelector('#item').disabled)
+    assert.equal(await page.inputValue('#item'),value)
+  }
+  if(solar) {
+    assert.equal(await page.inputValue('#item'),'sunwing')
+    assert.equal(await page.inputValue('#action'),'Glide')
+  }
   await page.click('#pause')
+  await page.locator('aside').evaluate(el=>el.scrollTop=0)
   for(const [width,height] of [[1440,900],[900,720],[375,812],[320,640],[844,390]]) {
     await page.setViewportSize({width,height})
     await page.waitForFunction(()=>document.querySelector('canvas').width>0)
     const checks=await page.evaluate(()=>{
-      const controls=[...document.querySelectorAll('button, select')]
+      const controls=[...document.querySelectorAll('button, select')].filter(n=>!n.closest('[hidden]'))
       const broken=controls.filter(n=>n.clientWidth+1<n.scrollWidth || n.offsetHeight<44)
       const overflow=document.documentElement.scrollWidth>innerWidth
       return {overflow,broken:broken.map(n=>n.id||n.innerText)}
@@ -36,10 +47,40 @@ try{
     if([1440,375].includes(width)) await page.screenshot({path:join(dir,'viewer-'+width+'.png'),fullPage:true})
   }
   await page.setViewportSize({width:1280,height:840})
+  if(solar) {
+    await page.selectOption('#action','Fold')
+    await page.selectOption('#clip','Walk')
+    await page.waitForTimeout(850)
+    await page.screenshot({path:join(dir,'fold.png')})
+    for(const id of ['tail','halo','sunwing']) {
+      await equip(id)
+      assert.equal(await page.isVisible('#action'),id!=='halo')
+      await page.waitForTimeout(250)
+      await page.screenshot({path:join(dir,id+'.png')})
+    }
+    await page.click('#reset')
+    assert.equal(await page.inputValue('#item'),'')
+    await page.click('#pause')
+  }
+  const backs=await page.locator('#rear').count()
+  if(backs){
+    const original=await page.locator('#looks img').first().getAttribute('src')
+    await page.click('#rear')
+    assert.notEqual(await page.locator('#looks img').first().getAttribute('src'),original)
+    assert.equal(await page.locator('#full').getAttribute('aria-pressed'),'false')
+  }
   for (let i=0;i<count;i++) {
     await page.locator('#looks button').nth(i).click()
     await page.waitForFunction(i=>document.querySelectorAll('#looks button')[i].getAttribute('aria-pressed')==='true' &&
       !document.querySelector('#save').disabled,i)
+    if(solar) {
+      assert.equal(await page.inputValue('#item'),'')
+      await equip('sunwing')
+    }
+  }
+  if(backs) {
+    assert.equal(await page.locator('#rear').getAttribute('aria-pressed'),'true')
+    await page.screenshot({path:join(dir,'rear-ui.png')})
   }
   await page.click('#head')
   await page.selectOption('#face','smile')
