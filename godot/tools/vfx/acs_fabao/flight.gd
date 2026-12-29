@@ -173,6 +173,7 @@ func draw_at(progress: float) -> void:
                 var color := WHITE if index==0 else GOLD if abs(index)==1 else RED
                 rod(UP*.55,bend,.06,.12,color)
                 rod(bend,endpoint+UP*.55,.12,.046,color)
+            Brush.ray(geo,UP*.55,endpoint+UP*.55,.22,.12,Color(Brush.FLAME,fade))
             ring(endpoint+center,.3+progress,.12,RED)
         "dragon_lightning":
             ring(center,radius,.105,BLUE)
@@ -182,6 +183,7 @@ func draw_at(progress: float) -> void:
                 if step<9: point += spoke(step*4.+spin)*.55
                 rod(prev,point,.145,.095,BLUE if step%2 else JADE)
                 if step%3==1: rod(point,point+spoke(step)*1.4-UP*.65,.064,0.,BLUE)
+                Brush.ray(geo,prev,point,.17,.11,Color(Brush.ICE,fade))
                 prev = point
         "zhen_array":
             ring(center,radius,.07,JADE)
@@ -229,6 +231,7 @@ func draw_at(progress: float) -> void:
                 rod(tail,head,0.,.19,JADE)
                 for step in quality*2:
                     rod(tail+spoke(step*1.7)*.45,head,.01,.064,FOAM if step%2 else WHITE,3)
+                Brush.ray(geo,tail,head,.008,.245,Color(Brush.MINT,fade))
             frame.origin = head
             frame.basis = Basis(UP,PI/4+sin(spin*2.)*.35)*Basis(Z,-.24)
             if kind in ["sword","spear"] and target.length_squared()>.00001: frame.basis = Basis(Quaternion(UP,target.normalized()))

@@ -84,7 +84,7 @@ func draw_at(time:float) -> void:
     var pace := .46 if reduced else phase
     var center := Vector3.UP*.06
     var blue := Color("72ada4")
-    var gold := Color("c9a35c")
+    var gold := Brush.GOLD
     var red := Color("b94a3d")
     var right := Vector3(1,0,-1).normalized()
     var up := Vector3.UP
@@ -113,8 +113,7 @@ func draw_at(time:float) -> void:
             var last := center
             for index in 7:
                 var point := up*(index+1)*.62+right*(.28 if index%2==0 else -.19)
-                stroke(last,point,.18,Color("285679",fade))
-                stroke(last,point,.079,Color(PAPER,fade))
+                Brush.ray(geometry,last,point,.19,.135,Color(Brush.ICE,fade))
                 last = point
             band(center,radius*pace+.03,.03,blue)
         "ping":
@@ -159,10 +158,18 @@ func draw_at(time:float) -> void:
                     triangle(point-right*width*1.38,point+right*width*1.38,tip+up*.048,Color(INK,color.a))
                 triangle(point-right*width,point+right*width,tip,color)
                 triangle(point-right*width,point+right*width,point-up*width,color)
+                if kind in ["forge_spark","water_splash"]:
+                    Brush.ray(geometry,point-up*.09,tip+up*.26,.115,.01,Color(Brush.ICE if kind=="water_splash" else Brush.GOLD,fade))
             if kind=="water_splash": band(center,radius*(.2+.8*pace),.078,Color(JADE,fade))
     if not (kind=="meditate" and blocked) and kind!="lightning_warn":
         var size := radius
         if kind in ["fire","forge_spark","stove_smoke","extinguish","chop_chip"]: size = minf(radius,.47)
         Brush.paint(geometry,kind,center,size,phase,quality,reduced,fade)
+    if kind=="breakthrough" or (kind=="meditate" and not blocked):
+        var peak := .17 if kind=="meditate" else .38 if reduced else smoothstep(.23,.62,phase)*(1.-smoothstep(.62,.96,phase))
+        Brush.blossom(geometry,center,radius,pace,fade,peak,quality)
+    elif kind=="formation":
+        Brush.seal(geometry,center,radius,.23,Color(Brush.GOLD,fade))
+        Brush.seal(geometry,center,radius*.74,.14,Color(Brush.MINT,fade))
     geometry.surface_end()
 
