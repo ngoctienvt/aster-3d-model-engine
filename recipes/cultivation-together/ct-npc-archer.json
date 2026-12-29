@@ -1,0 +1,43 @@
+{
+  "age_group": "adult",
+  "dyes": {
+    "fabric": "285679",
+    "gold": "d4bd8b",
+    "hair": "263334",
+    "iris": "285679",
+    "skin": "f2d8bf"
+  },
+  "outfit": {
+    "arms": "ink-arms-tong-mon",
+    "back": "",
+    "belt": "ink-belt-tong-mon",
+    "body": "body",
+    "boots": "ink-boots",
+    "facewear": "",
+    "fringe": "ink-fringe-lech-trai",
+    "hair": "ink-hair-bui-nho",
+    "head": "ink-head",
+    "jewels": "",
+    "neck": "",
+    "offhand": "",
+    "pouch": "",
+    "shoulders": "",
+    "skirt": "ink-skirt-tong-mon",
+    "tail": "",
+    "top": "ink-top-tong-mon",
+    "train": "",
+    "weapon": ""
+  },
+  "proportions": {
+    "Build": -0.15,
+    "Cranium": 1.0,
+    "Frame": 0.0,
+    "Height": 170.65,
+    "Legs": -1.0,
+    "Waist": 0.0,
+    "Jaw": 0.1,
+    "Brows": 0.22,
+    "Cheeks": -0.14,
+    "Eyes": -0.28
+  }
+}

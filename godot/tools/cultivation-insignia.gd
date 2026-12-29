@@ -66,7 +66,10 @@ func scroll() -> void:
     segment(center+Vector3(-.075,0,-.056),Vector3(-.15,0,-.112),.024,.024,INK)
 
 func equip(actor: Node3D, rig: Skeleton3D, skin: Skin, job: String, level: String) -> void:
-    if job not in ["disciple_carpenter","disciple_healer","disciple_scholar"]:
+    if job.begins_with("npc_"):
+        sides = 5 if level == "far" else 12
+        npc(rig, skin, job)
+    elif job not in ["disciple_carpenter","disciple_healer","disciple_scholar"]:
         return
     sides = 7 if level == "far" else 16
     var bone := rig.find_bone("Chest" if job == "disciple_carpenter" else "Hips")
@@ -92,4 +95,60 @@ func equip(actor: Node3D, rig: Skeleton3D, skin: Skin, job: String, level: Strin
         material.roughness = 1.
         material.resource_name = "tool-" + colors[index]
         part.set_surface_override_material(index,material)
+
+func attach(rig: Skeleton3D, skin: Skin, bone: String) -> void:
+    bind = -1
+    for index in skin.get_bind_count():
+        if skin.get_bind_bone(index) == rig.find_bone(bone):
+            bind = index
+            break
+    assert(bind >= 0)
+
+func npc(rig: Skeleton3D, skin: Skin, job: String) -> void:
+    if job == "npc_visitor":
+        attach(rig, skin, "Chest")
+        segment(Vector3(0,1.395,0),Vector3.UP*.084,.187,.123,"40605d")
+        segment(Vector3(.127,1.29,.115),Vector3(.025,.19,0),.034,.049,"40605d")
+        return
+    if job == "npc_merchant":
+        attach(rig, skin, "Chest")
+        segment(Vector3(0,1.21,-.245),Vector3.UP*.54,.197,.255,WOOD)
+        for height in [1.02,1.35,1.47]:
+            var width: float = .211 + (height-1.)*.11
+            segment(Vector3(0,height,-.245),Vector3.UP*.04,width,width,INK)
+        segment(Vector3(0,1.53,-.25),Vector3.RIGHT*.65,.105,.105,PAPER)
+        for side in [-1.,1.]:
+            segment(Vector3(side*.18,1.53,-.25),Vector3.RIGHT*.046,.112,.112,"40605d")
+        return
+    var guard := job == "npc_guard"
+    attach(rig, skin, "Head")
+    var brim := .248 if guard else .335
+    segment(Vector3(0,1.64,0),Vector3.UP*.043,brim,brim,INK)
+    segment(Vector3(0,1.721,0),Vector3.UP*.135,brim,.122 if guard else .028,"40605d" if guard else PAPER)
+    segment(Vector3(0,1.797,0),Vector3.UP*.04,.08,.04,"b94a3d")
+    attach(rig, skin, "Chest")
+    for side in [-1.,1.]:
+        var point := Vector3(.217*side,1.36,0)
+        segment(point,Vector3.UP*.132,.153 if guard else .115,.09,INK)
+        segment(point-Vector3.UP*.048,Vector3.UP*.024,.156 if guard else .119,.15 if guard else .114,PAPER)
+    if guard:
+        attach(rig, skin, "WristR")
+        var grip := Vector3(-.267,.79,.05)
+        var axis := Vector3(-.15,.965,.21).normalized()
+        segment(grip+axis*.195,axis*1.83,.026,.023,WOOD)
+        segment(grip+axis*1.05,axis*.142,.074,.038,"b94a3d")
+        segment(grip+axis*1.245,axis*.263,.078,.003,INK)
+        segment(grip+axis*1.245+Vector3.FORWARD*.012,axis*.263,.066,.002,PAPER)
+    else:
+        attach(rig, skin, "WristL")
+        var grip := Vector3(.267,.79,.05)
+        for side in [-1.,1.]:
+            var elbow := Vector3(.14,side*.37,.035)
+            var tip := Vector3(.085,side*.61,-.22)
+            segment(grip+elbow*.5,elbow,.042,.038,WOOD)
+            segment(grip+(tip+elbow)*.5,tip-elbow,.04,.015,INK)
+        segment(grip+Vector3(.085,0,-.22),Vector3.UP*1.22,.009,.009,PAPER)
+        attach(rig,skin,"Chest")
+        segment(Vector3(0,1.28,-.195),Vector3(.44,.66,0),.094,.111,WOOD)
+        segment(Vector3(.26,1.67,-.195),Vector3(.15,.225,0),.06,.087,PAPER)
 

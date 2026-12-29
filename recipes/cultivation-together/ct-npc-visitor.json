@@ -1,0 +1,43 @@
+{
+  "age_group": "adult",
+  "dyes": {
+    "fabric": "d4bd8b",
+    "gold": "d4bd8b",
+    "hair": "263334",
+    "iris": "285679",
+    "skin": "f2d8bf"
+  },
+  "outfit": {
+    "arms": "ink-arms-dao-bao",
+    "back": "",
+    "belt": "ink-belt-dao-bao",
+    "body": "body",
+    "boots": "ink-boots",
+    "facewear": "",
+    "fringe": "ink-fringe-re-ngoi",
+    "hair": "ink-hair-bui-cao-tram",
+    "head": "ink-head",
+    "jewels": "",
+    "neck": "",
+    "offhand": "",
+    "pouch": "",
+    "shoulders": "",
+    "skirt": "ink-skirt-dao-bao",
+    "tail": "",
+    "top": "ink-top-duoc-su",
+    "train": "",
+    "weapon": ""
+  },
+  "proportions": {
+    "Build": -0.32,
+    "Cranium": 1.0,
+    "Frame": -0.24,
+    "Height": 165.65,
+    "Legs": -1.0,
+    "Waist": 0.0,
+    "Jaw": -0.33,
+    "Brows": 0.22,
+    "Cheeks": 0.37,
+    "Eyes": -0.28
+  }
+}
