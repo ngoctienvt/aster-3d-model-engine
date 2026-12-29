@@ -14,7 +14,7 @@ MAX_EAVE_OVERHANG = 0
 def build(kit):
     for stage, alias in enumerate(('sprout','young','tall','ripe','withered')):
         kit.begin(alias)
-        color = 'ql_soil' if stage==4 else 'ql_wheat' if stage==3 else 'ql_bamboo'
+        color = 'ql_soil' if stage==4 else 'ql_grain' if stage==3 else 'ql_bamboo'
         if alias == 'ripe':
             for plant in range(20):
                 angle = plant*2.4
@@ -24,7 +24,7 @@ def build(kit):
                 if plant%2 == 0:
                     folded_leaf(kit,grow(base,angle,.03,.19),angle+1.73,.229,.336,.128,'ql_grass')
                 ear = [tip,grow(tip,angle+.53,.05,.123),grow(tip,angle-.3,.088,.245),grow(tip,angle,.155,.318)]
-                kit.tube(ear,[.054,.098,.083,.033],color if plant%3 else 'ql_sack',3,3,subdiv_hi=1)
+                kit.tube(ear,[.054,.098,.083,.033],color if plant%3 else 'ql_wheat',3,3,subdiv_hi=1)
             continue
         for plant in range(9):
             angle = plant*2.4
@@ -45,4 +45,4 @@ def build(kit):
                     start = tip.lerp(end,.13+.72*grain/grains)
                     start.z += .018
                     point = grow(start,angle+(-1)**grain*.95,.115,.068 if stage==2 else -.088)
-                    kit.tube([start,point],[.041,.009],'ql_sack' if stage==3 and grain%2 else color,3,3)
+                    kit.tube([start,point],[.041,.009],'ql_wheat' if stage==3 and grain%2 else color,3,3)

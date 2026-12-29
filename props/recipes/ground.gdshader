@@ -36,9 +36,10 @@ void fragment() {
     float macro_wash = ink_noise(cell*.089) - .5;
     float pool = ink_noise(cell*.317 + 11.73);
     vec2 drift = vec2(macro_wash,pool-.5);
-    vec2 sample_at = cell - .5 + .082*wash;
+    float brush = ink_noise(cell*vec2(1.47,3.13)+drift*1.6)-.5;
+    vec2 sample_at = cell - .5 + .082*wash + .115*drift + .055*brush;
     ivec2 origin = ivec2(floor(sample_at));
-    vec2 blend = smoothstep(vec2(.25),vec2(.75),fract(sample_at));
+    vec2 blend = smoothstep(vec2(.19),vec2(.81),fract(sample_at));
     vec3 color = vec3(0.0);
     float grass = 0.0;
     for (int row=0;row<2;row++) {
@@ -46,11 +47,11 @@ void fragment() {
             int kind = terrain(origin+ivec2(col,row));
             float weight = (col==0?1.0-blend.x:blend.x)*(row==0?1.0-blend.y:blend.y);
             if (weight > 0.0) {
-                vec2 pos = coord+.004*wash;
+                vec2 pos = coord+.004*wash + drift*(kind == 1 || kind == 4 ? .025 : .23);
                 vec3 pigment_a = pigment(kind,pos,dx,dy);
                 if (kind != 1 && kind != 4) {
-                    vec3 pigment_b = pigment(kind,pos*1.371+.38*drift,dx*1.371,dy*1.371);
-                    pigment_a = mix(pigment_a,pigment_b,smoothstep(.15,.87,pool));
+                    vec3 pigment_b = pigment(kind,vec2(-pos.y,pos.x)*1.371+.23*drift,vec2(-dx.y,dx.x)*1.371,vec2(-dy.y,dy.x)*1.371);
+                    pigment_a = mix(pigment_a,pigment_b,smoothstep(.08,.92,pool+.24*macro_wash));
                 }
                 color += pigment_a*weight;
             }
@@ -58,6 +59,6 @@ void fragment() {
         }
     }
     float blades = smoothstep(.28,.59,ink_noise(cell*vec2(12.7,7.3)+wash));
-    ALBEDO = mix(color,vec3(.188,.305,.107),grass*(1.0-grass)*blades*2.65)*(1.0+.19*macro_wash+.061*(pool-.5));
+    ALBEDO = mix(color,vec3(.205,.30,.148),grass*(1.0-grass)*blades*2.1)*(1.0+.21*macro_wash+.085*(pool-.5)+.075*brush);
     ROUGHNESS = 1.0;
 }

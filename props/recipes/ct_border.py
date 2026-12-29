@@ -35,8 +35,49 @@ def build(kit):
                 kit.pine_pad((east+.36*span*cos(angle),back+.31*sin(angle),level+.084*tuft),
                              span*(.49+.12*cos(angle)),.41+.1*sin(angle),.145+.044*(tuft%2),
                              'ql_bamboo' if tuft==2 and tier%2 else 'ql_pine',index+tuft,7,.003)
-    for index in range(5):
-        along = -3.05+index*1.47
-        level = .29+.18*sin(index*1.7)
-        kit.tube([(along-1,.56,level),(along-.42,.32,level+.08),(along+.25,.27,level+.12),
-                  (along+1.16,.54,level+.27)],[.009,.056,.039,.006],'ql_mist',5,5,subdiv_hi=1)
+
+
+def prepare_export(low, join):
+    import bpy
+    from math import pi
+
+    bank = low['border']
+    bank.data.color_attributes.new(name='Wash', type='FLOAT_COLOR', domain='POINT')
+    for entry in bank.data.color_attributes['Wash'].data:
+        entry.color = (1, 1, 1, 1)
+    points, faces, colors = [], [], []
+    left, right = -4.0534586906433105, 4.139151096343994
+    for layer in range(3):
+        for column in range(49):
+            fraction = column / 48
+            along = left + (right-left)*fraction
+            phase = along*1.67 + layer*2.3
+            height = .64 + layer*.38 + .14*sin(phase) + .08*sin(phase*.57)
+            depth = .20 + .28*layer + .18*cos(phase*.77)
+            width = (.31 + .12*sin(phase*1.38))*(.08 + .92*sin(pi*fraction)**.4)
+            for row in range(7):
+                across = (row-3)/3
+                points.append((along, depth+width*across, height+width*across*.81))
+                opacity = (.61-.085*layer)*(1-across**2)**2*sin(pi*fraction)**.6
+                colors.append((.69,.88,.81,opacity*(.79+.21*cos(phase*2))))
+                if column and row:
+                    end = len(points)-1
+                    faces.append((end-8,end-1,end,end-7))
+    mesh = bpy.data.meshes.new('Wash')
+    mesh.from_pydata(points, [], faces)
+    wash = mesh.color_attributes.new(name='Wash', type='FLOAT_COLOR', domain='POINT')
+    for entry, color in zip(wash.data, colors):
+        entry.color = color
+    material = bpy.data.materials.new('QingluMist')
+    material.use_nodes = True
+    shader = material.node_tree.nodes.get('Principled BSDF')
+    shader.inputs['Base Color'].default_value = (1, 1, 1, 1)
+    shader.inputs['Alpha'].default_value = .91
+    shader.inputs['Roughness'].default_value = 1
+    material.surface_render_method = 'BLENDED'
+    material.use_backface_culling = False
+    mesh.materials.append(material)
+    ribbon = bpy.data.objects.new('Wash', mesh)
+    bpy.context.scene.collection.objects.link(ribbon)
+    low['border'] = join([bank, ribbon], 'border')
+    return dict(export_vertex_color='ACTIVE')
