@@ -16,6 +16,7 @@ sys.dont_write_bytecode = True
 out = Path(sys.argv[sys.argv.index('--') + 1])
 info = json.loads((out / 'rig.json').read_text())
 name = info['name']
+body_type = info.get('body', 'quadruped')
 motion_mod = info.get('motion_module', 'motion')
 motion = importlib.import_module(motion_mod)
 game_out = os.environ.get('GAME_OUT', '')
@@ -48,11 +49,17 @@ def picture(label, file, maps=None):
     bsdf.inputs['Roughness'].default_value = .85
     tex = t.nodes.new('ShaderNodeTexImage')
     tex.image = bpy.data.images.load(str(file))
+    if out.name.endswith('_far') and tex.image.size[0] > 512:
+        tex.image.scale(512, 512)
+        tex.image.pack()
     t.links.new(tex.outputs[0], bsdf.inputs['Base Color'])
     if maps:
         def plain(tag):
             node = t.nodes.new('ShaderNodeTexImage')
             node.image = bpy.data.images.load(str(maps[tag]))
+            if out.name.endswith('_far') and node.image.size[0] > 512:
+                node.image.scale(512, 512)
+                node.image.pack()
             node.image.colorspace_settings.name = 'Non-Color'
             return node.outputs[0]
         bump, split = t.nodes.new('ShaderNodeNormalMap'), t.nodes.new('ShaderNodeSeparateColor')
@@ -95,8 +102,9 @@ def skin(arm):
         group = obj.vertex_groups.new(name=row[0])
         for v in np.nonzero(g['w'][:, i] > .002)[0]:
             group.add([int(v)], float(g['w'][v, i]), 'REPLACE')
-    obj.parent = arm
-    obj.modifiers.new('rig', 'ARMATURE').object = arm
+    if arm:
+        obj.parent = arm
+        obj.modifiers.new('rig', 'ARMATURE').object = arm
     return obj
 
 
@@ -242,6 +250,24 @@ def posed(rows, clip, count, loop):
     return rows_out, max(slide, default=0) * 1000
 
 
+def antler_sweep(phase):
+    wind = motion.bump(phase, 0, .43, .49, .708)
+    strike = motion.bump(phase, .49, .708, .76, 1)
+    swing = strike - .84 * wind
+    return dict(hips=(0, .035 * wind - .045 * strike, -.04 * wind - .056 * strike),
+                turn={'hips': (2 * strike, 0, 0), 'chest': (4 * strike, -6 * swing, 3 * swing),
+                      'neck': (19 * strike + 9 * wind, 0, 48 * swing), 'head': (-9 * strike, 9 * swing, 11 * swing)})
+
+
+def hoof_stomp(phase):
+    lift = motion.bump(phase, .08, .45, .59, .765)
+    land = motion.bump(phase, .59, .765, .81, 1)
+    return dict(hips=(0, .045 * lift - .035 * land, -.015 * lift - .065 * land),
+                turn={'hips': (-8 * lift + 3 * land, 0, 0), 'chest': (-7 * lift + 5 * land, 0, 0),
+                      'neck': (-13 * lift + 22 * land, 0, 0), 'head': (9 * lift, 0, 0)},
+                feet={leg: (-.074 * lift, .26 * lift, 27 * lift) for leg in ('front.L', 'front.R')})
+
+
 def animate(arm):
     rest = {b.name: b.matrix_local.to_3x3() for b in arm.data.bones}
     arm.animation_data_create()
@@ -258,6 +284,8 @@ def animate(arm):
         plan = [(gname, motion.LIBRARY[src]) for gname, src in gmap.items() if src and src in motion.LIBRARY]
     else:
         plan = [(c, motion.LIBRARY[c]) for c in (info.get('clips') or motion.CLIPS)]
+    if name == 'boss_stone_deer' and not game_out:
+        plan.extend([('Sweep', (antler_sweep, 48, False)), ('Stomp', (hoof_stomp, 60, False))])
     for label, (clip, count, loop) in plan:
         act_name = label if game_out else (label + ('-loop' if loop else ''))
         act = bpy.data.actions.new(act_name)
@@ -277,14 +305,23 @@ def animate(arm):
                     p.keyframe_insert('location', frame=f)
 
 
-arm = skeleton()
+arm = skeleton() if body_type != 'static' else None
 body = skin(arm)
-animate(arm)
-for o in (arm, body):
+limit = int(os.environ.get('ATELIER_TRI_LIMIT', '0'))
+if limit and len(body.data.polygons) > limit:
+    bpy.context.view_layer.objects.active = body
+    reduction = body.modifiers.new('budget', 'DECIMATE')
+    reduction.ratio = (limit - 8) / len(body.data.polygons)
+    reduction.use_collapse_triangulate = True
+    bpy.ops.object.modifier_move_to_index(modifier=reduction.name, index=0)
+    bpy.ops.object.modifier_apply(modifier=reduction.name)
+if arm:
+    animate(arm)
+for o in ([arm, body] if arm else [body]):
     o.select_set(True)
 dest = Path(game_out) if game_out else (out / f'{name}.glb')
 dest.parent.mkdir(parents=True, exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=str(dest), use_selection=True, export_animation_mode='ACTIONS',
                           export_yup=True, export_force_sampling=True, export_optimize_animation_size=True, export_def_bones=False)
-print('RIG', json.dumps({'file': str(dest), 'triangles': len(g['f']), 'bones': len(info['bones']), 'clips': [a.name for a in bpy.data.actions],
+print('RIG', json.dumps({'file': str(dest), 'triangles': len(body.data.polygons), 'bones': len(info['bones']), 'clips': [a.name for a in bpy.data.actions],
                          'glb_mb': round(dest.stat().st_size / 1e6, 2)}))

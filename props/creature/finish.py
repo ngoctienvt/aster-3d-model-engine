@@ -273,6 +273,19 @@ def main(name, folder, size=None):
     v = grid.snap(m['v'].astype(np.float32))
     v, ends = sharpen(spec, grid, v)
     v, n, f, uv, folded = unfold(grid, m, v, ends)
+    body_type = getattr(spec, 'BODY', 'quadruped')
+    if body_type not in ('quadruped', 'static'):
+        raise ValueError(f'Unsupported body: {body_type}')
+    if body_type == 'static':
+        maps = texture(spec, grid, v, f, uv, size, n, np.tile([0., 0., 1.], (len(v), 1)))
+        for image, tag in zip(maps, ('color', 'normal', 'orm')):
+            Image.fromarray((np.clip(image, 0, 1) * 255 + .5).astype(np.uint8)).save(out / f'{spec.NAME}_{tag}.png')
+        np.savez(out / 'game.npz', v=v, n=n, f=f, uv=uv, w=np.empty((len(v), 0)), m=np.zeros(len(f), int))
+        (out / 'rig.json').write_text(json.dumps(dict(name=spec.NAME, body=body_type, bones=[], has_eye=False)))
+        return
+    if size == 512 and getattr(spec, 'PARTS', ()):
+        uv = uv.copy()
+        uv[..., 1] *= .84
     rig = bones(spec)
     w = weights(spec, rig, v, f)
     way = np.array([np.subtract(r[3], r[2]) for r in rig], float)
@@ -331,7 +344,7 @@ def main(name, folder, size=None):
     add(p, q, t, np.broadcast_to([.004, .996], (len(t), 3, 2)), 'head', 1)      # The dark corner of the eye picture.
     np.savez(out / 'game.npz', v=np.concatenate(V), n=np.concatenate(N), f=np.concatenate(F), uv=np.concatenate(UV),
              w=np.concatenate(W), m=np.concatenate(M))
-    (out / 'rig.json').write_text(json.dumps({'name': spec.NAME, 'fitted': bool(spec.warp.lattices or spec.strokes), 'bones': rig, 'jaw_open': spec.JAW_OPEN, 'clips': getattr(spec, 'CLIPS', None),
+    (out / 'rig.json').write_text(json.dumps({'name': spec.NAME, 'body': body_type, 'motion_module': getattr(spec, 'MOTION_MODULE', 'motion'), 'fitted': bool(spec.warp.lattices or spec.strokes), 'bones': rig, 'jaw_open': spec.JAW_OPEN, 'clips': getattr(spec, 'CLIPS', None),
                                               'game_clips': getattr(spec, 'GAME_CLIPS', None),
                                               'springs': getattr(spec, 'SPRINGS', ()), 'tail_scale': getattr(spec, 'TAIL_SCALE', 1.),
                                               'lid_out': [float(x) for x in np.array(spec.EYE['out']) / np.linalg.norm(spec.EYE['out'])]}))
