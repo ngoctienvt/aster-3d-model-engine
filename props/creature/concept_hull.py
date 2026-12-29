@@ -181,14 +181,21 @@ def section_field(folder,info):
     lateral = np.arange(-radius,radius+1,step)
     span = abs(lateral)[None,:]/scale
     along = depth[:,None]/scale
-    cap = np.interp(along,*zip(*info['sections']))
+    coordinate=along
+    if info.get('companion') and info['body']!='drake':
+        start,_,end,_=view['source_box']
+        coordinate=(along*scale-start)/(end-start)
+    cap = np.interp(coordinate,*zip(*info['sections']))
     volume = np.empty((len(levels),len(depth),len(lateral)),np.float32)
     for index,level in enumerate(levels):
         height = level/scale
         flank = distance[info['floor']-level,depth-left,None]
         width = cap.copy()
         offset = np.zeros_like(width)
-        if info['body']=='drake':
+        if info.get('companion') and info['body']!='drake':
+            from companion_profiles import section
+            flank,width,offset=section(info,along,height,flank,width,scale,lateral[None,:]/scale)
+        elif info['body']=='drake':
             from sky_profiles import drake_section
             flank,width,offset=drake_section(along,height,flank,width,lateral/scale,info['young'])
         elif info['body']=='serpent':
@@ -212,6 +219,8 @@ def section_field(folder,info):
             if height>125:
                 width=np.minimum(width,np.sqrt(np.maximum(1,2*width*flank)))
         radial=abs(span-offset)
+        if info['body']=='vulpine':
+            radial=np.where(along*scale>view['source_box'][0]+.49*(view['source_box'][2]-view['source_box'][0]),abs(lateral[None,:]/scale-offset),radial)
         volume[index]=scale*np.minimum(flank-.54*radial**2/width,width-radial)
     if info.get('crests'):
         for ridge in info['crests']:

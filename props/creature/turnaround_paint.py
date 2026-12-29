@@ -50,6 +50,13 @@ def finish(work,name,lod,rig_source):
             valid=mask[(yy+28).clip(0,len(mask)-1),xx]
             coords[:,:,1]+=inset*valid
         coords[:,:,0]+=left
+    if info.get('compact'):
+        blue,green,red=cv2.split(image.astype(float))
+        cloak=(green>red*1.19)&(blue>red*1.12)&(green>54)
+        cord=image[(red>green*1.55)&(red>blue*1.45)&(red>95)&(green<105)]
+        if len(cord):
+            pigment=np.median(cord,axis=0)
+            image[cloak]=np.clip(pigment*(green[cloak,None]/110),0,255)
     image=cv2.bilateralFilter(image,11,58,7)
     edge=16 if lod=='near' else 8;count=math.ceil(math.sqrt(len(faces)));size=edge*count;atlas=np.zeros((size,size,3),np.uint8)
     rows,cols=np.indices((edge,edge));first=np.maximum(0,(cols-2)/(edge-5));second=np.maximum(0,(rows-2)/(edge-5));total=np.maximum(first+second,1);basis=np.array([1-(first+second)/total,first/total,second/total]).reshape(3,-1).T
@@ -58,6 +65,15 @@ def finish(work,name,lod,rig_source):
     choice[:]=1
     if info['body']=='fan':
         choice[:]=np.where(direction[:,2]>=0,0,2)
+    elif info.get('companion') and info['body']!='drake':
+        side=views[1];left,top,right,bottom=side['source_box']
+        along=(side['centre']-tri.mean(1)[:,2]*scale-left)/(right-left)
+        choice[(along<.31)&(direction[:,2]>.38)]=0
+        choice[(along>.76)&(direction[:,2]<-.56)]=2
+        if info['body'] in ('squat','vulpine','hound'):
+            choice[:]=1
+            if info['body']=='hound':choice[(along<.25)&(direction[:,2]>.52)]=0
+        if info['body']=='bear':choice[(along>.27)&(along<.8)]=1
     elif info['body']=='quadruped':
         choice[(centers[:,2]>90)&(direction[:,2]>.24)&(centers[:,1]>91)]=0
     else:
@@ -66,7 +82,7 @@ def finish(work,name,lod,rig_source):
         pos=basis@maps[view][index];pixel=np.rint(pos).astype(int);origin=(index%count*edge,index//count*edge);col,row=origin
         atlas[row:row+edge,col:col+edge]=image[pixel[:,1].clip(0,len(image)-1),pixel[:,0].clip(0,image.shape[1]-1)].reshape(edge,edge,3)
         uv.append(((np.array([[2,2],[edge-3,2],[2,edge-3]])+.5+origin)/size).tolist())
-    if lod=='far' and info['body'] in ('fan','drake'):
+    if lod=='far' and (info.get('companion') or info['body'] in ('fan','drake')):
         size=512
         atlas=cv2.resize(atlas,(size,size))
     out=work/(name+'_lod_'+lod);out.mkdir(exist_ok=True);cv2.imwrite(str(out/'paint.png'),atlas)
@@ -77,6 +93,9 @@ def finish(work,name,lod,rig_source):
         if info['body'] in ('fan','drake'):
             from sky_profiles import sky_joint
             key=sky_joint(info,(lateral,height,depth),joints)
+        elif info.get('companion'):
+            from companion_profiles import joint
+            key=joint(info,(lateral,height,depth),joints)
         elif info['body']=='serpent':
             key='head' if depth>3.4 and height>4.25 else 'coil'+str(int(np.clip(round((5.2-depth)/.8),0,18)))
         elif depth< -1.39 and abs(lateral)<.21 and height<1.35:
