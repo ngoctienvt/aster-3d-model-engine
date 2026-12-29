@@ -72,8 +72,30 @@ func collapse(points: PackedVector3Array, faces: PackedInt32Array, budget: int, 
         faces = reduced
     return faces
 
-func reduce_surface(mesh: ArrayMesh, surface: int, budget: int, output: ArrayMesh) -> int:
+func style_surface(arrays: Array, piece: String, surface: int) -> void:
+    var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+    if piece == "ink-field-basket" and surface == 0:
+        for index in points.size():
+            var point := points[index]
+            var weight := smoothstep(1.34, 1.48, point.y)
+            point.x *= 1.0 + .49 * weight
+            point.y -= .52 * maxf(0., point.y - 1.34)
+            points[index] = point
+    elif piece == "ink-scabbard" and surface == 0:
+        for index in points.size():
+            points[index].x *= 1.48
+    elif piece == "ink-head" and surface == 0:
+        var coords: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+        for index in coords.size():
+            var delta := coords[index] - Vector2(.5, .455)
+            var weight := 1. - smoothstep(.038, .093, absf(delta.y))
+            coords[index].y += delta.y * .21 * weight
+        arrays[Mesh.ARRAY_TEX_UV] = coords
+    arrays[Mesh.ARRAY_VERTEX] = points
+
+func reduce_surface(mesh: ArrayMesh, surface: int, budget: int, output: ArrayMesh, piece: String) -> int:
     var arrays := mesh.surface_get_arrays(surface)
+    style_surface(arrays, piece, surface)
     var faces := collapse(arrays[Mesh.ARRAY_VERTEX],arrays[Mesh.ARRAY_INDEX],budget,mesh.surface_get_name(surface)!="ink-prop")
     var shapes := mesh.surface_get_blend_shape_arrays(surface)
     var remap := {}
@@ -125,7 +147,11 @@ func save(root: Window, file: String, recipe: String, lod: String) -> int:
             materials.append(part.get_surface_override_material(surface))
             var targets: Array = (FAR if lod=="far" else NEAR).get(slot,[])
             var budget: int = targets[surface] if surface<targets.size() else 60
-            var actual := reduce_surface(mesh,surface,budget,output)
+            if lod == "far" and spec.outfit.arms == "ink-field-sleeves":
+                var field := {"arms":[328], "top":[322], "back":[196,24], "belt":[36,16], "boots":[76], "hair":[110], "jewels":[20]}
+                if field.has(slot):
+                    budget = field[slot][surface]
+            var actual := reduce_surface(mesh,surface,budget,output,spec.outfit[slot])
             output.surface_set_name(surface,mesh.surface_get_name(surface))
             print(slot," ",materials.back().resource_name," ",mesh.surface_get_array_index_len(surface)/3," -> ",actual," target ",budget)
             total += actual
