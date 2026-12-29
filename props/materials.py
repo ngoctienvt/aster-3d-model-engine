@@ -395,7 +395,11 @@ def _ql_veined_stone(name, base_hex, dark_hex, light_hex, vein_hex, vein_scale=4
     strata = g.noise(g.place((1.4, 1.4, 3.6)), 1., 4., .58)
     fac = g.math('ADD', g.math('MULTIPLY', broad, .60), g.math('MULTIPLY', strata, .40), True)
     color = g.ramp(fac, [(.26, _hex(dark_hex)), (.52, _hex(base_hex)), (.78, _hex(light_hex))])
-    if moss_h > 0:
+    jade = name in ('ql_jade', 'ql_jade_gold')
+    if jade:
+        plane = g.noise(g.place((.44, .29, .68)), 1., 1., .34)
+        color = g.ramp(plane, [(.19, _hex(dark_hex)), (.44, _hex(base_hex)), (.77, _hex(light_hex))])
+    elif moss_h > 0:
         color = _ground_moss(g, color, height=moss_h, strength=.35)
     # Sparse crisp mineral vein band around noise value 0.5
     vn = g.noise(g.place((vein_scale, vein_scale, vein_scale * 1.3)), 1., 4., .60)
@@ -403,12 +407,16 @@ def _ql_veined_stone(name, base_hex, dark_hex, light_hex, vein_hex, vein_scale=4
     if name == 'ql_moonstone':
         altitude = g.node('SeparateXYZ', {'Vector': g.node('NewGeometry').outputs['Position']}).outputs['Z']
         color = g.mix(g.ramp(altitude, [(0., (1,1,1)), (.31, (0,0,0))]), color, _hex('#33414b') + (1.,))
-    if name in ('ql_river_crag','ql_moonstone','ql_rust'):
+    if jade or name in ('ql_river_crag','ql_moonstone','ql_rust'):
         axes = g.node('SeparateXYZ', {'Vector': g.node('NewGeometry').outputs['Position']}).outputs
         slope = g.math('ADD', g.math('MULTIPLY', axes['X'], .76), g.math('MULTIPLY', axes['Y'], .46))
         band = g.math('ADD', slope, g.math('MULTIPLY', axes['Z'], .48))
         warped = g.math('ADD', band, g.math('MULTIPLY', strata, .21))
         dist = g.math('ABSOLUTE', g.math('SUBTRACT', warped, .37))
+    if jade:
+        seam = g.math('FRACT', g.math('MULTIPLY', warped, .81))
+        dist = g.math('ABSOLUTE', g.math('SUBTRACT', seam, .41))
+        vein_width = .008 if name == 'ql_jade' else .004
     if name == 'ql_rust':
         dist = g.math('MINIMUM', dist, g.math('ABSOLUTE', g.math('ADD', warped, .035)))
     vein_mask = g.ramp(dist, [(0.0, (1, 1, 1)), (vein_width, (.8, .8, .8)), (vein_width * 2.2, (0, 0, 0))])

@@ -20,6 +20,9 @@ def build(kit):
         kit.slab((side*1.51,0,.94),(.94,.39,.11),DARK)
         roundel(kit,(side*1.52,0,1.69),.194,.4,RED,10)
         ray(kit,[(side*1.52,0,1.54),(side*1.52,0,2.27)],.024,GOLD)
+        for level in (1.49,1.91):
+            kit.collar((side*1.52,0,level),.17,.034,WOOD,10)
+        ray(kit,[(side*1.52,0,1.5),(side*1.52,0,1.18)],[.024,.061],RED)
     for level in (2.23,2.61): kit.slab((0,0,level),(4.45,.34,.16),WOOD)
     kit.roof((0,0,2.65),(4.81,1.93,.86),TEAL,sag=.18,eave_lift=.21,tile_cols=30,nu_lo=14,nv_lo=6)
     for side in (-1,1):

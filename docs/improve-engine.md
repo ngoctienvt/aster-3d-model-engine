@@ -85,6 +85,10 @@ foreach ($Test in $Tests.Keys) {
 
 Rà soát cảnh báo. Khi đổi nhận dạng, chạy [bài thử ảnh](../godot/tests/image-test.gd) với bộ ảnh mẫu sẵn có. Đối số ảnh bổ sung của bài này chỉ dành cho ca kiểm tra nhân vật cầm quạt. [Benchmark](../godot/tests/benchmark.gd) cần GPU. Truyền `-- wolf` sau đường dẫn script để đo đúng sói. Lượt đo ghi lại ảnh `shots/bench-*.png`, hãy lưu ảnh đối chứng trước khi chạy lại.
 
+### Đá ngọc và đồ nghi lễ
+
+Trong `props/kit.py`, `collar(center, radius, width, mat, sides)` tạo đai kín tiết diện thoi. `ql_jade` và `ql_jade_gold` dùng mạch xiên theo tọa độ thế giới, không phủ rêu. Với chi tiết cong gấp, hạ `UV_ANGLE` trong recipe từ mặc định 66 độ, rồi kiểm lại `uv_overlap_px` và mật độ texel bằng `props/check.py`.
+
 ## Khi bàn giao bản phát hành
 
 1. Lưu bản cũ. Đóng cửa sổ chạy thử của dự án. Kiểm tra [cấu hình xuất](../godot/export_presets.cfg) và template Windows khớp đúng bản Godot. Bản dựng đầy đủ cần `.build/windows_release_x86_64.exe` theo cấu hình hiện tại.

@@ -9,7 +9,7 @@ from recipes import ct_gate_base
 MARKERS = dict(ct_gate_base.MARKERS, seal_socket=(0, 0, .38))
 
 NAME = 'ct_gate'
-TEXTURE = 512
+TEXTURE = 1024
 INK_MODE = True
 SMOOTH_NORMALS = True
 CAGE = .040
@@ -37,6 +37,8 @@ def build(k):
             k.slab((px, py, 0.88), (0.32, 0.32, 0.08), 'ql_tile', bevel=.006)
 
             k.lathe([(.135, .92), (.115, 1.23), (.015, 1.41)], 'ql_jade', center=(px, py, 0), segs_lo=5)
-    k.begin('seal', pivot=(0, 0, .38), solid_mat={'color': (.13, .52, .44, 1), 'emission': (.1, .46, .35, 1), 'strength': .45})
+    k.collar((0,0,.42),.49,.028,'ql_jade',16)
+    k.collar((0,0,.36),.92,.022,'ql_tile',24)
+    k.begin('seal', pivot=(0, 0, .38), solid_mat={'color': (.13, .52, .44, 1), 'emission': (.1, .46, .35, 1), 'strength': .17})
     k.lathe([(.425, .38), (.44, .56), (.33, .63)], 'ql_jade', segs_lo=8)
     k.lathe([(.025, .68), (.39, 1.2), (.32, 1.49), (.018, 1.96)], 'ql_jade', segs_lo=8)

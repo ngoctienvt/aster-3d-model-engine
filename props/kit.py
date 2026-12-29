@@ -612,6 +612,10 @@ class Kit:
         bmesh.ops.transform(bm, matrix=Matrix.Translation(center), verts=bm.verts)
         return self._finish(bm, mat, wobble)
 
+    def collar(self, center, radius, width, mat, sides=16):
+        self.lathe([(radius-width, 0), (radius, -width), (radius+width, 0), (radius, width)],
+                   mat, sides, sides, center=center, closed=True)
+
     def lotus_inlay(self, center, radius, mat, petals=8, width=.017):
         cx, cy, level = center
         for index in range(petals):

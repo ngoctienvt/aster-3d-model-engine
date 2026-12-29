@@ -55,7 +55,7 @@ def build(k):
     for side in (-1, 1):
         k.slab((.56 + side * .34, 1.18, .72), (.11, .17, .59), 'ql_stone')
     k.slab((0, 1.11, 1.51), (2.33, .09, .11), 'ql_wood_dark')
-    ax, ay = -.68, 1.17
+    ax, ay = -.08, -1.06
     k.lathe([(0.0, 0.10), (0.30, 0.10), (0.26, 0.24), (0.25, 0.56), (0.0, 0.56)],
             'ql_wood', segs_hi=18, segs_lo=18, center=(ax, ay, 0.0), wobble=.006, closed=True)
     k.slab((ax, ay, 0.62), (0.34, 0.22, 0.12), 'ql_iron', bevel=.006)
@@ -80,6 +80,10 @@ def build(k):
             'ql_stone', segs_hi=20, segs_lo=20, center=(gx, gy, 0.72),
             turn=Matrix.Rotation(math.pi / 2, 4, 'X'), closed=True)
 
+    for offset in (-.72,-.44,-.16):
+        k.tube([(offset,.84,.63),(offset,.84,1.29)],.031,'ql_iron',segs_lo=6)
+    k.slab((ax+.09,ay,.95),(.13,.21,.095),'ql_stone_dark')
+    k.tube([(ax+.09,ay,.95),(ax+.49,ay+.18,.86)],.035,'ql_wood_light',segs_lo=6)
     k.begin('fire', mat_name='ct-forge-glow', cull=False,
             solid_mat={'color': (0.98, 0.46, 0.14, 1.0), 'emission': (0.98, 0.38, 0.10, 1.0),
                        'strength': 0.64, 'roughness': 0.5})
@@ -90,7 +94,7 @@ def build(k):
     k.slab((.68, .52, 2.99), (.39, .39, .37), 'ql_plaster')
     k.slab((.68, .52, 3.19), (.49, .49, .095), 'ql_stone_dark')
     k.slab((.68, .52, 3.24), (.32, .32, .018), 'ql_iron')
-    k.roof((0.0, 0.38, 1.78), (3.14, 2.16, 0.88), 'ql_tile',
+    k.roof((0.0, 0.47, 1.78), (3.14, 1.99, 0.88), 'ql_tile',
            sag=0.16, eave_lift=0.16, thick=0.085, tile_cols=20,
            nu_lo=10, nv_lo=8)
     for side in (-1, 1):

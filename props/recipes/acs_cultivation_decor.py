@@ -3,6 +3,7 @@ from recipes.acs_ritual import *
 NAME = 'acs_cultivation_decor'
 INK_MODE = True
 TEXTURE = 2560
+UV_ANGLE = 38
 FOOTPRINT = (2, 2)
 
 
@@ -24,6 +25,9 @@ def build(kit):
     coil = [(.595-step*.0039, step*tau/20, .79+step*.0415) for step in range(21)]
     ray(kit,[(radius*cos(angle),radius*sin(angle),height) for radius,angle,height in coil],.038,JADE,8)
     ray(kit,[(.56,0,1.62),(.54,.22,1.78),(.52,.42,1.8)],[.076,.11,.067],JADE)
+    for side in (-1, 1):
+        kit.slab((side*.89,0,2.08),(.105,.16,.59),WOOD,turn=Matrix.Rotation(side*.68,4,'Y'))
+        kit.collar((side*1.01,0,.33),.155,.025,GOLD,8)
     kit.begin('guzheng')
     for side in (-1,1):
         kit.slab((side*.87,0,.352),(.122,.611,.704),WOOD)

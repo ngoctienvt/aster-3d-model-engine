@@ -57,12 +57,13 @@ def build(k):
     # Front stone step slab at -Y.
     k.slab((0.0, 0.65, 0.07), (0.42, 0.18, 0.14), 'ql_stone_dark', bevel=.008)
 
-    # Luminous jade spirit basin + floating core orb.
+    k.collar((0,0,.135),.674,.017,'ql_stone_dark',24)
+    k.lathe([(.244,.288),(.238,.333),(.168,.358),(.0,.369)], 'ql_jade', segs_lo=20)
     k.begin('crystal', mat_name='ct-jade-glow', cull=False,
-            solid_mat={'color': (0.28, 0.88, 0.72, 1.0), 'emission': (0.16, 0.76, 0.58, 1.0),
-                       'strength': .45, 'roughness': 0.35})
+            solid_mat={'color': (.08, .42, .32, 1.0), 'emission': (0.16, 0.76, 0.58, 1.0),
+                       'strength': .14, 'roughness': 0.35})
     k.lathe([(0.0, 0.30), (0.25, 0.30), (0.25, 0.26), (0.0, 0.26)],
             'ql_water', segs_hi=24, segs_lo=12, cap_bot=False, cap_top=False)
     # Floating faceted spirit jade crystal above basin for clear distant silhouette.
-    k.lathe([(0.0, 0.52), (0.14, 0.72), (0.18, 0.90), (0.12, 1.08), (0.0, 1.22)],
+    k.lathe([(0.0, 0.41), (0.11, 0.51), (0.135, 0.64), (0.09, 0.75), (0.0, .88)],
             'ql_jade', segs_hi=12, segs_lo=8, cap_bot=False, cap_top=False)

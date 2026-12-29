@@ -56,6 +56,14 @@ def arena(kit, beast):
                     point(step-2, 4.6)], ink, bottom=-.012, top=.008)
         block(kit, [point(step, 3.75), point(step+1, 4.6), point(step, reach-.48),
                     point(step-1, 4.6)], accent, bottom=-.006, top=.014)
+    for sector in range(0, 96, 12):
+        for sign in (-1, 1):
+            lengths = {'deer': (8.1, 10.6, 11.3), 'crane': (7.4, 9.1, 10.8), 'tiger': (7., 10.9, 12.3)}[beast]
+            for index, length in enumerate(lengths):
+                start = sector + sign*(index+1)
+                tip = start + sign * {'deer': 1.3, 'crane': 2.7, 'tiger': -.5}[beast]
+                block(kit, [point(start, 6.7+index*.37), point((start+tip)*.5+.47, (length+6.7+index*.37)*.5),
+                            point(tip, length), point((start+tip)*.5-.47, (length+6.7+index*.37)*.5)], ink, -.016, .009)
     for band, (inner, outer, material) in enumerate([(3, 3.18, ink), (3.18, 7, field), (7, 11, field),
             (11, 14, field), (14, 14.24, ink), (14.24, 16.4, field), (16.4, 16.62, accent),
             (16.62, 17.72, ink), (17.72, 18, 'stone_dark')]):

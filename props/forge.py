@@ -104,7 +104,7 @@ def dump(objects, file):
     return int(sum(len(f) for f in faces))
 
 
-def unwrap(objects, size, mark_sharp=True):
+def unwrap(objects, size, mark_sharp=True, angle=66):
     for o in objects:
         select([o])
         mod = o.modifiers.new('tri', 'TRIANGULATE')
@@ -113,7 +113,7 @@ def unwrap(objects, size, mark_sharp=True):
     select(objects)
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0., correct_aspect=True)
+    bpy.ops.uv.smart_project(angle_limit=math.radians(angle), island_margin=0., correct_aspect=True)
     bpy.ops.uv.select_all(action='SELECT')
     bpy.ops.uv.average_islands_scale()
     bpy.ops.uv.pack_islands(rotate=True, rotate_method='AXIS_ALIGNED', shape_method='CONVEX', margin_method='FRACTION', margin=6 / size)
@@ -396,7 +396,7 @@ def main(name, size=None):
     solid_keys = [k for k, p in light.parts.items() if p.get('solid_mat')]
     if baked_keys:
         mark_sharp = not ((ink_mode or semi_pbr_mode) and getattr(recipe, 'SMOOTH_NORMALS', True))
-        unwrap([low[k] for k in baked_keys], size, mark_sharp=mark_sharp)
+        unwrap([low[k] for k in baked_keys], size, mark_sharp=mark_sharp, angle=getattr(recipe, 'UV_ANGLE', 66))
     for k in direct_keys + solid_keys:
         select([low[k]])
         mod = low[k].modifiers.new('tri', 'TRIANGULATE')

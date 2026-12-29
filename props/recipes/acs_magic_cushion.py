@@ -13,7 +13,8 @@ def build(kit):
         angle = tau*index/12
         ray(kit,[(sin(angle)*radius,cos(angle)*radius,level) for radius,level in [(.3,.104),(.5,.16),(.69,.36)]],[.091,.143,.012],JADE,6)
     roundel(kit,(0,0,.16),.48,.18,'ql_quilt')
-    loop(kit,.454,.295,.012,GOLD)
+    kit.collar((0,0,.316),.434,.014,GOLD)
+    kit.collar((0,0,.34),.302,.009,TEAL)
     kit.begin('bagua_cushion')
     roundel(kit,(0,0,0),.69,.17,'ql_sack',24)
     roundel(kit,(0,0,.16),.62,.055,INK,8)

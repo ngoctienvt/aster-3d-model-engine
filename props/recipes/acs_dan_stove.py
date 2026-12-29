@@ -9,7 +9,11 @@ FOOTPRINT = (2, 2)
 def build(kit):
     kit.begin('body')
     vessel(kit,1.24,True)
-    for part, color, height in [('fire',(.98,.18,.035,1),.38),('frost',(.16,.76,.88,1),.59)]:
+    for index in range(8):
+        angle = tau*(index+.5)/8
+        ray(kit,[(sin(angle)*radius,cos(angle)*radius,level) for radius,level in ((.91,1.55),(.74,1.68),(.59,1.83),(.23,1.93))],.024,TEAL,5)
+    kit.collar((0,0,2.18),.154,.027,GOLD)
+    for part, color, height in [('fire',(.76,.15,.035,1),.38),('frost',(.16,.76,.88,1),.59)]:
         kit.begin(part,solid_mat={'color':color,'emission':color,'strength':.45})
         for index in range(8):
             angle = tau*index/8
