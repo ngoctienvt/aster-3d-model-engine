@@ -135,12 +135,7 @@ def build(k):
     k.slab((0., -.59, 1.582), (2.94, .115, .105), 'ql_wood_dark')
     k.roof((0.0, 0.0, 1.60), (3.32, 1.84, 0.68), 'ql_tile',
            sag=0.16, eave_lift=0.13, thick=0.075, tile_cols=22,
-           ridge_mat='ql_tile_trim', nu_lo=10, nv_lo=6)
-    for side in (-1, 1):
-        fx = 1.65 * side
-        k.tube([(fx - side * 0.06, 0.0, 2.29), (fx + side * 0.06, 0.0, 2.42)],
-               [0.055, 0.032], 'ql_tile_trim', segs_hi=10, segs_lo=5)
-        k.rod((fx + side * 0.07, 0.0, 2.44), (side * 0.3, 0.0, 1.0), 0.030, 0.036, 'ql_gold', bevel=.004)
+           nu_lo=10, nv_lo=6)
     for side in (-1, 1):
         k.slab((side * 1.30, 0., 1.871), (.115, .112, .48), 'ql_wood_dark')
         for depth in (-1, 1):

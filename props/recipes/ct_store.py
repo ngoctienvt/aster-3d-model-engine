@@ -98,12 +98,7 @@ def build(k):
     k.begin('roof')
     k.roof((0.0, 0.0, 1.94), (3.12, 2.74, 0.92), 'ql_tile',
            sag=0.16, eave_lift=0.16, thick=0.085, tile_cols=20,
-           ridge_mat='ql_tile_trim', nu_lo=10, nv_lo=8)
-    for side in (-1, 1):
-        fx = 1.55 * side
-        k.tube([(fx - side * 0.07, 0.0, 2.88), (fx + side * 0.07, 0.0, 3.04)],
-               [0.064, 0.036], 'ql_tile_trim', segs_hi=10, segs_lo=5)
-        k.rod((fx + side * 0.08, 0.0, 3.06), (side * 0.3, 0.0, 1.0), 0.036, 0.042, 'ql_gold', bevel=.005)
+           nu_lo=10, nv_lo=8)
     for side in (-1, 1):
         k.slab((side * .96, 0., 2.284), (.112, .104, .794), 'ql_wood_dark')
         for depth in (-1, 1):
