@@ -63,3 +63,15 @@ results/cut-check-1301/
 results/hai-ly-before/
 results/hai-ly-review/
 characters/cut-check-1301/
+
+# Generated character trial runs, viewer dumps, prop outputs, and design logs
+logs/designs/
+results/*/
+props/out/*/
+characters/*/
+!characters/frost_brute/
+!characters/frost_cantor/
+!characters/frost_singer/
+!characters/frost_wolf/
+!characters/mirror_guard/
+
