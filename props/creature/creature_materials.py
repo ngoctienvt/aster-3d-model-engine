@@ -43,6 +43,22 @@ def paint(folder, panels, size):
             shade += .14*fibers-.22*distance+.29*shaft
             relief += .09*fibers+.33*shaft
             tint = tint+(np.array([220,151,79])-tint)*(.52*along**3+.36*shaft)[:,:,None]
+        if kind in ('fur','coal'):
+            strokes = np.sin(around*263+5*np.sin(around*29+along*8)+along*23)
+            shade += .085*strokes+.055*np.sin(around*67+along*16)
+            relief += .12*strokes
+            ao *= .8+.2*np.sin(along*np.pi)
+            if kind=='coal':
+                crack = np.clip(1-abs(np.sin(along*17+.7*np.sin(around*32)+.21*np.sin(around*86)))*9,0,1)
+                tint = tint+(np.array([212,76,42])-tint)*crack[:,:,None]
+                relief -= .42*crack
+        if kind in ('stone','antler'):
+            vein = np.sin(along*13+around*9+1.7*np.sin(around*18+along*5)+grain*5)
+            fleck = np.clip((vein-(.87 if kind=='antler' else .65))*7,0,1)
+            hue = [220,181,104] if kind=='antler' else [120,150,92]
+            tint = tint+(np.array(hue)-tint)*fleck[:,:,None]
+            relief += .15*vein+.25*fleck
+            shade += .08*vein
         if kind == 'eye':tint = np.array([245,208,116])
         region = np.s_[top:bottom,left:right]
         canvas[region] = np.clip(tint*shade[:,:,None],0,255)

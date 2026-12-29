@@ -75,14 +75,32 @@ def forge(name, out, far):
     if sun:
         angles = np.linspace(0,2*np.pi-.015,33)
         add(['halo']*33,[point('halo')+scale*np.array([2.04*np.cos(angle),2.04*np.sin(angle),-.57*np.sin(angle)]) for angle in angles],[.09*scale]*33,'DCB568','halo')
+    points,faces,weights,uv = loft(folder,paths,joints,scale,mini,far)
+    factor = (1.2 if mini else 14 if bird or sun else 17)/np.ptp(points,axis=0)[0 if bird else 2]
+    offset = (points.min(0)+points.max(0))/2
+    offset[1] = points[:,1].min()
+    points = (points-offset)*factor
+    joints = {key:[parent,((point(key)-offset)*factor).tolist() if parent else [0,0,0]] for key,(parent,_) in joints.items()}
+    motion = animate(joints,scale*factor,bird,sun,mini)
+    if 'sweep' in motion['clips']:motion['markers']['sweep']={'impact':.8}
+    print(folder.name,len(faces),flush=True)
+    np.savez(folder/'source.npz',points=points[:,[0,2,1]],faces=faces)
+    (folder/'loft.json').write_text(json.dumps(dict(points=points.tolist(),faces=faces,uv=np.array(uv).tolist(),weights=weights,joints=joints,**motion)))
+
+
+def loft(folder,paths,joints,scale,mini,far,land=False):
     size = 1024 if mini else 2048
     boxes = paint(folder,[(path[3],path[4]) for path in paths],size)
     points,faces,weights,uv = [],[],[],[]
     budget = (1470 if far else 5500) if mini else (3490 if far else 13600)
     priority = np.array([32 if kind=='scale' else 8 if kind=='halo' or len(keys)>4 else 4 if index==0 else 1 for index,(keys,_,_,_,kind,_) in enumerate(paths)])
+    if land:
+        budget = (1580 if far else 5850) if mini else (3510 if far else 13200)
+        priority = np.array([12 if index==0 else 3 if len(keys)>4 else 1 for index,(keys,*rest) in enumerate(paths)])
     for panel,(keys,centers,radii,color,kind,flat) in enumerate(paths):
         allot = budget*priority[panel]/sum(priority)
         sides = (8 if far else 18) if priority[panel]>1 else (3 if far and mini else 4 if far else 8)
+        if land and priority[panel]==1:sides = (4 if far else 7) if mini else (5 if far else 9)
         rings = max(2,round(allot/(2*sides)))
         curve = CubicSpline(np.linspace(0,1,len(keys)),centers)
         width = CubicSpline(np.linspace(0,1,len(keys)),radii)
@@ -91,7 +109,7 @@ def forge(name, out, far):
             points.append(position)
             coord = ratio*(len(keys)-1)
             labels = keys
-            if keys[0].startswith(('wing','elbow','primary')):
+            if not land and keys[0].startswith(('wing','elbow','primary')):
                 suffix = keys[0][-1]
                 labels = ['body','wing'+suffix,'elbow'+suffix,'primary'+suffix]
                 coord = np.interp(abs(position[0])/scale,[0,.67,2.24,3.83],[0,1,2,3])
@@ -107,6 +125,7 @@ def forge(name, out, far):
             tangent = unit(curve(ratio,1))
             normal = np.array([0.,-1.,0.]) if row==0 else normal
             if kind=='halo':normal=np.array([0.,.28,1.])
+            if abs(tangent@normal)>.995:normal=np.array([1.,0.,0.])
             across = unit(np.cross(tangent,normal))
             normal = np.cross(across,tangent)
             for column in range(sides):
@@ -124,19 +143,14 @@ def forge(name, out, far):
                 if row==rings-1:face([first,second,origin+1+rings*sides],[(along,lower),(along,upper),(1,(lower+upper)/2)])
         vertex(centers[-1],1)
     points = np.array(points)
-    factor = (1.2 if mini else 14 if bird or sun else 17)/np.ptp(points,axis=0)[0 if bird else 2]
-    offset = (points.min(0)+points.max(0))/2
-    offset[1] = points[:,1].min()
-    points = (points-offset)*factor
-    joints = {key:[parent,((point(key)-offset)*factor).tolist() if parent else [0,0,0]] for key,(parent,_) in joints.items()}
-    motion = animate(joints,scale*factor,bird,sun,mini)
-    if 'sweep' in motion['clips']:motion['markers']['sweep']={'impact':.8}
-    print(folder.name,len(faces),flush=True)
-    np.savez(folder/'source.npz',points=points[:,[0,2,1]],faces=faces)
-    (folder/'loft.json').write_text(json.dumps(dict(points=points.tolist(),faces=faces,uv=np.array(uv).tolist(),weights=weights,joints=joints,**motion)))
+    return points,faces,weights,uv
 
 
 if __name__=='__main__':
+    if '--guardians' in sys.argv:
+        from guardian_lofts import build_all
+        build_all(Path(sys.argv[1]),loft)
+        sys.exit()
     for name in NAMES:
         make(name,False,Path(sys.argv[1]))
         for far in (False,True):forge(name,Path(sys.argv[1]),far)

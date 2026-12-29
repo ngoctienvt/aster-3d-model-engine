@@ -64,6 +64,28 @@ func build():
             bake(id,lod)
     quit()
 
+func make_surface(data,band):
+    var surface=SurfaceTool.new()
+    surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for face in data.faces.size():
+        if (data.faces[face][0]>=data.get('collar',INF))!=band:continue
+        for corner in [0,2,1]:
+            var index=int(data.faces[face][corner])
+            var pair=data.uv[face][corner]
+            surface.set_uv(Vector2(pair[0],pair[1]))
+            surface.set_normal(vec(data.normals[index]))
+            var bones=PackedInt32Array([0,0,0,0])
+            var weights=PackedFloat32Array([0,0,0,0])
+            for slot in data.weights[index].size():
+                bones[slot]=int(data.weights[index][slot][0])
+                weights[slot]=data.weights[index][slot][1]
+            surface.set_bones(bones)
+            surface.set_weights(weights)
+            surface.add_vertex(vec(data.points[index]))
+    surface.index()
+    surface.generate_tangents()
+    return surface.commit()
+
 func bake(id,lod):
     var folder='res://'+id+'_lod_'+lod+'/'
     var data=JSON.parse_string(FileAccess.get_file_as_string(folder+'skin.json'))
@@ -93,25 +115,18 @@ func bake(id,lod):
     shell.owner=actor
     shell.skeleton=NodePath('..')
     shell.skin=skin
-    var surface=SurfaceTool.new()
-    surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-    for face in data.faces.size():
-        for corner in [0,2,1]:
-            var index=int(data.faces[face][corner])
-            var pair=data.uv[face][corner]
-            surface.set_uv(Vector2(pair[0],pair[1]))
-            surface.set_normal(vec(data.normals[index]))
-            var bones=PackedInt32Array([0,0,0,0])
-            var weights=PackedFloat32Array([0,0,0,0])
-            for slot in data.weights[index].size():
-                bones[slot]=int(data.weights[index][slot][0])
-                weights[slot]=data.weights[index][slot][1]
-            surface.set_bones(bones)
-            surface.set_weights(weights)
-            surface.add_vertex(vec(data.points[index]))
-    surface.index()
-    surface.generate_tangents()
-    shell.mesh=surface.commit()
+    shell.mesh=make_surface(data,false)
+    if data.has('collar'):
+        var band=MeshInstance3D.new()
+        band.name='PhongMask'
+        rig.add_child(band)
+        band.owner=actor
+        band.skeleton=NodePath('..')
+        band.skin=skin
+        band.mesh=make_surface(data,true)
+        band.visible=false
+        band.material_override=StandardMaterial3D.new()
+        band.material_override.resource_local_to_scene=true
     var material=ShaderMaterial.new()
     material.shader=Shader.new()
     material.shader.code=FileAccess.get_file_as_string('res://creature_painterly.gdshader')
@@ -155,8 +170,8 @@ func bake(id,lod):
     for clip in data.clips:
         var action=Animation.new()
         action.length=data.clips[clip][-1][0]
-        if clip in ['fly','idle']:action.loop_mode=Animation.LOOP_LINEAR
-        if data.markers.has(clip):action.add_marker('impact',data.markers[clip].impact)
+        if clip in ['fly','idle','walk','run','sleep','carry']:action.loop_mode=Animation.LOOP_LINEAR
+        for label in data.markers.get(clip,{}):action.add_marker(label,data.markers[clip][label])
         for key in names:
             var pos=action.add_track(Animation.TYPE_POSITION_3D)
             var rot=action.add_track(Animation.TYPE_ROTATION_3D)
@@ -199,11 +214,16 @@ func bake(id,lod):
             push_error(id+' '+lod+' '+key+' pixels differ')
             quit(1)
             return
+    if data.has('collar'):
+        var band=rig.get_node('PhongMask')
+        assert(not band.visible and band.mesh.get_surface_count()==1)
+        band.material_override.albedo_color=Color('277568')
+        band.visible=true
     print(id,' ',lod,' exact RGB + mipmaps')
     assert(player.get_animation_list().size()==data.clips.size())
     for clip in player.get_animation_list():
         var action=player.get_animation(clip)
-        if data.markers.has(clip):assert(is_equal_approx(action.get_marker_time('impact'),.8))
+        for label in data.markers.get(clip,{}):assert(is_equal_approx(action.get_marker_time(label),data.markers[clip][label]))
         player.play(clip)
         for phase in [0,.15,.35,.5,.6,.8,1]:
             player.seek(action.length*phase,true)
