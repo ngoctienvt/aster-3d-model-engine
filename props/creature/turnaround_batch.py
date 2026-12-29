@@ -73,16 +73,29 @@ for file in ['project.godot','toon.gdshader','ink-line.gdshader','cultivation-sh
 for file in ['turnaround_pack.gd','turnaround_angles.gd']:shutil.copy(base/file,work)
 for house in ['ct_well','ct_stove','ct_store']:shutil.copy(game/(house+'.glb'),assets)
 if 'pack' in sys.argv:
-    run('pack',slot+[godot,'--headless','--path',work,'--script','res://turnaround_pack.gd','--',*names])
-    ids=[]
+    packer=slot+[godot,'--headless','--path',work,'--script','res://turnaround_pack.gd','--']
+    groups={}
     for name in names:
         group='acs_mini_beasts' if name.startswith('Mini') else name
         if 'companions' in sys.argv:group=('acs_wild_beasts/' if name=='Panda' else 'acs_lingshou/')+name
         if 'wild' in sys.argv:group='acs_wild_beasts/'+name
+        groups[name]=group
+        for lod in ('near','far'):
+            (work/f'{name}_lod_{lod}'/'.gdignore').touch(exist_ok=True)
+    entries=[f'{name}={group}' for name,group in groups.items()]
+    run('prepare',packer+['--prepare',*entries])
+    run('import',slot+[godot,'--headless','--path',work,'--import'])
+    run('pack',packer+entries)
+    ids=[]
+    for name,group in groups.items():
         target=dest/'creatures'/group
         target.mkdir(exist_ok=True,parents=True)
-        for scene in (assets/'creatures'/name).glob('*.scn'):
+        source=assets/'creatures'/name
+        for scene in source.glob('*.scn'):
             shutil.copy(scene,target/(('MiniFeng_' if name=='MiniFeng' else '')+scene.name))
+        for texture in (assets/'creatures'/group).glob(('MiniFeng_' if name=='MiniFeng' else '')+'hide*.png'):
+            for suffix in ('','.import'):
+                shutil.copy(str(texture)+suffix,target/(texture.name+suffix))
         if group not in ids:ids.append(group)
     if 'companions' in sys.argv:ids=['acs_lingshou']
     if 'wild' in sys.argv:ids=['acs_wild_beasts']
