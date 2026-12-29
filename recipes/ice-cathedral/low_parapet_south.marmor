@@ -1,0 +1,48 @@
+units("m")
+
+# Camera-Safe Low Ruined South Parapet & Curb (4.0m wide x 0.95m deep x 0.95..1.25m tall)
+# Placed along south (+Z, camera-facing) corridor edges so ChaseCamera (BACK=6.4m) NEVER gets occluded!
+
+def slate(p, col="#34445E") = p
+  | mat("ice_granite", color=col, roughness=0.78, metallic=0.0)
+  | paint("#222F45", mask="noise", amount=0.50, scale=0.38, opacity=0.45)
+
+def dark_slate(p) = p
+  | mat("ice_granite_dark", color="#1D273B", roughness=0.82, metallic=0.0)
+
+def brass(p) = p
+  | mat("ice_brass", color="#B8904C", roughness=0.32, metallic=0.86)
+
+def snow(p) = p
+  | mat("ice_snow", color="#C0D1E6", roughness=0.86, metallic=0.0)
+
+# Stepped curb base & broken crenellated low parapet wall
+_curb = box(4.0, 0.96, 0.36, z0=0) | bevel("top_rim", 0.03, 1) | dark_slate()
+
+_low_wall = box(3.84, 0.64, 0.56, z0=0.34)
+  | cut(box(1.15, 1.0, 0.44, z0=0.68, at=(0.35, 0, 0)))
+  | bevel(sharp, 0.022, 1)
+  | slate()
+
+# End bollards framing the 4m bay cleanly
+_posts = box(0.62, 0.86, 1.18, z0=0, at=(-1.70, 0, 0))
+  | add(box(0.62, 0.86, 1.02, z0=0, at=(1.70, 0, 0)))
+  | bevel("top_rim", 0.03, 2)
+  | slate("#3D506E")
+
+_brass = box(0.68, 0.92, 0.08, z0=0.84, at=(-1.70, 0, 0))
+  | add(box(0.68, 0.92, 0.08, z0=0.74, at=(1.70, 0, 0)))
+  | brass()
+
+_snow = box(1.55, 0.72, 0.14, z0=0.86, at=(-0.85, 0, 0))
+  | add(box(0.95, 0.70, 0.12, z0=0.84, at=(1.15, 0, 0)))
+  | bevel("top_rim", 0.04, 2)
+  | snow()
+
+parapet = _curb
+  | add(_low_wall, material_mode="transfer")
+  | add(_posts, material_mode="transfer")
+  | add(_brass, material_mode="transfer")
+  | add(_snow, material_mode="transfer")
+
+game_ready(engine="three", parts=["parapet"], name="low_parapet_south", target_tris=900, texture_size=512, lods=[1.0, 0.4], collision="box", ao_map=false)

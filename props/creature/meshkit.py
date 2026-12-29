@@ -71,6 +71,43 @@ def _grid_quads(nu, nv, wrap_u=False, wrap_v=False):
     return np.array(f, np.int32)
 
 
+def corner_normals(triangles, crease_deg=55):
+    """Angle-weighted normals per triangle corner, welding positions only for lighting.
+
+    Pass one connected shell at a time. UV seams may have duplicate positions.
+    """
+    faces = np.asarray(triangles, dtype=np.float64)
+    if faces.ndim != 3 or faces.shape[1:] != (3, 3) or not len(faces) or not np.isfinite(faces).all():
+        raise ValueError('Expected finite triangles of shape (N, 3, 3)')
+    if not 0 <= crease_deg <= 180:
+        raise ValueError('Crease angle must be in [0, 180]')
+    edges = np.roll(faces, -1, axis=1) - faces
+    cross = np.cross(edges[:, 0], edges[:, 1])
+    if np.any(np.linalg.norm(cross, axis=1) <= 1e-14):
+        raise ValueError('Cannot shade a degenerate triangle')
+    plane = _norm(cross).repeat(3, axis=0)
+    directions = _norm(edges)
+    dots = (-np.roll(directions, 1, axis=1) * directions).sum(axis=2)
+    weighted = plane * np.arccos(np.clip(dots, -1, 1)).reshape(-1, 1)
+    points, ids = np.unique(faces.reshape(-1, 3), axis=0, return_inverse=True)
+    ids = ids.ravel()
+    sums = np.zeros_like(points)
+    np.add.at(sums, ids, weighted)
+    normals = _norm(sums)[ids]
+    if crease_deg < 180:
+        threshold = np.cos(np.radians(crease_deg)) - 1e-12
+        for run in np.split(np.argsort(ids), np.cumsum(np.bincount(ids))[:-1]):
+            # A triangle fan can have thousands of faces at a single pole.
+            for start in range(0, len(run), 64):
+                chunk = run[start:start+64]
+                adjacent = plane[chunk] @ plane[run].T >= threshold
+                if not adjacent.all():
+                    normals[chunk] = _norm(adjacent @ weighted[run])
+    invalid = (normals * plane).sum(axis=1) <= 0
+    normals[invalid] = plane[invalid]
+    return normals.reshape(faces.shape)
+
+
 def _smooth_normals(v, f):
     n = np.zeros_like(v, np.float64)
     a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
@@ -162,6 +199,17 @@ class Builder:
             bones=[bones] if isinstance(bones, str) else list(bones),
             paint=paint, rough=rough, metal=metal, emit=emit, tile=tile,
         ))
+
+    def smooth_part(self, index=-1, crease_deg=55):
+        """Shade a finished part, splitting only where a vertex needs multiple normals."""
+        part = self.parts[index]
+        faces = part['f']
+        normals = corner_normals(part['v'][faces], crease_deg).reshape(-1, 3)
+        keys = np.column_stack((faces.ravel(), normals.round(7)))
+        _, first, ids = np.unique(keys, axis=0, return_index=True, return_inverse=True)
+        pick = faces.ravel()[first]
+        part.update(v=part['v'][pick], uv=part['uv'][pick], n=normals[first].astype(np.float32),
+                    f=ids.reshape(faces.shape).astype(np.int32))
 
     def mirror_add(self, fn, *args, **kwargs):
         before = len(self.parts)

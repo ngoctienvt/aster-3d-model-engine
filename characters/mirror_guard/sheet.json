@@ -1,0 +1,37 @@
+{
+  "image": "design.jpg",
+  "pixels_per_metre": 318.18,
+  "floor": 760,
+  "views": [
+    {
+      "name": "front",
+      "yaw": 0,
+      "centre": 300,
+      "span": [
+        0,
+        565
+      ],
+      "above": 0
+    },
+    {
+      "name": "side",
+      "yaw": -80,
+      "centre": 734,
+      "span": [
+        565,
+        919
+      ],
+      "above": 0
+    },
+    {
+      "name": "back",
+      "yaw": 180,
+      "centre": 1172,
+      "span": [
+        919,
+        1467
+      ],
+      "above": 0
+    }
+  ]
+}

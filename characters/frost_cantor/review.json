@@ -1,0 +1,6 @@
+[
+  {"id": "organ-pipes", "view": "front", "where": "back shoulders", "ask": "Does the boss have six antique-bronze cathedral organ pipes capped with ivory glacier crystal bursts rising symmetrically behind the shoulders?", "pass": "yes", "severity": "block", "lever": "organ rack section in creature.py"},
+  {"id": "mitre-crown", "view": "front", "where": "head", "ask": "Does the head wear a tall split-crest frosted cathedral mitre crown over a sculpted dark stone face with glowing lavender eyes?", "pass": "yes", "severity": "block", "lever": "head and mitre section in creature.py"},
+  {"id": "conductor-staff", "view": "front", "where": "right hand", "ask": "Does the right hand hold a tall antique-bronze conductor baton-staff topped with a spiked concentric ring framing a glowing lavender crystal?", "pass": "yes", "severity": "block", "lever": "staff section in creature.py"},
+  {"id": "vestments-stoles", "view": "front", "where": "torso and robe", "ask": "Are ornate dark cathedral vestments paired with an ivory frosted lace shoulder cape and two pale vertical stole panels down the chest?", "pass": "yes", "severity": "fix", "lever": "robe, cape_mantle, and stole tubes in creature.py"}
+]

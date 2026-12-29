@@ -1,0 +1,6 @@
+[
+  {"id": "ice-mane", "view": "side", "where": "neck and shoulders", "ask": "Does the wolf have a flowing layered mane of curved ivory glacier-ice blades sweeping back along its neck and shoulders?", "pass": "yes", "severity": "block", "lever": "dorsal_locks and side_locks in creature.py"},
+  {"id": "basalt-plates", "view": "front", "where": "shoulders and forelegs", "ask": "Are carved dark basalt armor plates with glowing lavender fissures visible on the shoulders and forelegs?", "pass": "yes", "severity": "fix", "lever": "shoulder armor curved_lock in creature.py"},
+  {"id": "ice-tail", "view": "side", "where": "tail tip", "ask": "Does the tail end in a pale faceted ice-blade plume?", "pass": "yes", "severity": "fix", "lever": "tail2/tail3 curved_lock in creature.py"},
+  {"id": "no-horn", "view": "front", "where": "forehead", "ask": "Are luminous pale-lavender eyes clearly visible on the wolf head with no forehead horn?", "pass": "yes", "severity": "block", "lever": "head section in creature.py"}
+]

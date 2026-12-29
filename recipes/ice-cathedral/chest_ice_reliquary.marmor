@@ -1,0 +1,30 @@
+units("m")
+
+# Ornate Frozen Gothic Reliquary Treasure Chest (1.45m wide x 1.15m tall x 0.92m deep)
+# Placed in the optional elite Mirror Guard alcove (`side` room at x=-15, z=-12).
+
+def iron(p) = p | mat("ice_iron_frost", color="#222B3B", roughness=0.42, metallic=0.78)
+def slate(p) = p | mat("ice_granite_dark", color="#29354C", roughness=0.76, metallic=0.0)
+def brass(p) = p | mat("ice_brass", color="#C49A52", roughness=0.28, metallic=0.88)
+def rune(p) = p | mat("ice_rune_mat", color="#7CE8FF", roughness=0.20, metallic=0.0)
+
+_base = box(1.52, 0.98, 0.16, z0=0) | bevel("top_rim", 0.025, 1) | slate()
+_body = box(1.36, 0.84, 0.56, z0=0.14) | bevel(sharp, 0.02, 1) | iron()
+_lid = cyl(0.42, 1.38, segs=12) | rot(0, 90, 0) | scale(1.0, 1.0, 0.82) | move(0, 0, 0.70)
+  | cut(box(2.0, 2.0, 1.0, z0=-0.30))
+  | iron()
+
+_bands = box(0.11, 0.89, 0.60, z0=0.14, at=(-0.58, 0, 0))
+  | add(box(0.11, 0.89, 0.60, z0=0.14, at=(0.58, 0, 0)))
+  | add(box(0.11, 0.89, 0.60, z0=0.14, at=(0, 0, 0)))
+  | add(box(1.42, 0.90, 0.09, z0=0.66))
+  | add(box(0.28, 0.14, 0.30, at=(0, -0.44, 0.66)) | bevel(sharp, 0.015, 1))
+  | brass()
+
+_lock_gem = box(0.14, 0.08, 0.14) | rot(0, 45, 0) | move(0, -0.50, 0.66) | rune()
+
+chest_body = _base | add(_body, material_mode="transfer") | add(_lid, material_mode="transfer") | add(_bands, material_mode="transfer")
+chest_gem = _lock_gem
+
+game_ready(engine="three", parts=["chest_body"], name="chest_ice_reliquary", target_tris=1400, texture_size=512, lods=[1.0, 0.4], collision="box", ao_map=false)
+game_ready(engine="three", parts=["chest_gem"], name="chest_ice_gem", target_tris=64, texture_size=128, lods=[1.0], collision="none", ao_map=false)

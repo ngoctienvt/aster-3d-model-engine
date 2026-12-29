@@ -156,6 +156,7 @@ def library():
         'void': void.finish((.003, .003, .003, 1), 0., .95, 0., 0., .001),
     }
     mats.update(ink_library())
+    mats.update(stylized_pbr_library())
     return mats
 
 
@@ -354,4 +355,204 @@ def ink_library():
         'fruit_persimmon': ink_pigment('fruit_persimmon', (.38, .11, .02), (.64, .24, .045), (.78, .40, .095), edge_amt=.24, ao_amt=.38),
         'fruit_pear': ink_pigment('fruit_pear', (.19, .30, .085), (.38, .52, .165), (.58, .66, .265), edge_amt=.24, ao_amt=.38),
         'fruit_plum': ink_pigment('fruit_plum', (.07, .025, .085), (.165, .062, .195), (.28, .13, .31), edge_amt=.24, ao_amt=.38),
+    }
+
+
+# ── Stylized Anime Semi-PBR (WuWa Mt. Firmament/Rinascita × Granblue Relink) ──
+
+def _srgb_to_lin(c):
+    return tuple(pow(v, 2.2) for v in c)
+
+
+def _painterly_brush(g, scale=2.2, stretch=(1.0, 2.8, 1.4)):
+    """Directional hand-painted brushstroke & stylized gouache wash breakup (eliminates raw uniform noise)."""
+    vec = g.place((scale * stretch[0], scale * stretch[1], scale * stretch[2]))
+    stroke = g.noise(vec, 1., 4., .52)
+    cell = g.node('TexVoronoi', {'Vector': g.place((scale * 1.4, scale * 2.1, scale * 1.5)), 'Scale': 1.0}, feature='F1').outputs['Distance']
+    # Softly quantize gouache wash into clean painterly steps without harsh banding
+    blend = g.math('ADD', g.math('MULTIPLY', stroke, .68), g.math('MULTIPLY', cell, .32), True)
+    return g.ramp(blend, [(.18, (.08, .08, .08)), (.45, (.46, .46, .46)), (.66, (.68, .68, .68)), (.88, (.96, .96, .96))])
+
+
+def _top_coat(g, color, rough, height, dark_srgb, mid_srgb, light_srgb,
+              coat_rough=.86, threshold=.56, strength=.86, scale=1.4):
+    """Generic upward-facing biome coat (snow, moss, volcanic ash, desert sand) on ledges (normal.z > threshold)."""
+    nz = g.node('SeparateXYZ', {'Vector': g.node('NewGeometry').outputs['Normal']}).outputs['Z']
+    drift = g.noise(g.place((scale, scale, scale)), 1., 4., .52)
+    fine = g.noise(g.place((scale * 5.0, scale * 5.0, scale * 5.0)), 1., 3., .45)
+    nz_noisy = g.math('ADD', nz, g.math('MULTIPLY', g.math('SUBTRACT', drift, .5), .34))
+    mask = g.ramp(nz_noisy, [(max(0.0, threshold - .10), (0, 0, 0)), (min(1.0, threshold + .14), (1, 1, 1))])
+    mask = g.math('MULTIPLY', mask, strength, True)
+    coat_col = g.ramp(g.math('ADD', g.math('MULTIPLY', drift, .72), g.math('MULTIPLY', fine, .28), True), [
+        (.25, _srgb_to_lin(dark_srgb)),
+        (.55, _srgb_to_lin(mid_srgb)),
+        (.82, _srgb_to_lin(light_srgb)),
+    ])
+    out_col = g.mix(mask, color, coat_col)
+    out_rough = g.math('ADD', g.math('MULTIPLY', rough, g.math('SUBTRACT', 1., mask)), g.math('MULTIPLY', mask, coat_rough), True)
+    out_h = g.math('ADD', g.math('MULTIPLY', height, g.math('SUBTRACT', 1., g.math('MULTIPLY', mask, .7))),
+                   g.math('MULTIPLY', fine, g.math('MULTIPLY', mask, .35)))
+    return out_col, out_rough, out_h
+
+
+def _top_snow(g, color, rough, height, threshold=.56, strength=.86, scale=1.4):
+    """Blend clean stylized snow onto upward-facing ledges (normal.z > threshold)."""
+    return _top_coat(g, color, rough, height, (.66, .74, .84), (.76, .83, .91), (.82, .88, .94),
+                     coat_rough=.86, threshold=threshold, strength=strength, scale=scale)
+
+
+def _semi_pbr_grade(g, color, metallic, rough, height, bump_str=.38, bump_dist=.004,
+                    edge_r=.018, edge_lift=.14, ao_dist=.28, ao_amt=.36,
+                    crevice_col=(.010, .016, .042, 1.), edge_col=(.65, .76, .92, 1.)):
+    """Stylized Semi-PBR pass: clean edge highlights + deep colored crevice AO, preserving full PBR maps."""
+    out = color
+    if edge_lift > 0:
+        edge = g.ramp(g.edges(edge_r), [(.22, (0, 0, 0)), (.68, (1, 1, 1))])
+        out = g.mix(g.math('MULTIPLY', edge, edge_lift, True), out, edge_col)
+    if ao_amt > 0:
+        dirt = g.dirt(ao_dist)
+        out = g.mix(g.math('MULTIPLY', dirt, ao_amt, True), out, crevice_col)
+    return g.finish(out, metallic, rough, height, bump_str, bump_dist)
+
+
+def pbr_ice_granite(name, dark_srgb=(.17, .22, .32), mid_srgb=(.25, .32, .44), light_srgb=(.34, .42, .54),
+                    snow_thresh=.56, snow_str=.84):
+    g = Graph(name)
+    strata = g.noise(g.place((1.1, 1.1, 3.6)), 1., 5., .58)
+    brush = _painterly_brush(g, scale=1.6, stretch=(1.0, 2.6, 1.2))
+    grain = g.noise(g.place((8.0, 8.0, 8.0)), 1., 3., .45)
+    fac = g.math('ADD', g.math('MULTIPLY', strata, .54), g.math('MULTIPLY', brush, .46), True)
+    color = g.ramp(fac, [
+        (.22, _srgb_to_lin(dark_srgb)),
+        (.52, _srgb_to_lin(mid_srgb)),
+        (.82, _srgb_to_lin(light_srgb)),
+    ])
+    tint = g.math('ADD', g.math('MULTIPLY', g.piece(), .16), .92)
+    color = g.node('HueSaturation', {'Color': color, 'Value': tint, 'Saturation': .98}).outputs[0]
+    rough = g.math('ADD', .60, g.math('MULTIPLY', fac, .24), True)
+    height = g.math('ADD', g.math('MULTIPLY', strata, .64), g.math('MULTIPLY', grain, .36))
+    if snow_str > 0:
+        color, rough, height = _top_snow(g, color, rough, height, threshold=snow_thresh, strength=snow_str)
+    return _semi_pbr_grade(g, color, 0., rough, height, bump_str=.52, bump_dist=.006, edge_r=.026, edge_lift=.22, ao_dist=.42, ao_amt=.46)
+
+
+def pbr_ice_glacier(name, dark_srgb=(.11, .30, .45), mid_srgb=(.20, .48, .68), light_srgb=(.38, .70, .86),
+                    rough_lo=.12, rough_hi=.28, snow_str=.42):
+    g = Graph(name)
+    facet = g.node('TexVoronoi', {'Vector': g.place((1.8, 1.8, 1.1)), 'Scale': 1.0}, feature='F1').outputs['Distance']
+    vein = g.noise(g.place((3.2, 3.2, 1.6)), 1., 5., .55)
+    brush = _painterly_brush(g, scale=1.9, stretch=(1.2, 1.2, 2.8))
+    fac = g.math('ADD', g.math('MULTIPLY', facet, .48), g.math('ADD', g.math('MULTIPLY', vein, .32), g.math('MULTIPLY', brush, .20), True), True)
+    color = g.ramp(fac, [
+        (.20, _srgb_to_lin(dark_srgb)),
+        (.52, _srgb_to_lin(mid_srgb)),
+        (.84, _srgb_to_lin(light_srgb)),
+    ])
+    rough = g.math('ADD', rough_lo, g.math('MULTIPLY', vein, rough_hi - rough_lo), True)
+    height = g.math('ADD', g.math('MULTIPLY', facet, .60), g.math('MULTIPLY', vein, .40))
+    if snow_str > 0:
+        color, rough, height = _top_snow(g, color, rough, height, threshold=.68, strength=snow_str, scale=1.8)
+    return _semi_pbr_grade(g, color, 0., rough, height, bump_str=.38, bump_dist=.0045, edge_r=.022, edge_lift=.28,
+                           ao_dist=.30, ao_amt=.32, crevice_col=(.014, .055, .135, 1.), edge_col=(.76, .94, 1.0, 1.))
+
+
+def pbr_ice_snow(name):
+    g = Graph(name)
+    drift = g.noise(g.place((1.3, 2.6, 1.3)), 1., 4., .52)
+    fine = g.noise(g.place((9.0, 9.0, 9.0)), 1., 3., .45)
+    fac = g.math('ADD', g.math('MULTIPLY', drift, .74), g.math('MULTIPLY', fine, .26), True)
+    color = g.ramp(fac, [
+        (.22, _srgb_to_lin((.62, .71, .83))),
+        (.54, _srgb_to_lin((.74, .81, .90))),
+        (.84, _srgb_to_lin((.82, .87, .94))),
+    ])
+    rough = g.math('ADD', .78, g.math('MULTIPLY', fine, .14), True)
+    return _semi_pbr_grade(g, color, 0., rough, fac, bump_str=.26, bump_dist=.0035, edge_r=.018, edge_lift=.08,
+                           ao_dist=.34, ao_amt=.32, crevice_col=(.085, .155, .310, 1.))
+
+
+def pbr_ice_metal(name, base_srgb, shine_srgb, metallic_val=.85, rough_lo=.24, rough_hi=.44, frost_str=.25):
+    g = Graph(name)
+    cloud = g.noise(g.place((4.5, 4.5, 4.5)), 1., 4., .55)
+    fine = g.noise(g.place((24., 24., 24.)), 1., 3., .45)
+    base = _srgb_to_lin(base_srgb)
+    shine = _srgb_to_lin(shine_srgb)
+    color = g.mix(cloud, tuple(c * .70 for c in base) + (1,), base + (1,))
+    rough = g.math('ADD', rough_lo, g.math('MULTIPLY', cloud, rough_hi - rough_lo), True)
+    height = g.math('ADD', g.math('MULTIPLY', cloud, .65), g.math('MULTIPLY', fine, .35))
+    metallic = g.math('ADD', metallic_val, 0., True)
+    if frost_str > 0:
+        color, rough, height = _top_snow(g, color, rough, height, threshold=.68, strength=frost_str, scale=2.5)
+    return _semi_pbr_grade(g, color, metallic, rough, height, bump_str=.34, bump_dist=.0025, edge_r=.012, edge_lift=.28,
+                           ao_dist=.20, ao_amt=.38, edge_col=(*shine, 1.))
+
+
+def pbr_ice_pine_bark(name):
+    g = Graph(name)
+    furrow = g.noise(g.place((7.5, 7.5, 1.0)), 1., 5., .60)
+    brush = _painterly_brush(g, scale=2.2, stretch=(3.2, 3.2, 0.8))
+    fac = g.math('ADD', g.math('MULTIPLY', furrow, .66), g.math('MULTIPLY', brush, .34), True)
+    color = g.ramp(fac, [
+        (.26, _srgb_to_lin((.12, .11, .15))),
+        (.52, _srgb_to_lin((.20, .18, .23))),
+        (.78, _srgb_to_lin((.29, .26, .32))),
+    ])
+    rough = g.math('ADD', .82, g.math('MULTIPLY', furrow, .12), True)
+    color, rough, height = _top_snow(g, color, rough, fac, threshold=.54, strength=.84, scale=2.0)
+    return _semi_pbr_grade(g, color, 0., rough, height, bump_str=.52, bump_dist=.0045, edge_r=.024, edge_lift=.12, ao_dist=.34, ao_amt=.44)
+
+
+def pbr_ice_pine_foliage(name):
+    """Stylized frosted alpine spruce/pine boughs: deep blue-pine evergreen underside + sculpted snow drifts on top."""
+    g = Graph(name)
+    needles = g.noise(g.place((9.5, 9.5, 5.5)), 1., 4., .62)
+    brush = _painterly_brush(g, scale=2.6, stretch=(2.2, 2.2, 1.4))
+    fac = g.math('ADD', g.math('MULTIPLY', needles, .62), g.math('MULTIPLY', brush, .38), True)
+    color = g.ramp(fac, [
+        (.24, _srgb_to_lin((.06, .13, .19))),
+        (.52, _srgb_to_lin((.11, .22, .29))),
+        (.80, _srgb_to_lin((.19, .33, .40))),
+    ])
+    rough = g.math('ADD', .74, g.math('MULTIPLY', needles, .18), True)
+    color, rough, height = _top_snow(g, color, rough, fac, threshold=.36, strength=.92, scale=2.2)
+    return _semi_pbr_grade(g, color, 0., rough, height, bump_str=.46, bump_dist=.004, edge_r=.020, edge_lift=.14, ao_dist=.32, ao_amt=.46)
+
+
+def pbr_biome_library(biome='ice'):
+    """Generic Stylized Anime Semi-PBR biome library ('ice', 'forest', 'volcanic', 'desert')."""
+    if biome == 'ice':
+        return stylized_pbr_library()
+    presets = {
+        'forest':   ((.16, .18, .17), (.26, .28, .25), (.38, .40, .35), (.09, .18, .08), (.16, .30, .12), (.26, .42, .18), (.02, .05, .02, 1.)),
+        'volcanic': ((.11, .10, .12), (.19, .17, .20), (.29, .26, .28), (.16, .14, .15), (.24, .21, .22), (.34, .30, .30), (.05, .01, .01, 1.)),
+        'desert':   ((.34, .24, .16), (.52, .38, .25), (.68, .54, .37), (.58, .46, .30), (.72, .59, .41), (.84, .72, .54), (.08, .04, .02, 1.)),
+    }
+    d, m, l, cd, cm, cl, cr = presets.get(biome, presets['forest'])
+    def stone_fn(nm, coat_str=.80):
+        g = Graph(nm)
+        strata = g.noise(g.place((1.2, 1.2, 3.2)), 1., 5., .56)
+        brush = _painterly_brush(g, scale=1.7)
+        fac = g.math('ADD', g.math('MULTIPLY', strata, .55), g.math('MULTIPLY', brush, .45), True)
+        col = g.ramp(fac, [(.22, _srgb_to_lin(d)), (.52, _srgb_to_lin(m)), (.82, _srgb_to_lin(l))])
+        rough = g.math('ADD', .64, g.math('MULTIPLY', fac, .22), True)
+        col, rough, h = _top_coat(g, col, rough, strata, cd, cm, cl, threshold=.56, strength=coat_str)
+        return _semi_pbr_grade(g, col, 0., rough, h, bump_str=.50, bump_dist=.0055, edge_r=.024, edge_lift=.18, ao_dist=.38, ao_amt=.44, crevice_col=cr)
+    return {
+        f'{biome}_stone': stone_fn(f'{biome}_stone', .82),
+        f'{biome}_stone_dark': stone_fn(f'{biome}_stone_dark', .45),
+        f'{biome}_brass': pbr_ice_metal(f'{biome}_brass', (.62, .47, .22), (.86, .70, .40), metallic_val=.86, frost_str=0.),
+    }
+
+
+def stylized_pbr_library():
+    return {
+        'ice_granite': pbr_ice_granite('ice_granite'),
+        'ice_granite_dark': pbr_ice_granite('ice_granite_dark', (.11, .15, .23), (.17, .23, .33), (.25, .32, .43), snow_thresh=.62, snow_str=.65),
+        'ice_glacier': pbr_ice_glacier('ice_glacier'),
+        'ice_crystal': pbr_ice_glacier('ice_crystal', (.14, .41, .60), (.28, .62, .80), (.52, .82, .94), rough_lo=.08, rough_hi=.20, snow_str=0.),
+        'ice_snow': pbr_ice_snow('ice_snow'),
+        'ice_brass': pbr_ice_metal('ice_brass', (.63, .48, .24), (.88, .73, .44), metallic_val=.88, rough_lo=.22, rough_hi=.40, frost_str=.20),
+        'ice_iron_frost': pbr_ice_metal('ice_iron_frost', (.14, .17, .22), (.36, .42, .52), metallic_val=.78, rough_lo=.36, rough_hi=.54, frost_str=.30),
+        'ice_pine_bark': pbr_ice_pine_bark('ice_pine_bark'),
+        'ice_pine_foliage': pbr_ice_pine_foliage('ice_pine_foliage'),
     }

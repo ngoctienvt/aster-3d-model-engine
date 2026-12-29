@@ -1,0 +1,3 @@
+disc = cyl(0.18,0.035,segs=48) | cut(cyl(0.056,0.1)) | bevel(all,0.006,2) | smart_mat("painted_steel",color="#23656F")
+game_ready(engine="three",name="halo",target_tris=700,texture_size=256,lods=[1,0.45],collision="convex")
+

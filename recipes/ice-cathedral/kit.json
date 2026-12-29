@@ -1,0 +1,123 @@
+{
+  "collection": "ice-cathedral",
+  "style": "Stylized Anime Semi-PBR (Cithrel's Fall x WuWa Mt. Firmament x Granblue Relink)",
+  "gridMeters": 4.0,
+  "assets": [
+    {
+      "id": "sheets",
+      "file": "sheets.marmor",
+      "category": "sheets",
+      "label": "Shared Floor & Trim Sheets (Flagstone, Bare Ice, Snow, Gothic Trim)",
+      "view": "top",
+      "previewSize": 512
+    },
+    {
+      "id": "wall_bay_straight",
+      "file": "wall_bay_straight.marmor",
+      "category": "architecture",
+      "label": "Gothic Cathedral Wall Bay 4m with 3D Ashlar & Wardstone Runes",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "wall_bay_broken",
+      "file": "wall_bay_broken.marmor",
+      "category": "architecture",
+      "label": "Ruined Jagged Gothic Wall Bay 4m with Breach Ice",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "wall_buttress_pier",
+      "file": "wall_buttress_pier.marmor",
+      "category": "architecture",
+      "label": "Towering 6m Buttress Corner Pier with Wardstone Runes",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "low_parapet_south",
+      "file": "low_parapet_south.marmor",
+      "category": "architecture",
+      "label": "Camera-Safe Low Ruined South Parapet 4m",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "archway_narrow_4m",
+      "file": "archway_narrow_4m.marmor",
+      "category": "architecture",
+      "label": "Ruined Gothic Corridor Archway with Icicles",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "archway_grand_8m",
+      "file": "archway_grand_8m.marmor",
+      "category": "architecture",
+      "label": "Monumental Grand Portal Archway (Cửa Băng & Boss Door)",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "boss_colonnade_arc",
+      "file": "boss_colonnade_arc.marmor",
+      "category": "architecture",
+      "label": "Circular Boss Hall Gothic Colonnade Bay",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "broken_rose_window_backdrop",
+      "file": "broken_rose_window_backdrop.marmor",
+      "category": "hero_architecture",
+      "label": "15m Shattered Gothic Rose Window & Giant Organ Pipes",
+      "view": "quad",
+      "previewSize": 768
+    },
+    {
+      "id": "brazier_great",
+      "file": "brazier_great.marmor",
+      "category": "hero_prop",
+      "label": "Great Cathedral Fire Brazier",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "artifact_altar",
+      "file": "artifact_altar.marmor",
+      "category": "hero_prop",
+      "label": "Celestial Brass & Ice Relic Artifact Altar",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "chest_ice_reliquary",
+      "file": "chest_ice_reliquary.marmor",
+      "category": "hero_prop",
+      "label": "Frozen Gothic Reliquary Treasure Chest",
+      "view": "quad",
+      "previewSize": 512
+    },
+    {
+      "id": "ch2_ch3_kit",
+      "file": "ch2_ch3_kit.marmor",
+      "category": "future_chapters",
+      "label": "Ch.2/Ch.3 Readiness Kit (Glass Bridge, Chime Bell, Vault Chain)",
+      "view": "quad",
+      "previewSize": 512
+    }
+  ],
+  "blenderProps": [
+    { "id": "ice_column_destructible", "size": 1024, "category": "combat_prop" },
+    { "id": "ice_cliff_mid",           "size": 1024, "category": "terrain" },
+    { "id": "ice_snowdrift_bank",      "size": 512,  "category": "terrain" },
+    { "id": "ice_boulder_cluster",     "size": 512,  "category": "terrain" },
+    { "id": "ice_column_boss_note",    "size": 512,  "category": "combat_prop" },
+    { "id": "ice_gate_thorns",         "size": 512,  "category": "combat_prop" },
+    { "id": "brazier_small",           "size": 512,  "category": "hero_prop" },
+    { "id": "cathedral_statue_fallen", "size": 1024, "category": "story_prop" },
+    { "id": "frozen_pine_dead",        "size": 1024, "category": "foliage" },
+    { "id": "glacier_peak_vista",      "size": 1024, "category": "vista" }
+  ]
+}

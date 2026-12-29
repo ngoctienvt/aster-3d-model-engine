@@ -1,0 +1,84 @@
+units("m")
+
+# Ornate Gothic Ice-Cathedral Great Fire Brazier (2.15m tall, ~1.4m wide)
+# Pivot at (0, 0, 0) bottom-center. Warm amber anchor against cold blue-slate glacier.
+# Style: Stylized Anime Semi-PBR (WuWa Rinascita x Granblue Fantasy: Relink)
+
+def stone_ped(p) = p
+  | mat("ice_granite_dark", color="#26324A", roughness=0.78, metallic=0.0)
+  | paint("#192235", mask="noise", amount=0.48, scale=0.32, opacity=0.45)
+  | paint("#425474", mask="noise", amount=0.38, scale=0.14, opacity=0.32)
+
+def forged_iron(p) = p
+  | mat("ice_iron_frost", color="#293140", roughness=0.44, metallic=0.78)
+  | paint("#445066", mask="noise", amount=0.38, scale=0.16, opacity=0.35)
+  | paint("#161B26", mask="noise", amount=0.42, scale=0.25, opacity=0.40)
+
+def antique_brass(p) = p
+  | mat("ice_brass", color="#C29952", roughness=0.30, metallic=0.88)
+  | paint("#DFBD78", mask="noise", amount=0.42, scale=0.14, opacity=0.38)
+  | paint("#735627", mask="noise", amount=0.35, scale=0.24, opacity=0.32)
+
+def frost_snow(p) = p
+  | mat("ice_snow", color="#BFCFE3", roughness=0.86, metallic=0.0)
+
+def ember_core(p) = p
+  | mat("ice_ember_mat", color="#FF9632", roughness=0.40, metallic=0.0)
+  | paint("#FFE094", mask="noise", amount=0.52, scale=0.18, opacity=0.65)
+  | paint("#C44214", mask="noise", amount=0.40, scale=0.28, opacity=0.45)
+
+# 1. Octagonal two-tier frosted slate pedestal (z = 0 .. 0.42m)
+_ped = cyl(0.76, 0.22, segs=8, z0=0)
+  | add(cyl(0.60, 0.20, segs=8, z0=0.22))
+  | bevel("top_rim", 0.02, 2)
+  | stone_ped()
+
+# Snow accents nestled on pedestal ledges
+_snow = box(0.42, 0.24, 0.08, z0=0.20) | bevel("top_rim", 0.03, 2) | move(0.48, -0.22, 0)
+  | add(box(0.36, 0.22, 0.07, z0=0.20) | bevel("top_rim", 0.03, 2) | move(-0.44, 0.28, 0))
+  | frost_snow()
+
+# 2. Central fluted forged-iron Gothic column + 3 dramatic sweeping arch legs (z = 0.40 .. 1.32m)
+_stem = revolve([(0.0, 0.40), (0.30, 0.40), (0.24, 0.56), (0.16, 0.72), (0.20, 0.96), (0.15, 1.16), (0.28, 1.30), (0.0, 1.30)], segs=12)
+  | forged_iron()
+
+_leg_single = tube([(0.44, 0, 0.40), (0.48, 0, 0.72), (0.34, 0, 1.06), (0.48, 0, 1.34)], r=0.055, segs=10)
+  | add(box(0.16, 0.16, 0.12, z0=0.38, at=(0.44, 0, 0)) | bevel(sharp, 0.015, 1))
+  | forged_iron()
+
+_legs = _leg_single
+  | add(_leg_single | rot(0, 0, 120))
+  | add(_leg_single | rot(0, 0, 240))
+
+# 3. Wide fluted forged-iron fire bowl (z = 1.24 .. 1.72m, diameter ~1.36m)
+_bowl_outer = revolve([(0.0, 1.22), (0.26, 1.24), (0.50, 1.38), (0.64, 1.56), (0.68, 1.70), (0.62, 1.72), (0.54, 1.54), (0.34, 1.40), (0.0, 1.38)], segs=16)
+  | forged_iron()
+
+# Vertical iron ribs hugging the outer wall of the fire bowl (rotate first, then position!)
+_rib_one = box(0.06, 0.09, 0.34) | rot(0, -24, 0) | move(0.58, 0, 1.50) | bevel(sharp, 0.01, 1) | forged_iron()
+_ribs = _rib_one | radial(8, r=0, axis=z)
+
+# 4. Tarnished antique brass Gothic rings, collar filigree, and 8 crown finials
+_brass_rim = torus(R=0.66, r=0.048, segs=32, rings=10) | move(0, 0, 1.70)
+  | add(torus(R=0.22, r=0.032, segs=24, rings=8) | move(0, 0, 0.96))
+  | add(torus(R=0.31, r=0.028, segs=24, rings=8) | move(0, 0, 0.44))
+  | add(cone(0.055, 0.008, 0.22, segs=6, z0=1.70) | move(0.66, 0, 0) | radial(8, r=0, axis=z))
+  | antique_brass()
+
+# 5. Glowing ember coal mound inside the fire bowl (separate material slot for emissive shader)
+_embers = sphere(r=0.54, segs=16, rings=10) | scale(1.0, 1.0, 0.32) | move(0, 0, 1.52)
+  | cut(box(2.0, 2.0, 1.0, z0=0.48))
+  | ember_core()
+
+brazier_body = _ped
+  | add(_snow, material_mode="transfer")
+  | add(_stem, material_mode="transfer")
+  | add(_legs, material_mode="transfer")
+  | add(_bowl_outer, material_mode="transfer")
+  | add(_ribs, material_mode="transfer")
+  | add(_brass_rim, material_mode="transfer")
+
+brazier_embers = _embers
+
+game_ready(engine="three", parts=["brazier_body"], name="brazier_great", target_tris=2800, texture_size=1024, lods=[1.0, 0.35], collision="convex", ao_map=false)
+game_ready(engine="three", parts=["brazier_embers"], name="brazier_embers", target_tris=240, texture_size=256, lods=[1.0], collision="none", ao_map=false)

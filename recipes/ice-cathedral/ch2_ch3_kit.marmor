@@ -1,0 +1,42 @@
+units("m")
+
+# Chapter 2 & 3 Structural Readiness Kit (3 reusable architectural pieces exported together):
+#   1. glass_bridge_span (4m x 3.6m bridge segment for Ch.2 Cầu Kính)
+#   2. hanging_chime_bell (2.2m tall bronze-ice bell for Ch.3 Hai Lối Song Song)
+#   3. vault_chain_anchor (massive iron-brass chain anchor for Ch.3 Nữ Vương Câm)
+
+def slate(p) = p | mat("ice_granite_dark", color="#243046", roughness=0.78, metallic=0.0)
+def brass(p) = p | mat("ice_brass", color="#C09650", roughness=0.28, metallic=0.88)
+def iron(p) = p | mat("ice_iron_frost", color="#232C3C", roughness=0.44, metallic=0.76)
+def ice_mat(p) = p | mat("ice_crystal_mat", color="#46A8DC", roughness=0.10, metallic=0.0)
+
+# 1. Glass Bridge Span (4m along X, 3.6m wide)
+_bridge_deck = box(4.0, 3.2, 0.22, z0=-0.22) | ice_mat()
+_bridge_rails = box(4.0, 0.28, 0.62, z0=-0.22, at=(0, -1.72, 0))
+  | add(box(4.0, 0.28, 0.62, z0=-0.22, at=(0, 1.72, 0)))
+  | add(box(0.36, 0.36, 1.05, z0=-0.22, at=(-1.82, -1.72, 0)))
+  | add(box(0.36, 0.36, 1.05, z0=-0.22, at=(1.82, -1.72, 0)))
+  | add(box(0.36, 0.36, 1.05, z0=-0.22, at=(-1.82, 1.72, 0)))
+  | add(box(0.36, 0.36, 1.05, z0=-0.22, at=(1.82, 1.72, 0)))
+  | bevel(sharp, 0.02, 1)
+  | slate()
+
+# 2. Hanging Chime Bell (revolve profile)
+_bell = revolve([(0.0, 1.75), (0.28, 1.72), (0.34, 1.35), (0.48, 0.65), (0.64, 0.22), (0.68, 0.08), (0.56, 0.08), (0.42, 0.55), (0.24, 1.45), (0.0, 1.50)], segs=16)
+  | add(torus(R=0.14, r=0.04, segs=16, rings=6) | rot(90, 0, 0) | move(0, 0, 1.88))
+  | brass()
+
+# 3. Vault Chain Anchor (massive gothic clamp + 3 heavy links)
+_anchor = box(1.25, 1.25, 0.45, z0=0) | bevel("top_rim", 0.04, 1) | slate()
+  | add(torus(R=0.38, r=0.09, segs=18, rings=8) | rot(90, 0, 0) | move(0, 0, 0.68), material_mode="transfer")
+  | add(torus(R=0.34, r=0.08, segs=18, rings=8) | rot(90, 0, 90) | move(0, 0, 1.18), material_mode="transfer")
+  | add(torus(R=0.34, r=0.08, segs=18, rings=8) | rot(90, 0, 0) | move(0, 0, 1.66), material_mode="transfer")
+  | iron()
+
+glass_bridge_span = _bridge_rails | add(_bridge_deck, material_mode="transfer")
+hanging_chime_bell = _bell | move(5.5, 0, 0)
+vault_chain_anchor = _anchor | move(8.5, 0, 0)
+
+game_ready(engine="three", parts=["glass_bridge_span"], name="glass_bridge_span", target_tris=800, texture_size=512, lods=[1.0, 0.4], collision="box", ao_map=false)
+game_ready(engine="three", parts=["hanging_chime_bell"], name="hanging_chime_bell", target_tris=700, texture_size=512, lods=[1.0], collision="convex", ao_map=false)
+game_ready(engine="three", parts=["vault_chain_anchor"], name="vault_chain_anchor", target_tris=700, texture_size=512, lods=[1.0], collision="convex", ao_map=false)

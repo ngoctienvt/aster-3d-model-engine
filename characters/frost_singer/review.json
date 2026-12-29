@@ -1,0 +1,6 @@
+[
+  {"id": "hood-mask", "view": "front", "where": "head", "ask": "Does the singer wear a pointed dark cathedral hood with glowing lavender eyes and a pale carved half-mask?", "pass": "yes", "severity": "block", "lever": "head cowl and half-mask in creature.py"},
+  {"id": "ice-halo", "view": "front", "where": "behind head", "ask": "Is there a semicircular ivory ice chime halo with radial spikes hovering behind the hood?", "pass": "yes", "severity": "block", "lever": "halo attachment in creature.py"},
+  {"id": "bell-staff", "view": "front", "where": "right hand", "ask": "Does the right hand hold a tall Gothic bell-cage lantern staff enclosing a glowing lavender crystal?", "pass": "yes", "severity": "block", "lever": "staff section in creature.py"},
+  {"id": "hem-crystals", "view": "front", "where": "robe hem", "ask": "Are faceted ivory glacier crystal clusters and Gothic brocade visible along the lower robe hem?", "pass": "yes", "severity": "fix", "lever": "crystal_cluster and robe tile in creature.py"}
+]

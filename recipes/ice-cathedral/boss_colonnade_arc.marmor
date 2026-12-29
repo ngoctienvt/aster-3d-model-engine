@@ -1,0 +1,67 @@
+units("m")
+
+# Circular Boss Hall Gothic Colonnade Bay (chord width ~9.0m, 2 arched bays, 7.6m tall)
+# 10-12 instances placed around BOSS_HALL (r = 17.5m) recreate the epic circular nave in mood-boss-hall.png!
+
+def slate(p, col="#354662") = p
+  | mat("ice_granite", color=col, roughness=0.76, metallic=0.0)
+  | paint("#222F45", mask="noise", amount=0.52, scale=0.38, opacity=0.45)
+
+def dark_slate(p) = p
+  | mat("ice_granite_dark", color="#1D273B", roughness=0.80, metallic=0.0)
+
+def brass(p) = p
+  | mat("ice_brass", color="#BA924D", roughness=0.30, metallic=0.86)
+
+def snow(p) = p
+  | mat("ice_snow", color="#C0D1E6", roughness=0.86, metallic=0.0)
+
+def ice_mat(p) = p
+  | mat("ice_crystal_mat", color="#3A8AC2", roughness=0.12, metallic=0.0)
+
+# Continuous low curb plinth + 3 fluted Gothic columns at X = -4.2, 0, +4.2m
+_plinth = box(9.2, 1.35, 0.56, z0=0) | bevel("top_rim", 0.03, 1) | dark_slate()
+
+_col = box(0.95, 1.15, 0.42, z0=0.54)
+  | add(cyl(0.42, 4.65, segs=8, z0=0.94))
+  | add(box(1.06, 1.24, 0.36, z0=5.55))
+  | bevel(sharp, 0.02, 1)
+  | slate()
+
+_cols = (_col | move(-4.2, 0, 0)) | add(_col) | add(_col | move(4.2, 0, 0))
+
+# Twin Gothic pointed arches linking the 3 columns + broken cornice crown
+def arch_bay(cx) = tube([(cx - 2.1, 0, 5.65), (cx - 1.5, 0, 6.55), (cx, 0, 7.15), (cx + 1.5, 0, 6.55), (cx + 2.1, 0, 5.65)], r=0.34, segs=8)
+_arches = (arch_bay(-2.1) | add(arch_bay(2.1))) | slate("#3E5170")
+
+_spandrel = box(8.8, 0.62, 0.58, z0=7.12)
+  | cut(box(2.1, 1.2, 0.60, z0=7.25, at=(2.2, 0, 0)))
+  | bevel(sharp, 0.02, 1)
+  | dark_slate()
+
+_brass = box(1.04, 1.22, 0.12, z0=5.15, at=(-4.2, 0, 0))
+  | add(box(1.04, 1.22, 0.12, z0=5.15, at=(0, 0, 0)))
+  | add(box(1.04, 1.22, 0.12, z0=5.15, at=(4.2, 0, 0)))
+  | brass()
+
+_snow = box(4.6, 0.72, 0.20, z0=7.66, at=(-1.8, 0, 0))
+  | add(box(2.2, 0.70, 0.18, z0=7.64, at=(3.2, 0, 0)))
+  | bevel("top_rim", 0.05, 2)
+  | snow()
+
+def shard(r, h, s=6) = cyl(r, h * 0.60, segs=s, z0=0) | add(cone(r, 0.02, h * 0.44, segs=s, z0=h * 0.58)) | bevel(sharp, r * 0.08, 1)
+_ice = (shard(0.42, 2.45, 6) | rot(10, -18, 22) | move(-3.45, -0.58, 0.05))
+  | add(shard(0.30, 1.65, 5) | rot(-8, 20, -16) | move(3.55, -0.56, 0.05))
+  | ice_mat()
+
+colonnade_stone = _plinth
+  | add(_cols, material_mode="transfer")
+  | add(_arches, material_mode="transfer")
+  | add(_spandrel, material_mode="transfer")
+  | add(_brass, material_mode="transfer")
+  | add(_snow, material_mode="transfer")
+
+colonnade_ice = _ice
+
+game_ready(engine="three", parts=["colonnade_stone"], name="boss_colonnade_arc", target_tris=2400, texture_size=1024, lods=[1.0, 0.35], collision="convex_parts", ao_map=false)
+game_ready(engine="three", parts=["colonnade_ice"], name="boss_colonnade_ice", target_tris=420, texture_size=256, lods=[1.0], collision="none", ao_map=false)

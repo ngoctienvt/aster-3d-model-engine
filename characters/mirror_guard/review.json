@@ -1,0 +1,6 @@
+[
+  {"id": "gothic-helm", "view": "front", "where": "head", "ask": "Does the knight wear a tall pointed Gothic helmet with a glowing horizontal lavender visor slit?", "pass": "yes", "severity": "block", "lever": "head helm section in creature.py"},
+  {"id": "ice-pauldrons", "view": "front", "where": "shoulders", "ask": "Are multi-tiered sweeping ivory glacier-ice pauldrons clearly visible on both shoulders?", "pass": "yes", "severity": "block", "lever": "sculpted_pauldron in creature.py"},
+  {"id": "mirror-shield", "view": "front", "where": "left arm", "ask": "Does the left arm carry a tall hexagonal pointed mirror-ice shield framed in carved dark basalt with lavender rune inlay?", "pass": "yes", "severity": "block", "lever": "shield and shield_frame attachments in creature.py"},
+  {"id": "ice-broadsword", "view": "front", "where": "right hand", "ask": "Does the right hand grip a broad faceted ivory glacier broadsword clear of the right leg?", "pass": "yes", "severity": "block", "lever": "broadsword blade in creature.py"}
+]

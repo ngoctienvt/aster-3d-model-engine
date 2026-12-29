@@ -1,0 +1,5 @@
+[
+  {"id":"sunwing","label":"Cánh mặt trời","bone":"Chest","offset":[0,0.15,-0.18],"rotation":[1.570796,0,0],"scale":1.6,"view":"top@Glide"},
+  {"id":"tail","label":"Đuôi ngọc","bone":"Hips","offset":[0,0,-0.13],"rotation":[-2.35,0,0],"scale":1.25,"view":"front@Sway"},
+  {"id":"halo","label":"Vòng thiên thanh","bone":"Head","offset":[0,0.34,0],"rotation":[0.24,0,0],"scale":0.88,"view":"iso"}
+]

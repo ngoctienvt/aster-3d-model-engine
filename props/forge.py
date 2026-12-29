@@ -158,7 +158,8 @@ def bake(pairs, shows, size, cage):
     use_gpu(scene)
     scene.cycles.use_denoising = False
     scene.world = scene.world or bpy.data.worlds.new('World')
-    scene.world.light_settings.distance = .22
+    if hasattr(scene.world, 'light_settings'):
+        scene.world.light_settings.distance = .22
     canvas = bpy.data.materials.new('bake')
     canvas.use_nodes = True
     slot = canvas.node_tree.nodes.new('ShaderNodeTexImage')
@@ -192,11 +193,20 @@ def pixels(img):
     return a.reshape(-1, 4)
 
 
-def material(name, maps, size, folder):
+def material(name, maps, size, folder, ao_tint=None, ao_strength=0.0):
     orm = image(name + '_orm', size)
     data = pixels(maps['surface'])
-    data[:, 0] = pixels(maps['ao'])[:, 0]
+    ao = pixels(maps['ao'])[:, 0:1]
+    data[:, 0] = ao[:, 0]
     orm.pixels.foreach_set(data.ravel())
+    if ao_tint is not None and ao_strength > 0.0:
+        col = pixels(maps['color']).copy()
+        t = np.clip((ao - .10) / .85, 0., 1.)
+        t = t * t * (3. - 2. * t)
+        shade = (1. - ao_strength) + ao_strength * t
+        tint = np.array([ao_tint], dtype=np.float32)
+        col[:, :3] = np.clip(col[:, :3] * (tint + (1. - tint) * t) * shade, 0., 1.)
+        maps['color'].pixels.foreach_set(col.ravel())
     maps['color'].name, maps['normal'].name = name + '_color', name + '_normal'
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
@@ -255,7 +265,8 @@ def bake_ink(pairs, shows, size, cage, ao_distance=.45):
     use_gpu(scene)
     scene.cycles.use_denoising = False
     scene.world = scene.world or bpy.data.worlds.new('World')
-    scene.world.light_settings.distance = ao_distance
+    if hasattr(scene.world, 'light_settings'):
+        scene.world.light_settings.distance = ao_distance
     canvas = bpy.data.materials.new('bake')
     canvas.use_nodes = True
     slot = canvas.node_tree.nodes.new('ShaderNodeTexImage')
@@ -356,6 +367,7 @@ def main(name, size=None):
     recipe = importlib.import_module('recipes.' + name)
     size = size or recipe.TEXTURE
     ink_mode = getattr(recipe, 'INK_MODE', False)
+    semi_pbr_mode = getattr(recipe, 'STYLIZED_PBR_MODE', False)
     folder = Path(os.environ.get('PROP_OUT', HERE / 'out')) / name
     folder.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -380,7 +392,7 @@ def main(name, size=None):
     direct_keys = [k for k, p in light.parts.items() if p.get('direct_tex')]
     solid_keys = [k for k, p in light.parts.items() if p.get('solid_mat')]
     if baked_keys:
-        mark_sharp = not (ink_mode and getattr(recipe, 'SMOOTH_NORMALS', True))
+        mark_sharp = not ((ink_mode or semi_pbr_mode) and getattr(recipe, 'SMOOTH_NORMALS', True))
         unwrap([low[k] for k in baked_keys], size, mark_sharp=mark_sharp)
     for k in direct_keys + solid_keys:
         select([low[k]])
@@ -399,6 +411,11 @@ def main(name, size=None):
             maps = bake_ink(pairs, {k: v[1] for k, v in library.items()}, size, cage,
                             ao_distance=getattr(recipe, 'AO_DISTANCE', .45))
             mat = material_ink(name, maps, size, folder, ao_strength=getattr(recipe, 'AO_STRENGTH', .42))
+        elif semi_pbr_mode:
+            maps = bake(pairs, {k: v[1] for k, v in library.items()}, size, cage)
+            mat = material(name, maps, size, folder,
+                           ao_tint=getattr(recipe, 'AO_TINT', (.74, .80, .94)),
+                           ao_strength=getattr(recipe, 'AO_STRENGTH', .26))
         else:
             maps = bake(pairs, {k: v[1] for k, v in library.items()}, size, cage)
             mat = material(name, maps, size, folder)
@@ -425,7 +442,7 @@ def main(name, size=None):
         obj.location = pivot
     if hasattr(recipe, 'HINGE'):
         hinge(recipe.HINGE, low)
-    if ink_mode:
+    if ink_mode or semi_pbr_mode:
         dims, min_z = bbox(list(low.values()))
         report['bbox'] = dims
         report['min_z'] = min_z

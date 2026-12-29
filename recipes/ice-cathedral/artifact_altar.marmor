@@ -1,0 +1,40 @@
+units("m")
+
+# Artifact Altar Shrine (2.6m tall) — inspired by artifact_altar/design.png (celestial brass rings + hovering ice star!)
+# Appears in BOSS_HALL after Boss 1 (Ca Trưởng Sương) is defeated so the party chooses 1 of 3 artifacts.
+
+def slate(p) = p | mat("ice_granite_dark", color="#233048", roughness=0.76, metallic=0.0)
+def brass(p) = p | mat("ice_brass", color="#C49B52", roughness=0.26, metallic=0.90)
+def ice_mat(p) = p | mat("ice_crystal_mat", color="#56C4F0", roughness=0.08, metallic=0.0)
+def rune(p) = p | mat("ice_rune_mat", color="#7CE8FF", roughness=0.20, metallic=0.0)
+
+# Two-tier octagonal dais & Gothic pedestal
+_dais = cyl(1.25, 0.24, segs=8, z0=0)
+  | add(cyl(0.95, 0.22, segs=8, z0=0.24))
+  | add(cyl(0.46, 0.88, segs=8, z0=0.46))
+  | add(cyl(0.62, 0.16, segs=8, z0=1.32))
+  | bevel("top_rim", 0.025, 1)
+  | slate()
+
+# Celestial brass armillary rings cradling the floating ice relic
+_rings = (torus(R=0.72, r=0.045, segs=28, rings=8) | rot(90, 0, 0) | move(0, 0, 2.08))
+  | add(torus(R=0.56, r=0.032, segs=24, rings=8) | rot(62, 24, 18) | move(0, 0, 2.08))
+  | add(torus(R=0.44, r=0.026, segs=24, rings=8) | rot(-58, 32, -22) | move(0, 0, 2.08))
+  | add(torus(R=0.58, r=0.036, segs=24, rings=8) | move(0, 0, 1.38))
+  | add(cone(0.08, 0.01, 0.34, segs=4, z0=2.80) | rot(0, 0, 45))
+  | brass()
+
+# Hovering faceted cyan ice relic prism in the center of the rings
+_relic = (cone(0.22, 0.01, 0.36, segs=4, z0=0) | add(cone(0.22, 0.01, 0.36, segs=4) | rot(180, 0, 0)))
+  | move(0, 0, 2.08)
+  | ice_mat()
+
+_runes = torus(R=0.92, r=0.03, segs=24, rings=6) | move(0, 0, 0.47) | rune()
+
+altar_body = _dais | add(_rings, material_mode="transfer")
+altar_relic = _relic
+altar_runes = _runes
+
+game_ready(engine="three", parts=["altar_body"], name="artifact_altar", target_tris=2200, texture_size=512, lods=[1.0, 0.4], collision="convex", ao_map=false)
+game_ready(engine="three", parts=["altar_relic"], name="artifact_altar_relic", target_tris=240, texture_size=128, lods=[1.0], collision="none", ao_map=false)
+game_ready(engine="three", parts=["altar_runes"], name="artifact_altar_runes", target_tris=140, texture_size=128, lods=[1.0], collision="none", ao_map=false)

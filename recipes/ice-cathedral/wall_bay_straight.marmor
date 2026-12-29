@@ -1,0 +1,128 @@
+units("m")
+
+# Upgraded Modular Gothic Ice-Cathedral Wall Bay (4.0m wide x 1.05m deep x 4.6m tall)
+# Cithrel's Fall x WuWa Mt. Firmament upgrade: chunky 3D beveled ashlar stone relief blocks,
+# pointed Gothic lancet arch, glowing Cathedral Wardstone rune strip, antique brass collars, and beveled crystal cluster.
+
+def slate_mat(p, col="#34445E", r=0.76) = p
+  | mat("ice_granite", color=col, roughness=r, metallic=0.0)
+  | paint("#233047", mask="noise", amount=0.52, scale=0.42, opacity=0.45)
+  | paint("#4F6486", mask="noise", amount=0.42, scale=0.16, opacity=0.32)
+  | paint(roughness=0.56, mask="noise", amount=0.45, scale=0.30, opacity=0.50)
+
+def dark_slate(p) = p
+  | mat("ice_granite_dark", color="#1E283D", roughness=0.80, metallic=0.0)
+  | paint("#141C2C", mask="noise", amount=0.48, scale=0.38, opacity=0.45)
+
+def brass_mat(p) = p
+  | mat("ice_brass", color="#B8904C", roughness=0.30, metallic=0.86)
+  | paint("#D8B672", mask="noise", amount=0.40, scale=0.15, opacity=0.38)
+  | paint("#664B22", mask="noise", amount=0.35, scale=0.24, opacity=0.32)
+
+def snow_cap(p) = p
+  | mat("ice_snow", color="#C0D1E6", roughness=0.86, metallic=0.0)
+  | paint("#9FB5D1", mask="noise", amount=0.45, scale=0.36, opacity=0.38)
+
+def ice_shard_mat(p) = p
+  | mat("ice_crystal_mat", color="#3A8AC2", roughness=0.12, metallic=0.0)
+
+def rune_mat(p) = p
+  | mat("ice_rune_mat", color="#6EE0FF", roughness=0.25, metallic=0.0)
+
+# Pointed Gothic blind arch recess
+_arch_cut = box(2.05, 0.52, 2.15, z0=0.80, at=(0, -0.34, 0))
+  | add(cyl(1.02, 0.52, segs=20) | rot(90, 0, 0) | move(0, -0.34, 2.95))
+  | add(box(1.12, 0.52, 1.12) | rot(0, 45, 0) | move(0, -0.34, 3.22))
+
+_wall_core = box(4.0, 0.74, 3.85, z0=0.45)
+  | cut(_arch_cut)
+  | bevel(sharp, 0.016, 1)
+  | slate_mat()
+
+# Chunky staggered 3D beveled ashlar stone blocks protruding on front & piers (kills flat-wall look!)
+_ashlar = box(0.72, 0.14, 0.42, at=(-1.58, -0.38, 1.05))
+  | add(box(0.66, 0.14, 0.44, at=(-1.62, -0.38, 1.56)))
+  | add(box(0.72, 0.14, 0.42, at=(-1.58, -0.38, 2.08)))
+  | add(box(0.68, 0.14, 0.44, at=(-1.60, -0.38, 2.60)))
+  | add(box(0.72, 0.14, 0.42, at=(1.58, -0.38, 1.05)))
+  | add(box(0.66, 0.14, 0.44, at=(1.62, -0.38, 1.56)))
+  | add(box(0.72, 0.14, 0.42, at=(1.58, -0.38, 2.08)))
+  | add(box(0.68, 0.14, 0.44, at=(1.60, -0.38, 2.60)))
+  | add(box(0.84, 0.12, 0.34, at=(-0.52, -0.14, 1.38)))
+  | add(box(0.82, 0.12, 0.34, at=(0.50, -0.14, 1.84)))
+  | add(box(0.76, 0.12, 0.34, at=(-0.44, -0.14, 2.68)))
+  | bevel(sharp, 0.022, 1)
+  | slate_mat("#3E506E", 0.74)
+
+# Heavy stepped plinth base with chunky bevels
+_plinth = box(4.0, 1.04, 0.48, z0=0)
+  | add(box(4.0, 0.88, 0.18, z0=0.48))
+  | bevel("top_rim", 0.03, 2)
+  | dark_slate()
+
+# Twin heavy stepped buttress piers
+_pier_one = box(0.66, 1.04, 4.35, z0=0)
+  | add(box(0.78, 1.14, 0.46, z0=0))
+  | add(box(0.76, 1.12, 0.28, z0=3.92))
+  | bevel(sharp, 0.020, 1)
+  | slate_mat("#3F5170", 0.74)
+
+_piers = (_pier_one | move(-1.70, 0, 0)) | add(_pier_one | move(1.70, 0, 0))
+
+# Lancet mullion tracery + pointed arch hood molding
+_mullion = box(0.16, 0.22, 2.95, z0=0.80, at=(0, -0.18, 0))
+  | add(box(2.10, 0.24, 0.18, z0=2.34, at=(0, -0.20, 0)))
+  | bevel(sharp, 0.012, 1)
+  | dark_slate()
+
+# Overhanging stepped cornice + irregular thick snow bank
+_cornice = box(4.0, 1.12, 0.28, z0=4.22)
+  | add(box(4.0, 1.24, 0.16, z0=4.46))
+  | bevel(sharp, 0.018, 1)
+  | dark_slate()
+
+_snow_top = box(3.86, 1.04, 0.26, z0=4.54)
+  | add(box(1.65, 1.12, 0.18, z0=4.68, at=(-0.85, -0.04, 0)))
+  | add(box(1.25, 1.08, 0.14, z0=4.66, at=(1.05, 0.02, 0)))
+  | bevel("top_rim", 0.07, 2)
+  | snow_cap()
+
+# Antique brass collar bands & gothic medallion
+_brass = box(0.80, 1.16, 0.12, z0=3.55, at=(-1.70, 0, 0))
+  | add(box(0.80, 1.16, 0.12, z0=3.55, at=(1.70, 0, 0)))
+  | add(box(0.80, 1.16, 0.09, z0=1.02, at=(-1.70, 0, 0)))
+  | add(box(0.80, 1.16, 0.09, z0=1.02, at=(1.70, 0, 0)))
+  | add(box(0.32, 0.14, 0.32) | rot(0, 45, 0) | move(0, -0.22, 3.18))
+  | bevel(sharp, 0.008, 1)
+  | brass_mat()
+
+# Glowing Eldrin/Cathedral Wardstone Rune inlay strip inside arch & diamond core (Cithrel's Fall signature!)
+_runes = box(0.06, 0.06, 1.45, at=(0, -0.27, 1.56))
+  | add(box(0.14, 0.08, 0.14) | rot(0, 45, 0) | move(0, -0.28, 3.18))
+  | rune_mat()
+
+def shard(r, h, s=6) = cyl(r, h * 0.62, segs=s, z0=0)
+  | add(cone(r, 0.02, h * 0.42, segs=s, z0=h * 0.60))
+  | bevel(sharp, r * 0.08, 1)
+
+_ice_encrust = (shard(0.32, 1.75, 6) | rot(10, -16, 18) | move(1.26, -0.48, -0.02))
+  | add(shard(0.22, 1.18, 5) | rot(-8, 22, -14) | move(0.92, -0.52, -0.02))
+  | add(shard(0.18, 0.82, 6) | rot(16, -24, 52) | move(1.56, -0.50, -0.02))
+  | add(shard(0.24, 1.12, 6) | rot(12, 14, 38) | move(-1.30, -0.50, -0.02))
+  | ice_shard_mat()
+
+wall_stone = _wall_core
+  | add(_ashlar, material_mode="transfer")
+  | add(_plinth, material_mode="transfer")
+  | add(_piers, material_mode="transfer")
+  | add(_mullion, material_mode="transfer")
+  | add(_cornice, material_mode="transfer")
+  | add(_snow_top, material_mode="transfer")
+  | add(_brass, material_mode="transfer")
+
+wall_ice = _ice_encrust
+wall_runes = _runes
+
+game_ready(engine="three", parts=["wall_stone"], name="wall_bay_straight", target_tris=2400, texture_size=1024, lods=[1.0, 0.35], collision="box", ao_map=false)
+game_ready(engine="three", parts=["wall_ice"], name="wall_bay_ice", target_tris=680, texture_size=256, lods=[1.0], collision="none", ao_map=false)
+game_ready(engine="three", parts=["wall_runes"], name="wall_bay_runes", target_tris=96, texture_size=128, lods=[1.0], collision="none", ao_map=false)

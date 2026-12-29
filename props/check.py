@@ -81,8 +81,9 @@ def uv_health(uv, area, texture):
         for a, b in zip(tri, np.roll(tri, -1, 0)):
             hit &= ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / twice > 1e-5
         grid[lo[1]:hi[1], lo[0]:hi[0]] += hit
-    good = area > 1e-7
-    density = np.sqrt(np.abs(cross[good]) / 2 / area[good]) * texture / 100
+    area_uv = area[:len(uv)]
+    good = area_uv > 1e-7
+    density = np.sqrt(np.abs(cross[good]) / 2 / area_uv[good]) * texture / 100
     return {'uv_used_pct': round(50 * float(np.abs(cross).sum()), 1), 'uv_overlap_px': int((grid > 1).sum()),
             'px_per_cm': [round(float(v), 1) for v in np.percentile(density, [5, 50, 95])]}
 

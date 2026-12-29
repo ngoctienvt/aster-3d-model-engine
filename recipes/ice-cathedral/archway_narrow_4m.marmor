@@ -1,0 +1,90 @@
+units("m")
+
+# Ruined Gothic Corridor Archway (total width 8.4m, clear span 6.2m, clear apex 5.6m, total height 7.4m)
+# Spans across narrow lanes (r = 2.6..3.2m) to deliver dramatic Cithrel's Fall / mood-corridor.png overhead framing!
+# Partially shattered upper right vault so camera never feels claustrophobic.
+
+def slate(p, col="#354662") = p
+  | mat("ice_granite", color=col, roughness=0.76, metallic=0.0)
+  | paint("#222F45", mask="noise", amount=0.52, scale=0.38, opacity=0.45)
+  | paint("#52678A", mask="noise", amount=0.40, scale=0.16, opacity=0.30)
+
+def dark_slate(p) = p
+  | mat("ice_granite_dark", color="#1D273B", roughness=0.80, metallic=0.0)
+
+def brass(p) = p
+  | mat("ice_brass", color="#BA924D", roughness=0.30, metallic=0.86)
+
+def snow(p) = p
+  | mat("ice_snow", color="#C0D1E6", roughness=0.86, metallic=0.0)
+
+def ice_mat(p) = p
+  | mat("ice_crystal_mat", color="#3A8AC2", roughness=0.12, metallic=0.0)
+
+def rune(p) = p
+  | mat("ice_rune_mat", color="#6EE0FF", roughness=0.25, metallic=0.0)
+
+# Twin massive Gothic piers at X = +/- 3.6m (clear inner opening 6.0m wide)
+_pier_one = box(1.25, 1.50, 0.65, z0=0)
+  | add(box(1.02, 1.24, 4.45, z0=0.62))
+  | add(box(1.22, 1.42, 0.34, z0=4.95))
+  | bevel(sharp, 0.025, 1)
+  | slate()
+
+_piers = (_pier_one | move(-3.60, 0, 0)) | add(_pier_one | move(3.60, 0, 0))
+
+# Soaring pointed Gothic arch rib spanning X = -3.6 .. +3.6m (apex z = 7.1m, inner clearance 5.6m)
+_rib_L = tube([(-3.55, 0, 4.80), (-3.15, 0, 5.75), (-2.15, 0, 6.55), (-0.85, 0, 7.05), (0.0, 0, 7.22)], r=0.44, segs=8)
+  | slate("#3D506E")
+
+# Right arch rib partially ruined near upper shoulder for authentic dramatic silhouette
+_rib_R = tube([(3.55, 0, 4.80), (3.15, 0, 5.75), (2.20, 0, 6.50), (1.15, 0, 6.88)], r=0.42, segs=8)
+  | slate("#3D506E")
+
+# Secondary parallel molding ribs & stepped stone voussoirs
+_sub_L = tube([(-3.45, -0.32, 4.85), (-2.90, -0.32, 5.85), (-1.60, -0.32, 6.72), (0.0, -0.32, 7.15)], r=0.18, segs=6)
+  | add(tube([(-3.45, 0.32, 4.85), (-2.90, 0.32, 5.85), (-1.60, 0.32, 6.72), (0.0, 0.32, 7.15)], r=0.18, segs=6))
+  | dark_slate()
+
+_brass = box(1.16, 1.38, 0.14, z0=4.55, at=(-3.60, 0, 0))
+  | add(box(1.16, 1.38, 0.14, z0=4.55, at=(3.60, 0, 0)))
+  | add(box(1.16, 1.38, 0.12, z0=1.25, at=(-3.60, 0, 0)))
+  | add(box(1.16, 1.38, 0.12, z0=1.25, at=(3.60, 0, 0)))
+  | brass()
+
+_snow = box(2.40, 0.72, 0.22) | rot(0, -24, 0) | move(-2.05, 0, 6.85)
+  | add(box(1.45, 0.68, 0.20) | rot(0, 26, 0) | move(2.45, 0, 6.52))
+  | bevel("top_rim", 0.05, 2)
+  | snow()
+
+# Glowing wardstone runes on inner-front pier faces
+_runes = box(0.08, 0.10, 2.35, at=(-3.08, -0.58, 2.85))
+  | add(box(0.08, 0.10, 2.35, at=(3.08, -0.58, 2.85)))
+  | rune()
+
+def icicle(r, h) = cone(r, 0.015, h, segs=5) | rot(180, 0, 0)
+def shard(r, h, s=6) = cyl(r, h * 0.60, segs=s, z0=0) | add(cone(r, 0.02, h * 0.44, segs=s, z0=h * 0.58)) | bevel(sharp, r * 0.08, 1)
+
+# Hanging glacier icicles & frozen crystal mass bridging the broken arch gap!
+_arch_ice = (shard(0.38, 2.25, 6) | rot(8, 38, 12) | move(0.10, 0, 6.85))
+  | add(shard(0.28, 1.65, 5) | rot(-10, -45, -18) | move(1.15, 0, 6.65))
+  | add(icicle(0.16, 1.35) | move(-2.45, -0.15, 6.15))
+  | add(icicle(0.13, 1.05) | move(-1.65, 0.12, 6.60))
+  | add(icicle(0.18, 1.55) | move(-0.65, -0.08, 6.95))
+  | add(icicle(0.15, 1.25) | move(1.85, -0.12, 6.35))
+  | add(icicle(0.12, 0.95) | move(2.55, 0.10, 5.85))
+  | ice_mat()
+
+arch_stone = _piers
+  | add(_rib_L, material_mode="transfer")
+  | add(_rib_R, material_mode="transfer")
+  | add(_sub_L, material_mode="transfer")
+  | add(_brass, material_mode="transfer")
+  | add(_snow, material_mode="transfer")
+
+arch_ice = _arch_ice
+arch_runes = _runes
+
+game_ready(engine="three", parts=["arch_stone"], name="archway_narrow_4m", target_tris=2600, texture_size=1024, lods=[1.0, 0.35], collision="convex_parts", ao_map=false)
+game_ready(engine="three", parts=["arch_ice"], name="archway_narrow_ice", target_tris=680, texture_size=256, lods=[1.0], collision="none", ao_map=false)
+game_ready(engine="three", parts=["arch_runes"], name="archway_narrow_runes", target_tris=64, texture_size=128, lods=[1.0], collision="none", ao_map=false)
