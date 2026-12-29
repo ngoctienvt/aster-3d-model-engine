@@ -81,15 +81,9 @@ func triangle(first: Vector3, second: Vector3, third: Vector3, tint: Color) -> v
     geometry.surface_add_vertex(third)
 
 func band(center: Vector3, extent: float, width: float, tint: Color, start := 0., arc := TAU, brush := false) -> void:
-    var steps := maxi(8, ceili(arc * 6. * sqrt(extent)))
-    for index in steps:
-        var unit := float(index) / steps
-        var first := Vector3.FORWARD.rotated(Vector3.UP, start + arc * unit)
-        var second := first.rotated(Vector3.UP, arc / steps)
-        var inner := extent - width * (sin(PI * unit) if brush else 1.)
-        var after := extent - width * (sin(PI * (unit + 1. / steps)) if brush else 1.)
-        triangle(center + first * extent, center + second * extent, center + first * inner, tint)
-        triangle(center + first * inner, center + second * extent, center + second * after, tint)
+    var hue: Color = {"slash":Brush.GOLD,"storm":Brush.ICE,"guard":Brush.GOLD,"quake":Brush.FLAME,"dart":Brush.GOLD,"vow":Brush.GOLD}.get(skill,Brush.MINT)
+    if tint == Color(INK,tint.a) and skill=="vow": hue = Brush.MINT
+    Brush.seal(geometry,center,extent,width,Color(hue,tint.a),start,arc,brush)
 
 func draw_at(time: float) -> void:
     geometry.clear_surfaces()
@@ -113,13 +107,16 @@ func draw_at(time: float) -> void:
         "dart":
             var direction := target.normalized() if target.length() > .001 else Vector3.FORWARD
             var tip := center + Vector3.UP + direction * clampf((time - .3) * 15., 0., target.length())
-            var side := direction.cross(Vector3.UP) * .185
+            var side := direction.cross(Vector3.UP) * .34
             for signum in [-1., 1.]:
                 triangle(tip, tip - direction * .56 + side * signum, tip - direction * 1.4, Color(INK if signum > 0 else PAPER, alpha))
-            band(center + target, .32, .103 * power, Color(INK, alpha))
+            var trail := minf(3.6,maxf(.7,(time-.3)*15.))
+            Brush.ray(geometry,tip-direction*trail,tip-direction*.43,.01,.24,Color(Brush.MINT,alpha))
+            Brush.ray(geometry,tip-direction*.64,tip,.24,0.,Color(Brush.GOLD,alpha))
+            band(center + target, .32, .17 * power, Color(INK, alpha))
         "storm":
             center += target
-            band(center, 3., .055, Color(INK, alpha))
+            band(center, 3., .18, Color(INK, alpha))
             for index in 3:
                 band(center, 2.96 - index * .61, .26 * power, Color(INK, alpha), turn + index * 2., 3.7, true)
                 var point := center + Vector3.RIGHT.rotated(Vector3.UP, index * 2.1) * 1.4
@@ -139,9 +136,9 @@ func draw_at(time: float) -> void:
         "mend", "ward", "vow":
             if skill == "mend": center += target
             var extent := .75 if skill == "mend" else radius
-            band(center, extent, .15 if skill == "vow" else .09, Color(JADE, alpha))
+            band(center, extent, .32 if skill == "vow" else .19, Color(JADE, alpha))
             if skill == "vow":
-                band(center, extent * (.63 if reduced else .55 + .32 * power), .124, Color(INK, alpha))
+                band(center, extent * (.63 if reduced else .55 + .32 * power), .22, Color(INK, alpha))
             for index in 2:
                 band(center + Vector3.UP * .09, extent * .95, .15, Color(Color("72ada4"), alpha), turn + PI * index, 2.7, true)
             for index in count:
@@ -161,5 +158,50 @@ func draw_at(time: float) -> void:
             anchor += target.normalized()*clampf((time-.3)*15.,0.,target.length())+Vector3.UP*.82
             size = .4
     Brush.paint(geometry,skill,anchor,size,time/duration,quality,reduced,alpha,atan2(-target.x,-target.z))
+    var hue: Color = {"quake":Brush.FLAME,"storm":Brush.ICE,"slash":Brush.GOLD,"dart":Brush.GOLD,"guard":Brush.GOLD,"vow":Brush.GOLD}.get(skill,Brush.MINT)
+    var pigment := Color(hue,alpha)
+    var heading := atan2(-target.x,-target.z)
+    for index in count:
+        var unit := (index+.5)/count
+        var axis := Vector3.FORWARD.rotated(Vector3.UP,heading+(unit-.5)*PI*.5 if skill=="slash" else unit*TAU+turn*.3)
+        var side := axis.cross(Vector3.UP)
+        var foot := anchor+axis*size*.88
+        var tip := foot+Vector3.UP*power
+        match skill:
+            "slash":
+                tip += side*.62*power
+                Brush.ray(geometry,foot-axis*.72*power,tip,.13*power,.0,pigment)
+            "storm":
+                if index%3==0:
+                    var bend := foot+Vector3.UP*1.65*power+side*.56
+                    Brush.ray(geometry,foot,bend,.04,.16,pigment)
+                    Brush.ray(geometry,bend,bend+Vector3.UP*2.3*power-side*.76,.16,0.,pigment)
+            "guard":
+                tip = foot+Vector3.UP*(1.25+.32*(index%2))
+                Brush.petal(geometry,foot,tip,side*.24,pigment)
+            "pull":
+                tip = anchor+axis*size*(.68-.42*power)+Vector3.UP*.38
+                Brush.ray(geometry,foot,tip,.018,.16,pigment)
+            "quake":
+                tip += Vector3.UP*power*(index%3)*.44
+                Brush.petal(geometry,foot-axis*.45,tip,side*.29,pigment)
+                Brush.ray(geometry,anchor+axis*.63,foot,.02,.115,pigment)
+            "mend":
+                tip += axis*.43+Vector3.UP*.65
+                Brush.petal(geometry,anchor,tip,side*.29,pigment)
+                Brush.ray(geometry,anchor,tip,.085,.01,Color(Brush.GOLD,alpha))
+            "ward":
+                tip = anchor+Vector3.UP*size*.76
+                var bend := foot-axis*size*.26+Vector3.UP*size*.55
+                Brush.ray(geometry,foot,bend,.14,.09,pigment)
+                Brush.ray(geometry,bend,tip,.09,.03,pigment)
+            "vow":
+                var knot := foot+Vector3.UP*.72
+                for signum in [-1.,1.]:
+                    Brush.ray(geometry,foot,knot+side*.32*signum,.04,.11,pigment)
+                    Brush.ray(geometry,knot+side*.32*signum,foot+Vector3.UP*1.44,.11,.02,pigment)
+        if phase>=0.:
+            var spark := foot+(tip-foot)*(.26+.23*(index%3))
+            Brush.ray(geometry,spark,spark+(Vector3.UP*.54+side*.24)*power,.105*power,0.,pigment)
     geometry.surface_end()
 
