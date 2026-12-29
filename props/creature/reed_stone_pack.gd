@@ -124,6 +124,8 @@ func pack_model(id,lod):
         if clip=='charge':
             anim.add_marker('launch',1.2)
             anim.add_marker('end',1.6)
+        for label in recipe.get('markers',{}).get(clip,{}):
+            anim.add_marker(label,recipe.markers[clip][label])
         library.add_animation(clip,anim)
     player.add_animation_library('',library)
     var packed=PackedScene.new()

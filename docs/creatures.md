@@ -1,3 +1,9 @@
+## Cultivation Together: Rain Crane / Ember Tiger
+
+Run `python props/creature/rain_ember_motion.py _tmp/animals15` from the engine root. The recipes reuse `reed_stone.shell_builder` and store impact seconds in `markers[clip][label]`. Copy `reed_stone_pack.gd` and `rain_ember_pack.gd` from `props/creature/` into that scratch Godot 4.8 project. Use `build-slot.py -- <Godot> --headless --path _tmp/animals15 --script res://rain_ember_pack.gd -- build` with a minimal `project.godot`. The self-contained near/far scenes use in-place animation; the game drives displacement and area effects.
+
+Regression: the four wolf/deer recipes remained byte-identical after sharing the shell builder; all four rebuilt meshes passed `props/check.py`.
+
 # Dựng thú và sinh vật
 
 Mỗi nhân vật là một thư mục trong `characters/<ten>/`. Phần dùng chung nằm trong `props/` và không được nhắc tên nhân vật nào.
