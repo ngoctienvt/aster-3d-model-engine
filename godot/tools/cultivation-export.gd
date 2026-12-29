@@ -4,7 +4,7 @@ const Recipe = preload("res://agent/recipe.gd")
 const Exporter = preload("res://agent/exporter.gd")
 const LIMITS := {"near":[4000,8000], "far":[1000,2000]}
 const NEAR := {"body":[540,780],"head":[1050,200],"hair":[560],"fringe":[340],"arms":[940],"top":[740],"belt":[190,95],"boots":[410],"skirt":[810],"back":[950,100],"jewels":[140]}
-const FAR := {"body":[145,165],"head":[180,50],"hair":[135],"fringe":[85],"arms":[245],"top":[200],"belt":[55,30],"boots":[112],"skirt":[220],"back":[280,40],"jewels":[40]}
+const FAR := {"body":[133,155],"head":[180,50],"hair":[135],"fringe":[85],"arms":[245],"top":[200],"belt":[55,30],"boots":[112],"skirt":[242],"back":[280,40],"jewels":[40]}
 
 func collapse(points: PackedVector3Array, faces: PackedInt32Array, budget: int, weld_seams: bool) -> PackedInt32Array:
     var weld := {}
@@ -78,12 +78,17 @@ func style_surface(arrays: Array, piece: String, surface: int) -> void:
         for index in points.size():
             var point := points[index]
             var weight := smoothstep(1.34, 1.48, point.y)
-            point.x *= 1.0 + .49 * weight
+            point.z *= 1.10
+            point.x *= 1.0 + .62 * weight
             point.y -= .52 * maxf(0., point.y - 1.34)
             points[index] = point
     elif piece == "ink-scabbard" and surface == 0:
         for index in points.size():
-            points[index].x *= 1.48
+            points[index].x *= 1.62
+            points[index].z *= 1.12
+    elif piece == "hammer":
+        for index in points.size():
+            points[index] *= .88
     elif piece == "ink-head" and surface == 0:
         var coords: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
         for index in coords.size():

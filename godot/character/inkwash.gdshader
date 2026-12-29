@@ -89,11 +89,13 @@ void fragment(){
                 float dark = 1.-smoothstep(.05,.4,dot(col,vec3(.33)));
                 col = mix(col*(1.-.17*d),col+vec3(.028,.026,.026)*d,dark);
             }
+            float fold = sin(UV.x*18.85 + brush*.95 + UV.y*.7);
+            col *= 1. - .13*pow(.5+.5*fold,3.)*(1.-smoothstep(.12,.48,fwidth(UV.x)))*wash_noise;
             float g = 0.;
             if(UV.x<9.5 && UV.y>0. && UV.y<1.){
                 float ink = textureGrad(mountain,vec2(UV.x*.4,UV.y),dx*vec2(.4,1.),dy*vec2(.4,1.)).r;
-                col = mix(col,vec3(.16,.16,.18),ink*.30*smoothstep(0.,.06,UV.y));
-                g = textureGrad(mountain,UV,dx,dy).g;
+                col = mix(col,vec3(.16,.16,.18),ink*.44*smoothstep(0.,.06,UV.y));
+                g = textureGrad(mountain,UV,dx*.72,dy*.72).g;
             }else if(sheet) g = textureGrad(bamboo,vec2(UV.x-10.,UV.y),dx,dy).r;
             vec3 thread = mix(vec3(.30,.155,.035),vec3(.86,.60,.225),smoothstep(.25,.85,g));
             col = mix(col,thread,smoothstep(.10,.34,g));
