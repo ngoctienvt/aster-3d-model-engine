@@ -223,5 +223,7 @@ python props/sync_environment.py ice-cathedral --dest "E:\Coop-rpg-threejs\publi
 
 Với `props/sync_environment.py`, thêm `--only ct_well,ct_stove,ct_store` để chỉ đồng bộ và liệt kê các ID này trong `manifest.json`. Bỏ `--only` để đồng bộ toàn bộ như trước.
 
+Khi giao từng đợt vào cùng thư mục, dùng `python props/sync_environment.py cultivation-together --dest <thư_mục_đích> --only ct_stove,ct_store --merge --budget-mb 120`. `--merge` giữ các mục cùng bộ còn GLB, thay mục trùng ID và tính ngân sách trên toàn bộ manifest sau gộp. Không có manifest thì tạo mới. Không có `--merge` thì danh sách vẫn được ghi lại chỉ từ lượt hiện tại, mặc định 25 MiB.
+
 - **Thư viện vật liệu Semi-PBR (`props/materials.py`):** Dùng `stylized_pbr_library()` (cho map băng) hoặc `pbr_biome_library('forest' | 'volcanic' | 'desert')` kèm `_painterly_brush()` (nét cọ hội họa thay cho noise đều) và `_top_coat()` (tuyết/rêu/tro phủ theo mặt phẳng hướng lên). Bật `STYLIZED_PBR_MODE = True` trong recipe Blender để bake đủ Color + Normal + ORM.
 - **Quy tắc dựng hình Marmor:** Luôn đặt `rot(...)` trước `move(...)` (tránh `box(..., at=...) | rot(...)` gây xoay quanh gốc tọa độ). Giữ `LOD0` đạt `0 degenerate_faces` và kiểm tra cuối bằng `gltf-validator` đạt `0 errors / 0 warnings`.
