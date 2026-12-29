@@ -16,7 +16,10 @@ def build(kit):
             distance = .04 if not piece else .35
             center = (distance*cos(angle),distance*sin(angle),0)
             rock = kit.crag(center,(width,width*.83,width*(.68+.18*variant)),
-                     'ql_river_crag',
-                     sides=6,tiers=2,seed=variant*7+piece,lean=(.105,-.052),wobble=0,tilt_top=.12)
+                     'ql_moonstone',
+                     sides=9,tiers=5,seed=variant*7+piece,lean=(.105,-.052),wobble=0,tilt_top=.12)
+            for vertex in rock.data.vertices:
+                level = min(1,vertex.co.z/(width*(.68+.18*variant)))
+                vertex.co.z *= 1.49-.49*level
             for face in rock.data.polygons:
-                face.use_smooth = False
+                face.use_smooth = True

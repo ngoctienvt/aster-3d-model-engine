@@ -400,7 +400,10 @@ def _ql_veined_stone(name, base_hex, dark_hex, light_hex, vein_hex, vein_scale=4
     # Sparse crisp mineral vein band around noise value 0.5
     vn = g.noise(g.place((vein_scale, vein_scale, vein_scale * 1.3)), 1., 4., .60)
     dist = g.math('ABSOLUTE', g.math('SUBTRACT', vn, .50))
-    if name == 'ql_river_crag':
+    if name == 'ql_moonstone':
+        altitude = g.node('SeparateXYZ', {'Vector': g.node('NewGeometry').outputs['Position']}).outputs['Z']
+        color = g.mix(g.ramp(altitude, [(0., (1,1,1)), (.31, (0,0,0))]), color, _hex('#33414b') + (1.,))
+    if name in ('ql_river_crag','ql_moonstone'):
         axes = g.node('SeparateXYZ', {'Vector': g.node('NewGeometry').outputs['Position']}).outputs
         slope = g.math('ADD', g.math('MULTIPLY', axes['X'], .76), g.math('MULTIPLY', axes['Y'], .46))
         band = g.math('ADD', slope, g.math('MULTIPLY', axes['Z'], .48))
@@ -418,6 +421,11 @@ def qinglu_library():
     return {
         'ql_tile': ink_tile('ql_tile', _hex('#293332'), _hex('#4C605C'), _hex('#6B7E78')),
         'ql_tile_trim': ink_tile('ql_tile_trim', _hex('#293937'), _hex('#40605D'), _hex('#687D76')),
+        'ql_bark': ink_wood('ql_bark', _hex('#322e33'), _hex('#74655e'), _hex('#ac9982'), axis=2),
+        'ql_bark_ink': ink_wood('ql_bark_ink', _hex('#1c2430'), _hex('#524948'), _hex('#867469'), axis=2),
+        'ql_moonstone': _ql_veined_stone('ql_moonstone', '#8e9e9d', '#384555', '#c6cfc1', '#dbe0cd', vein_scale=.72, vein_width=.003),
+        'ql_ling': _ql_veined_stone('ql_ling', '#45c3bf', '#1b6398', '#98f4db', '#eaffed', vein_scale=2.6, vein_width=.022),
+        'ql_rust': _ql_veined_stone('ql_rust', '#635952', '#353439', '#918679', '#c46a38', vein_scale=2.3, vein_width=.023),
         'ql_wood': ink_wood('ql_wood', _hex('#6E4427'), _hex('#A26A43'), _hex('#C0865B'), axis=2),
         'ql_wood_x': ink_wood('ql_wood_x', _hex('#6E4427'), _hex('#A26A43'), _hex('#C0865B'), axis=0),
         'ql_wood_dark': ink_wood('ql_wood_dark', _hex('#3B2618'), _hex('#5E3D26'), _hex('#7C5235'), axis=2),
