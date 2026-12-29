@@ -19,11 +19,8 @@ TILE_SPAN = 1.5
 
 
 def pavilion(k):
-    k.slab((0., 0., .036), (2.94, 1.46, .072), 'ql_stone_dark', bevel=.008)
-    for row in range(3):
-        for col in range(6):
-            k.slab(((col - 2.5) * .49, (row - 1) * .486, .083),
-                   (.477, .473, .054), 'ql_stone', bevel=.008)
+    k.stone_plinth(FOOTPRINT, TILE_SPAN, .11, ((-1.31, -.32), (-.42, -.61), (.96, -.6),
+                                                 (1.32, .29), (-.85, .6)))
     for side in (-1, 1):
         px = side * 1.30
         for depth in (-1, 1):

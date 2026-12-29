@@ -19,11 +19,8 @@ TILE_SPAN = 1.5
 
 
 def foundation(k):
-    k.slab((0., 0., .035), (2.94, 2.94, .07), 'ql_stone_dark')
-    for row in range(6):
-        for col in range(6):
-            k.slab(((col - 2.5) * .49, (row - 2.5) * .49, .083),
-                   (.477, .477, .054), 'ql_stone', bevel=.008)
+    k.stone_plinth(FOOTPRINT, TILE_SPAN, .11, ((-1.31, -1.25), (.79, -1.32), (1.31, -.91),
+                                                 (1.31, .64), (-1.32, .2), (.82, 1.32)))
     for side in (-1, 1):
         for depth in (-1, 1):
             px, py = side * .96, depth * .81
@@ -75,11 +72,10 @@ def crate(k, px, py, base):
 def supplies(k):
     for position in ((1.245, -.396, .11), (1.245, .044, .11), (1.245, .044, .472), (-.604, .464, .595)):
         crate(k, *position)
-    for px, py, base, height in ((-.995, -1.183, .11, .628), (-.61, -1.234, .11, .485),
+    for px, py, base, height in ((-1.035, -1.157, .11, .555), (-.61, -1.206, .11, .422),
                                   (-.162, .49, .595, .67), (.33, .474, .595, .56)):
-        k.sack((px, py, base), (.432, .399, height), 'ql_sack')
-        k.lathe([(.088, height * .836), (.088, height * .884)], 'ql_wood_dark',
-                center=(px, py, base), segs_hi=12, segs_lo=6)
+        k.sack((px, py, base), (.432, .399, height), 'ql_sack',
+               turn=Matrix.Rotation(.42 + .36 * math.sin(px * 7), 4, 'Z'), tie_mat='ql_wood_dark')
     k.slab((1.098, .254, 1.608), (.262, .074, .079), 'ql_wood_dark')
     for index in range(-2, 3):
         offset = index * .052

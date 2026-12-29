@@ -19,9 +19,7 @@ TILE_SPAN = 1.5
 
 def build(k):
     k.begin('body')
-    # Compact circular stone paving plinth resting at Z=0 (1.38m diameter -> fits 1.5m tile).
-    k.lathe([(0.70, 0.0), (0.68, 0.07), (0.62, 0.09), (0.0, 0.09), (0.0, 0.0)],
-            'ql_stone', segs_hi=36, segs_lo=16, wobble=.005, closed=True)
+    k.stone_plinth(FOOTPRINT, TILE_SPAN, .09, ((-.53, -.51), (.45, -.56), (.57, .43), (-.48, .54)))
 
     courses = ((.09, .27, .458), (.27, .45, .458), (.45, .61, .485))
     k.lathe([(.448, .08), (.448, .45), (.475, .45), (.475, .60), (.32, .60), (.32, .08)],
