@@ -4,6 +4,7 @@ render_mode cull_disabled, ambient_light_disabled, specular_disabled;
 // Ink-wash painting. Indices follow Slots.INK: 0 face, 1 skin, 2 hair, 3 cloth, 4 prop.
 // Cloth UV: u in [0,10) repeats the hem sheet (R mountains, G gold clouds, B damask), [10,11) is the embroidery
 // sheet (R thread; props read G, the carved metal), above that only damask.
+uniform float disciple_rim = 0.;
 uniform int layer = 3;
 uniform vec3 sunshine = vec3(-0.48,0.64,0.58);
 uniform vec4 dye_hair : source_color = vec4(0.);
@@ -68,7 +69,8 @@ void fragment(){
             bool ribbon = col.g>.025 && col.g<.31 && col.r<.16*col.g && abs(col.g-col.b)<.2*col.g;
             bool ivory = col.r>.65 && col.r>col.g && col.g>col.b && col.b>.45;
             bool lapel = col.r>.20 && col.r>col.g && col.b>.74*col.r && abs(UV.x-30.)<.11 && UV.y<3.4;
-            if(ribbon || lapel){
+            bool PhongMask = ribbon || lapel;
+            if(PhongMask){
                 col = dye_fabric.rgb*(ribbon ? clamp(col.g/.18,.62,1.35) : col.r/.70);
             }else if(ivory){
                 col = vec3(.9131,.8469,.6724)*(col.r/.8963);
@@ -117,6 +119,8 @@ void fragment(){
     tone *= 1.-pool*pool_amount;
     float sky = .94+.09*smoothstep(-.5,.8,n.y);
     pigment = col*tone*sky;
+    float rim = (1.-smoothstep(.08,.39,ndv))*smoothstep(-.1,.65,n.y);
+    pigment += vec3(.062,.049,.027)*rim*(.8+.4*brush)*disciple_rim;
     if(layer==4){
         vec3 h = normalize(normalize(sunshine)+normalize((INV_VIEW_MATRIX*vec4(VIEW,0.)).xyz));
         pigment += col*smoothstep(.55,.75,pow(max(dot(n,h),0.),14.))*.42;

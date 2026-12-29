@@ -211,9 +211,9 @@ func field_surface(arrays: Array, piece: String, surface: int) -> void:
                 point.y = 1.033 + diagonal.y * .82
                 point.z = .125 + (point.z + (.159 if surface == 0 else .142)) * 1.71 + .93 * diagonal.y
                 if outline:
-                    point.x = -.06 + diagonal.x * 2.45 - .99 * diagonal.y
+                    point.x = -.06 + diagonal.x * 2.98 - 1.09 * diagonal.y
                     point.y = 1.237 + .78 * diagonal.y
-                    point.z = -.235 + (point.z - .125 - .93 * diagonal.y) * 1.45 + .19 * diagonal.y
+                    point.z = -.235 + (point.z - .125 - .93 * diagonal.y) * 1.72 + .19 * diagonal.y
                 if surface == 0 and colors[index].r < .11:
                     colors[index] = Color(.013,.044,.085)
             else:
@@ -225,6 +225,8 @@ func field_surface(arrays: Array, piece: String, surface: int) -> void:
     arrays[Mesh.ARRAY_COLOR] = colors
     arrays[Mesh.ARRAY_TEX_UV] = coords
 
+const Finish = preload("res://character/disciple_finish.gd")
+var job := ""
 var outline: RefCounted
 
 func reduce_surface(mesh: ArrayMesh, surface: int, budget: int, output: ArrayMesh, piece: String) -> int:
@@ -236,6 +238,8 @@ func reduce_surface(mesh: ArrayMesh, surface: int, budget: int, output: ArrayMes
             outline.fit(arrays,piece,surface)
     elif outline:
         outline.fit_trade(arrays,piece,surface)
+    if outline and job in Finish.JOBS:
+        Finish.tailor(arrays,piece,surface,job,outline.palette)
     var faces := collapse(arrays[Mesh.ARRAY_VERTEX],arrays[Mesh.ARRAY_INDEX],budget,mesh.surface_get_name(surface)!="ink-prop")
     var shapes := mesh.surface_get_blend_shape_arrays(surface)
     var remap := {}
@@ -268,6 +272,7 @@ func save(root: Window, file: String, recipe: String, lod: String) -> int:
         push_error("Invalid wardrobe recipe")
         return 1
     actor.player.stop()
+    job = spec.get("id", "")
     field_style = spec.get("id", "") in ["disciple_herbalist", "disciple_swordsman"]
     if field_style or spec.get("outline",false):
         actor.set_meta("field_style",true)

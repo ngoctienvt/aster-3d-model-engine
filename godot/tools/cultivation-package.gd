@@ -4,6 +4,7 @@ const ROOT := "res://assets/cultivation-together/characters/"
 const SHARED := ROOT + "shared/"
 var shaders := {}
 var textures := {}
+var disciple_shader: Shader
 
 func _initialize() -> void:
     package.call_deferred()
@@ -28,6 +29,8 @@ func relocate(material: Material) -> void:
     material.resource_local_to_scene = true
     if material is ShaderMaterial:
         var source: Shader = material.shader
+        if disciple_shader and source == disciple_shader:
+            return
         if not shaders.has(source):
             var shader := Shader.new()
             shader.code = expand_shader(source.resource_path)
@@ -48,7 +51,13 @@ func relocate(material: Material) -> void:
                     save_resource(copy, SHARED + key)
                     textures[key] = copy
                 material.set_shader_parameter(uniform.name, textures[key])
-        material.shader = shaders[source]
+        if disciple_shader and source.resource_path.ends_with("inkwash.gdshader"):
+            material.shader = disciple_shader
+            material.set_shader_parameter("disciple_rim", 1.)
+        else:
+            material.shader = shaders[source]
+        if disciple_shader and source.resource_path.ends_with("ink-line.gdshader"):
+            material.set_shader_parameter("min_pixels",.84)
     relocate(material.next_pass)
 
 func package() -> void:
@@ -58,6 +67,9 @@ func package() -> void:
         quit(1)
         return
     var folder := ROOT + args[1] + "/"
+    if args[1] in preload("res://character/disciple_finish.gd").JOBS:
+        disciple_shader = Shader.new()
+        disciple_shader.code = expand_shader("res://character/inkwash.gdshader")
     for directory in [SHARED, folder]:
         if DirAccess.make_dir_recursive_absolute(directory) != OK:
             quit(1)
