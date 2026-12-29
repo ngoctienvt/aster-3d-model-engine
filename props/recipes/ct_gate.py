@@ -4,7 +4,9 @@ Carved stepped slate-stone formation dais with inlaid antique-gold ring, 4 carve
 boundary pillars, and a luminous jade spirit-vein seal in the center.
 """
 import math
-from mathutils import Matrix
+from recipes import ct_gate_base
+
+MARKERS = dict(ct_gate_base.MARKERS, seal_socket=(0, 0, .38))
 
 NAME = 'ct_gate'
 TEXTURE = 512
@@ -18,13 +20,9 @@ TILE_SPAN = 1.5
 
 
 def build(k):
-    k.begin('body')
-    # Stepped square dark-slate pedestal resting at Z=0 (2.90m x 2.90m).
-    k.slab((0.0, 0.0, 0.10), (2.90, 2.90, 0.20), 'ql_stone_dark', bevel=.018, wobble=.005)
-    k.slab((0.0, 0.0, 0.25), (2.48, 2.48, 0.12), 'ql_stone', bevel=.014, wobble=.004)
-
+    ct_gate_base.build(k)
     # Inlaid antique-gold formation ring & cardinal spokes.
-    k.lathe([(1.06, 0.30), (1.06, 0.35), (0.94, 0.35), (0.94, 0.30)],
+    k.lathe([(1.06, 0.30), (1.06, 0.35), (1.01, 0.35), (1.01, 0.30)],
             'ql_gold', segs_hi=36, segs_lo=16, closed=True)
     for i in range(4):
         a = i * math.pi / 2
@@ -36,11 +34,9 @@ def build(k):
         for sy in (-1, 1):
             px, py = sx * 1.12, sy * 1.12
             k.slab((px, py, 0.56), (0.28, 0.28, 0.56), 'ql_stone_dark', bevel=.010)
-            k.slab((px, py, 0.88), (0.32, 0.32, 0.08), 'ql_gold', bevel=.006)
+            k.slab((px, py, 0.88), (0.32, 0.32, 0.08), 'ql_tile', bevel=.006)
 
-    # Luminous central jade formation disc.
-    k.begin('jade_glow', mat_name='ct-jade-glow', cull=False,
-            solid_mat={'color': (0.22, 0.82, 0.76, 1.0), 'emission': (0.12, 0.68, 0.62, 1.0),
-                       'strength': 1.15, 'roughness': 0.35})
-    k.lathe([(0.0, 0.36), (0.54, 0.36), (0.58, 0.31), (0.0, 0.31)],
-            'ql_jade', segs_hi=28, segs_lo=12, cap_bot=False, cap_top=False)
+            k.lathe([(.135, .92), (.115, 1.23), (.015, 1.41)], 'ql_jade', center=(px, py, 0), segs_lo=5)
+    k.begin('seal', pivot=(0, 0, .38), solid_mat={'color': (.13, .52, .44, 1), 'emission': (.1, .46, .35, 1), 'strength': .45})
+    k.lathe([(.425, .38), (.44, .56), (.33, .63)], 'ql_jade', segs_lo=8)
+    k.lathe([(.025, .68), (.39, 1.2), (.32, 1.49), (.018, 1.96)], 'ql_jade', segs_lo=8)

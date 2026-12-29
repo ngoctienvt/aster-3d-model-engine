@@ -3,8 +3,7 @@
 Traditional wooden cultivation sleeping platform with low carved headboard/footboard,
 warm paper-cream sleeping mat & bolster pillow, folded jade-linen quilt, and bedside stool.
 """
-import math
-from mathutils import Matrix
+MARKERS = {'door': (0, 2.25, 0), 'work_1': (1.5, .75, 0), 'work_2': (-1.5, .75, 0)}
 
 NAME = 'ct_bed'
 TEXTURE = 512
@@ -34,8 +33,6 @@ def build(k):
     # Warm cream mattress pad / woven mat.
     k.slab((0.0, 0.0, 0.50), (1.04, 1.98, 0.12), 'ql_plaster', bevel=.025, wobble=.004)
 
-    # Folded jade-linen quilt covering lower two-thirds of the bed.
-    k.slab((0.0, -0.26, 0.58), (1.08, 1.38, 0.12), 'ql_quilt', bevel=.032, wobble=.006)
     # Turned-back top hem of quilt in warm cream.
     k.slab((0.0, 0.42, 0.60), (1.06, 0.16, 0.10), 'ql_sack', bevel=.024, wobble=.004)
 
@@ -50,3 +47,6 @@ def build(k):
     # Small celadon tea cup on stool.
     k.lathe([(0.0, 0.365), (0.032, 0.365), (0.042, 0.44), (0.0, 0.43)],
             'ql_jade', segs_hi=14, segs_lo=8, center=(0.36, -1.30, 0.0), closed=True)
+
+    k.begin('quilt', mat_name='ct-peak-mask', solid_mat={'color': (.91, .85, .67, 1), 'roughness': .95})
+    k.slab((0, -.27, .58), (1.08, 1.36, .12), 'ql_plaster', bevel=.032)
