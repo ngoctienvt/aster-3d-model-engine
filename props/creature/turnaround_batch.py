@@ -24,6 +24,9 @@ if 'wild' in sys.argv:
     if 'pasture' in sys.argv:
         from wild_profiles import pasture
         recipes=pasture
+    if 'wetland' in sys.argv:
+        from wild_profiles import wetland
+        recipes=wetland
 names=list(recipes)
 crests={
     'Cattle':[[(258,322,17,13),(264,343,45,10),(274,363,62,7),(289,368,65,4),(298,362,51,1.8)]],

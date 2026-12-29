@@ -47,7 +47,42 @@ def pasture_section(body,fraction,level,flank,width,lateral):
     return flank,np.maximum(width,2),offset
 
 
+wetland={
+    'Chicken':('rooster',[210,544],382,.76,94,[(0,5),(.09,19),(.18,34),(.3,70),(.43,79),(.54,53),(.63,29),(.88,17),(1,4)],'fauna62'),
+    'Snake':('coiled',[246,499],375,1.03,151,[(0,9),(.1,34),(.26,37),(.6,27),(1,12)],'fauna62'),
+    'Turtle':('carapace',[213,529],370,.53,141,[(0,12),(.07,36),(.21,31),(.29,82),(.44,123),(.59,132),(.76,118),(.91,62),(.96,14),(1,3)],'fauna62'),
+    'Frog':('anuran',[245,500],369,.5,159,[(0,14),(.08,61),(.21,82),(.38,89),(.55,85),(.71,80),(.87,64),(1,8)],'fauna62')}
+
+
+def wetland_joint(body,along,level,lateral):
+    side='2' if lateral>0 else '0'
+    if body=='coiled':
+        return 'head' if level>.86 else 'coil'+str(int(np.clip((level-.16)*21,0,15)))
+    if body=='rooster':
+        if level<.23:return 'leg'+side+'1'
+        return 'tail' if along>.54 else 'head' if level>.61 and along<.32 else 'body'
+    if along<.24 and level>.37:return 'head'
+    if level<(.36 if body=='carapace' else .42):return 'leg'+side+('2' if along<.53 else '0')
+    return 'body'
+
+
 def section(body,fraction,level,flank,width,lateral):
+    if body=='rooster':
+        blend=np.clip((.265-level)/.07,0,1)*(fraction<.44)
+        width=np.where((level>.89)&(fraction<.32),8,width)
+        width=np.where(fraction>.56,np.minimum(width,flank*.72+6),width)
+        flank=np.where((blend>.6)&(fraction>.313),np.minimum(flank,(.313-fraction)*300),flank)
+        return flank,np.maximum(2,width*(1-blend)+blend*(5+10*(level<.045))),blend*31
+    if body=='carapace':
+        legs=((fraction>.16)&(fraction<.43))|((fraction>.71)&(fraction<.92))
+        blend=np.clip((.393-level)/.126,0,1)*legs
+        return flank,width*(1-blend)+blend*30,blend*88
+    if body=='anuran':
+        rear=fraction>.55
+        blend=np.clip((np.where(rear,.48,.51)-level)/.21,0,1)
+        offset=blend*np.where(rear,101,65)
+        girth=np.where(rear,44,18)+np.clip((.14-level)*130,0,17)
+        return flank,width*(1-blend)+blend*girth,offset
     if body in ('zebu','ophidian','courser','hare'):
         return pasture_section(body,fraction,level,flank,width,lateral)
     shoulder,spread,girth,ear,tail,split={
