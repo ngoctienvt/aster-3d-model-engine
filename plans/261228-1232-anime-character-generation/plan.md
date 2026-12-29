@@ -9,15 +9,22 @@ created: 2026-12-28
 
 # Tạo nhiều nhân vật anime trong Aster Atelier
 
-**Phạm vi ngày 28/12/2026 đến hết nấc 1.5.** Ưu tiên nhân vật dùng trong RPG Three.js. Giữ Godot 4.8 để đối chứng. [Bằng chứng từ bản 80 xương](../reports/review-261228-1232-anime-humanoid.md) · [So sánh ba cách nhập](../../results/shore-audit-1228/input-comparison.png)
+**Phạm vi ngày 28/12/2026 đến hết nấc 1.5.** Ưu tiên nhân vật dùng trong RPG Three.js. Giữ Godot 4.8 để đối chứng. [Bằng chứng từ bản 80 xương](../reports/review-261228-1232-anime-humanoid.md) · [So sánh ba cách nhập](../../results/shore-audit-1228/input-comparison.png) · [Phiếu bàn giao nấc 1.5](../reports/anime-261228-step15-character-generation.md)
 
-- [ ] Dùng chung bộ sinh Python và công thức. Đóng gói một GLB mỗi phương án với một bộ xương, biểu cảm, dữ liệu bóng mặt, mái và vật liệu. Nạp độc lập bằng GLTFLoader, kiểm tra chuyển động, xem thử trên web và đo ảnh ngay trong Three.js.
-- [ ] Dùng repo Three.js làm mốc kỹ thuật và mỹ thuật. Chỉ đưa tài nguyên gốc Aster hoặc tài nguyên có quyền sử dụng vào đầu ra RPG. Không chuyển hệ gameplay, viết kỹ năng hay mở rộng sang nấc 2.
+- [x] Dùng chung bộ sinh Python và công thức. Đóng gói một GLB mỗi phương án với một bộ xương, biểu cảm, dữ liệu bóng mặt, mái và vật liệu. Nạp độc lập bằng GLTFLoader, kiểm tra chuyển động, xem thử trên web và đo ảnh ngay trong Three.js. (`forge/three_glb.py`, `three/character.js`, `three/review.mjs`, `three/preview.mjs`, `three/check-viewer.mjs` đạt 5/5 `VIEWER_OK`.)
+- [x] Dùng repo Three.js làm mốc kỹ thuật và mỹ thuật. Chỉ đưa tài nguyên gốc Aster hoặc tài nguyên có quyền sử dụng vào đầu ra RPG. Không chuyển hệ gameplay, viết kỹ năng hay mở rộng sang nấc 2. ([Đo phạm vi 7 danh tính + 3 ảnh ngoài repo](../../results/step15-benchmark/template-range-and-cues.json).)
 
 - [x] Đo lại grip, chuyển clip, ảnh ẩn tên và che mắt [trước sửa](../../results/anime-generation-1301/before/).
 - [x] Sửa nguồn điều khiển từng khớp, nhập GLB và kiểm tra trên clip thật. [Tám bộ test và log nhập](../../logs/anime-generation-1301/) · [Ca chuyển nguồn trên 84 clip](../../logs/anime-generation-1301/limb-after.txt). Mixamo và Godot dùng bản sao đổi tên xương, UAL dùng hai GLB gốc.
-- [ ] Hoàn thiện vòng ảnh/mô tả → dấu hiệu → ba phương án → khóa và chỉnh từng vùng → kiểm tra lại.
-- [ ] Đối chứng, thử mù, rà soát mã, chạy lại hồi quy, mở gói sạch và lập phiếu bàn giao. Duyệt của người chấm ghi riêng.
+- [x] Hoàn thiện vòng ảnh/mô tả → dấu hiệu → ba phương án → khóa và chỉnh từng vùng → kiểm tra lại. ([Số liệu 15 ca](../../results/step15-benchmark/step15-metrics.json) · [Tổng quan ảnh](../../results/step15-benchmark/authoring-overview.png) · [Khóa & sửa cục bộ](../../results/step15-benchmark/revision-and-lighting.png).)
+- [ ] Nghiệm thu độc lập sau [kiểm tra lại](../reports/review-261228-1922-three-step15.md). Giữ bộ ảnh cũ để hiệu chỉnh và kiểm tra hồi quy. Hai tiêu chí nhận diện và hoàn thiện đang chờ người chấm.
+
+### Sửa độ giống khuôn mặt trong Three.js
+
+- [x] Đối chiếu ba ca cũ bằng cùng ảnh, seed và góc máy. [Trước và sau](../../.build/character-1301/portrait-final/comparison.png) · [Biểu cảm](../../.build/character-1301/portrait-final/angles.png).
+- [x] Sửa bộ khớp và lưới ở nguồn. Kiểm tra khóa, nạp lại GLB, đổi tóc, khép mí và phương án ở góc chơi. [Báo cáo](../reports/review-261229-0019-three-portrait.md).
+- [x] Đóng băng mã và danh mục trước bộ thử mới. Đã dựng [hai lượt ghép cặp cùng danh tính](../../.build/character-1301/portrait-final/match.png) và ghi [số đo](../../.build/character-1301/portrait-final/review.json).
+- [ ] Người chấm ghép hai lượt, nêu dấu hiệu và duyệt mức hoàn thiện theo vùng. Ca toàn thân chibi còn sai tỷ lệ và trâm. Chưa có kết luận đạt mỹ thuật.
 
 Mục tiêu là từ một ảnh hoặc mô tả, tạo được nhân vật anime 3D có nét riêng dù chưa có preset. Người dùng chọn và khóa những đặc điểm quan trọng, thay đồ rồi nhận scene có thể kiểm tra ngay trong game. Giữ bốn nấc ban đầu và thêm **nấc 1.5 về tạo hình**. Các ngưỡng mới là đề xuất cho bản thử.
 
@@ -30,6 +37,8 @@ Mục tiêu là từ một ảnh hoặc mô tả, tạo được nhân vật ani
 | 2 · Diễn xuất | Look-at, chớp mắt, biểu cảm theo clip, chuyển tư thế ngón. Sau đó thêm spring bone có va chạm. | Đọc được ánh mắt ở cả hai góc hội thoại. Không giật khi chuyển clip hoặc đổi đồ. |
 | 3 · Vật liệu và LOD | Phân biệt chất liệu, bảo vệ đường viền khi giảm lưới, đo chi phí cả khung hình. | Người duyệt chấp nhận hình ở khoảng cách chơi, đạt ngân sách của cảnh đích. |
 | 4 · Thư viện chuyển động | Tách phong cách khỏi danh tính nhân vật. Thử cùng hành động trên nhiều dáng người. | Một công thức đổi phong cách mà vẫn giữ tiếp đất, cầm nắm và biểu cảm. |
+
+Bản Three.js của nấc 2 (nhìn theo, chớp mắt, lò xo chưa có va chạm) và nấc 4 (một chuyển động cho nhiều dáng người) đã có trong `three/motion/`. Xem `plans/reports/motion-261228-three-motion-runtime.md`. Phần Godot chưa làm.
 
 ## 1 · Khép các lỗi còn hở trước khi thêm chuyển động
 

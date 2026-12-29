@@ -9,6 +9,26 @@ Mỗi nhân vật là một thư mục trong `characters/<ten>/`. Phần dùng c
 | `strokes.json` | Agent, khi cần | Nét khắc cục bộ |
 | `fit.json` | Máy | Phần uốn tìm được khi khớp. Không sửa tay |
 
+## Tạo bản tham khảo 2D qua Codex trên Windows
+
+Khi cần tạo ảnh mới, dùng skill `image-api-endpoint` nếu đã cài. Helper đọc cấu hình Codex cục bộ. Đối chiếu đích gửi với [máy chủ ảnh được chủ dự án xác nhận](agent-guide.md#máy-chủ-ảnh-của-dự-án) và kiểm tra quyền chia sẻ prompt trước khi gọi dịch vụ ngoài. Không in khóa. Hướng dẫn từ ImmortalCultivation dùng ID `gpt-image-2`. Nếu yêu cầu tên khác, xác minh ID với nhà cung cấp trước khi dùng.
+
+1. Lưu `prompt.txt` UTF-8 trong thư mục nhân vật. Ghi rõ hình khối cần đọc ở khoảng cách chơi, màu, phía trái/phải theo cơ thể. Yêu cầu ba hình chiếu thẳng trước, nghiêng và sau trên nền trắng, cách nhau, cùng tỉ lệ và đường chân, không bóng đổ hay chữ.
+2. Từ gốc repo, thay tên mẫu bằng nhân vật đang làm. Giữ ảnh gốc và dùng tên đầu ra mới cho mỗi lần thử.
+
+```powershell
+$bash = 'C:\Program Files\Git\bin\bash.exe'
+& $bash -lc '~/.codex/skills/image-api-endpoint/scripts/image_api.sh check'
+& $bash -lc 'cd characters/frost_brute && ~/.codex/skills/image-api-endpoint/scripts/image_api.sh generate --prompt-file prompt.txt --out design_raw.png --model gpt-image-2 --size 1536x1024 --quality high'
+```
+
+3. Xem ảnh, kiểm tra bên tay và các phần bị khuất. Căn từng hình theo cùng đường chân và chiều cao rồi lưu `design.jpg`. Đo lại `sheet.json` theo ảnh cuối. `floor` là hàng pixel dưới chân, `pixels_per_metre` bằng chiều cao pixel chia chiều cao thật. Đặt `centre` theo trục người, `span` theo khoảng cột riêng, yaw 0 trước, 180 sau, −90 nhìn sang phải hoặc 90 nhìn sang trái. Bỏ `symmetric` cho dáng bất đối xứng.
+4. Chạy lệnh dưới và xem lại từng đường viền. Nếu đề bài yêu cầu duyệt hình, gửi bản ba góc và dừng trước khi dựng lưới.
+
+```powershell
+python -c "from props.judge.sheet import Sheet; s=Sheet('characters/frost_brute'); print(s.consistency(), {v:float(s.height(v)) for v in s.views})"
+```
+
 ## Vòng làm việc
 
 ```bash
@@ -29,6 +49,10 @@ Lệnh dừng với mã 1 khi còn phiếu `block` hoặc khi dáng quá giống
 Bản mới để ở `next/`. Chỉ thay bản đã giao khi người dùng đã xem cặp trước và sau.
 
 ## Bề mặt
+
+Với sinh vật dựng bằng `meshkit.Builder`, khi thấy các ô sáng tối trên mặt cong, gọi `b.smooth_part(-1, crease_deg=55)` sau khi chỉnh hình phần vừa tạo và trước khi bake. Mỗi phần nên là một khối riêng. Hàm tính pháp tuyến theo góc tại đỉnh, giữ UV riêng hai phía đường nối và tách cạnh khi hai mặt lệch quá ngưỡng. Hạ góc để giữ mép sắc, tăng để làm mềm. Công thức cũ giữ nguyên nếu không gọi hàm.
+
+Nếu xuất mesh trực tiếp, dùng `meshkit.corner_normals(triangles, crease_deg=55)` trên từng khối kín, mảng đầu vào và kết quả đều có dạng `(số tam giác, 3, 3)`. Giữ các pháp tuyến khác nhau khi gộp đỉnh. So cùng góc dưới ánh sáng dịu, xiên và ngược. Nếu vạch vẫn còn, kiểm tra màu gán theo từng mặt và độ chia của đường viền.
 
 Mỗi model có ba ảnh: màu, chi tiết nổi (sợi lông theo hướng mọc) và độ nhám. Độ nhám lấy theo tên màu trong `props/finish/surface.py`. Nhân vật ghi đè bằng `ROUGH = {'body': .65}`. Từ 0,85 trở lên là lông có sợi, dưới 0,70 là vảy, sừng hoặc da ướt và bắt sáng.
 

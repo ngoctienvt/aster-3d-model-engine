@@ -104,3 +104,36 @@ python forge/video-rig.py .build/take.npz .build/take.json.gz
 ```
 
 Dừng khi một bước lỗi. Dữ liệu đầu ra tên VideoPose dùng xem thử, gốc tại chỗ. Từ chối nếu thiếu người trên 15% khung hoặc một khớp chính bị khuất quá lâu. Phương pháp này suy ra hướng chi, làm mượt nhiễu, không tái tạo chính xác độ xoắn, ngón tay, đường đi thế giới hoặc vũ khí. Không huấn luyện model từ video.
+
+## Chuyển động dùng chung cho Three.js
+
+Để gắn vật có chuyển động riêng vào xương, xem [Marmor trong Three.js](three-assets.md).
+
+`three/motion/` cho mọi nhân vật dáng người trong Three.js dùng chung một bộ chuyển động: đi, chạy, đòn đánh, niệm phép, lướt, giật mình, nhìn theo mục tiêu, chớp mắt, tóc và vải đung đưa. Rig nhận được: Aster, Biped (Bip001), Mannequin, Mixamo, Humanoid, MMD.
+
+| Phần | Nơi sửa |
+|---|---|
+| Đi, chạy, ngã, phản ứng (84 clip UAL, CC0) | bake bằng `forge/three_motion.py` ra `three/motion/library.bin` |
+| Đòn đánh và chiêu dựng bằng thế chính | `three/motion/combat-acts.js` |
+| Tên xương của một loại rig mới | `three/motion/rig-names.js` |
+| Độ cứng của tóc, váy | `three/motion/springs.js` |
+
+```powershell
+cd three
+node motion/lab-server.mjs 4177 "<thư mục chứa GLB>"      # phòng xem thử, http://127.0.0.1:4177
+node --test tests/motion.test.mjs tests/character.test.mjs
+node motion/export.mjs "<dự án>/src/aster-motion"         # chép bản dùng sang game
+```
+
+Dự án nhận chỉ dùng bản đã chép. Muốn đổi thì sửa ở đây rồi chép lại.
+
+```js
+const motion = createMotion(await (await fetch(url)).arrayBuffer())
+const animator = new Animator(model, { ...motion, stance: 'blades' })
+animator.rig.sockets.R.add(weapon)   // vũ khí dọc +Z, lưỡi hướng +Y
+animator.play('blades.1', { hits: [.09, .21], seconds: .36 })  // co giãn theo nhịp trúng của game
+animator.freeze(.04)                 // khựng khi trúng
+animator.update(dt)
+```
+
+Tạo `Animator` khi model còn ở tư thế gốc, đã đúng cỡ và nhìn về +Z. Số phần tử của `hits` phải khớp số nhát của động tác. Đường này chưa thay phần chuyển động bên Godot.

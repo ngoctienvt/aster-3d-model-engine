@@ -1,0 +1,193 @@
+{
+  "group_summary": {
+    "regions": {
+      "fringe": 5,
+      "sidelock_left": 10,
+      "sidelock_right": 7,
+      "crown": 12,
+      "nape": 1,
+      "back_loose": 8,
+      "tail_right": 6
+    },
+    "roles": {
+      "leader": 32,
+      "follower": 9,
+      "flyaway": 8
+    },
+    "unknown_count": 0,
+    "low_confidence_count": 0
+  },
+  "tie_points": [
+    {
+      "kind": "tail_right",
+      "center_cm": [
+        10.05,
+        160.05,
+        -3.05
+      ],
+      "member_count": 6,
+      "spread_x_cm": 0.28,
+      "ellipsoid_r": 1.284,
+      "pinch_ratio": 2.16
+    }
+  ],
+  "parting_x_cm": -0.005,
+  "fit": {
+    "version": 1,
+    "measurable": true,
+    "cards_sha256": "0e533e299123e8c00d8155422146c1fed732b1372939907c3102487ec7a71d2a",
+    "seed": 1729,
+    "weights": {
+      "iou": 0.38,
+      "region_iou": 0.24,
+      "boundary": 0.26,
+      "parting": 0.12,
+      "edit_penalty": 0.08
+    },
+    "baseline": {
+      "score": 0.54475,
+      "iou": 0.5081,
+      "chamfer_head_w": 0.2009
+    },
+    "selected": {
+      "score": 0.54475,
+      "iou": 0.5081,
+      "chamfer_head_w": 0.2009,
+      "hd95_head_w": 0.5538,
+      "parting_err": 0.1231,
+      "edit_l2": 0.0
+    },
+    "controls": null,
+    "region_metrics": {
+      "fringe": {
+        "iou": 0.7494,
+        "boundary_err": 0.0421,
+        "conf": 1.0
+      },
+      "crown": {
+        "iou": 0.501,
+        "boundary_err": 0.2378,
+        "conf": 1.0
+      },
+      "left": {
+        "iou": 0.4757,
+        "boundary_err": 0.1462,
+        "conf": 1.0
+      },
+      "right": {
+        "iou": 0.4605,
+        "boundary_err": 0.1515,
+        "conf": 1.0
+      },
+      "lower": {
+        "iou": 0.4528,
+        "boundary_err": 0.1368,
+        "conf": 1.0
+      },
+      "hairline": {
+        "iou": 0.9201,
+        "boundary_err": 0.0184,
+        "conf": 1.0
+      }
+    },
+    "warnings": [],
+    "trials": [
+      {
+        "round": -1,
+        "label": "baseline_source",
+        "feasible": true,
+        "score": 0.54475,
+        "iou": 0.5081,
+        "chamfer_head_w": 0.2009,
+        "accepted": true
+      },
+      {
+        "round": 0,
+        "label": "align_parting",
+        "feasible": true,
+        "violations": [],
+        "score": 0.53816,
+        "iou": 0.5105,
+        "chamfer_head_w": 0.2007,
+        "edit_l2": 0.1,
+        "accepted": false
+      },
+      {
+        "round": 0,
+        "label": "spread_0.90",
+        "feasible": true,
+        "violations": [],
+        "score": 0.54032,
+        "iou": 0.5391,
+        "chamfer_head_w": 0.1993,
+        "edit_l2": 0.2828,
+        "accepted": false
+      },
+      {
+        "round": 0,
+        "label": "hairline_natural",
+        "feasible": true,
+        "violations": [],
+        "score": 0.5355,
+        "iou": 0.5105,
+        "chamfer_head_w": 0.2007,
+        "edit_l2": 0.1333,
+        "accepted": false
+      },
+      {
+        "round": 1,
+        "label": "fringe_wider",
+        "feasible": true,
+        "violations": [],
+        "score": 0.52223,
+        "iou": 0.511,
+        "chamfer_head_w": 0.2,
+        "edit_l2": 0.3066,
+        "accepted": false
+      },
+      {
+        "round": 1,
+        "label": "fringe_trim",
+        "feasible": true,
+        "violations": [],
+        "score": 0.51934,
+        "iou": 0.5087,
+        "chamfer_head_w": 0.201,
+        "edit_l2": 0.301,
+        "accepted": false
+      },
+      {
+        "round": 1,
+        "label": "fringe_lower",
+        "feasible": true,
+        "violations": [],
+        "score": 0.5273,
+        "iou": 0.5111,
+        "chamfer_head_w": 0.2004,
+        "edit_l2": 0.2462,
+        "accepted": false
+      }
+    ],
+    "stop_reason": "no_improvement_2_rounds",
+    "next_action": "Inspect region lower (IoU=0.4528) or approve.",
+    "ai_calls": 0,
+    "renders": 7,
+    "elapsed_s": 4.477
+  },
+  "applied_controls": {
+    "version": 1,
+    "hairline": {
+      "style": "natural"
+    },
+    "clump": {
+      "density": 0.6,
+      "softness": 0.55,
+      "sidelock_curve": 0.2,
+      "flyaways": 0.45,
+      "seed": 1729
+    },
+    "smooth": {
+      "strength": 0.25
+    }
+  }
+}

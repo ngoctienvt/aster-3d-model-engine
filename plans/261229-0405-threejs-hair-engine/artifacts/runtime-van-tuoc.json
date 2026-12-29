@@ -1,0 +1,490 @@
+{
+  "glb": "results/van-tuoc-engine-v1/v1/character.glb",
+  "closed_figure_applicable": true,
+  "bind_regions": {
+    "head_m": [
+      0.0,
+      1.5099999904632568,
+      0.0
+    ],
+    "neck_length_m": 0.08000004291534424,
+    "body_below_neck_units": 0.625,
+    "face_below_neck_units": 1.125,
+    "face_forward_neck_units": 0.25
+  },
+  "hair_tris_checked_body": 8412,
+  "hair_tris_checked_face": 4260,
+  "clips": {
+    "Idle": {
+      "frames_checked": 48,
+      "body_intersections_total": 0,
+      "worst_body": {
+        "frame": 0,
+        "intersections": 0
+      },
+      "face_intersections_total": 0,
+      "worst_face": {
+        "frame": 0,
+        "intersections": 0
+      }
+    },
+    "Salute": {
+      "frames_checked": 48,
+      "body_intersections_total": 0,
+      "worst_body": {
+        "frame": 0,
+        "intersections": 0
+      },
+      "face_intersections_total": 0,
+      "worst_face": {
+        "frame": 0,
+        "intersections": 0
+      }
+    },
+    "Walk": {
+      "frames_checked": 48,
+      "body_intersections_total": 0,
+      "worst_body": {
+        "frame": 0,
+        "intersections": 0
+      },
+      "face_intersections_total": 0,
+      "worst_face": {
+        "frame": 0,
+        "intersections": 0
+      }
+    }
+  },
+  "synthetic_turns": {
+    "turn_left_45": {
+      "body_intersections": 0,
+      "face_intersections": 0
+    },
+    "turn_right_45": {
+      "body_intersections": 0,
+      "face_intersections": 0
+    }
+  },
+  "runtime": [
+    {
+      "fps": 30,
+      "frame": 3,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 6,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 9,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 12,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 15,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 18,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 21,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 24,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 27,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 30,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 33,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 36,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 39,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 42,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 45,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 48,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 51,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 54,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 57,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 30,
+      "frame": 60,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 6,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 12,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 18,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 24,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 30,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 36,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 42,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 48,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 54,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 60,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 66,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 72,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 78,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 84,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 90,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 96,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 102,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 108,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 114,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 60,
+      "frame": 120,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 12,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 24,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 36,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 48,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 60,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 72,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 84,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 96,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 108,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 120,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 132,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 144,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 156,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 168,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 180,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 192,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 204,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 216,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 228,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    },
+    {
+      "fps": 120,
+      "frame": 240,
+      "rods": 2,
+      "body": 0,
+      "face": 0
+    }
+  ]
+}

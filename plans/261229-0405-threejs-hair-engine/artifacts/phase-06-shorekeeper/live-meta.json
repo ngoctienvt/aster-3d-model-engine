@@ -1,0 +1,40 @@
+{
+  "char": "Shorekeeper",
+  "paletteIdx": 2,
+  "camera": {},
+  "outputColorSpace": "srgb",
+  "hairMats": [
+    {
+      "name": "Bangs",
+      "defines": [
+        "IS_BANGS",
+        "IS_HAIR",
+        "USE_TANGENT_BASIS",
+        "RAY_STEPS"
+      ],
+      "hasRamp": true,
+      "hasBands": false,
+      "useMainTexA": false,
+      "hairShadow": [
+        0.6,
+        0.03,
+        0.4
+      ],
+      "hairOffset": [
+        0.15,
+        1,
+        1
+      ],
+      "rimBrightness": 1
+    },
+    {
+      "name": "Hair",
+      "defines": [
+        "IS_HAIR"
+      ],
+      "hasRamp": false,
+      "useMainTexA": false,
+      "rimBrightness": 1
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "has_gpu_timer": true,
+  "rounds": 3,
+  "frames_per_round": 180,
+  "warmup": 60,
+  "lod_geometry": {
+    "triCounts": [
+      46528,
+      26560,
+      15912
+    ],
+    "culledLod2": 2,
+    "cardCount": 92
+  },
+  "memory_cycle_check": {
+    "before": {
+      "geometries": 0,
+      "textures": 0
+    },
+    "after": {
+      "geometries": 0,
+      "textures": 0
+    },
+    "leakOk": true
+  },
+  "variants": {
+    "r4_face0_lod0": {
+      "draws": 12,
+      "rendered_triangles": 276620,
+      "hair_triangles": 46528,
+      "cpu_ms": {
+        "n": 540,
+        "median": 0.2,
+        "p95": 0.5
+      },
+      "gpu_ms": {
+        "n": 540,
+        "median": 0.2806,
+        "p95": 1.5964
+      },
+      "disjoint_dropped": 0
+    },
+    "new_face0_lod0": {
+      "draws": 12,
+      "rendered_triangles": 276620,
+      "hair_triangles": 46528,
+      "cpu_ms": {
+        "n": 540,
+        "median": 0.2,
+        "p95": 0.6
+      },
+      "gpu_ms": {
+        "n": 540,
+        "median": 0.2826,
+        "p95": 1.5954
+      },
+      "disjoint_dropped": 0
+    },
+    "new_front_lod0": {
+      "draws": 12,
+      "rendered_triangles": 276620,
+      "hair_triangles": 46528,
+      "cpu_ms": {
+        "n": 540,
+        "median": 0.2,
+        "p95": 0.6
+      },
+      "gpu_ms": {
+        "n": 540,
+        "median": 0.2232,
+        "p95": 0.2342
+      },
+      "disjoint_dropped": 0
+    },
+    "new_front_lod1": {
+      "draws": 12,
+      "rendered_triangles": 236684,
+      "hair_triangles": 26560,
+      "cpu_ms": {
+        "n": 540,
+        "median": 0.2,
+        "p95": 0.6
+      },
+      "gpu_ms": {
+        "n": 540,
+        "median": 0.2058,
+        "p95": 0.2178
+      },
+      "disjoint_dropped": 0
+    },
+    "new_158_lod0": {
+      "draws": 12,
+      "rendered_triangles": 276620,
+      "hair_triangles": 46528,
+      "cpu_ms": {
+        "n": 540,
+        "median": 0.2,
+        "p95": 0.5
+      },
+      "gpu_ms": {
+        "n": 540,
+        "median": 0.1485,
+        "p95": 0.1597
+      },
+      "disjoint_dropped": 0
+    },
+    "new_158_lod2": {
+      "draws": 12,
+      "rendered_triangles": 215388,
+      "hair_triangles": 15912,
+      "cpu_ms": {
+        "n": 540,
+        "median": 0.2,
+        "p95": 0.5
+      },
+      "gpu_ms": {
+        "n": 540,
+        "median": 0.126,
+        "p95": 0.1393
+      },
+      "disjoint_dropped": 0
+    },
+    "new_158_lod2_springs": {
+      "draws": 12,
+      "rendered_triangles": 215388,
+      "hair_triangles": 15912,
+      "cpu_ms": {
+        "n": 540,
+        "median": 0.2,
+        "p95": 0.8
+      },
+      "gpu_ms": {
+        "n": 540,
+        "median": 0.129,
+        "p95": 0.1403
+      },
+      "disjoint_dropped": 0
+    },
+    "multi4_768_lod0_springs": {
+      "draws": 48,
+      "rendered_triangles": 1106480,
+      "hair_triangles": 46528,
+      "cpu_ms": {
+        "n": 540,
+        "median": 0.7,
+        "p95": 1.5
+      },
+      "gpu_ms": {
+        "n": 540,
+        "median": 0.7721,
+        "p95": 3.2532
+      },
+      "disjoint_dropped": 0
+    },
+    "multi4_768_lod2_springs": {
+      "draws": 48,
+      "rendered_triangles": 861552,
+      "hair_triangles": 15912,
+      "cpu_ms": {
+        "n": 540,
+        "median": 0.7,
+        "p95": 1.8
+      },
+      "gpu_ms": {
+        "n": 540,
+        "median": 0.6687,
+        "p95": 3.1508
+      },
+      "disjoint_dropped": 0
+    }
+  }
+}
