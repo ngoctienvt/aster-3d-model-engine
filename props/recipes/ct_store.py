@@ -8,69 +8,93 @@ import math
 from mathutils import Matrix
 
 NAME = 'ct_store'
-TEXTURE = 768
+TEXTURE = 2304
 INK_MODE = True
-SMOOTH_NORMALS = True
-CAGE = .045
+SMOOTH_NORMALS = False
+CAGE = .035
 AO_DISTANCE = .55
 AO_STRENGTH = .42
 FOOTPRINT = (2, 2)
 TILE_SPAN = 1.5
 
 
+def foundation(k):
+    k.slab((0., 0., .035), (2.94, 2.94, .07), 'ql_stone_dark')
+    for row in range(6):
+        for col in range(6):
+            k.slab(((col - 2.5) * .49, (row - 2.5) * .49, .083),
+                   (.477, .477, .054), 'ql_stone', bevel=.008)
+    for side in (-1, 1):
+        for depth in (-1, 1):
+            px, py = side * .96, depth * .81
+            k.slab((px, py, .235), (.28, .28, .25), 'ql_stone', bevel=.014)
+            k.slab((px, py, .365), (.225, .225, .06), 'ql_stone_dark')
+            k.slab((px, py, 1.135), (.155, .155, 1.51), 'ql_wood_dark', bevel=.008)
+    k.slab((0., 0., .49), (2.17, 1.87, .13), 'ql_wood_dark', bevel=.009)
+    for row in range(9):
+        k.slab((0., (row - 4) * .19, .57), (2., .184, .05), 'ql_wood_x')
+    for step in range(4):
+        k.slab((0., -1.36 + step * .124, .17 + step * .115), (.75, .13, .105), 'ql_wood_light', bevel=.006)
+    for side in (-1, 1):
+        k.slab((side * .397, -1.17, .334), (.08, .715, .105), 'ql_wood_x',
+               turn=Matrix.Rotation(.733, 4, 'X'))
+
+
+def walls(k):
+    for side in (-1, 1):
+        for index in range(8):
+            k.slab((side * .96, (index - 3.5) * .184, 1.205), (.088, .177, 1.26), 'ql_wood', bevel=.005)
+        for index in range(2):
+            k.slab((side * (.581 + index * .201), -.81, 1.205), (.194, .088, 1.26), 'ql_wood')
+        for height in (.67, 1.55, 1.865):
+            k.slab((side * .96, 0., height), (.137, 1.62, .095), 'ql_wood_dark')
+        k.slab((0., side * .81, 1.865), (2.22, .15, .10), 'ql_wood_dark')
+        k.slab((0., side * .81, 1.613), (1.88, .13, .103), 'ql_wood_x')
+        k.slab((side * .47, -.81, 1.081), (.101, .162, .97), 'ql_wood_dark')
+        for index in range(3):
+            k.slab((side * (.072 + index * .138), -.82, 1.08), (.132, .098, .968), 'ql_wood')
+        for height in (.658, 1.501):
+            k.slab((side * .21, -.881, height), (.40, .044, .067), 'ql_wood_x')
+        k.slab((side * .108, -.928, 1.047), (.047, .044, .094), 'ql_gold')
+    for index in range(10):
+        k.slab(((index - 4.5) * .177, .81, 1.205), (.17, .088, 1.26), 'ql_wood')
+        k.slab(((index - 4.5) * .177, -.81, 1.74), (.065, .081, .178), 'ql_wood_dark')
+    k.slab((0., -.9, 1.092), (.62, .061, .081), 'ql_wood_dark')
+
+
+def crate(k, px, py, base):
+    k.slab((px, py, base + .18), (.365, .365, .36), 'ql_wood_light', bevel=.006)
+    for side in (-1, 1):
+        for depth in (-1, 1):
+            k.slab((px + side * .178, py + depth * .178, base + .18), (.044, .044, .36), 'ql_wood')
+        for height in (.029, .331):
+            k.slab((px, py + side * .18, base + height), (.354, .04, .064), 'ql_wood_x')
+            k.slab((px + side * .18, py, base + height), (.04, .354, .064), 'ql_wood_x')
+
+
+def supplies(k):
+    for position in ((1.245, -.396, .11), (1.245, .044, .11), (1.245, .044, .472), (-.604, .464, .595)):
+        crate(k, *position)
+    for px, py, base, height in ((-.995, -1.183, .11, .628), (-.61, -1.234, .11, .485),
+                                  (-.162, .49, .595, .67), (.33, .474, .595, .56)):
+        k.sack((px, py, base), (.432, .399, height), 'ql_sack')
+        k.lathe([(.088, height * .836), (.088, height * .884)], 'ql_wood_dark',
+                center=(px, py, base), segs_hi=12, segs_lo=6)
+    k.slab((1.098, .254, 1.608), (.262, .074, .079), 'ql_wood_dark')
+    for index in range(-2, 3):
+        offset = index * .052
+        k.tube([(1.165, .254, 1.62), (1.165, .254 + offset * .32, 1.466),
+                (1.19, .254 + offset, 1.232), (1.2, .254 + offset * 1.45, 1.012 + abs(offset))],
+               [.017, .016, .046, .009], 'ql_wheat', segs_hi=10, segs_lo=5)
+    k.lathe([(.063, 1.449), (.063, 1.49)], 'ql_wood_dark', center=(1.165, .254, 0.), segs_lo=6)
+
+
 def build(k):
     k.begin('body')
-    # Flat stone perimeter apron at Z=0 (2.86m x 2.86m).
-    k.slab((0.0, 0.0, 0.05), (2.86, 2.86, 0.10), 'ql_stone', bevel=.012, wobble=.004)
+    foundation(k)
+    walls(k)
+    supplies(k)
 
-    # 4 corner stone piers + timber stilts lifting granary floor off damp ground.
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            k.slab((sx * 0.98, sy * 0.84, 0.24), (0.26, 0.26, 0.30), 'ql_stone_dark', bevel=.008)
-            k.tube([(sx * 0.98, sy * 0.84, 0.36), (sx * 0.98, sy * 0.84, 1.98)],
-                   [0.085, 0.078], 'ql_wood_dark', segs_hi=14, segs_lo=6)
-
-    # Elevated timber floor deck + main plank granary walls (2.10m x 1.82m x 1.56m).
-    k.slab((0.0, 0.0, 0.42), (2.22, 1.94, 0.12), 'ql_wood_dark', bevel=.008)
-    k.slab((0.0, 0.0, 1.22), (2.06, 1.76, 1.50), 'ql_wood', bevel=.010, wobble=.003)
-
-    # Horizontal timber belt rail & vertical decorative ribs (hi-res detail baked cleanly).
-    k.slab((0.0, 0.0, 1.48), (2.14, 1.84, 0.09), 'ql_wood_dark', bevel=.005)
-    if k.hi:
-        for i in range(-4, 5):
-            k.slab((i * 0.22, -0.89, 1.22), (0.04, 0.03, 1.46), 'ql_wood_dark', bevel=.004)
-            k.slab((i * 0.22, 0.89, 1.22), (0.04, 0.03, 1.46), 'ql_wood_dark', bevel=.004)
-
-    # Double wooden granary doors facing -Y (front) + wooden crossbar lock.
-    k.slab((0.0, -0.90, 1.06), (0.86, 0.06, 1.12), 'ql_wood_light', bevel=.006)
-    k.slab((0.0, -0.94, 1.06), (0.04, 0.03, 1.12), 'ql_wood_dark', bevel=.003)
-    k.slab((0.0, -0.94, 1.08), (0.52, 0.04, 0.07), 'ql_wood_dark', bevel=.004)
-    # Bronze door pull rings.
-    for sx in (-0.12, 0.12):
-        k.slab((sx, -0.95, 1.00), (0.05, 0.03, 0.05), 'ql_gold', bevel=.004)
-
-    # Wooden entry stairs in front of door (-Y).
-    for step in range(3):
-        sz = 0.15 + step * 0.11
-        sy = -1.24 + step * 0.14
-        k.slab((0.0, sy, sz), (0.74, 0.16, 0.07), 'ql_wood_light', bevel=.005)
-    for sx in (-0.34, 0.34):
-        k.tube([(sx, -1.32, 0.10), (sx, -0.90, 0.44)], 0.042, 'ql_wood_dark', segs_hi=10, segs_lo=5)
-
-    # Plump tied rice/wheat sacks stacked at front-left (-X, -Y).
-    k.sack((-0.92, -1.14, 0.10), (0.44, 0.38, 0.56), 'ql_sack', turn=Matrix.Rotation(0.25, 4, 'Z'))
-    k.sack((-0.62, -1.18, 0.10), (0.40, 0.36, 0.48), 'ql_sack', turn=Matrix.Rotation(-0.35, 4, 'Z'))
-
-    # Wooden supply crates stacked at front-right (+X, -Y).
-    k.slab((0.96, -1.14, 0.28), (0.46, 0.42, 0.36), 'ql_wood_light', bevel=.007)
-    k.slab((1.16, -0.78, 0.24), (0.36, 0.38, 0.28), 'ql_wood_light', bevel=.007)
-    k.slab((0.96, -1.14, 0.58), (0.36, 0.34, 0.26), 'ql_wood', bevel=.006, turn=Matrix.Rotation(0.18, 4, 'Z'))
-
-    # Hanging golden dried wheat sheaf on right side wall (+X).
-    k.lathe([(0.0, 0.0), (0.11, 0.12), (0.04, 0.32), (0.09, 0.46), (0.0, 0.48)],
-            'ql_wheat', segs_hi=16, segs_lo=8, center=(1.10, -0.10, 1.18), closed=True)
-
-    # Separate curved ink-teal tiled roof for cutaway/fading.
     k.begin('roof')
     k.roof((0.0, 0.0, 1.94), (3.12, 2.74, 0.92), 'ql_tile',
            sag=0.16, eave_lift=0.16, thick=0.085, tile_cols=20,
@@ -81,4 +105,7 @@ def build(k):
                [0.064, 0.036], 'ql_tile_trim', segs_hi=10, segs_lo=5)
         k.rod((fx + side * 0.08, 0.0, 3.06), (side * 0.3, 0.0, 1.0), 0.036, 0.042, 'ql_gold', bevel=.005)
     for side in (-1, 1):
-        k.slab((1.00 * side, 0.0, 2.26), (0.10, 1.48, 0.56), 'ql_wood_dark', bevel=.006)
+        k.slab((side * .96, 0., 2.284), (.112, .104, .794), 'ql_wood_dark')
+        for depth in (-1, 1):
+            k.slab((side * .96, depth * .38, 2.12), (.105, .088, .89), 'ql_wood_x',
+                   turn=Matrix.Rotation(depth * .996, 4, 'X'))
