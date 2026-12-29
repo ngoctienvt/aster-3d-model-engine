@@ -1,95 +1,108 @@
-from recipes.acs_ritual import *
+import os
+import subprocess
+from pathlib import Path
+import numpy as np
+from recipes.acs_ritual import STONE, ray, Matrix, tau, cos, sin
 
 NAME = 'acs_statues_sacred'
 INK_MODE = True
-TEXTURE = 3072
+TEXTURE = 4096
 FOOTPRINT = (1, 1)
+UV_ANGLE = 20
 
 
-def pearl(kit, center, size, mat=STONE):
-    shape = kit.lathe([(.36,-.94),(.8,-.63),(1,0),(.84,.56),(.4,.95)],mat,10,10)
-    shape.data.transform(Matrix.Translation(center) @ Matrix.Diagonal((*size,1)))
+def oval(kit, center, radii, sides=12, steps=7):
+    lateral, forward, height = center
+    width, radius, rise = radii
+    rings = []
+    for angle in np.linspace(-1.42, 1.42, steps):
+        rings.append((height + rise*sin(angle), lateral, forward, width*cos(angle), radius*cos(angle)))
+    kit.relief_loft(rings, STONE, sides)
 
 
-def pedestal(kit, name):
-    kit.begin(name)
-    roundel(kit,(0,0,0),.685,.16,DARK,8)
-    roundel(kit,(0,0,.15),.58,.095,STONE,8)
+def pedestal(kit, name, lotus=False):
+    kit.begin(name, cull=False)
+    if lotus:
+        kit.relief_loft([(level,0,0,width,width*.85) for level,width in
+                         [(0,.565),(.04,.58),(.075,.54),(.1,.53),(.27,.665),(.315,.66),(.34,.62)]], STONE, 32)
+        for step in range(14):
+            angle = tau*step/14
+            petal = kit.relief_loft([(level,0,offset,width,radius) for level,offset,width,radius in
+                                     [(.075,.516,.04,.022),(.14,.566,.116,.055),(.222,.605,.125,.055),(.29,.65,.08,.036),(.345,.672,.008,.009)]],STONE,8)
+            petal.data.transform(Matrix.Diagonal((1,.85,1,1)) @ Matrix.Rotation(angle,4,'Z'))
+    else:
+        for bottom, width, thickness in [(0,1.4,.075),(.075,1.34,.04),(.115,1.26,.155),(.27,1.36,.07),(.34,1.32,.028)]:
+            kit.slab((0,0,bottom+thickness/2),(width,width,thickness),STONE,bevel=0)
+        for side in (-1,1):
+            for step in range(3):
+                arc = [(side*(.012+.19*step+.18*phase),.637,.19+.044*sin(tau*phase)) for phase in np.linspace(0,1,8)]
+                ray(kit,arc,.013,STONE,5)
 
 
 def sage(kit, index):
-    pedestal(kit,'statue_'+str(index))
-    robe = [STONE,JADE,DARK][index-1]
-    kit.lathe([(.54,.24),(.51,.4),(.35,.73),(.41,1.14),(.22,1.31)],robe,12,12)
-    pearl(kit,(0,0,1.49),(.247,.226,.29),WHITE)
+    pedestal(kit,'statue_'+str(index),True)
+    kit.relief_loft([(level,0,offset,width,radius) for level,offset,width,radius in
+                     [(.307,0,.59,.48),(.397,0,.65,.51),(.56,0,.64,.505),(.72,0,.49,.39),(.94,-.04,.395,.295),(1.20,-.038,.372,.278),(1.39,-.03,.31,.21),(1.49,0,.156,.15)]],STONE,36,9,.044)
     for side in (-1,1):
-        ray(kit,[(side*.29,0,1.16),(side*.39,.22,.88),(side*.143,.38,.99)],[.157,.2,.14],robe)
-        ray(kit,[(side*.21,.105,1.28),(side*.11,.38,.94),(side*.32,.35,.36)],.041,WHITE)
-        ray(kit,[(side*.05,.22,1.53),(side*.151,.18,1.54)],.02,DARK)
-    ray(kit,[(0,.157,1.42),(0,.26,1.25),(.07,.39,1.06)],[.153,.112,.014],STONE)
-    roundel(kit,(0,0,1.685),.237,.099,DARK)
+        oval(kit,(side*.31,.205,.553),(.32,.31,.189))
+        kit.relief_loft([(level,side*offset,forward,width,radius) for level,offset,forward,width,radius in
+                         [(.43,.56,.09,.087,.22),(.58,.535,.12,.15,.256),(.77,.421,.145,.185,.257),(.975,.319,.15,.172,.215),(1.15,.305,.022,.144,.174),(1.32,.242,0,.138,.157),(1.41,.197,0,.086,.096)]],STONE,22,5,.07)
+        ray(kit,[(side*.56,.33,.44),(side*.535,.38,.644),(side*.31,.386,.817),(side*.23,.36,1.039),(side*.129,.39,1.08)], [.018,.035,.042,.061,.076],STONE,9)
+        oval(kit,(side*(.16 if index==2 else .063),.395,1.05+side*(.068 if index!=2 else 0)),(.078,.075,.082),9,5)
+        oval(kit,(side*.144,0,1.594),(.034,.045,.07),8,5)
+    oval(kit,(0,0,1.602),(.157,.156,.206),20,10)
+    oval(kit,(0,.154,1.59),(.025,.036,.043),8,5)
     if index==1:
-        pearl(kit,(0,0,1.84),(.136,.13,.14),JADE)
-        pearl(kit,(0,.48,1.09),(.14,.14,.14),JADE)
-        loop(kit,.453,0,.034,GOLD,24,(0,-.21,1.49),Matrix.Rotation(1.571,4,'X'))
+        kit.relief_loft([(1.701,0,0,.12,.12),(1.872,0,0,.145,.115),(1.963,0,0,.068,.059)],STONE,18,6,.12)
+        ray(kit,[(-.313,0,1.716),(0,0,1.733),(.313,0,1.716)],.017,STONE)
+        ray(kit,[(0,.115,1.542),(.015,.23,1.412),(.042,.318,1.242),(.032,.353,1.095)],[.095,.112,.085,.014],STONE,14)
+        ray(kit,[(.047,.475,.936),(-.123,.46,1.313)],.031,STONE)
+        oval(kit,(-.136,.46,1.307),(.112,.043,.068))
     elif index==2:
-        kit.slab((0,0,1.845),(.57,.29,.135),DARK)
-        kit.slab((0,.49,1.125),(.197,.073,.506),WHITE,turn=Matrix.Rotation(-.28,4,'X'))
+        oval(kit,(0,-.012,1.766),(.177,.169,.132),16)
+        ray(kit,[(0,.31,1.118),(0,.429,1.118)],.186,STONE,28)
+        ray(kit,[(0,.132,1.528),(0,.18,1.396)],[.071,.009],STONE,10)
     else:
-        for offset in (-.145,0,.145):ray(kit,[(offset,0,1.74),(offset*1.24,0,1.99-abs(offset))],[.093,.035],JADE)
-        ray(kit,[(-.49,.31,.24),(-.49,.31,1.72)],.034,GOLD)
-        loop(kit,.119,0,.032,JADE,12,(-.49,.31,1.75),Matrix.Rotation(1.57,4,'X'))
+        oval(kit,(0,-.035,1.714),(.169,.155,.127),16)
+        oval(kit,(0,-.044,1.866),(.083,.084,.072))
+        ray(kit,[(-.161,-.04,1.822),(.161,-.04,1.822)],.012,STONE)
+        kit.slab((0,.507,.701),(.082,.047,.741),STONE,bevel=0)
+        ray(kit,[(0,.49,.987),(0,.49,1.33)],.036,STONE)
+        ray(kit,[(-.121,.501,.991),(.121,.501,.991)],.032,STONE)
 
 
-def beast(kit, kind):
-    pedestal(kit,kind)
-    shell = kind=='LsXuanWu_Carve'
-    bird = kind=='LsPhoenix_Carve'
-    dragon = kind=='LsDragon_Carve'
-    panda = kind=='LsPanda_Carve'
-    lion = kind=='stone_lion'
-    fox = kind=='LsFox_Carve'
-    height = .68 if shell else 1.42 if dragon or bird else 1.08
-    surface = JADE if dragon or bird else STONE
-    if dragon:
-        ray(kit,[(.47,-.2,.33),(.17,.23,.41),(-.4,.1,.56),(-.33,-.21,.85),(.21,-.19,1.08),(0,.18,1.43)],[.047,.146,.19,.18,.155,.175],JADE,10)
-        for step in range(5):
-            ray(kit,[(.12,-.18,1.05+step*.06),(.24,-.49+step*.06,1.19+step*.07)],[.084,.009],DARK)
-    else:
-        pearl(kit,(0,-.09,.53 if shell else .67),(.49 if shell else .35,.49 if shell else .344,.295 if shell else .445),JADE if shell else surface)
-        if bird:ray(kit,[(0,0,.72),(0,.23,1.27),(0,.18,1.44)],[.25,.131,.11],JADE)
-        for side in (-1,1):
-            pearl(kit,(side*.24,.225,.36),(.14,.196,.12),DARK if panda else STONE)
-            if shell:pearl(kit,(side*.28,-.35,.354),(.163,.18,.126))
-            elif not bird:ray(kit,[(side*.23,.18,.365),(side*.22,.17,.803)],.116,DARK if panda else surface)
-    if shell:
-        for level in (.54,.68):loop(kit,.49 if level<.6 else .427,level,.023,DARK,12,(0,-.09,0))
-        ray(kit,[(-.38,-.29,.42),(-.55,-.15,.86),(-.3,-.12,1.15),(-.02,-.11,1.03)],[.096,.067,.062,.088],JADE)
-    if lion:
-        for index in range(12):
-            angle=index*tau/12
-            pearl(kit,(.332*cos(angle),.093,height+.33*sin(angle)),(.126,.15,.131),DARK)
-        pearl(kit,(.285,.442,.418),(.165,.165,.165),JADE)
-    if fox or bird:
-        for index in range(-3,4):
-            ray(kit,[(0,-.27,.44),(index*.148,-.43,.76),(index*.205,-.49,1.45-abs(index)*.146)],[.083,.12,.012],JADE if index%2 else STONE)
-    if bird:
-        for side in (-1,1):
-            for index in range(4):ray(kit,[(side*.19,0,.66),(side*.45,0,.98),(side*(.711-index*.079),-.13,1.23+index*.108)],[.1,.091,.009],JADE if index%2 else DARK)
-    size=.17 if bird or shell else .298
-    depth=.476 if shell else .22
-    pearl(kit,(0,depth,height),(size,size*.87,size),surface)
-    ray(kit,[(0,depth+.102,height-.029),(0,depth+(.24 if shell else .414 if fox or dragon else .325),height-.09)],[size*.56,.012 if bird else size*.31],GOLD if bird else DARK if panda else STONE)
+def lion(kit):
+    pedestal(kit,'stone_lion')
+    oval(kit,(0,-.092,.844),(.436,.46,.485),18)
+    oval(kit,(0,.155,1.13),(.463,.379,.422),18)
+    oval(kit,(0,.221,1.548),(.381,.352,.334),18)
+    oval(kit,(0,.474,1.474),(.276,.169,.149),16)
+    oval(kit,(0,.599,1.541),(.104,.057,.054))
     for side in (-1,1):
-        pearl(kit,(side*size*.48,depth+size*.73,height+.031),(.067 if panda else .033,.031,.07 if panda else .036),DARK)
-        if panda or lion:pearl(kit,(side*.24,.158,height+.204),(.105,.103,.113),DARK)
-        elif not shell:
-            ray(kit,[(side*size*.52,depth,height+.1),(side*size*.93,depth-(.27 if dragon or bird else .06),height+(.53 if dragon or fox else .35))],[size*.41,.012],DARK if not bird else JADE)
-    if kind=='LsDog_Carve':
-        loop(kit,.288,.856,.039,JADE,12,(0,.074,0))
-        ray(kit,[(.21,-.284,.43),(.42,-.43,.71),(.42,-.3,.95),(.31,-.17,.97)],[.09,.085,.064,.046],STONE)
+        oval(kit,(side*.321,-.19,.664),(.208,.293,.302))
+        ray(kit,[(side*.318,.262,1.132),(side*.323,.373,.901),(side*.312,.414,.699 if side<0 else .471)],[.167,.131,.094],STONE,12)
+        oval(kit,(side*.314,.45,.733 if side<0 else .448),(.159,.184,.092))
+        ray(kit,[(side*.199,.285,1.712),(side*.30,.231,1.891)],[.098,.013],STONE,10)
+        for step in range(6):
+            angle = -.48+step*.375
+            oval(kit,(side*.37*cos(angle),.089,1.52+.325*sin(angle)),(.139,.166,.132),10,6)
+        for step in range(3):
+            oval(kit,(side*.314+.08*(step-1),.592,.715 if side<0 else .444),(.047,.06,.062),8,5)
+    oval(kit,(-.314,.433,.523),(.16,.161,.162))
+    ray(kit,[(0,-.397,.515),(.097,-.538,.623),(-.049,-.555,.799),(.053,-.484,1.007)],[.113,.116,.089,.023],STONE,10)
 
 
 def build(kit):
-    for index in (1,2,3):sage(kit,index)
-    for kind in ('stone_lion','LsDragon_Carve','LsPhoenix_Carve','LsXuanWu_Carve','LsFox_Carve','LsPanda_Carve','LsDog_Carve'):beast(kit,kind)
+    for index in (1,2,3):
+        sage(kit,index)
+    lion(kit)
+    for species in ('LsDragon','LsPhoenix','LsXuanWu','LsFox','LsPanda','LsDog'):
+        pedestal(kit,species+'_Carve')
+        data = np.load(Path(os.environ['CARVING_SOURCE']) / (species+'.npz'))
+        kit.static(data['points'],data['faces'],STONE)
+
+
+def paint_static(low, folder, size):
+    counts = [len(obj.data.polygons) for obj in low.values()]
+    subprocess.run([os.environ['CARVING_PYTHON'],str(Path(__file__).with_name('carving_paint.py')),str(folder),str(size),*map(str,counts)],check=True)
+    return folder/'mineral.png'

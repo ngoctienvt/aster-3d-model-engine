@@ -410,7 +410,10 @@ def main(name, size=None):
     if baked_keys:
         pairs = [(low[k], [join(detailed.parts[k]['objects'], k + '_source')]) for k in baked_keys]
         cage = getattr(recipe, 'CAGE', CAGE)
-        if ink_mode:
+        if hasattr(recipe, 'paint_static'):
+            texture = recipe.paint_static(low, folder, size)
+            mat = material_direct(name, texture)
+        elif ink_mode:
             maps = bake_ink(pairs, {k: v[1] for k, v in library.items()}, size, cage,
                             ao_distance=getattr(recipe, 'AO_DISTANCE', .45))
             mat = material_ink(name, maps, size, folder, ao_strength=getattr(recipe, 'AO_STRENGTH', .42))
