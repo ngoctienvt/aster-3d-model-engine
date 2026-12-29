@@ -1,5 +1,7 @@
 # Từ một yêu cầu tới scene Godot 4.8
 
+Với công trình Thanh Lục, dùng `Kit.roof` với `ql_tile`: `tile_grid` lưu cột, khoảng cách theo hàng từ nóc và cờ có lưới để vẽ viền sáng. Các thanh `ql_wood` và `ql_wood_x` nhận bóng tiếp xúc sâu hơn ở mộng. `stone_plinth` tạo lá bản rộng; khi bake mực cho `ct_`, vùng xanh lá giữ sáng dưới mái. Kiểm lại `ct_well` và `ct_store` bằng `props/check.py` và góc 45° sau khi đổi vật liệu.
+
 Đọc [mục đích và giới hạn](README.md) trước. Lệnh dưới đây dùng cùng một phiên PowerShell ở thư mục chứa `godot`, `forge` và `release`. Mã `kiem-tra-soi` dành riêng cho ví dụ. Chọn mã mới cho việc thật vì lệnh ghi vào đúng thư mục theo mã.
 
 **Đường ngắn nhất** cho một nhân vật mới là khởi tạo ở mục 1, thử nhu cầu ở mục 2, sửa từng điểm theo mục 3 rồi xuất ở mục 4. Nếu đã có scene cùng bộ tài nguyên, đi thẳng đến mục 5.

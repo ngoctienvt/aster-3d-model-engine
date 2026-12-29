@@ -201,7 +201,8 @@ def ink_wood(name, dark=(.068, .036, .020), mid=(.155, .084, .044), light=(.245,
     color = g.ramp(fac, [(.28, dark), (.46, mid), (.70, light)])
     tint = g.math('ADD', g.math('MULTIPLY', g.piece(), .22), .89)
     color = g.node('HueSaturation', {'Color': color, 'Value': tint, 'Saturation': .96}).outputs[0]
-    return _ink_grade(g, color, edge_r=.015, edge_amt=.46, ao_dist=.18, ao_amt=.58, top_lift=.06)
+    return _ink_grade(g, color, edge_r=.015, edge_amt=.46, ao_dist=.25 if name.startswith('ql_wood') else .18,
+                      ao_amt=.74 if name.startswith('ql_wood') else .58, top_lift=.06)
 
 
 def ink_stone(name, dark=(.255, .248, .210), mid=(.415, .402, .342), light=(.545, .528, .455), moss_h=.45):
@@ -233,8 +234,14 @@ def ink_tile(name, dark=(.028, .058, .062), mid=(.068, .132, .130), light=(.128,
         glaze = g.ramp(phase, [(0., light), (.08, _hex('#84938B')), (.20, dark),
                                (.30, dark), (.56, mid), (.78, light), (.88, dark), (1., light)])
         color = g.mix(.88, color, glaze)
+        row = g.math('FLOOR', axes['Y'])
+        wave = g.math('SINE', g.math('MULTIPLY', row, 2.4))
+        tone = g.math('ADD', 1., g.math('MULTIPLY', wave, .16))
+        color = g.node('HueSaturation', {'Color': color, 'Value': tone, 'Saturation': 1.12}).outputs[0]
         color = g.mix(g.math('MULTIPLY', g.math('LESS_THAN', course, .23), .30), color, (*light, 1.))
         color = g.mix(g.math('LESS_THAN', course, .14), color, (.008, .015, .016, 1.))
+        crest = g.math('MULTIPLY', g.math('LESS_THAN', axes['Y'], .22), axes['Z'])
+        color = g.mix(crest, color, (*_hex('#91B4A4'), 1.))
         return _ink_grade(g, color, top_lift=.005, edge_amt=.24, ao_amt=.35)
     return _ink_grade(g, color, edge_r=.018, edge_amt=.42, ao_dist=.16, ao_amt=.68, top_lift=.08, bot_shade=.22)
 
@@ -419,7 +426,7 @@ def qinglu_library():
         'ql_water': ink_water('ql_water'),
         'ql_pine': ink_pigment('ql_pine', _hex('#285679'), _hex('#288477'), _hex('#559E84'), edge_amt=.34, ao_amt=.48),
         'ql_bamboo': ink_pigment('ql_bamboo', _hex('#4E6E3C'), _hex('#78965C'), _hex('#9AB57C'), edge_amt=.30, ao_amt=.44),
-        'ql_grass': ink_pigment('ql_grass', _hex('#67854C'), _hex('#8CA968'), _hex('#B2C989'), edge_amt=.24, ao_amt=.20),
+        'ql_grass': ink_pigment('ql_grass', _hex('#78965C'), _hex('#9AB57C'), _hex('#B2C989'), edge_amt=.24, ao_amt=.10),
         'ql_wheat': ink_pigment('ql_wheat', _hex('#A6833A'), _hex('#D4AF5A'), _hex('#EAD084'), edge_amt=.26, ao_amt=.40),
         'ql_soil': ink_pigment('ql_soil', _hex('#5C4B33'), _hex('#856F4D'), _hex('#A8916A'), edge_amt=.24, ao_amt=.46),
         'ql_iron': ink_pigment('ql_iron', _hex('#263334'), _hex('#3E4A4D'), _hex('#5C6B6E'), edge_amt=.38, ao_amt=.48),
