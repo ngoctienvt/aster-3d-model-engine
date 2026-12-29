@@ -163,6 +163,10 @@ Khi sửa công thức, giữ cấu trúc `outfit`, `dyes`, `proportions`. Dùng
 
 **Kết thúc một lượt.** Lưu cùng nhau yêu cầu gốc được phép giữ, công thức, scene và phiên bản tài nguyên. Trường `engine` trong công thức chỉ phiên bản Godot. Để đối chiếu gói, dùng `Get-FileHash -LiteralPath 'release/Aster-Godot-4.8.zip'`. Trả đường dẫn, ảnh thật, kết quả đã kiểm tra, điểm còn lệch và cải tiến có thể dùng cho model sau. Chỉ dùng headless thì ghi rõ chưa duyệt hình ảnh.
 
+### Đổi màu nhấn thủy mặc
+
+Với `ink-cloth`, đặt `dyes.fabric` bằng RGB sáu chữ số. Dải ngọc và cổ chéo `ink-robe` đổi màu theo sắc độ vải; nền giấy ấm, phần quần tối và chỉ kim tuyến không lấy màu Phong. Mask dựa trên màu đỉnh và UV của thư viện ink hiện tại. Bỏ khóa `fabric` để dùng lại bảng màu gốc. Khi chạy game, sao chép `actor.dyes.duplicate()`, sửa khóa rồi gọi `actor.set_dyes(bang_mau)` vì hàm thay cả bảng.
+
 ## 5. Đưa vào game
 
 Gói này chứa nhân vật lắp rời và cảnh mẫu. Để thử nhanh, tạo dự án 3D trống trong Godot 4.8 Forward+ rồi làm như sau.

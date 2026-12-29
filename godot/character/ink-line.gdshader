@@ -9,9 +9,10 @@ void vertex(){
     float depth = -(MODELVIEW_MATRIX*vec4(VERTEX,1.)).z;
     float pixel = 2.*depth/(PROJECTION_MATRIX[1][1]*VIEWPORT_SIZE.y);
     float scale = length(MODEL_MATRIX[1].xyz);
-    // The sun's shadow map uses an orthographic projection, where the pixel rule would swell into a disc.
-    bool shadow = PROJECTION_MATRIX[3][3]>.5;
-    VERTEX += NORMAL*(shadow ? 0. : max(thickness*swell,min_pixels*abs(pixel)/scale));
+    bool orthographic = PROJECTION_MATRIX[3][3]>.5;
+    bool camera_pass = distance(INV_VIEW_MATRIX[3].xyz,MAIN_CAM_INV_VIEW_MATRIX[3].xyz)<.001;
+    float width = orthographic ? (camera_pass ? thickness*swell : 0.) : max(thickness*swell,min_pixels*abs(pixel)/scale);
+    VERTEX += NORMAL*width;
 }
 void fragment(){
     ALBEDO = ink.rgb;

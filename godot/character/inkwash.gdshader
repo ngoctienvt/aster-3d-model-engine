@@ -64,6 +64,18 @@ void fragment(){
         shade_tint = vec3(.52,.50,.56);
         brush = broad;
     }else{
+        if(layer==3 && dye_fabric.a>0.){
+            bool ribbon = col.g>.025 && col.g<.31 && col.r<.16*col.g && abs(col.g-col.b)<.2*col.g;
+            bool ivory = col.r>.65 && col.r>col.g && col.g>col.b && col.b>.45;
+            bool lapel = col.r>.20 && col.r>col.g && col.b>.74*col.r && abs(UV.x-30.)<.11 && UV.y<3.4;
+            if(ribbon || lapel){
+                col = dye_fabric.rgb*(ribbon ? clamp(col.g/.18,.62,1.35) : col.r/.70);
+            }else if(ivory){
+                col = vec3(.9131,.8469,.6724)*(col.r/.8963);
+            }else if(col.r>=.02 && col.r<.05 && abs(col.r-col.g)<.007 && abs(col.b-col.r)<.005){
+                col = vec3(.0194,.0331,.0343)*(col.r/.0331);
+            }
+        }
         brush = fbm(gu*.9);
         float weave = (noise(UV*vec2(210.,34.))+noise(UV*vec2(34.,210.))-1.)*(1.-smoothstep(.25,1.1,fwidth(UV.x*210.)+fwidth(UV.y*210.)));
         col *= 1.+((brush-.5)*.09*detail+weave*.07)*wash_noise;
