@@ -1,0 +1,7 @@
+# Gói nhân vật Cultivation Together
+
+Từ gốc engine, dựng near và far theo mục Scene nhẹ trong docs/agent-guide.md. Chạy Godot 4.8 qua build-slot.py với `--headless --path godot --script res://tools/cultivation-package.gd -- <thư-mục-LOD-tuyệt-đối> disciple_herbalist`. Chỉ dùng nguồn tin cậy từ exporter cùng phiên bản, cùng rig và bind. Đầu ra: `godot/assets/cultivation-together/characters/`. Giao cả shared và thư mục ID, không giao file uid của editor. Không trộn các phiên bản shared.
+
+Trong project trống, chép characters vào assets/cultivation-together/. Chạy qua build-slot.py với `--path <project> --resolution 1920x1080 --audio-driver Dummy --script <đường-dẫn-tuyệt-đối-tới-cultivation-package-test.gd> -- <thư-mục-ảnh-có-sẵn>`. Dùng `--headless` để chỉ đo rig và chuyển động. Test dành riêng cho Thanh Trúc.
+
+Chọn near.scn hoặc far.scn khi instantiate. `lod` ghi nhận mức đã chọn, không thay lưới khi gán. Gán `phong_color` trên node gốc; gọi `get_node("Motion").play("Idle")` hoặc `play("Walk")`. Mỗi instance có pose và vật liệu riêng, dùng chung định nghĩa Rig, bind, clip và texture tối đa 512 px.
