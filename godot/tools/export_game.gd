@@ -130,6 +130,12 @@ func run() -> void:
     for a in args:
         if "=" in a:
             opt[a.get_slice("=",0)] = a.get_slice("=",1)
+    if opt.has("profile"):
+        if opt.profile != "cultivation-together" or args[0].get_extension() != "scn" or opt.get("lod", "") not in ["near", "far"] or opt.recipe == "":
+            return fail("Expected output.scn profile=cultivation-together lod=near|far recipe=path")
+        var profile := preload("res://tools/cultivation-export.gd").new()
+        quit(profile.save(root, args[0], opt.recipe, opt.lod))
+        return
     if opt.recipe != "":
         recipe_data = InkRecipe.load_json(opt.recipe)
         if recipe_data.is_empty():

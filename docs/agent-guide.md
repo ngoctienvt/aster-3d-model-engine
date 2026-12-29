@@ -171,6 +171,21 @@ Với `ink-cloth`, đặt `dyes.fabric` bằng RGB sáu chữ số. Dải ngọc
 
 ## 5. Đưa vào game
 
+### Scene nhẹ cho Cultivation Together
+
+Từ thư mục gốc, dùng `$G` ở mục 1 và công thức wardrobe (`outfit`, `proportions`, `dyes`):
+
+```powershell
+$out = New-Item -Force -ItemType Directory results/ct-disciple-thanh-truc-game
+$src = (Resolve-Path recipes/cultivation-together/ct-disciple-thanh-truc.json).Path
+foreach ($lod in 'near','far') {
+    & $G --headless --path godot --script res://tools/export_game.gd -- (Join-Path $out.FullName "$lod.scn") profile=cultivation-together "lod=$lod" "recipe=$src"
+    if ($LASTEXITCODE) { throw "Export failed: $lod" }
+}
+```
+
+Chọn `near.scn` (4.000–8.000 tam giác) hoặc `far.scn` (1.000–2.000) khi nạp, kèm `res://character/` cùng phiên bản. Đổi `fabric` trong bản sao `actor.dyes` rồi gọi `actor.set_dyes(dyes)`; dùng `actor.play_clip("Walk")`. Không truyền `profile` để xuất GLB như trước.
+
 Gói này chứa nhân vật lắp rời và cảnh mẫu. Để thử nhanh, tạo dự án 3D trống trong Godot 4.8 Forward+ rồi làm như sau.
 
 1. Giải nén [gói Godot](../release/Aster-Godot-4.8.zip) cùng phiên bản với EXE vào thư mục chứa `project.godot`. Kiểm tra có `res://character/wardrobe.gd` và `res://aster-examples/soi-tuyet/character.tscn`. Nếu dùng bản nguồn mới sửa, lấy cả [thư mục character](../godot/character/) cùng phiên bản với scene. Không chép đè một thư mục trùng tên của dự án khác.
