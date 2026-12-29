@@ -40,6 +40,7 @@ def petal_leaf(kit, base, angle, reach, rise, width, tone, lotus=False):
 
 def crown(kit, alias, height, tone, species, bends, tiers):
     kit.begin(alias)
+    tone = {'ql_wood':'ql_bark', 'ql_wood_dark':'ql_bark_ink'}.get(tone,tone)
     axis = Vector((.707,.707,0))
     up = Vector((0,0,1))
     spine = [axis*bend+up*height*level for bend,level in zip(bends,(0,.12,.31,.49,.67,.84,1))]
@@ -77,6 +78,12 @@ def crown(kit, alias, height, tone, species, bends, tiers):
             inward = axis * (1 if across > 0 else -1)
             for step, scale in ((-.28,.79),(.12,1.04),(.54,.94),(.91,.74)):
                 pad = tip-inward*step+up*(.11+.065*sin(index+step*4))
+                if alias == 'jade':
+                    pad = tip - inward*step*.41 + up*(.17+.72*(step+.28))
+                    scale *= .93-.38*(step+.28)
+                else:
+                    pad += inward*.12 - up*.14
+                    scale *= .86
                 clusters.append((pad,radius*scale,12))
         elif alias=='peach': clusters.append((tip,radius*.68,9))
         elif species is not None: clusters.append((tip,radius,15 if alias in ('huo','peach') else 19))
@@ -101,10 +108,8 @@ def crown(kit, alias, height, tone, species, bends, tiers):
                 if alias=='peach':
                     flower = grow(hook,yaw+side,.14,.19)
                     kit.tube([hook,flower],[.018,.008],BARK,5,4)
-                    for petal in range(5):
-                        bud(kit,grow(flower,petal*tau/5,.133,.025),.129,MILK if index%3 else RED,.73)
-                    bud(kit,flower+up*.08,.084,RED if index%3 else OCHRE)
-                    bud(kit,grow(flower,yaw,.204,-.088),.084,RED)
+                    clusters.append((flower,.63,0))
+                    clusters.append((grow(flower,yaw+side*1.1,.36,-.14),.32,0))
             if alias == 'jade':
                 frond(kit,hook,yaw+side,.13,.21,.106,JADE)
             if alias in ('lingshu','zixiao'):
@@ -113,8 +118,8 @@ def crown(kit, alias, height, tone, species, bends, tiers):
                 bud(kit,drop,.078,BLUE if alias=='lingshu' else OCHRE,1.67)
     if clusters:
         if alias in ('jade','zixiao'):
-            for shift in (-.43,0,.37):
-                clusters.append((spine[-1]+axis*shift-up*abs(shift)*.28,.62-abs(shift)*.36,11))
+            for shift in ((-.22,0,.22) if alias == 'jade' else (-.43,0,.37)):
+                clusters.append((spine[-1]+axis*shift+up*((.8-abs(shift)*2.6) if alias=='jade' else -abs(shift)*.28),.62-abs(shift)*.36,11))
         elif alias == 'peach': clusters.append((spine[-1],tiers[-1][-1]*.73,9))
         else: clusters.append((spine[-1],tiers[-1][-1],20))
         cards(kit,alias,species,clusters,len(tiers)+int(height*11),limit=1.49)

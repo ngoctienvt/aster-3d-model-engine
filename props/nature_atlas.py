@@ -40,7 +40,7 @@ def render(folder):
     scene = bpy.context.scene
     scene.render.engine = 'BLENDER_WORKBENCH'
     scene.display.shading.color_type = 'MATERIAL'
-    scene.display.shading.light = 'STUDIO'
+    scene.display.shading.light = 'FLAT'
     scene.render.film_transparent = True
     scene.view_settings.view_transform = 'Standard'
     scene.render.resolution_x = scene.render.resolution_y = 2048
@@ -51,22 +51,40 @@ def render(folder):
     scene.camera.data.type = 'ORTHO'
     scene.camera.data.ortho_scale = 4
     rng = Random(7103)
-    for species, palette in enumerate(('162d50 1b467a 286599 488baa 92bbba', '203f37 305e4d 487859 679359 98ad70', '865323 e39722 f6b534 ffda65 ffe190')):
+    for species, palette in enumerate(('0f1934 11223c 2c4d78 6087a9 96b4c4', '203f37 305e4d 487859 679359 98ad70', '865323 e39722 f6b534 ffda65 ffe190', '712225 b32a1c ed4822 ff862b ffd168')):
         colors = list(map(pigment, palette.split()))
         for variant in range(4):
             center = Vector((variant-1.5, species-1.5, 0))
-            for spray in range((11, 2, 6)[species]):
+            if species == 1 and variant == 3:
+                start = center + Vector((-.41,0,0))
+                petal(start,center+Vector((.28,0,0)),.012,.015,.004,colors[0],colors[1])
+                for index, offset in enumerate((.35,-.4,.26,-.32,.15,-.18,.02)):
+                    base = start+Vector((index*.084,0,.02))
+                    tip = center+Vector((.11+.051*index,offset,.045))
+                    petal(base,tip,.068,.039,.015,colors[(0,1,2,1,0,2,1)[index]],colors[4])
+                continue
+            if species == 3 and variant == 3:
+                pink, blush, gold = map(pigment, ('e8b4b0', 'bd526b', 'ffaf09'))
+                for index in range(5):
+                    angle = index*2*pi/5
+                    radial = Vector((cos(angle),sin(angle),0))
+                    petal(center,center+radial*.46,.139,.023,.008,pink,blush)
+                    petal(center+Vector((0,0,.08)),center+radial*.182+Vector((0,0,.08)),.088,.018,.003,gold,gold)
+                continue
+            if species == 2 and variant == 3:
+                colors = list(map(pigment, ('493b22','594524','83622e','bc8637','e0b95f')))
+            for spray in range((8, 2, 5, 5)[species]):
                 angle = spray*2.4+variant
                 origin = center + Vector((cos(angle), sin(angle), 0))*rng.uniform(.06,.215)
                 origin.z = spray*.035
                 petal(center, origin, .009, .006, .003, colors[0], colors[0])
-                for leaf in range((21, 5, 5)[species]):
+                for leaf in range((10, 5, 4, 5)[species]):
                     yaw = angle + ((leaf-2)*.42 if species == 1 else rng.uniform(-1.9, 1.9))
-                    tip = origin+Vector((cos(yaw), sin(yaw), .12))*rng.uniform(.29 if species == 1 else .12, (.25,.41,.235)[species])
+                    tip = origin+Vector((cos(yaw), sin(yaw), .12))*rng.uniform(.29 if species == 1 else .12, (.295,.41,.275,.28)[species])
                     for dim in (0,1):
                         tip[dim] = center[dim]+max(-.44,min(.44,tip[dim]-center[dim]))
-                    width = (.014,.045,.057)[species]*rng.uniform(.75,1.18)
-                    petal(origin, tip, width, .028, .016, colors[rng.randint(1,3)], colors[4])
+                    width = (.032,.06,.078,.071)[species]*rng.uniform(.75,1.18)
+                    petal(origin, tip, width, .028, .016, colors[variant+1 if variant<3 else 2], colors[min(4,variant+2)])
     scene.render.filepath = str(Path(folder)/'sprays.png')
     bpy.ops.render.render(write_still=True)
 
