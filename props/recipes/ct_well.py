@@ -7,9 +7,9 @@ import math
 from mathutils import Matrix, Vector
 
 NAME = 'ct_well'
-TEXTURE = 512
+TEXTURE = 1024
 INK_MODE = True
-SMOOTH_NORMALS = True
+SMOOTH_NORMALS = False
 CAGE = .035
 AO_DISTANCE = .50
 AO_STRENGTH = .42
@@ -23,18 +23,17 @@ def build(k):
     k.lathe([(0.70, 0.0), (0.68, 0.07), (0.62, 0.09), (0.0, 0.09), (0.0, 0.0)],
             'ql_stone', segs_hi=36, segs_lo=16, wobble=.005, closed=True)
 
-    # Carved stone well curb (outer radius 0.46m, height 0.58m).
-    k.lathe([
-        (0.49, 0.08), (0.47, 0.14), (0.46, 0.50), (0.51, 0.53),
-        (0.51, 0.59), (0.47, 0.61), (0.34, 0.61), (0.32, 0.55), (0.32, 0.08),
-    ], 'ql_stone_dark', segs_hi=36, segs_lo=18, wobble=.004, closed=True)
+    courses = ((.09, .27, .458), (.27, .45, .458), (.45, .61, .485))
+    k.lathe([(.448, .08), (.448, .45), (.475, .45), (.475, .60), (.32, .60), (.32, .08)],
+            'ql_stone_dark', segs_hi=36, segs_lo=24, closed=True)
     if k.hi:
-        for row, (z, h, r, off) in enumerate(((0.22, 0.18, 0.425, 0.0), (0.41, 0.17, 0.422, math.pi / 10))):
-            for i in range(10):
-                a = 2 * math.pi * i / 10 + off
-                mat = 'ql_stone' if (i + row) % 2 == 0 else 'ql_stone_dark'
-                k.slab((r * math.cos(a), r * math.sin(a), z), (0.048, 0.24, h - 0.012),
-                       mat, bevel=.004, wobble=.001, turn=Matrix.Rotation(a, 4, 'Z'))
+        pitch = math.tau / 12
+        for row, (bottom, top, radius) in enumerate(courses):
+            for index in range(12):
+                angle = (index + .5 * (row % 2)) * pitch
+                block = k.arch(bottom + .009, top - .009, (radius, radius), radius - .312,
+                               0., 'ql_stone', angle + .022, angle + pitch - .022, bevel=.010)
+                block.data.transform(Matrix.Rotation(-math.pi / 2, 4, 'Y'))
 
     # Tranquil jade-teal water inside well.
     k.lathe([(0.0, 0.44), (0.34, 0.44), (0.34, 0.40), (0.0, 0.40)],
@@ -45,49 +44,47 @@ def build(k):
 
     # Two weathered timber pillars on stone pillar feet.
     for side in (-1, 1):
-        px = 0.56 * side
-        k.lathe([(0.12, 0.06), (0.11, 0.14), (0.085, 0.20)],
-                'ql_stone_dark', segs_hi=16, segs_lo=8, center=(px, 0.0, 0.0))
-        k.tube([(px, 0.0, 0.18), (px, 0.0, 1.54)], [0.068, 0.060], 'ql_wood', segs_hi=16, segs_lo=6)
-        # Top cross-arm gable bracket + knee braces.
-        k.tube([(px, -0.44, 1.44), (px, 0.0, 1.46), (px, 0.44, 1.44)],
-               [0.044, 0.056, 0.044], 'ql_wood', segs_hi=12, segs_lo=6)
-        for sy in (-1, 1):
-            k.tube([(px, sy * 0.05, 1.22), (px, sy * 0.28, 1.44)], [0.032, 0.030], 'ql_wood_dark', segs_hi=10, segs_lo=5)
-        k.tube([(px - side * 0.04, 0.0, 1.24), (px - side * 0.26, 0.0, 1.46)],
-               [0.034, 0.030], 'ql_wood_dark', segs_hi=10, segs_lo=5)
+        px = 0.59 * side
+        k.slab((px, 0., .13), (.235, .235, .22), 'ql_stone', bevel=.014)
+        k.slab((px, 0., .89), (.154, .154, 1.34), 'ql_wood_dark', bevel=.009)
+        k.slab((px, 0., 1.405), (.15, .93, .115), 'ql_wood_dark', bevel=.006)
+        for side_y in (-1, 1):
+            k.slab((px, side_y * .18, 1.285), (.095, .10, .345), 'ql_wood',
+                   turn=Matrix.Rotation(-side_y * .84, 4, 'X'))
+        k.slab((px - side * .14, 0., 1.34), (.09, .104, .32), 'ql_wood_dark',
+               turn=Matrix.Rotation(-side * .80, 4, 'Y'))
 
-    # Upper tie beam & eave purlins.
-    k.tube([(-0.68, 0.0, 1.47), (0.68, 0.0, 1.47)], 0.052, 'ql_wood', segs_hi=12, segs_lo=6)
-    for sy in (-1, 1):
-        k.tube([(-0.76, sy * 0.44, 1.42), (0.76, sy * 0.44, 1.42)], 0.036, 'ql_wood_light', segs_hi=10, segs_lo=5)
+    for side_y in (-1, 1):
+        k.slab((0., side_y * .43, 1.385), (1.48, .09, .09), 'ql_wood_dark')
 
     # Windlass axle, rope coil, crank handle & hanging wooden bucket.
     wz = 1.12
-    k.tube([(-0.58, 0.0, wz), (0.72, 0.0, wz)], 0.040, 'ql_wood_light', segs_hi=14, segs_lo=6)
+    k.tube([(-0.72, 0.0, wz), (0.72, 0.0, wz)], 0.054, 'ql_wood_dark', segs_hi=14, segs_lo=6)
     k.lathe([(0.042, -0.18), (0.078, -0.14), (0.082, 0.0), (0.078, 0.14), (0.042, 0.18)],
-            'ql_sack', segs_hi=20, segs_lo=8, center=(0.0, 0.0, wz),
+            'ql_wood_x', segs_hi=20, segs_lo=8, center=(0.0, 0.0, wz),
             turn=Matrix.Rotation(math.pi / 2, 4, 'Y'))
-    k.tube([(0.70, 0.0, wz), (0.72, -0.14, wz - 0.10), (0.82, -0.14, wz - 0.10)],
+    k.tube([(0.70, 0.0, wz), (0.72, -0.14, wz - 0.10), (0.61, -0.14, wz - 0.10)],
            0.022, 'ql_wood_dark', segs_hi=10, segs_lo=5)
-    k.tube([(0.0, -0.05, wz - 0.04), (0.0, -0.03, 0.86)], 0.014, 'ql_sack', segs_hi=8, segs_lo=4)
+    k.tube([(0.0, -0.05, wz - 0.04), (0.0, -0.09, 0.99)], 0.014, 'ql_sack', segs_hi=8, segs_lo=4)
 
-    # Hanging bucket right above well mouth.
-    k.lathe([(0.0, 0.62), (0.105, 0.62), (0.135, 0.84), (0.12, 0.84), (0.095, 0.65), (0.0, 0.65)],
-            'ql_wood_light', segs_hi=20, segs_lo=8, cap_bot=False, cap_top=False)
-    for hz, hr in ((0.68, 0.116), (0.79, 0.131)):
+    k.tube([(-.145, -.14, .86), (0., -.09, .99), (.145, -.14, .86)],
+           .016, 'ql_sack', segs_hi=8, segs_lo=5, subdiv_hi=1)
+    k.lathe([(0.0, 0.62), (.13, .62), (.164, .875), (.141, .875), (.11, .65), (0.0, 0.65)],
+            'ql_wood_x', center=(0., -.14, 0.), segs_hi=16, segs_lo=8, cap_bot=False, cap_top=False)
+    for hz, hr in ((.67, .138), (.82, .158)):
         k.lathe([(hr, hz - 0.012), (hr + 0.008, hz - 0.012), (hr + 0.008, hz + 0.012), (hr, hz + 0.012)],
-                'ql_iron', segs_hi=16, segs_lo=8)
+                'ql_iron', center=(0., -.14, 0.), segs_hi=16, segs_lo=8, closed=True)
 
     # Separate roof part for cutaway/fading consistency.
     k.begin('roof')
-    k.roof((0.0, 0.0, 1.40), (1.76, 1.38, 0.50), 'ql_tile',
-           sag=0.16, eave_lift=0.11, thick=0.06, tile_cols=14,
-           ridge_mat='ql_tile_trim', nu_lo=8, nv_lo=6)
+    k.slab((0., 0., 1.48), (1.40, .13, .12), 'ql_wood_dark', bevel=.008)
+    k.roof((0.0, 0.0, 1.40), (1.76, 1.24, 0.50), 'ql_tile',
+           sag=0.16, eave_lift=0.11, thick=0.06, tile_cols=12,
+           ridge_mat='ql_stone_dark', nu_lo=10, nv_lo=14)
     for side in (-1, 1):
         fx = 0.87 * side
         k.tube([(fx - side * 0.05, 0.0, 1.91), (fx + side * 0.05, 0.0, 2.02)],
                [0.046, 0.026], 'ql_tile_trim', segs_hi=10, segs_lo=5)
         k.rod((fx + side * 0.06, 0.0, 2.04), (side * 0.3, 0.0, 1.0), 0.026, 0.032, 'ql_gold', bevel=.004)
     for side in (-1, 1):
-        k.slab((0.56 * side, 0.0, 1.56), (0.07, 0.50, 0.18), 'ql_wood', bevel=.005)
+        k.slab((0.59 * side, 0.0, 1.56), (0.07, 0.50, 0.18), 'ql_wood', bevel=.005)
