@@ -98,9 +98,123 @@ func style_surface(arrays: Array, piece: String, surface: int) -> void:
         arrays[Mesh.ARRAY_TEX_UV] = coords
     arrays[Mesh.ARRAY_VERTEX] = points
 
+const Tailoring = preload("res://character/field-tailoring.gd")
+var chest := -1
+var field_style := false
+var swordsman := false
+
+func field_surface(arrays: Array, piece: String, surface: int) -> void:
+    var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+    var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+    var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+    var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+    var ribbon := Color(.012,.18,.17)
+    var coords: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+    for index in points.size():
+        var point := points[index]
+        if piece in ["ink-robe", "ink-arms-tong-mon", "ink-field-sleeves", "body"]:
+            point = Tailoring.fit(point, piece, surface, swordsman)
+            if not swordsman and Tailoring.carried(points[index],piece,surface):
+                var stride := int(bones.size() / points.size())
+                for influence in stride:
+                    bones[index*stride+influence] = chest
+                    weights[index*stride+influence] = 1. if influence == 0 else 0.
+        if piece == "ink-hair-bui-cao-tram" and swordsman:
+            point.y -= .46 * maxf(0.,point.y-1.722)
+            point.x *= 1. - .27 * smoothstep(1.71,1.76,point.y)
+            point.x *= .91
+            point.z -= .052 * smoothstep(1.71,1.78,point.y)
+        if piece == "ink-head" or piece.begins_with("ink-hair-") or piece.begins_with("ink-fringe-") or piece in ["ink-field-ties", "ink-orn-vong-tran"]:
+            point.x *= 1.36
+            point.z *= 1.31
+            point.y = 1.73 + (point.y - 1.73) * 1.32
+            if piece == "ink-head" and surface == 0:
+                if swordsman:
+                    point.x *= 1. + .57 * (1. - smoothstep(1.502,1.566,point.y))
+                    var brow := absf(point.y - 1.598 - .19 * absf(point.x))
+                    if point.z > .068 and absf(point.x) > .018 and absf(point.x) < .088:
+                        colors[index] = colors[index].lerp(Color(.022,.013,.009), 1. - smoothstep(.004,.013,brow))
+                    coords[index].y += .014 * smoothstep(1.52,1.58,point.y) * (1. - smoothstep(1.58,1.63,point.y))
+                var cheek := Vector2(absf(point.x) - .055, point.y - 1.525)
+                var warmth := (1. - smoothstep(.008,.044,cheek.length())) * smoothstep(.045,.085,point.z)
+                colors[index] = colors[index].lerp(Color(.94,.31,.24), warmth * (.08 if swordsman else .36))
+            if piece == "ink-field-ties":
+                point.x *= 1.08
+                point.z += .032
+                colors[index] = ribbon
+        elif piece == "ink-field-skirt":
+            var motif := coords[index].x > 28. and point.z > .095 and point.y > .455 and point.y < .735 and absf(point.x) < .12
+            if (coords[index].x >= 22.9 and coords[index].x <= 24.1) or motif:
+                var drop := 1. - smoothstep(.43,1.04,point.y)
+                point.y -= drop * (.095 if swordsman else .071)
+                var fold := cos(10. * atan2(point.x,point.z) + 1.6 * point.y)
+                point.z *= 1. + (.15 + .065 * fold) * drop
+                point.x *= 1. + .105 * drop * fold
+                var overlap := smoothstep(.06,.19,absf(point.x)) * drop
+                point.x *= 1. + .16 * overlap
+                point.y += .078 * overlap + .026 * drop * fold
+                if coords[index].y < .16 and not motif:
+                    colors[index] = ribbon if coords[index].y < .08 else Color(.75,.48,.16)
+                colors[index] *= 1. + .24 * fold * drop
+                if swordsman:
+                    point.x += .042 * drop
+                    if motif:
+                        var height := points[index].y
+                        var center := -.16 * points[index].z
+                        var width := .23 if height < .65 else 1.65
+                        point.x = .042 * drop + center + (points[index].x - center) * width
+                        point.z += .012
+                        colors[index] = ribbon * .72
+            var fullness := smoothstep(.12,.25,point.y) * (1. - smoothstep(.31,.47,point.y))
+            point.z *= 1. + .22 * fullness
+            point.x += (point.x - signf(point.x) * .12) * .17 * fullness
+            if point.y > .34 and point.y < .375 and colors[index].r > .35:
+                colors[index] = ribbon
+        elif piece.begins_with("ink-belt-") and surface == 0:
+            point.x *= 1.055
+            point.z *= 1.06
+            point.y = 1.055 + (point.y - 1.055) * 1.25
+            colors[index] = ribbon
+        elif piece in ["ink-field-sleeves", "ink-arms-tong-mon"]:
+            var cuff := points[index].y
+            var shade := cos(coords[index].x * TAU * 3.)
+            colors[index] *= 1. + .14 * shade
+            if cuff < (.94 if swordsman else .97):
+                colors[index] = ribbon if cuff < (.92 if swordsman else .95) else Color(.69,.41,.13)
+        elif piece == "ink-field-basket" and surface == 0:
+            if point.y < 1.34:
+                var weave := sin(atan2(point.x,point.z+.215)*24.) * cos(point.y*185.)
+                colors[index] *= 1.18 + .42*weave
+            elif point.y > 1.41 and point.x > .035 and point.z > -.22:
+                colors[index] = Color(.98,.58,.21) if point.y < 1.429 else Color(.98,.89,.66)
+            var rise := clampf((point.y - 1.08) / .26,0.,1.)
+            var curve := .81 + .26 * sin(rise * 2.05)
+            point.x = point.x * 1.42 * curve - .112
+            point.z = .261 + (point.z + .237) * 1.53 * curve
+            point.y = 1.015 + (point.y - 1.25) * .86 + maxf(0.,point.y - 1.34) * 1.55
+        elif piece == "ink-scabbard":
+            if surface != 0 or point.z < -.115:
+                var blade_x := point.x / 1.62 if surface == 0 else point.x
+                var diagonal := Vector2(blade_x + .015,point.y - 1.22).rotated(-1.76)
+                point.x = diagonal.x * 1.94 + .022
+                point.y = 1.30 + diagonal.y * 2.27
+                point.z = -.274 + (point.z + .15) * 2.65 - .42 * diagonal.x
+                if surface == 0 and colors[index].r < .11:
+                    colors[index] = Color(.013,.044,.085)
+            else:
+                point.x *= .83
+        points[index] = point
+    arrays[Mesh.ARRAY_VERTEX] = points
+    arrays[Mesh.ARRAY_BONES] = bones
+    arrays[Mesh.ARRAY_WEIGHTS] = weights
+    arrays[Mesh.ARRAY_COLOR] = colors
+    arrays[Mesh.ARRAY_TEX_UV] = coords
+
 func reduce_surface(mesh: ArrayMesh, surface: int, budget: int, output: ArrayMesh, piece: String) -> int:
     var arrays := mesh.surface_get_arrays(surface)
     style_surface(arrays, piece, surface)
+    if field_style:
+        field_surface(arrays, piece, surface)
     var faces := collapse(arrays[Mesh.ARRAY_VERTEX],arrays[Mesh.ARRAY_INDEX],budget,mesh.surface_get_name(surface)!="ink-prop")
     var shapes := mesh.surface_get_blend_shape_arrays(surface)
     var remap := {}
@@ -133,6 +247,20 @@ func save(root: Window, file: String, recipe: String, lod: String) -> int:
         push_error("Invalid wardrobe recipe")
         return 1
     actor.player.stop()
+    field_style = spec.get("id", "") in ["disciple_herbalist", "disciple_swordsman"]
+    if field_style:
+        actor.set_meta("field_style",true)
+    swordsman = spec.get("id", "") == "disciple_swordsman"
+    if field_style and not swordsman:
+        var skin: Skin = actor.worn.body.skin
+        var rig: Skeleton3D = actor.get_node("Rig")
+        for binding in skin.get_bind_count():
+            if skin.get_bind_bone(binding) == rig.find_bone("Chest"):
+                chest = binding
+                break
+        if chest < 0:
+            push_error("Missing chest binding")
+            return 1
     actor.set_process(false)
     actor.set_meta("dyes",actor.dyes)
     actor.set_meta("proportions",actor.proportions)
@@ -152,10 +280,19 @@ func save(root: Window, file: String, recipe: String, lod: String) -> int:
             materials.append(part.get_surface_override_material(surface))
             var targets: Array = (FAR if lod=="far" else NEAR).get(slot,[])
             var budget: int = targets[surface] if surface<targets.size() else 60
-            if lod == "far" and spec.outfit.arms == "ink-field-sleeves":
+            if lod == "far" and spec.outfit.arms == "ink-field-sleeves" and not swordsman:
                 var field := {"arms":[328], "top":[322], "back":[196,24], "belt":[36,16], "boots":[76], "hair":[110], "jewels":[20]}
                 if field.has(slot):
                     budget = field[slot][surface]
+            if field_style and lod == "far":
+                if slot == "jewels":
+                    budget = 72
+                elif slot == "body" and surface == 1:
+                    budget = 126
+                elif slot == "back" and surface == 0:
+                    budget -= 19
+            if field_style and not swordsman and lod == "near" and slot == "body" and surface == 0:
+                budget = 320
             var actual := reduce_surface(mesh,surface,budget,output,spec.outfit[slot])
             output.surface_set_name(surface,mesh.surface_get_name(surface))
             print(slot," ",materials.back().resource_name," ",mesh.surface_get_array_index_len(surface)/3," -> ",actual," target ",budget)
