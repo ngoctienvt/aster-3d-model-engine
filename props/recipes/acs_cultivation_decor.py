@@ -21,7 +21,8 @@ def build(kit):
     kit.lathe([(.748,.43),(.714,.54),(.584,.8),(.505,1.67),(.36,1.865),(.125,1.92)],INK,24,24)
     for level,radius in [(.53,.72),(.76,.61),(1.68,.5)]:loop(kit,radius,level,.028,GOLD)
     loop(kit,.184,0,.052,JADE,14,(0,0,2.066),Matrix.Rotation(1.57,4,'X'))
-    ray(kit,[(.577*cos(step*.302),.577*sin(step*.302),.76+step*.042) for step in range(22)],.045,JADE,8)
+    coil = [(.595-step*.0039, step*tau/20, .79+step*.0415) for step in range(21)]
+    ray(kit,[(radius*cos(angle),radius*sin(angle),height) for radius,angle,height in coil],.038,JADE,8)
     ray(kit,[(.56,0,1.62),(.54,.22,1.78),(.52,.42,1.8)],[.076,.11,.067],JADE)
     kit.begin('guzheng')
     for side in (-1,1):
