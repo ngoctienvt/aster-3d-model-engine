@@ -348,7 +348,7 @@ class Kit:
         return self._finish(bm, mat, wobble)
 
     def roof(self, center, size, mat, sag=0.14, eave_lift=0.14, thick=0.09,
-             tile_cols=16, ridge_mat=None, nu_lo=8, nv_lo=6):
+             tile_cols=16, ridge_mat=None, nu_lo=8, nv_lo=6, finial_lift=None):
         """East Asian curved gabled roof (ridge along X, slopes along +/-Y).
 
         center sits at the midpoint of the base eave plane; size = (width_x, depth_y, rise_z).
@@ -356,6 +356,12 @@ class Kit:
         cx, cy, cz = center
         wx, dy, hz = size
         hx, hy = wx * 0.5, dy * 0.5
+        ceramic = mat == 'ql_tile'
+        if ceramic:
+            thick *= 1.55
+            ridge_mat = ridge_mat or 'ql_tile_trim'
+            if finial_lift is None:
+                finial_lift = thick * .94
 
         def surface(u, v):
             # u in [0, 1] across X; v in [0, 1] from front eave (-Y) over ridge (0.5) to back eave (+Y)
@@ -364,6 +370,8 @@ class Kit:
             t = abs(sy)                        # 0 at ridge, 1 at eave
             curve = (1.0 - t) ** (1.0 + sag * 3.0)
             corner = (sx * sx) * (t * t) * eave_lift
+            if ceramic:
+                corner += eave_lift * .50 * sx ** 4 * t ** 6
             x = cx + sx * hx * (1.0 + 0.04 * (t * t) * (sx * sx))
             y = cy + sy * hy
             z = cz + hz * curve + corner
@@ -408,6 +416,23 @@ class Kit:
                     v = 0.5 + side * 0.5 * t
                     pts = [Vector(surface(i / 10, v)) + Vector((0, 0, thick * 0.38)) for i in range(11)]
                     self.tube(pts, r_step, mat, segs_hi=6, segs_lo=4, subdiv_hi=1)
+        if ceramic:
+            radius = thick * .66
+            for edge in (0., 1.):
+                for side in (-1, 1):
+                    rim = [Vector(surface(edge, .5 + side * step / 16))
+                           + Vector((0, 0, thick * .22)) for step in range(9)]
+                    self.tube(rim, [thick * .56] * 8 + [thick * .68], ridge_mat,
+                              segs_hi=12, segs_lo=6, subdiv_hi=1)
+            crest = cz + hz + thick * .62
+            self.tube([(cx + side * hx, cy, crest) for side in (-1, 1)],
+                      radius, ridge_mat, segs_hi=16, segs_lo=8)
+            for side in (-1, 1):
+                tip = [(cx + side * (hx + offset * thick), cy, crest + lift * finial_lift)
+                       for offset, lift in ((-1.2, 0), (-.35, .07), (.22, .42), (.48, 1))]
+                self.tube(tip, [radius * scale for scale in (1.04, 1.36, 1.24, .83)],
+                          ridge_mat, segs_hi=16, segs_lo=8, subdiv_hi=1)
+            return shell
         # Main ridge beam along the top crest (present in both hi and lo for silhouette!).
         r_ridge = min(0.068, thick * 0.72)
         r_end = min(0.090, thick * 0.92)

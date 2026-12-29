@@ -230,7 +230,7 @@ def ink_tile(name, dark=(.028, .058, .062), mid=(.068, .132, .130), light=(.128,
         axes = g.node('SeparateXYZ', {'Vector': grid}).outputs
         phase = g.math('FRACT', axes['X'])
         course = g.math('FRACT', axes['Y'])
-        glaze = g.ramp(phase, [(0., light), (.08, (.23, .33, .30)), (.20, dark),
+        glaze = g.ramp(phase, [(0., light), (.08, _hex('#84938B')), (.20, dark),
                                (.30, dark), (.56, mid), (.78, light), (.88, dark), (1., light)])
         color = g.mix(.88, color, glaze)
         color = g.mix(g.math('MULTIPLY', g.math('LESS_THAN', course, .23), .30), color, (*light, 1.))
@@ -403,8 +403,8 @@ def qinglu_library():
     """Thuy Mac Thanh Luc Diem Kim palette (Art Style Bible sRGB-calibrated ink-wash materials)."""
     ink = _hex('#263334') + (1.,)
     return {
-        'ql_tile': ink_tile('ql_tile', _hex('#263334'), _hex('#40605D'), _hex('#5C827D')),
-        'ql_tile_trim': ink_stone('ql_tile_trim', _hex('#6E7A74'), _hex('#969E92'), _hex('#B8BCAD'), moss_h=0.),
+        'ql_tile': ink_tile('ql_tile', _hex('#293332'), _hex('#4C605C'), _hex('#6B7E78')),
+        'ql_tile_trim': ink_tile('ql_tile_trim', _hex('#293937'), _hex('#40605D'), _hex('#687D76')),
         'ql_wood': ink_wood('ql_wood', _hex('#6E4427'), _hex('#A26A43'), _hex('#C0865B'), axis=2),
         'ql_wood_x': ink_wood('ql_wood_x', _hex('#6E4427'), _hex('#A26A43'), _hex('#C0865B'), axis=0),
         'ql_wood_dark': ink_wood('ql_wood_dark', _hex('#3B2618'), _hex('#5E3D26'), _hex('#7C5235'), axis=2),
