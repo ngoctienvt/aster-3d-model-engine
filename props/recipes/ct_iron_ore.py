@@ -14,7 +14,7 @@ MAX_EAVE_OVERHANG = 0
 def build(kit):
     for variant, alias in enumerate('abc'):
         kit.begin(alias)
-        kit.crag((0,0,0),(1.04,.92,.51),'ql_ore',sides=7,tiers=3,seed=17+variant,wobble=.002)
+        kit.crag((0,0,0),(1.04,.92,.51),'ql_stone_dark',sides=7,tiers=3,seed=17+variant,wobble=.002)
         for piece in range(4+variant):
             angle = variant+piece*6.283/(4+variant)
             base = grow((0,0,.038),angle,.325,0)
@@ -23,4 +23,4 @@ def build(kit):
             kit.tube([base,grow(base,angle,.05,height*.71),top],[.18,.224,.145],'ql_ore',5,5,subdiv_hi=1)
             seam = grow(top,angle,.018,.016)
             kit.tube([grow(seam,angle,-.15,-.038),seam,grow(seam,angle+.36,.14,-.034)],
-                     [.016,.068,.031],'ql_wood',4,4,subdiv_hi=1)
+                     [.019,.087,.036],'ql_wood',4,4,subdiv_hi=1)

@@ -24,8 +24,8 @@ def crane(part, far):
         leg='leg'+suffix
         bones[wing]=('body',pt(.21,1.84,.17))
         bones[leg]=('root',pt(.17,1.6,0))
-        part(leg,pt(.17,1.67,0),pt(.21,.83,-.13),.096,slate,.57)
-        part(leg,pt(.21,.89,-.13),pt(.21,.043,.04),.057,ink,.78)
+        part(leg,pt(.17,1.67,0),pt(.21,.83,-.13),.113,slate,.62)
+        part(leg,pt(.21,.89,-.13),pt(.21,.043,.04),.074,ink,.81)
         part(leg,pt(.21,0,.1),pt(.21,.104,.1),.087,ink,depth=2.1)
         for toe in [-.1,.1]:part(leg,pt(.21,.055,.11),pt(.21+toe,.031,.39),.039,ink,.19)
         part('head',pt(.133,2.78,.89),pt(.181,2.81,.62),.064,ink,.45)
@@ -38,8 +38,8 @@ def crane(part, far):
         for num in range(9):
             ratio=num/8
             start=pt(.29+ratio,1.83+.31*ratio,.13)
-            end=pt(.52+2.09*ratio,1.39+.82*ratio,-1.29+1.34*ratio**2)
-            part(wing,start,end,.19,ink if num>5 else blue,.07,depth=.52)
+            end=pt(.52+2.09*ratio,1.39+.65*ratio+.17*ratio**2,-1.29+1.34*ratio**2)
+            part(wing,start,end,.203,ink if num>5 else blue,.095,depth=.49)
             if not far or num%2==0:
                 part(wing,np.array(start)+[0,.126,.06],np.array(end)*.68+np.array(start)*.32+[0,.13,0],.176,water if num>4 else paper,.1,depth=.53)
         part(wing,pt(.22,1.99,.32),pt(1.64,2.29,.17),.126,jade,.18)
@@ -47,6 +47,7 @@ def crane(part, far):
 
 
 def tiger(part,far):
+    ink, red = '1B2729', 'E46A58'
     part('spine',(0,.74,-.68),(0,.748,.59),.292,ink,depth=.94)
     part('hips',(0,.47,-.39),(0,.979,-.34),.284,ink)
     part('chest',(0,.42,.31),(0,1,.35),.343,wood)
@@ -76,11 +77,11 @@ def tiger(part,far):
         for num in range(5):
             depth=.32-.175*num
             part('spine',pt(.03,.995,depth),pt(.289,.669,depth-.108),.066,wood,.12)
-            part('spine',pt(.036,1.01,depth),pt(.235,.911,depth-.069),.046,red,.13)
+            part('spine',pt(.036,1.01,depth),pt(.235,.911,depth-.069),.059,red,.14)
             if not far:part('spine',pt(.199,.94,depth-.047),pt(.258,.876,depth+.015),.018,red,.08)
         for num in range(3):
             part('chest',pt(.212,.875+.052*num,.39),pt(.399,.72+.074*num,.138),.103,ink,.1)
-            part('chest',pt(.285,.886+.052*num,.36),pt(.394,.753+.074*num,.16),.031,red,.08)
+            part('chest',pt(.285,.886+.052*num,.36),pt(.394,.753+.074*num,.16),.039,red,.08)
     for index,(start,end) in enumerate([((0,.78,-.5),(0,.61,-.83)),((0,.64,-.78),(0,.445,-1.07)),((0,.46,-1.035),(.14,.55,-1.38))]):
         bone='tail'+str(index+1)
         part(bone,start,end,.064,ink,.86)

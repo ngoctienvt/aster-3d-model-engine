@@ -7,8 +7,8 @@ def grow(base, angle, length, rise):
 
 
 def blade(kit, base, angle, length, rise, width, color):
-    bend = grow(base, angle, length*.52, rise*.76+.18*length)
-    tip = grow(base, angle+.10, length, rise)
+    bend = grow(base, angle, length*.52, rise*.81+.22*length)
+    tip = grow(base, angle+.16, length, rise)
     kit.tube([base,bend,tip],[.014,width,.006],color,3,3,subdiv_hi=1)
 
 
