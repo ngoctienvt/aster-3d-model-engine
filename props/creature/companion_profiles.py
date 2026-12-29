@@ -65,6 +65,9 @@ def joint(info,point,joints):
     along=(view['centre']-depth*scale-left)/(right-left)
     level=height*scale/(bottom-top)
     body=info['body']
+    if body in ('coiled','rooster','anuran','carapace'):
+        from wild_profiles import wetland_joint
+        return wetland_joint(body,along,level,lateral)
     if info.get('wild') and 'tail' in joints:
         from wild_profiles import tail_start
         if along>tail_start[body] or (body=='ophidian' and along>.68 and level>.72):return 'tail'

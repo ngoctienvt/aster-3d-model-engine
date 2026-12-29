@@ -192,6 +192,19 @@ def section_field(folder,info):
         flank = distance[info['floor']-level,depth-left,None]
         width = cap.copy()
         offset = np.zeros_like(width)
+        if info['body']=='coiled':
+            fraction=height*scale/(view['source_box'][3]-view['source_box'][1])
+            reach=(end-start)/scale
+            ring=np.hypot((coordinate-.5)*reach,span)
+            loop=1-((ring-.39*reach)/(.108*reach))**2-((fraction-.097)/.099)**2
+            midline=np.interp(fraction,[0,.12,.22,.31,.46,.65,.79,1],[.12,.12,.23,.29,.27,.46,.48,.24])
+            bend=np.interp(fraction,[0,.2,.46,.74,1],[0,3,-20,9,0])
+            tube=np.interp(fraction,[0,.27,.64,.85,.94,1],[.15,.126,.092,.081,.135,.098])*reach
+            neck=tube-np.hypot((coordinate-midline)*reach,lateral[None,:]/scale-bend)
+            if fraction>.31:
+                neck=np.minimum(flank-.49*((lateral[None,:]/scale-bend)**2)/tube,tube-abs(lateral[None,:]/scale-bend))
+            volume[index]=scale*np.maximum(loop*14,np.minimum(neck,height-.1*reach))
+            continue
         if info.get('companion') and info['body']!='drake':
             from companion_profiles import section
             flank,width,offset=section(info,along,height,flank,width,scale,lateral[None,:]/scale)

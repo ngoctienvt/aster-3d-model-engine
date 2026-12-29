@@ -77,6 +77,15 @@ def finish(work,name,lod,rig_source):
         if info.get('wild'):
             choice[:]=1
             choice[(along<.21)&(direction[:,2]>.54)]=0
+            if info['body'] in ('rooster','carapace','coiled','anuran'):
+                choice[:]=1
+                elevation=tri.mean(1)[:,1]*scale/(bottom-top)
+                if info['body']=='coiled':
+                    choice[(elevation<.19)&(direction[:,1]>.18)]=2
+                if info['body']=='anuran':
+                    choice[(along<.34)&(direction[:,2]>.24)&(elevation>.23)]=0
+                if info['body']=='rooster':
+                    choice[(elevation<.20)&(direction[:,2]>.3)]=0
             if info['body']=='tusked':
                 tusks=(along<.145)&(abs(centers[:,0])>24)&(centers[:,1]>79)&(centers[:,1]<117)
                 pigment=image[345:443,665:730].reshape(-1,3)
