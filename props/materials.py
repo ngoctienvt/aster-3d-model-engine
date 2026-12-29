@@ -156,6 +156,7 @@ def library():
         'void': void.finish((.003, .003, .003, 1), 0., .95, 0., 0., .001),
     }
     mats.update(ink_library())
+    mats.update(qinglu_library())
     mats.update(stylized_pbr_library())
     return mats
 
@@ -362,6 +363,59 @@ def ink_library():
 
 def _srgb_to_lin(c):
     return tuple(pow(v, 2.2) for v in c)
+
+
+def _hex(code):
+    """Convert '#RRGGBB' sRGB hex string to linear RGB tuple for Blender shaders."""
+    h = code.lstrip('#')
+    return _srgb_to_lin((int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0))
+
+
+def _ql_veined_stone(name, base_hex, dark_hex, light_hex, vein_hex, vein_scale=4.2, vein_width=0.055, moss_h=0.22):
+    """Thanh Luc mineral stone with sparse hand-painted gold/ore veins and ink crevices."""
+    g = Graph(name)
+    broad = g.noise(g.place((1.8, 1.8, 1.8)), 1., 4., .55)
+    strata = g.noise(g.place((1.4, 1.4, 3.6)), 1., 4., .58)
+    fac = g.math('ADD', g.math('MULTIPLY', broad, .60), g.math('MULTIPLY', strata, .40), True)
+    color = g.ramp(fac, [(.26, _hex(dark_hex)), (.52, _hex(base_hex)), (.78, _hex(light_hex))])
+    if moss_h > 0:
+        color = _ground_moss(g, color, height=moss_h, strength=.35)
+    # Sparse crisp mineral vein band around noise value 0.5
+    vn = g.noise(g.place((vein_scale, vein_scale, vein_scale * 1.3)), 1., 4., .60)
+    dist = g.math('ABSOLUTE', g.math('SUBTRACT', vn, .50))
+    vein_mask = g.ramp(dist, [(0.0, (1, 1, 1)), (vein_width, (.8, .8, .8)), (vein_width * 2.2, (0, 0, 0))])
+    color = g.mix(vein_mask, color, _hex(vein_hex) + (1.,))
+    return _ink_grade(g, color, edge_r=.018, edge_amt=.46, ao_dist=.18, ao_amt=.50, top_lift=.07,
+                      ink_col=_hex('#263334') + (1.,))
+
+
+def qinglu_library():
+    """Thuy Mac Thanh Luc Diem Kim palette (Art Style Bible sRGB-calibrated ink-wash materials)."""
+    ink = _hex('#263334') + (1.,)
+    return {
+        'ql_tile': ink_tile('ql_tile', _hex('#263334'), _hex('#40605D'), _hex('#5C827D')),
+        'ql_tile_trim': ink_stone('ql_tile_trim', _hex('#6E7A74'), _hex('#969E92'), _hex('#B8BCAD'), moss_h=0.),
+        'ql_wood': ink_wood('ql_wood', _hex('#6E4427'), _hex('#A26A43'), _hex('#C0865B'), axis=2),
+        'ql_wood_x': ink_wood('ql_wood_x', _hex('#6E4427'), _hex('#A26A43'), _hex('#C0865B'), axis=0),
+        'ql_wood_dark': ink_wood('ql_wood_dark', _hex('#3B2618'), _hex('#5E3D26'), _hex('#7C5235'), axis=2),
+        'ql_wood_light': ink_wood('ql_wood_light', _hex('#8F613B'), _hex('#BA885A'), _hex('#D6AB7E'), axis=0),
+        'ql_plaster': ink_cloth('ql_plaster', _hex('#D9CCB0'), _hex('#F5EDD6'), _hex('#FCF7E8')),
+        'ql_stone': ink_stone('ql_stone', _hex('#9E8D68'), _hex('#C4B186'), _hex('#DDD0AA'), moss_h=.24),
+        'ql_stone_dark': ink_stone('ql_stone_dark', _hex('#3C4A49'), _hex('#586B69'), _hex('#768A86'), moss_h=.26),
+        'ql_jade': _ql_veined_stone('ql_jade', '#288477', '#285679', '#49A898', '#72ADA4', vein_scale=3.2, vein_width=0.03, moss_h=.22),
+        'ql_jade_gold': _ql_veined_stone('ql_jade_gold', '#288477', '#285679', '#4EB09F', '#DCB568', vein_scale=4.5, vein_width=0.042, moss_h=.18),
+        'ql_ore': _ql_veined_stone('ql_ore', '#444A4D', '#263334', '#636B6E', '#C47B46', vein_scale=4.8, vein_width=0.065, moss_h=.16),
+        'ql_gold': ink_pigment('ql_gold', _hex('#9E7838'), _hex('#C9A35C'), _hex('#E5C47A'), edge_amt=.32, ao_amt=.42),
+        'ql_water': ink_water('ql_water'),
+        'ql_pine': ink_pigment('ql_pine', _hex('#285679'), _hex('#288477'), _hex('#559E84'), edge_amt=.34, ao_amt=.48),
+        'ql_bamboo': ink_pigment('ql_bamboo', _hex('#4E6E3C'), _hex('#78965C'), _hex('#9AB57C'), edge_amt=.30, ao_amt=.44),
+        'ql_wheat': ink_pigment('ql_wheat', _hex('#A6833A'), _hex('#D4AF5A'), _hex('#EAD084'), edge_amt=.26, ao_amt=.40),
+        'ql_soil': ink_pigment('ql_soil', _hex('#5C4B33'), _hex('#856F4D'), _hex('#A8916A'), edge_amt=.24, ao_amt=.46),
+        'ql_iron': ink_pigment('ql_iron', _hex('#263334'), _hex('#3E4A4D'), _hex('#5C6B6E'), edge_amt=.38, ao_amt=.48),
+        'ql_cinnabar': ink_pigment('ql_cinnabar', _hex('#822E24'), _hex('#B94A3D'), _hex('#D96B5B'), edge_amt=.28, ao_amt=.40),
+        'ql_sack': ink_cloth('ql_sack', _hex('#B09A72'), _hex('#D4BD8B'), _hex('#E8D7AE')),
+        'ql_quilt': ink_cloth('ql_quilt', _hex('#2F5E55'), _hex('#478075'), _hex('#6BA196')),
+    }
 
 
 def _painterly_brush(g, scale=2.2, stretch=(1.0, 2.8, 1.4)):

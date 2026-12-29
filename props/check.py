@@ -113,6 +113,19 @@ def main(name, sheet):
     limit = 90 if files else 97
     result['issues'] = [v for v, n in result['outline_pct'].items() if n < limit]
     result['issues'] += [k for k in ('open_edges', 'zero_area', 'uv_overlap_px') if result[k]]
+    if 'footprint' in info:
+        fx, fy = info['footprint']
+        span = info.get('tile_span', 1.5)
+        eave = info.get('max_eave_overhang', 0.375)
+        max_x, max_y = fx * span + 2.0 * eave + 0.05, fy * span + 2.0 * eave + 0.05
+        min_z = info.get('min_z', 0.0)
+        result['footprint_cells'] = [fx, fy]
+        result['grounded_ok'] = abs(min_z) <= 0.03
+        result['footprint_ok'] = bool(size[0] <= max_x and size[1] <= max_y)
+        if not result['grounded_ok']:
+            result['issues'].append('not_grounded')
+        if not result['footprint_ok']:
+            result['issues'].append('footprint_overhang')
     (folder / 'check.json').write_text(json.dumps(result, indent=1))
     print('CHECK', json.dumps(result))
     return bool(result['issues'])

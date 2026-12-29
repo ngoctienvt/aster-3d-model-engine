@@ -446,6 +446,11 @@ def main(name, size=None):
         dims, min_z = bbox(list(low.values()))
         report['bbox'] = dims
         report['min_z'] = min_z
+        report['part_bboxes'] = {k: bbox([obj])[0] for k, obj in low.items()}
+    if hasattr(recipe, 'FOOTPRINT'):
+        report['footprint'] = list(recipe.FOOTPRINT)
+        report['tile_span'] = float(getattr(recipe, 'TILE_SPAN', 1.5))
+        report['max_eave_overhang'] = float(getattr(recipe, 'MAX_EAVE_OVERHANG', 0.375))
     select(list(low.values()))
     bpy.ops.export_scene.gltf(filepath=str(folder / f'{name}.glb'), use_selection=True,
                               export_tangents=not ink_mode,

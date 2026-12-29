@@ -370,10 +370,13 @@ class Kit:
             return (x, y, z)
 
         shell = self.cloth(surface, mat, nu_hi=max(24, tile_cols * 2), nv_hi=28,
-                           nu_lo=nu_lo, nv_lo=nv_lo, thick=thick)
+                           nu_lo=nu_lo, nv_lo=max(nv_lo, 12), thick=thick)
         if self.hi:
-            # Sculpted ceramic pan-and-cover tile ridges baked onto the smooth curved shell.
+            # Sculpted ceramic pan-and-cover tile ridges seated proportionally to roof thickness so bakes stay silhouette-accurate at any scale.
             rmat = ridge_mat or mat
+            r_tile = min(0.026, thick * 0.22)
+            r_med = min(0.032, thick * 0.28)
+            r_step = min(0.012, thick * 0.12)
             for col in range(tile_cols + 1):
                 u = col / tile_cols
                 for side in (-1, 1):
@@ -383,22 +386,25 @@ class Kit:
                         t = s / steps
                         v = 0.5 + side * 0.5 * t
                         p = Vector(surface(u, v))
-                        p.z += thick * 0.52 + 0.012
+                        p.z += thick * 0.28
                         pts.append(p)
-                    self.tube(pts, 0.036, mat, segs_hi=10, segs_lo=6, subdiv_hi=1)
-                    # Round drip-end tile medallion at the eave.
+                    self.tube(pts, r_tile, mat, segs_hi=10, segs_lo=6, subdiv_hi=1)
+                    # Round drip-end tile medallion seated flush at the eave.
                     end = pts[-1]
-                    self.rod(end + Vector((0, side * 0.01, -0.015)), (0, side, -0.35), 0.044, 0.05, rmat, bevel=0.006)
+                    self.rod(end + Vector((0, -side * r_med * 0.28, -r_tile * 0.20)),
+                             (0, side, -0.35), r_med * 0.85, r_med * 0.70, rmat, bevel=min(0.004, r_med * 0.12))
             # Horizontal roof tile step rows across both slopes for crisp shadow bands.
             for side in (-1, 1):
                 for row in range(1, 7):
                     t = row / 7.0
                     v = 0.5 + side * 0.5 * t
-                    pts = [Vector(surface(i / 10, v)) + Vector((0, 0, thick * 0.45)) for i in range(11)]
-                    self.tube(pts, 0.014, mat, segs_hi=6, segs_lo=4, subdiv_hi=1)
+                    pts = [Vector(surface(i / 10, v)) + Vector((0, 0, thick * 0.38)) for i in range(11)]
+                    self.tube(pts, r_step, mat, segs_hi=6, segs_lo=4, subdiv_hi=1)
         # Main ridge beam along the top crest (present in both hi and lo for silhouette!).
-        rpts = [Vector(surface(i / 8, 0.5)) + Vector((0, 0, thick * 0.6 + 0.05 + 0.04 * ((i / 4 - 1) ** 2))) for i in range(9)]
-        self.tube(rpts, [0.09 if i in (0, 8) else 0.068 for i in range(9)],
+        r_ridge = min(0.068, thick * 0.72)
+        r_end = min(0.090, thick * 0.92)
+        rpts = [Vector(surface(i / 8, 0.5)) + Vector((0, 0, thick * 0.52 + r_ridge * 0.55 + r_ridge * 0.45 * ((i / 4 - 1) ** 2))) for i in range(9)]
+        self.tube(rpts, [r_end if i in (0, 8) else r_ridge for i in range(9)],
                   ridge_mat or mat, segs_hi=14, segs_lo=6, subdiv_hi=2)
         return shell
 
@@ -521,3 +527,77 @@ class Kit:
         bpy.context.scene.collection.objects.link(obj)
         self.parts[self.part]['objects'].append(obj)
         return obj
+
+    def crystal_cluster(self, center, specs, mat, sides=6, wobble=0.005):
+        """Faceted hexagonal spirit-crystal cluster. Each spec is (ox, oy, oz, rad, height, tilt_x, tilt_y, yaw)."""
+        cx, cy, cz = center
+        objs = []
+        for ox, oy, oz, rad, height, tx, ty, yaw in specs:
+            bm = bmesh.new()
+            tip_h = height * 0.24
+            shaft_h = height - tip_h
+            b_ring = [bm.verts.new((rad * math.cos(2 * math.pi * i / sides),
+                                    rad * math.sin(2 * math.pi * i / sides), 0.0)) for i in range(sides)]
+            t_ring = [bm.verts.new((rad * 0.84 * math.cos(2 * math.pi * i / sides),
+                                    rad * 0.84 * math.sin(2 * math.pi * i / sides), shaft_h)) for i in range(sides)]
+            apex = bm.verts.new((0.0, 0.0, height))
+            bm.faces.new(b_ring[::-1])
+            for i in range(sides):
+                j = (i + 1) % sides
+                bm.faces.new((b_ring[i], b_ring[j], t_ring[j], t_ring[i]))
+                bm.faces.new((t_ring[i], t_ring[j], apex))
+            if self.hi:
+                self._soften(bm, rad * 0.08)
+            rot = Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Rotation(tx, 4, 'X') @ Matrix.Rotation(ty, 4, 'Y')
+            bmesh.ops.transform(bm, matrix=Matrix.Translation((cx + ox, cy + oy, cz + oz)) @ rot, verts=bm.verts)
+            objs.append(self._finish(bm, mat, wobble))
+        return objs
+
+    def pine_pad(self, center, rx, ry, hz, mat, seed=0, sides=9, wobble=0.015):
+        """Stylized layered shanshui pine canopy cloud pad (solid low-poly cluster, zero alpha overdraw)."""
+        bm = bmesh.new()
+        rings_spec = [(0.55, 0.0), (0.98, 0.28), (0.86, 0.72), (0.42, 1.0)]
+        rings = []
+        for r_idx, (rf, zf) in enumerate(rings_spec):
+            ring = []
+            for k in range(sides):
+                a = 2 * math.pi * k / sides + 0.14 * math.sin(seed * 2.7 + k * 1.9)
+                lobe = 0.84 + 0.22 * (0.5 + 0.5 * math.cos(seed * 1.7 + k * 2.4 + r_idx * 0.7))
+                x = rx * rf * lobe * math.cos(a)
+                y = ry * rf * lobe * math.sin(a)
+                z = hz * zf * (0.92 + 0.14 * math.sin(seed * 3.1 + k * 2.1))
+                ring.append(bm.verts.new((x, y, z)))
+            rings.append(ring)
+        for r0, r1 in zip(rings, rings[1:]):
+            for k in range(sides):
+                bm.faces.new((r0[k], r0[(k + 1) % sides], r1[(k + 1) % sides], r1[k]))
+        bm.faces.new(rings[0][::-1])
+        bm.faces.new(rings[-1])
+        if self.hi:
+            self._soften(bm, min(rx, ry, hz) * 0.06)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(center), verts=bm.verts)
+        return self._finish(bm, mat, wobble)
+
+    def sack(self, center, size, mat, turn=None, wobble=0.008):
+        """Plump cinched grain/rice sack resting cleanly at center.z."""
+        rx, ry, hz = size[0] * 0.5, size[1] * 0.5, size[2]
+        prof = [
+            (0.0, 0.0), (0.78, 0.0), (1.02, hz * 0.25), (0.96, hz * 0.58),
+            (0.72, hz * 0.78), (0.34, hz * 0.86), (0.52, hz * 1.0), (0.0, hz * 0.96),
+        ]
+        n = 20 if self.hi else 8
+        bm = bmesh.new()
+        rings = []
+        for r, z in prof[1:-1]:
+            ring = [bm.verts.new((rx * r * math.cos(2 * math.pi * i / n),
+                                  ry * r * math.sin(2 * math.pi * i / n), z)) for i in range(n)]
+            rings.append(ring)
+        for r0, r1 in zip(rings, rings[1:]):
+            for i in range(n):
+                j = (i + 1) % n
+                bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+        bm.faces.new(rings[0][::-1])
+        bm.faces.new(rings[-1])
+        rot = turn or Matrix.Identity(4)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(center) @ rot, verts=bm.verts)
+        return self._finish(bm, mat, wobble)
