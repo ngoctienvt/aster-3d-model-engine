@@ -1,28 +1,22 @@
-"""Cultivation Together — Shanshui Gray Rock / Limestone Node (1x1 tile, MultiMesh-ready).
-
-Layered angular shanshui rock cluster with mineral-teal moss accents and ink crevices.
-"""
-import math
-from mathutils import Matrix
+from recipes.ct_botany import grow
 
 NAME = 'ct_rock_gray'
 TEXTURE = 512
 INK_MODE = True
 SMOOTH_NORMALS = True
-CAGE = .045
-AO_DISTANCE = .50
-AO_STRENGTH = .45
+CAGE = 0.018
+AO_DISTANCE = .32
+AO_STRENGTH = .39
 FOOTPRINT = (1, 1)
-TILE_SPAN = 1.5
+MAX_EAVE_OVERHANG = 0
 
 
-def build(k):
-    k.begin('body')
-    # Primary angular shanshui crag boulder resting flat at Z=0.
-    k.crag((-0.08, 0.04, 0.0), (1.02, 0.88, 0.86), 'ql_stone_dark',
-           sides=7, tiers=3, seed=13, lean=(0.08, -0.05), tilt_top=0.20, wobble=.012)
-    # Secondary flanking mineral-jade tinted boulder for strong asymmetric silhouette.
-    k.crag((0.36, -0.22, 0.0), (0.62, 0.56, 0.52), 'ql_jade',
-           sides=6, tiers=2, seed=29, lean=(-0.05, 0.04), tilt_top=0.16, wobble=.010)
-    # Small grounding accent pebble at front-left.
-    k.stone((-0.44, -0.34, 0.12), (0.34, 0.28, 0.24), 'ql_stone', cuts=6, seed=41, wobble=.006)
+def build(kit):
+    for variant, alias in enumerate('abc'):
+        kit.begin(alias)
+        for piece in range(3+variant):
+            center = grow((0,0,0),variant*2.1+piece*1.62,.11 if piece==0 else .427,0)
+            width = [.97,.49,.32,.42,.26][piece]
+            height = width*(.65+.124*variant)
+            kit.stone((*center.xy,height*.5),(width,width*.85,height),'ql_stone_dark' if piece!=2 else 'ql_stone',
+                      cuts=2 if piece==0 else 0,wobble=0,subdiv=2)
