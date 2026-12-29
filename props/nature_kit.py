@@ -30,7 +30,7 @@ def prepare_export(low, join):
     return dict(export_vertex_color='ACTIVE')
 
 
-def cards(kit, alias, species, clusters, seed):
+def cards(kit, alias, species, clusters, seed, limit=.745):
     folder = Path(os.environ.get('PROP_OUT', Path(__file__).parent/'out'))
     atlas = folder/'sprays.png'
     if not atlas.is_file():
@@ -54,8 +54,8 @@ def cards(kit, alias, species, clusters, seed):
             for vertex in card.data.vertices:
                 for axis in (0,1):
                     value = vertex.co[axis]
-                    if abs(value) > .67:
-                        vertex.co[axis] = (.67+.075*(1-.5**((abs(value)-.67)*16)))*(1 if value > 0 else -1)
+                    if abs(value) > limit-.075:
+                        vertex.co[axis] = (limit-.075+.075*(1-.5**((abs(value)-limit+.075)*16)))*(1 if value > 0 else -1)
 
 
 def tree(kit, alias, variant, autumn=False):
