@@ -134,10 +134,13 @@ func bake(id,lod):
     material.set_shader_parameter('aura',0.0 if id.begins_with('Mini') else 1.0)
     var mini = id in ['MiniLong','MiniFeng']
     var path = 'res://assets/cultivation-together/creatures/'+('acs_mini_beasts' if mini else id)+'/'
+    if data.has('family'):
+        path = 'res://assets/cultivation-together/creatures/'+data.family+'/'+id+'/'
+        material.set_shader_parameter('aura',0.22 if id.begins_with('Ls') else 0.0)
     DirAccess.make_dir_recursive_absolute(path)
     var prefix = path+('MiniFeng_' if id=='MiniFeng' else '')
     var mesh_path = prefix+lod+'_mesh.res'
-    var saved = ResourceSaver.save(shell.mesh,mesh_path,ResourceSaver.FLAG_COMPRESS)
+    var saved = ResourceSaver.save(shell.mesh,mesh_path,0 if data.has('family') else ResourceSaver.FLAG_COMPRESS)
     if saved != OK:
         push_error(mesh_path)
         quit(1)

@@ -88,7 +88,7 @@ def forge(name, out, far):
     (folder/'loft.json').write_text(json.dumps(dict(points=points.tolist(),faces=faces,uv=np.array(uv).tolist(),weights=weights,joints=joints,**motion)))
 
 
-def loft(folder,paths,joints,scale,mini,far,land=False):
+def loft(folder,paths,joints,scale,mini,far,land=False,fauna=False):
     size = 1024 if mini else 2048
     boxes = paint(folder,[(path[3],path[4]) for path in paths],size)
     points,faces,weights,uv = [],[],[],[]
@@ -97,6 +97,7 @@ def loft(folder,paths,joints,scale,mini,far,land=False):
     if land:
         budget = (1580 if far else 5850) if mini else (3510 if far else 13200)
         priority = np.array([12 if index==0 else 3 if len(keys)>4 else 1 for index,(keys,*rest) in enumerate(paths)])
+    if fauna and not far:budget = 5100
     for panel,(keys,centers,radii,color,kind,flat) in enumerate(paths):
         allot = budget*priority[panel]/sum(priority)
         sides = (8 if far else 18) if priority[panel]>1 else (3 if far and mini else 4 if far else 8)
@@ -147,6 +148,10 @@ def loft(folder,paths,joints,scale,mini,far,land=False):
 
 
 if __name__=='__main__':
+    if '--fauna' in sys.argv:
+        from fauna_lofts import build_all
+        build_all(Path(sys.argv[1]),loft,forge)
+        sys.exit()
     if '--guardians' in sys.argv:
         from guardian_lofts import build_all
         build_all(Path(sys.argv[1]),loft)
