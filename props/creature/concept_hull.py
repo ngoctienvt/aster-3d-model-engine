@@ -166,8 +166,71 @@ def solve(folder, info, step=3):
     return volume, np.array([vertical[0],along[0],lateral[0]]),step
 
 
+def section_field(folder,info):
+    image = np.asarray(Image.open(folder/'design.jpg'))
+    view = info['views'][1]
+    left,right = view['span']
+    scale = image.shape[1]/960
+    mask = image[:,left:right].min(2)<225
+    mask = ndi.binary_fill_holes(ndi.binary_closing(mask,iterations=3))
+    distance = (ndi.distance_transform_edt(mask)-ndi.distance_transform_edt(~mask))/scale
+    step = 3
+    depth = np.arange(left,right,step)
+    levels = np.arange(-8,info['floor']+1,step)
+    radius = int(scale*info['radius'])
+    lateral = np.arange(-radius,radius+1,step)
+    span = abs(lateral)[None,:]/scale
+    along = depth[:,None]/scale
+    cap = np.interp(along,*zip(*info['sections']))
+    volume = np.empty((len(levels),len(depth),len(lateral)),np.float32)
+    for index,level in enumerate(levels):
+        height = level/scale
+        flank = distance[info['floor']-level,depth-left,None]
+        width = cap.copy()
+        offset = np.zeros_like(width)
+        if info['body']=='serpent':
+            width=np.minimum(width, np.maximum(4,flank*1.05+9))
+            legs=((along<315)|((along>459)&(along<610))) & (height<np.where(along<315,54,49))
+            offset=np.where(legs,32*np.clip((54-height)/14,0,1),0)
+            width=np.where(legs,13+3*(height<12),width)
+            near_leg=((along>246)&(along<330))|((along>531)&(along<616))
+            split=np.where(near_leg,1,-1)*lateral[None,:]/scale
+            flank=np.minimum(flank, np.maximum(split, height-np.where(along<330,57,51)))
+            if height>245:
+                offset[:]=min(36,(height-245)*.58)
+                width=np.minimum(width,9)
+            elif height>192:
+                width=np.where(along<245, np.minimum(width,17),width)
+        else:
+            legs=(along<655)&(height<127)
+            offset=np.where(legs,np.interp(height,[0,70,107,127],[51,47,34,0]),0)
+            width=np.where(legs,np.interp(height,[0,24,53,90,126],[34,29,25,34,65]),width)
+            width=np.where((along>641)&(height<171),np.minimum(width,19),width)
+            if height>125:
+                width=np.minimum(width,np.sqrt(np.maximum(1,2*width*flank)))
+        radial=abs(span-offset)
+        volume[index]=scale*np.minimum(flank-.54*radial**2/width,width-radial)
+    if info.get('crests'):
+        for ridge in info['crests']:
+            for start,end in zip(ridge,ridge[1:]):
+                start,end=np.array(start),np.array(end)
+                delta=end-start
+                pad=max(start[3],end[3])+6
+                axes=[levels/scale,depth/scale,abs(lateral)/scale]
+                region=np.ix_(*[np.flatnonzero((axis>=min(low,high)-pad)&(axis<=max(low,high)+pad)) for axis,low,high in zip(axes,start,end)])
+                offsets=[axis[indices]-value for axis,indices,value in zip(axes,region,start)]
+                phase=np.clip(sum(part*amount for part,amount in zip(offsets,delta))/np.dot(delta[:3],delta[:3]),0,1)
+                distance=np.sqrt(sum((part-phase*amount)**2 for part,amount in zip(offsets,delta)))
+                field=start[3]+phase*delta[3]-distance
+                volume[region]=np.maximum(volume[region],field*scale)
+    return volume,np.array([levels[0],depth[0]-view['centre'],lateral[0]]),step
+
+
 def sculpt(folder,info):
-    volume,origin,step = solve(folder,info)
+    if 'sections' in info:
+        volume,origin,step = section_field(folder,info)
+    else:
+        volume,origin,step = solve(folder,info)
     if info['body']=='bird':
         volume=ndi.gaussian_filter(volume,.52)
     volume = ndi.gaussian_filter(volume,.85 if info["body"]=="bird" else 1.18)
