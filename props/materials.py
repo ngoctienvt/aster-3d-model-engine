@@ -403,12 +403,14 @@ def _ql_veined_stone(name, base_hex, dark_hex, light_hex, vein_hex, vein_scale=4
     if name == 'ql_moonstone':
         altitude = g.node('SeparateXYZ', {'Vector': g.node('NewGeometry').outputs['Position']}).outputs['Z']
         color = g.mix(g.ramp(altitude, [(0., (1,1,1)), (.31, (0,0,0))]), color, _hex('#33414b') + (1.,))
-    if name in ('ql_river_crag','ql_moonstone'):
+    if name in ('ql_river_crag','ql_moonstone','ql_rust'):
         axes = g.node('SeparateXYZ', {'Vector': g.node('NewGeometry').outputs['Position']}).outputs
         slope = g.math('ADD', g.math('MULTIPLY', axes['X'], .76), g.math('MULTIPLY', axes['Y'], .46))
         band = g.math('ADD', slope, g.math('MULTIPLY', axes['Z'], .48))
         warped = g.math('ADD', band, g.math('MULTIPLY', strata, .21))
         dist = g.math('ABSOLUTE', g.math('SUBTRACT', warped, .37))
+    if name == 'ql_rust':
+        dist = g.math('MINIMUM', dist, g.math('ABSOLUTE', g.math('ADD', warped, .035)))
     vein_mask = g.ramp(dist, [(0.0, (1, 1, 1)), (vein_width, (.8, .8, .8)), (vein_width * 2.2, (0, 0, 0))])
     color = g.mix(vein_mask, color, _hex(vein_hex) + (1.,))
     return _ink_grade(g, color, edge_r=.018, edge_amt=.46, ao_dist=.18, ao_amt=.50, top_lift=.07,
@@ -425,7 +427,7 @@ def qinglu_library():
         'ql_bark_ink': ink_wood('ql_bark_ink', _hex('#1c2430'), _hex('#524948'), _hex('#867469'), axis=2),
         'ql_moonstone': _ql_veined_stone('ql_moonstone', '#8e9e9d', '#384555', '#c6cfc1', '#dbe0cd', vein_scale=.72, vein_width=.003),
         'ql_ling': _ql_veined_stone('ql_ling', '#45c3bf', '#1b6398', '#98f4db', '#eaffed', vein_scale=2.6, vein_width=.022),
-        'ql_rust': _ql_veined_stone('ql_rust', '#635952', '#353439', '#918679', '#c46a38', vein_scale=2.3, vein_width=.023),
+        'ql_rust': _ql_veined_stone('ql_rust', '#635952', '#353439', '#918679', '#c46a38', vein_scale=1.1, vein_width=.008),
         'ql_wood': ink_wood('ql_wood', _hex('#6E4427'), _hex('#A26A43'), _hex('#C0865B'), axis=2),
         'ql_wood_x': ink_wood('ql_wood_x', _hex('#6E4427'), _hex('#A26A43'), _hex('#C0865B'), axis=0),
         'ql_wood_dark': ink_wood('ql_wood_dark', _hex('#3B2618'), _hex('#5E3D26'), _hex('#7C5235'), axis=2),

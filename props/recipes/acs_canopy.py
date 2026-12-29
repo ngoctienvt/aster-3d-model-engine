@@ -44,7 +44,7 @@ def crown(kit, alias, height, tone, species, bends, tiers):
     axis = Vector((.707,.707,0))
     up = Vector((0,0,1))
     spine = [axis*bend+up*height*level for bend,level in zip(bends,(0,.12,.31,.49,.67,.84,1))]
-    girth = .073*height
+    girth = (.057 if alias == 'peach' else .073)*height
     sizes = [girth*factor for factor in (1.48,1,.77,.62,.47,.29,.074)]
     points, radii = spine, sizes
     if alias == 'peach':
@@ -63,6 +63,8 @@ def crown(kit, alias, height, tone, species, bends, tiers):
         toe = grow(spine[0],yaw,.45+.055*(index%4),.036)
         if alias in ('peach','huo'):
             toe = grow(spine[0],yaw+.22,.36+.09*(index*3%4),.023)
+            if alias == 'peach':
+                toe = grow(spine[0],yaw+.22,.35+.032*(index%4),.023)
             kit.tube([spine[1],grow(spine[0],yaw,.18,.17),grow(spine[0],yaw+.12,.31,.075),toe],[girth*.73,.13,.067,.015],tone,9,6,subdiv_hi=1)
         else: kit.tube([spine[1],grow(spine[0],yaw,.29,.115),toe],[girth*.62,.093,.033],tone,8,5)
         if kit.hi:
@@ -108,8 +110,10 @@ def crown(kit, alias, height, tone, species, bends, tiers):
                 if alias=='peach':
                     flower = grow(hook,yaw+side,.14,.19)
                     kit.tube([hook,flower],[.018,.008],BARK,5,4)
-                    clusters.append((flower,.63,0))
-                    clusters.append((grow(flower,yaw+side*1.1,.36,-.14),.32,0))
+                    clusters.append((flower,.84,0))
+                    clusters.append((end+up*.12,.72,0))
+                    clusters.append((branch+up*.15,.64,0))
+                    clusters.append((grow(flower,yaw+side*1.1,.28,-.14),.56,0))
             if alias == 'jade':
                 frond(kit,hook,yaw+side,.13,.21,.106,JADE)
             if alias in ('lingshu','zixiao'):

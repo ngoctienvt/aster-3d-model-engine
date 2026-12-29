@@ -15,7 +15,7 @@ def build(kit):
         clusters = []
         for stem in range(4):
             angle = (.78, 2.36, 3.92, 5.5)[stem] + index*.23
-            height = (2.6, 2.07, 1.65, 2.35)[stem] * (1, .91, 1.11)[index]
+            height = (3.12, 2.58, 2.01, 2.85)[stem] * (1, .91, 1.11)[index]
             def point(level, spread=0, yaw=0):
                 radius = .105 + level * ((.41,.09,.33,.14),(.08,.32,.12,.41),(.38,.29,.04,.19))[index][stem]
                 return (radius*cos(angle)+spread*cos(yaw), radius*sin(angle)+spread*sin(yaw), height*level)
