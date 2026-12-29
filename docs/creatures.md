@@ -1,3 +1,18 @@
+## Cultivation Together: skinned sky creatures
+
+From the engine root, use a clean scratch Godot 4.8 project with `config_version=5` in `project.godot`. Set `$work`, `$slot`, `$blender` and `$godot` to absolute paths for the scratch project, build-slot.py, Blender 5.2 and Godot console. Keep the scratch directory dedicated to this batch: the rig pass reads every `*_lod_*` folder.
+
+```powershell
+python props/creature/creature_forge.py $work
+python $slot -- $blender -b --factory-startup --python-exit-code 1 -P props/creature/creature_rig.py -- $work
+Copy-Item props/creature/creature_pack.gd,props/creature/creature_painterly.gdshader $work
+python $slot -- $godot --headless --path $work --script res://creature_pack.gd -- acs_boss_long acs_boss_feng acs_boss_zhulong MiniLong MiniFeng
+```
+
+`creature_forge.py` reads the near landmarks from `acs_sky.make` for both LODs. For a new species supply ordered `joints` (parent name or null, absolute XYZ pivot), local motion samples and markers. Replace the sky-specific path extraction in `forge` with `add(keys, centers, radii, color, kind, flat)` calls. Supply matching arrays of at least two distinct centers, bone names and positive radii in metres; repeat a bone for rigid sections. Use a six-digit RGB string without # and `scale`, `plume`, `wash`, `eye` or `halo`. Put the main torso first for the large atlas region. Wing labels ending in 0 or 2 require matching wing, elbow and primary joints. Adapt the size axis, weights and triangle targets to the species. Model towards +Z; the packer turns the root to -Z.
+
+`creature_materials.py` paints albedo, tangent normals and packed AO/roughness/emission; AO is procedural, not ray traced. `creature_rig.py` checks manifold edges and writes Blender Armature, vertex groups and loop UVs to `model.blend` and `skin.json`. `creature_pack.gd` embeds the shader and maps, then reloads each scene and samples clips. Use uncompressed scenes so links remain inspectable. Output: `assets/cultivation-together/creatures/<name>/{near,far}.scn`. Group both minis under `acs_mini_beasts`, prefixing only the bird files with `MiniFeng_`. Check each LOD with `props/check.py` and the delivery with `check-asset-list.py`.
+
 ## Cultivation Together: Rain Crane / Ember Tiger
 
 Run `python props/creature/rain_ember_motion.py _tmp/animals15` from the engine root. The recipes reuse `reed_stone.shell_builder` and store impact seconds in `markers[clip][label]`. Copy `reed_stone_pack.gd` and `rain_ember_pack.gd` from `props/creature/` into that scratch Godot 4.8 project. Use `build-slot.py -- <Godot> --headless --path _tmp/animals15 --script res://rain_ember_pack.gd -- build` with a minimal `project.godot`. The self-contained near/far scenes use in-place animation; the game drives displacement and area effects.
