@@ -102,6 +102,7 @@ func package() -> void:
             part.skin = skin
             for surface in part.mesh.get_surface_count():
                 relocate(part.get_surface_override_material(surface))
+        preload("res://tools/cultivation-insignia.gd").new().equip(actor, instance, skin, args[1], level)
         var player := AnimationPlayer.new()
         player.name = "Motion"
         actor.add_child(player)
