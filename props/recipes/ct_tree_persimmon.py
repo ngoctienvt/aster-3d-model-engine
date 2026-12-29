@@ -6,6 +6,7 @@ INK_MODE = True
 FOOTPRINT = (1, 1)
 MAX_EAVE_OVERHANG = 0
 CAGE = .018
+AO_STRENGTH = .26
 
 
 def build(kit):

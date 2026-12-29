@@ -81,7 +81,7 @@ def herbs(kit, kind):
                     tier = leaf%3
                     curved_blade(kit,origin,yaw+leaf*2.4,.42-.125*tier,
                                  .16+.208*tier+.043*cos(leaf+plant),.114-.012*tier,
-                                 ('ql_pine','ql_bamboo','ql_grass')[tier])
+                                 ('ql_bamboo' if leaf%2 else 'ql_pine','ql_bamboo','ql_grass')[tier])
             continue
         scale = .84 if wild else [.38,.76,1,.83][stage]
         for plant in range(2+stage if wild else 3):
@@ -95,7 +95,7 @@ def herbs(kit, kind):
                       scale*(.065 if orchid else .061 if wild else .143),color)
             if wild:
                 for leaf in range(3):
-                    folded_leaf(kit,base,angle+leaf*tau/3,.29,.095,.117,'ql_grass')
+                    folded_leaf(kit,base,angle+leaf*tau/3,.29,.095,.117,'ql_grass' if leaf != 1 else 'ql_bamboo')
             elif stage==2:
                 tip = grow(base,angle,.102,.88-.14*plant if orchid else .63-.09*plant)
                 kit.tube([base,tip],[.028,.022],'ql_bamboo',4,4)
@@ -112,4 +112,4 @@ def herbs(kit, kind):
                         folded_leaf(kit,origin,angle+tier*2.4,.195,.105,.084,'ql_pine' if tier%2 else 'ql_bamboo')
                     for berry in range(3):
                         end = grow(tip,angle+berry*tau/3,.058,.056+.025*(berry%2))
-                        kit.tube([tip,end],[.039,.026],'ql_cinnabar',4,3)
+                        kit.tube([tip,end],[.039,.026],'ql_bud',4,3)

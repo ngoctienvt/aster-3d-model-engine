@@ -21,7 +21,7 @@ def build(kit):
             continue
         for leaf in range(6 if index>=4 else 8+index%4):
             folded_leaf(kit,(0,0,.01),leaf*2.4+index,.184+.052*(leaf%3),.13+.086*((leaf+index)%4),.044,
-                  'ql_pine' if index%2 else 'ql_bamboo')
+                  'ql_grass' if (leaf+index)%5==0 else 'ql_pine' if index%2 else 'ql_bamboo')
         if index>=4:
             kit.tube([(0,0,.009),(0,0,.39)],.017,'ql_pine',3,3)
             for petal in range(4):
