@@ -42,6 +42,6 @@ def build(kit):
               'ql_plaster', nu_lo=6, nv_lo=4, nu_hi=6, nv_hi=4)
     for index, label in enumerate(('thanh_truc', 'thien_kiem', 'huyen_co')):
         kit.begin(label, solid_mat={'color': (.115, .078, .042, 1)})
-        emblem(kit, index, ((index - 1) * .29, .098, 1.72), .148, True)
+        emblem(kit, index, ((index - 1) * .29, .098, 1.72), .174, True)
 
-        emblem(kit, index, ((index - 1) * .29, .055, 1.72), .148, True)
+        emblem(kit, index, ((index - 1) * .29, .055, 1.72), .174, True)
