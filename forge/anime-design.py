@@ -15,6 +15,10 @@ from anime_input import validate
 from three_session import ThreeSession, catalog
 from anime_score import comparison, loss, next_attempt
 from anime_vision import read_image, inspect
+from anime_features import refine, ease_lids
+from hairdeck_author import add_options, check_options, apply_deck, apply_style, contact_sheet
+from hairdeck_material import resolve_hair_material
+from hairdeck_source import PIECE
 
 
 def options():
@@ -31,6 +35,7 @@ def options():
     for flag in ('lock','unlock','redo'):
         p.add_argument('--'+flag,default='',help='comma-separated region names')
     p.add_argument('--set',dest='edits',action='append',default=[],help='one field=value inside --redo')
+    add_options(p)
     args=p.parse_args()
     if args.catalog:
         print(json.dumps(catalog(),ensure_ascii=False))
@@ -55,6 +60,7 @@ def options():
         p.error('Expected a nonempty description up to 1000 characters')
     if len(args.name)>42:
         p.error('Design id is limited to 42 characters')
+    check_options(args,p)
     return args
 
 
@@ -71,6 +77,8 @@ def author(args):
             raise ValueError('Invalid recipe path')
         parent=read_json(recipe)
         validate(parent)
+        if args.target!='three' and parent['outfit']['hair']==PIECE:
+            raise ValueError('Saved HairDeck designs require --target three')
         if 'design' not in parent:
             raise ValueError('Select an existing Aster design with personal assets')
         previous=parent['design']
@@ -86,7 +94,7 @@ def author(args):
         meta=recipe.with_name('geometry.json')
         if meta.resolve().parent!=recipe.resolve().parent:
             raise ValueError('Invalid geometry path')
-        inherit(parent,recipe.parent,read_json(meta) if meta.exists() else {},session.cache)
+        session.deck=inherit(parent,recipe.parent,read_json(meta) if meta.exists() else {},session.cache)
     analysis=image=None
     if args.image:
         image=read_image(args.image)
@@ -96,6 +104,9 @@ def author(args):
             replace=members(args.redo)
             lock_values={k:v for k,v in parent['proportions'].items() if k not in replace and k in members(['face'])}
         analysis=inspect(*image,locked=lock_values)
+        if args.target=='three':
+            refine(analysis,image[0],lock_values)
+            logging.info('Portrait measurements %s | fitted %s',analysis.get('outline'),analysis['shape'])
         analysis['source_sha256']=sha256(args.image.read_bytes()).hexdigest()
         save_json(session.source/'landmarks.json',analysis)
         save_json(session.source/'view.json',{k:analysis[k] for k in ('camera','expression','size')})
@@ -114,15 +125,38 @@ def author(args):
         if analysis:
             restrict_reference(base,parent,analysis,args.redo)
         base,cut,art=local_change(parent,base,args.redo,cut,art,locks,args.edits,
-                                   bool(args.image or args.text or args.seed is not None or not args.edits))
-        if args.redo and not args.edits and not any(base[k]!=parent[k] for k in ('dyes','proportions','outfit')):
+                                   bool(args.image or args.text or args.seed is not None or not (args.edits or args.hair_material)))
+        if args.hair_material:
+            if base['outfit']['hair']!=PIECE and not args.hairdeck and not args.hair_style:
+                raise ValueError('--hair-material is only supported on anime-hairdeck hairstyles')
+            base['hair_material']=resolve_hair_material(
+                args.hair_material, dye=base['dyes'].get('hair'), recolor=cut['hair'].get('recolor',0)
+            )
+        if args.redo and not args.edits and not args.hairdeck and not args.hair_style and not args.hair_material and not any(base[k]!=parent[k] for k in ('dyes','proportions','outfit')):
             if art==previous['art'] and all(cut[k]==previous['cut'][k] for k,v in SLOTS.items() if base['outfit'][k] in v):
                 raise ValueError('No visible change. Use --set inside the requested region or provide a new source.')
         if members(args.redo)&members(['face']):
             base['identity_seed']=seed
+    if args.hairdeck:
+        apply_deck(session,args,base,cut,art,locks,seed,pattern,image,analysis)
+        if args.hair_material:
+            base['hair_material']=resolve_hair_material(
+                args.hair_material, dye=base['dyes'].get('hair'), recolor=cut['hair'].get('recolor',0)
+            )
+    elif args.hair_style:
+        apply_style(session,args,base,cut)
+        if args.hair_material:
+            base['hair_material']=resolve_hair_material(
+                args.hair_material, dye=base['dyes'].get('hair'), recolor=cut['hair'].get('recolor',0)
+            )
+        elif 'hair_material' not in base:
+            base['hair_material']=resolve_hair_material('anime-silk', dye=base['dyes'].get('hair'))
     validate(base)
     save_json(session.source/'input.json',raw if args.text else {**base,'input':'image' if analysis else 'revision'})
-    signs=brief(session.briefs,analysis,base,args.text,bool(args.parent and args.image))
+    observed=deepcopy(analysis) if args.hairdeck else analysis
+    if args.hairdeck and observed:
+        observed['cues'].update(hair=PIECE,jewels=base['outfit']['jewels'])
+    signs=brief(session.briefs,observed,base,args.text,bool(args.parent and args.image))
     best=None
     history=[]
     tried=set()
@@ -153,6 +187,14 @@ def author(args):
             continue
         if index==4 or (not accepted and region=='hair' and any(m['warning'] for m in metrics['visibility'].values())):
             break
+        if (index==1 and analysis and 'outline' in analysis and not accepted
+                and not members(locks)&members(['eyes'])):
+            current=deepcopy(base)
+            current['proportions']=ease_lids(current['proportions'])
+            settings=deepcopy(cut)
+            region,reason='eyes','retry less compressed eyelids with the same jaw and lips'
+            tried.add(region)
+            continue
         if not accepted:
             _,current,settings,_,metrics=best
         change=next_attempt(current,settings,analysis,metrics,locks,tried)
@@ -165,6 +207,11 @@ def author(args):
         base.pop('design',None)  # A new outfit receives its own manifest after the cut is baked.
     else:
         selected=f'{args.parent}/v{args.pick}'
+    fit_report=None
+    if (args.image and (args.hairdeck or args.hair_style) and not args.no_hair_fit
+            and not members(locks)&members(['hair']) and not args.edits):
+        from hairdeck_render_fit import fit_rendered
+        fit_report=fit_rendered(session,args,base,cut,art,locks,seed,pattern,image,analysis)
     jobs=[]
     for i in range(1 if parent else 3):
         fixed=[k for k in base['outfit'] if analysis and analysis['cues'].get(k)]
@@ -175,6 +222,8 @@ def author(args):
     for label,spec,*_ in jobs:
         directory=session.dest/label
         measurements=comparison(directory,image,analysis)
+        if spec['outfit']['hair']==PIECE:
+            contact_sheet(directory,measurements,session.deck)
         report=read_json(directory/'report.json')
         warnings=[k for k,v in measurements['visibility'].items() if v['warning']]
         cover=[k for k,v in measurements['coverage'].items() if v['warning']]
@@ -185,7 +234,12 @@ def author(args):
             alerts.append('Check the chest and coat clearance in '+', '.join(cover))
         if measurements.get('unavailable'):
             alerts.append(measurements['unavailable'])
-        if measurements.get('pin_distance') is not None and measurements['pin_distance']>.16:
+        if analysis and not parent and 'outline' in analysis and 'ChinPoint' not in spec['proportions']:
+            alerts.append('Neutral face retained. Review the portrait fit before locking the face.')
+        drift=[k for k,error in measurements['regions'].items() if error>.115]
+        if drift and not parent:
+            alerts.append('Inspect landmark mismatch in '+', '.join(drift))
+        if spec['outfit']['jewels']=='anime-pin' and measurements.get('pin_distance') is not None and measurements['pin_distance']>.16:
             alerts.append('Check hairpin at the temple, adjust jewels.high or choose a closer shape')
         results[label]={'summary':report['summary'],'visibility_alerts':warnings,'measurements':measurements,
                         'review_alerts':alerts,
@@ -206,10 +260,27 @@ def author(args):
              'manual_edits':len(args.edits),'approved_first_attempt':None,
              'unobserved':analysis['cues']['uncertain'] if analysis else [],
              'shape_limits':analysis['at_limit'] if analysis else [],
+             'final_limits':[k for k,v in base['proportions'].items() if analysis and k in analysis['shape']
+                             and (abs(v)>.985 or (k=='Almond' and v<.01))],
              'fit_outcome':analysis['outcome'] if analysis else None,
              'unsupported':(['exact silhouette and accessories beyond the catalog'] if analysis else
                             ['Unparsed description details require comparison against the original request']),
              'requires_review':['face match','hair outline','occluded surfaces','cloth in motion','materials']}
+    if base['outfit']['hair']==PIECE:
+        summary['hairdeck']=session.deck.origin
+    if fit_report:
+        summary['hair_fit']=fit_report['status']
+        if fit_report['status']=='verified':
+            from hairdeck_render_fit import verify_exports
+            summary['hair_exports']=verify_exports(session,results)
+            if not all(row['passed'] for row in summary['hair_exports'].values()):
+                summary['hair_fit']='needs_review'
+        if any(r['visibility_alerts'] for r in results.values()):
+            summary['hair_fit']='needs_review'
+        fit_report['export_status']=summary['hair_fit']
+        if summary['hair_fit']!='verified':
+            fit_report['next_action']='Review exported hair and correct failed or missing measurements.'
+        save_json(session.dest/'hair-fit.json',fit_report)
     save_json(session.dest/'report.json',summary)
     logging.info('DESIGN_COMPLETE %s variants=%d time=%.2fs',args.name,len(results),summary['seconds_to_export'])
 

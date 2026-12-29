@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "templates": {
+    "high-ponytail": {
+      "id": "high-ponytail",
+      "version": 1,
+      "cards_file": "high-ponytail/cards.json",
+      "cards_sha256": "b2214865b96899c710f089a57fb4e5c77a2c619fccc27864eb2d1ab3a6ae45d7",
+      "card_count": 92,
+      "thumbnail": "models/hair-library/high-ponytail/thumb.png",
+      "length_class": "long",
+      "parting_type": "side",
+      "tie_type": "high-ponytail",
+      "tie_points": [
+        {
+          "kind": "tail_center",
+          "center_cm": [
+            -0.05,
+            177.44,
+            -9.35
+          ],
+          "member_count": 10,
+          "spread_x_cm": 1.57,
+          "ellipsoid_r": 1.638,
+          "pinch_ratio": 0.63
+        }
+      ],
+      "regions": {
+        "fringe": 3,
+        "sidelock_left": 20,
+        "sidelock_right": 14,
+        "crown": 17,
+        "nape": 4,
+        "back_loose": 2,
+        "bun": 9,
+        "tail_center": 23
+      },
+      "physics": "long-hair",
+      "defaults": {
+        "parting": 0.16,
+        "hairline": "natural",
+        "clumpDensity": 0.6,
+        "softness": 0.55,
+        "sidelockCurve": 0.25,
+        "flyaways": 0.45,
+        "seed": 4067
+      },
+      "rig_requirements": {
+        "rig": "Aster-80",
+        "bones": [
+          "Head",
+          "Neck",
+          "Chest",
+          "Mane",
+          "Ends"
+        ]
+      },
+      "source": "Project-owned original Van Tuoc R4 HairDeck cards (cleaned, no accessories)",
+      "reuse_license": "project-owned-internal",
+      "allow_release": true
+    },
+    "short-bob": {
+      "id": "short-bob",
+      "version": 1,
+      "cards_file": "short-bob/cards.json",
+      "cards_sha256": "0a64453138989ac75acfe8541dfc9ad698e1b18a6ce8c2e90fe682216bd8befd",
+      "card_count": 65,
+      "thumbnail": "models/hair-library/short-bob/thumb.png",
+      "length_class": "short",
+      "parting_type": "center",
+      "tie_type": "none",
+      "tie_points": [],
+      "regions": {
+        "fringe": 18,
+        "sidelock_left": 12,
+        "sidelock_right": 12,
+        "crown": 4,
+        "nape": 19
+      },
+      "physics": "short-hair",
+      "defaults": {
+        "parting": 0.0,
+        "hairline": "natural",
+        "clumpDensity": 0.55,
+        "softness": 0.5,
+        "sidelockCurve": 0.2,
+        "flyaways": 0.4,
+        "seed": 2031
+      },
+      "rig_requirements": {
+        "rig": "Aster-80",
+        "bones": [
+          "Head",
+          "Neck",
+          "Chest",
+          "Mane",
+          "Ends"
+        ]
+      },
+      "source": "Project-owned original short bob generated via local HairDeck from Aster procedural bob concept",
+      "reuse_license": "project-owned-internal",
+      "allow_release": true
+    },
+    "long-loose": {
+      "id": "long-loose",
+      "version": 1,
+      "cards_file": "long-loose/cards.json",
+      "cards_sha256": "42b83f312d7e452226639f5db88b3cc1f8985daa9d694a4344a09f3d717b8e25",
+      "card_count": 91,
+      "thumbnail": "models/hair-library/long-loose/thumb.png",
+      "length_class": "long",
+      "parting_type": "center",
+      "tie_type": "none",
+      "tie_points": [],
+      "regions": {
+        "fringe": 10,
+        "sidelock_left": 24,
+        "sidelock_right": 23,
+        "crown": 2,
+        "nape": 4,
+        "back_loose": 28
+      },
+      "physics": "long-hair",
+      "defaults": {
+        "parting": -0.02,
+        "hairline": "natural",
+        "clumpDensity": 0.6,
+        "softness": 0.55,
+        "sidelockCurve": 0.25,
+        "flyaways": 0.45,
+        "seed": 1729
+      },
+      "rig_requirements": {
+        "rig": "Aster-80",
+        "bones": [
+          "Head",
+          "Neck",
+          "Chest",
+          "Mane",
+          "Ends"
+        ]
+      },
+      "source": "Project-owned original long loose hair generated via local HairDeck from Aster procedural cascade concept",
+      "reuse_license": "project-owned-internal",
+      "allow_release": true
+    }
+  }
+}

@@ -82,7 +82,7 @@ def fit_mesh(spec,name,attrs,morphs):
     profile=spec['proportions']
     gear=spec['outfit']
     weights={**profile,'Tilt':profile.get('EyeTilt',0.),'Wings':gear['back']=='wings','Quiver':gear['back']=='quiver',
-             'ManeRoom':1. if gear['hair'] in ('cascade','anime-cascade') else
+             'ManeRoom':1. if gear['hair'] in ('cascade','anime-cascade','anime-hairdeck') else
                         .82 if gear['hair']=='ponytail' and name=='wings' else 0.,
              'GripL':bool(gear['offhand']),'GripR':bool(gear['weapon']),'GripFan':gear['offhand']=='fan',
              'GripPole':gear['weapon'] in ('staff','halberd','bow')}
@@ -98,9 +98,30 @@ def fit_mesh(spec,name,attrs,morphs):
         # Fit the base of the ink beard into the anime chin and the narrower upper lip.
         from shape import smooth
         x,y,z=attrs['POSITION'].T
-        tuft=(abs(x)<.03)&(y<1.515)
-        z-=np.where(tuft,.016*smooth((y-1.46)/.05),.008*smooth((y-1.48)/.05))
-        y+=.004*smooth((1.525-y)/.012)*smooth((y-1.46)/.035)*tuft
+        if 'LipHeight' in profile:
+            # Two moustache strips, then five chin strands. Anchor the roots on
+            # the lip line and narrow the goatee where it meets the jaw.
+            if len(x)!=2*275+5*297:
+                raise ValueError('Unexpected three-tuft beard layout')
+            ridge=slice(0,550)
+            tuft=slice(550,None)
+            upper=smooth((y[ridge]-1.482)/.060)
+            x[ridge]*=.86+.055*upper
+            y[ridge]+=(.009*profile['LipHeight']+.002)*upper
+            z[ridge]+=.00165*upper
+            root=smooth((y[tuft]-1.489)/.026)
+            x[tuft]*=1.29-1.14*root
+            y[tuft]+=.008*root-.0028*root*abs(x[tuft])/.006
+            z[tuft]-=.0054*root
+        else:
+            tuft=(abs(x)<.03)&(y<1.515)
+            z-=np.where(tuft,.016*smooth((y-1.46)/.05),.008*smooth((y-1.48)/.05))
+            y+=.004*smooth((1.525-y)/.012)*smooth((y-1.46)/.035)*tuft
+    if name=='ink-orn-tram-xuong' and 'BrowHeight' in profile and gear['hair']=='anime-swept':
+        x,y,z=attrs['POSITION'].T
+        y-=.073+.23*x
+        z+=.043
+        x*=1.12
     if name!='anime':
         return {}
     # These two offsets compensate for the identity's resting aperture at full closure.
@@ -124,10 +145,17 @@ def pigment(attrs,layer,dyes,piece):
     v=c@np.array([.26,.61,.13])
     if layer=='ink-hair':
         c=rgb(dyes.get('hair','443940'))*(.64+v[:,None]*6.1)
+        if piece=='ink-beard-ba-chom-dai' and 'skin' in dyes:
+            c*=1.59
     elif layer=='ink-cloth' and 'fabric' in dyes:
         # Preserve the pale crossing collar, lining and gold cords on the overcoat.
         colored=(c[:,0]-c[:,2])>.21
-        if piece in ('ink-sleeves','ink-coat','ink-sash'):
+        if piece.endswith('-suon-xam') and 'skin' in dyes:
+            piping=colored|(c[:,1]>c[:,0]*1.36)
+            main=rgb(dyes['fabric'])*(.69+v[:,None]*6.2)
+            trim=rgb(dyes.get('gold','52363e'))*(.92+v[:,None]*1.18)
+            c=np.where(piping[:,None],trim,main)
+        elif piece in ('ink-sleeves','ink-coat','ink-sash'):
             weight=np.clip((.69-v)*2.4,0.,1.)[:,None]*(~colored[:,None])
             if piece=='ink-sleeves':
                 weight=(~colored[:,None])*.92
@@ -135,7 +163,7 @@ def pigment(attrs,layer,dyes,piece):
             if piece=='ink-sleeves':
                 tinted=rgb(dyes['fabric'])*(.38+v[:,None]*1.47)
             c=c*(1.-weight)+tinted*weight
-    elif layer in ('hair','anime-hair'):
+    elif layer in ('hair','anime-hair') and piece!='anime-hairdeck':
         c=rgb(dyes.get('hair','5e4975'))*(.38+v[:,None]*1.44)
     elif layer=='anime-eye':
         q=(attrs['TEXCOORD_0']-.5)*2.

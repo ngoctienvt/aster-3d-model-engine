@@ -5,6 +5,8 @@ import numpy as np
 from PIL import Image
 from anime_fit import landmarks, REGIONS, WEIGHTS
 from anime_options import members
+from anime_features import refine_region
+from anime_contour import compare_outline
 from anime_vision import detect, feature_masks, read_image
 
 AREAS={'eyes':list(range(5,23)),'jaw':list(range(5)),'mouth':list(range(24,28)),'nose':[23]}
@@ -86,8 +88,11 @@ def comparison(directory,source,analysis):
                        for k,ids in AREAS.items() if weights[ids].sum()>.05}
     result['delta_px']=delta.round(3).tolist()
     result['points']=converted.round(3).tolist()
+    result.update(compare_outline(rgb,analysis,ratio,offset))
+    if analysis.get('outline',{}).get('radii') and 'contour_error' not in result:
+        result['contour_unavailable']=True
     # Compare masks in the exact source frame, not after a second face alignment.
-    _,_,_,base,_,_,_=feature_masks(*source,points)
+    _,_,_,base,_,_,scale=feature_masks(*source,points)
     _,_,_,candidate,accent,_,_=feature_masks(rgb,alpha,measured)
     a=cv2.warpAffine(base.astype('uint8'),np.array([[ratio,0,offset[0]*ratio],[0,ratio,offset[1]*ratio]]),
                      (len(rgb),len(rgb)),flags=cv2.INTER_NEAREST).astype(bool)
@@ -99,6 +104,24 @@ def comparison(directory,source,analysis):
     area=(a|candidate).sum()
     if area:
         result['hair_iou']=round(float((a&candidate).sum()/area),4)
+    mask_path=directory/'hairmask.png'
+    if mask_path.is_file() and a.any():
+        # Shader IDs keep dark hair distinguishable from a dark background. Limit
+        # both masks to the same reference-relative crop used by feature_masks.
+        with Image.open(mask_path) as mask:
+            support=np.asarray(mask.convert('L'))>127
+        if support.shape!=a.shape:
+            raise ValueError('Misaligned hair mask')
+        cx,cy=points[11:23,:2].mean(axis=0)+offset
+        y,x=np.ogrid[:len(a),:a.shape[1]]
+        x,y=(x/ratio-cx)/scale,(y/ratio-cy)/scale
+        support&=(abs(x)<2.35)&(y> -3.52)&(y<2.8)&((abs(x)>.71)|(y<-.19))
+        result['hair_mask_iou']=round(float((a&support).sum()/(a|support).sum()),4)
+        regions={'fringe':(abs(x)<.84)&(y> -1.12)&(y<0.),
+                 'crown':y<=-1.12,'left':(x<=-.84)&(y> -1.12),
+                 'right':(x>=.84)&(y> -1.12)}
+        result['hair_regions']={k:round(float((a&support&mask).sum()/((a|support)&mask).sum()),4)
+                                for k,mask in regions.items() if ((a|support)&mask).sum()>=12}
     if analysis['cues']['pin'] is not None and accent.any():
         _,_,sizes,centers=cv2.connectedComponentsWithStats(accent.astype('uint8'))
         keep=sizes[1:,-1]>.012*(ratio*normalizer)**2
@@ -118,12 +141,18 @@ def loss(metrics):
     if 'unavailable' in metrics and metrics['unavailable']!='reference lacks two clear eyes':
         return 10.+occult
     hair=.042*(1.-metrics['hair_iou']) if metrics['hair_iou'] is not None else 0.
-    return round(occult+(nme or 0.)+hair+.018*(metrics['pin_distance'] or 0.),6)
+    # Twelve eye points must not hide a poor fit on the five contour points.
+    regional=metrics.get('regions',{})
+    shape=.29*regional.get('jaw',0.)+.09*regional.get('nose',0.)+.13*regional.get('mouth',0.)
+    shape+=.62*metrics.get('contour_error',.08 if metrics.get('contour_unavailable') else 0.)
+    return round(occult+(nme or 0.)+shape+hair+.018*(metrics['pin_distance'] or 0.),6)
 
 
 def next_attempt(spec,cut,analysis,metrics,locks,tried):
     current,settings=deepcopy(spec),deepcopy(cut)
     blocked=members(locks)
+    if current['outfit']['hair']=='anime-hairdeck':
+        blocked.add('hair')  # Imported cards have no procedural sweep or knot.
     if (any(m['warning'] for m in metrics.get('coverage',{}).values()) and 'top' not in blocked
             and 'top' not in tried and current['outfit']['top']=='anime-coat' and settings['top']['ease']<2.1):
         settings['top']['ease']=min(2.1,settings['top']['ease']+.45)
@@ -156,6 +185,9 @@ def next_attempt(spec,cut,analysis,metrics,locks,tried):
                           clearance=round(float(np.clip(fringe['clearance']+3.6*dy,0.,2.6)),3))
         if fringe!=cut['hair']:
             return current,settings,'hair','fringe silhouette centroid differs'
+    region=refine_region(current['proportions'],analysis,metrics,blocked,tried)
+    if region:
+        return current,settings,region,'paired landmark residuals in the reference view'
     if metrics['nme']<=.038:
         return None
     # Approximate the viewport derivative with the same template and camera.

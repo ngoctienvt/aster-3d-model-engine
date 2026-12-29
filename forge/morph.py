@@ -6,7 +6,7 @@ from sculpt import FIELDS, displace
 HEADS = {'wolf','head','dahlia','mei','rhea','kestrel','soren','iris','orion','piper','xian','ink-head'}
 HAIR = {
     'swept','coiled','glasses','bob','cascade','crop','ponytail','buns','pins','compass','circlet','visor','mask','hood','knight-helm','lotus-pin',
-    'anime-cascade','anime-buns','anime-bob','anime-mist','anime-plait','anime-swept','anime-pin','tide-veil',
+    'anime-cascade','anime-buns','anime-bob','anime-mist','anime-plait','anime-swept','anime-hairdeck','anime-pin','tide-veil',
     'ink-tail','ink-ribbon',
     'ink-fringe-re-ngoi','ink-fringe-mai-thua','ink-fringe-mai-bang','ink-fringe-lech-trai','ink-fringe-vuot-nguoc','ink-fringe-hai-loc-dai','ink-fringe-ruoi-tre',
     'ink-hair-duoi-ngua','ink-hair-xoa-dai','ink-hair-nua-bui','ink-hair-bui-doi','ink-hair-bui-cao-tram','ink-hair-tet-lech',

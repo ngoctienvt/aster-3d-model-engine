@@ -2,10 +2,12 @@
 import logging
 import shutil
 import subprocess
-from anime_assets import ROOT, LIMITS
+from anime_assets import ROOT, LIMITS, DECK_LIMITS, PIECE
 from anime_input import describe, library, validate, EXTRA, IMAGE_LABELS
 from anime_options import LOCKS
 from anime_run import Session, save_json, read_json
+from hairdeck_library import library_catalog
+from hairdeck_material import material_catalog
 from three_glb import assemble
 
 
@@ -16,6 +18,13 @@ def catalog():
     return {'target':'three','slots':{**data['slots'],'head':['anime']},'body_parameters':data['dimensions'],
             'animations':sorted(data['clips']),'image_labels':IMAGE_LABELS,'terms':terms,
             'locks':sorted(LOCKS),'cut':LIMITS,'colors':data['colors'],'remove':data['remove'],
+            'generators':{'hair':{PIECE:{'flag':'--hairdeck','style_flag':'--hair-style','cut':DECK_LIMITS,
+                                         'inputs':['image','cards.json','hair_style'],
+                                         'auto_fit':{'input':'--image','opt_out':'--no-hair-fit',
+                                                     'report':'hair-fit.json','max_render_trials':13},
+                                         'hair_material':material_catalog(),'hair_library':library_catalog()}}},
+            'hair_materials':material_catalog(),
+            'hair_library':library_catalog(),
             'unit':'metres','orientation':'+Y up, +Z forward','output':'GLB 2.0'}
 
 

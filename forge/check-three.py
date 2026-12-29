@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 from anime_assets import ROOT
-from anime_input import describe
+from anime_input import describe, validate
 from anime_options import initial, style, tips, PRESETS
 from anime_run import read_json, save_json, safe_name
 from anime_score import comparison
@@ -66,6 +66,20 @@ def controls():
             yield name+'-'+hair,spec,217
 
 
+def matched_faces(names):
+    """Remove the outfit and pigment cues, retaining each actual fitted face."""
+    for name in names:
+        path=ROOT/'characters'/name/'v1'/'recipe.json'
+        if path.resolve()!=path:
+            raise ValueError('Use an original local design')
+        original=read_json(path)
+        validate(original)
+        spec=describe()
+        spec['proportions']=deepcopy(original['proportions'])
+        spec['dyes']={'iris':'7560c5','hair':'88ceff','skin':'ffe5ef','gold':'c4d9f9','fabric':'2e4373'}
+        yield name,spec,217
+
+
 def facial_digest(path):
     doc,arr=decode(path)
     face=next(m for m in doc['meshes'] if m['name']=='anime')
@@ -102,6 +116,13 @@ def measure(suite,session,labels):
         alerts=[a for a,eye in row['eyes'].items() if eye['warning']]
         if alerts or diff>1 or any(t['warning'] for t in row['torso'].values()):
             failed.append(label)
+        if suite=='matching':
+            path=ROOT/'results'/title/'v1'/'character.glb'
+            if path.resolve()!=path or path.stat().st_size>96*1024*1024:
+                raise ValueError('Use an original local GLB')
+            row['same_face']=facial_digest(path)==row['face']
+            if not row['same_face']:
+                failed.append(label)
         rows[label]=row
     distinct=len({row['face'] for row in rows.values()})
     report={'suite':suite,'cases':rows,'warnings':failed,'distinct_faces':distinct}
@@ -115,15 +136,21 @@ def measure(suite,session,labels):
 
 def run():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('suite',choices=['controls','identity','seeds'])
+    parser.add_argument('suite',choices=['controls','identity','seeds','matching'])
     parser.add_argument('--name',type=safe_name,required=True)
+    parser.add_argument('--people',type=safe_name,nargs='+')
     args=parser.parse_args()
+    if args.suite=='matching':
+        if not args.people or not 2<=len(args.people)<=12 or len(set(args.people))!=len(args.people):
+            parser.error('Provide 2 to 12 different design ids in --people')
+    elif args.people:
+        parser.error('--people is for matching only')
     session=ThreeSession(args.name)
     session.preview=False
     labels={}
     jobs=[]
-    source={'seeds':seeds,'identity':identity,'controls':controls}[args.suite]
-    for i,(title,spec,seed) in enumerate(source(),1):
+    source=matched_faces(args.people) if args.people else {'seeds':seeds,'identity':identity,'controls':controls}[args.suite]()
+    for i,(title,spec,seed) in enumerate(source,1):
         cut,art=style(seed,None)
         art['tips']=tips(spec['dyes'])
         label='v'+str(i)

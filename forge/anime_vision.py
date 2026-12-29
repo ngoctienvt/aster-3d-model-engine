@@ -204,6 +204,11 @@ def inspect(rgb,alpha,locked=None):
     swept=anime_cues.gathered(x,y,fg,scale,forehead,analysis['camera']['yaw'],hood,pale)
     if swept:
         cues.update(swept)
+        if swept['knot']>.32 and pale and abs(asymmetry)>.55:
+            cues['wrap']=round(float(np.clip(asymmetry,-1.,1.)),3)
+        curtain=fg&(abs(x)>.72)&(abs(x)<1.68)&(y>1.31)&(y<2.63)
+        if curtain.sum()>.5*scale**2 and not pale and halo[curtain].mean()>.48:
+            cues['flow']=round(float(np.clip(halo[curtain].mean(),.5,1.)),3)
         if swept.get('jewels'):
             cues['pin']=None
             cues['uncertain'].append('pin shape, material and depth')
@@ -215,6 +220,7 @@ def inspect(rgb,alpha,locked=None):
     cues.update(robe)
     if color:
         dyes['fabric']=color
+    anime_cues.neckline(rgb,x,y,fg,hsv,pigment,cues)
     if iris is None:
         cues['uncertain'].append('iris colour')
     if not cues['jewels']:

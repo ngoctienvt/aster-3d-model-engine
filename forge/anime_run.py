@@ -41,6 +41,7 @@ class Session:
         self.log=ROOT/'logs'/'designs'/name
         self.briefs=ROOT/'plans'/'reports'/'briefs'/name
         self.cache={}
+        self.deck=None
         self.baked=set()
         self.index=0
         for path in (self.source,self.dest,self.briefs,self.log):
@@ -86,15 +87,17 @@ class Session:
             raise ValueError(report['issues'])
         return report['input']
 
-    def build(self,jobs,draft=False):
+    def build(self,jobs,draft=False,*,decks=None):
         pending={}
         for label,spec,cut,art,locks,seed,pattern in jobs:
             validate(spec)
             for slot,item in spec['outfit'].items():
-                if item not in self.catalog['slots'].get(slot,[]):
+                generated=self.catalog.get('generators',{}).get(slot,{})
+                if item not in self.catalog['slots'].get(slot,[]) and item not in generated:
                     raise ValueError(f'Unknown choice {slot} {item}')
             folder=self.source/label
-            details=bake_assets(spec,cut,pattern,art,locks,seed,folder,self.cache)
+            deck=decks[label] if decks else self.deck
+            details=bake_assets(spec,cut,pattern,art,locks,seed,folder,self.cache,deck)
             save_json(folder/'recipe.json',spec)
             save_json(folder/'geometry.json',details)
             for record in spec['design']['assets'].values():

@@ -4,7 +4,9 @@ import json
 import random
 
 from anime_fit import REGIONS
-from anime_assets import verify_cut
+from anime_features import FEATURES
+from anime_assets import verify_cut, PIECE, STYLES
+from hairdeck_material import resolve_hair_material, parse_material_override
 
 FACE=tuple(REGIONS)
 GROUPS={**REGIONS,'mouth':('Mouth','Smile'),'body':('Height','Build','Frame','Cranium','Waist','Legs','NeckWidth','NeckLength','Junior','Elder'),
@@ -25,6 +27,7 @@ def members(groups):
             fields.update(members(FACE)|{'head','skin','face'})
         else:
             fields.update(GROUPS.get(group,(group,)))
+            fields.update(FEATURES.get(group,()))
         if group=='eyes':
             fields.add('iris')
     return fields
@@ -41,6 +44,8 @@ def initial(raw,analysis,seed):
         outfit.update(PRESETS[0])
         outfit.update(head='anime')
         outfit.update({k:cues[k] for k in outfit if cues.get(k)})
+        if outfit['top']=='ink-top-suon-xam':
+            outfit.update(skirt='ink-skirt-suon-xam',boots='ink-boots')
         spec['dyes']={**cues['colors']}
         shape={'Height':165.,'Frame':-.24,'Waist':-.12,'Cranium':.30,'NeckWidth':-.68,'NeckLength':-.38}
         if cues['frame']=='full':
@@ -82,6 +87,7 @@ def style(seed,analysis):
         cues=analysis['cues']
         if cues['hair']=='anime-swept':
             cut['hair'].update(knot=cues['knot'],tendrils=cues['tendrils'])
+            cut['hair'].update({key:cues[key] for key in ('wrap','flow') if key in cues})
         cut['hair'].update(forehead=round(max(0.,min(1.,(cues['forehead']-.41)*1.62)),3),
                            sweep=round(max(-1.,min(1.,cues['asymmetry'])),3))
     art={'gloss':choose(.39,.69),'shine':choose(.39,.73),'iris':choose(.18,.96)}
@@ -111,11 +117,11 @@ def variation(parent,groups,seed):
     # If a piece has a generator, style() varies its cut instead of replacing it.
     for slot in sorted(allowed&raw['outfit'].keys()):
         before=raw['outfit'][slot]
-        if before in SLOTS.get(slot,()):
+        if before in SLOTS.get(slot,()) and before!=PIECE:
             continue
         alternatives=[preset[slot] for preset in PRESETS if slot in preset and preset[slot]!=before]
         if slot=='hair':
-            alternatives=list(SLOTS['hair'])
+            alternatives=list(STYLES)
         if slot in ('train','jewels') and slot in groups:
             alternatives=list(SLOTS[slot])
         if alternatives:
@@ -159,9 +165,48 @@ def local_change(base,source,groups,cut,art,locks,edits,regenerate=True):
         style_art['gloss']=art['gloss']
     if regenerate and 'iris' in allowed:
         style_art.update(iris=art['iris'],shine=art['shine'])
+    if base['outfit']['hair']==PIECE and any(e.startswith('hair=') and e!='hair='+PIECE for e in edits):
+        style_cut['hair']=deepcopy(cut['hair'])
+        spec.pop('hair_material',None)
+        spec.pop('hair_controls',None)
+        spec.pop('hair_style',None)
+    hm_edits={}
+    hr_edits={}
+    hs_edits={}
     for edit in edits:
         field,sep,value=edit.partition('=')
-        if not sep or field.split('.')[0].removesuffix('_color') not in allowed:
+        root_key=field.split('.')[0]
+        if not sep:
+            raise ValueError('Edits must use field=value: '+edit)
+        if root_key=='hair_style':
+            if 'hair' not in allowed:
+                raise ValueError('hair_style edits require --redo hair: '+edit)
+            from hairdeck_library import parse_style_override
+            if '.' not in field:
+                hs_edits['template']=parse_style_override('template',value)
+            else:
+                _,key=field.split('.',1)
+                hs_edits[key]=parse_style_override(key,value)
+            continue
+        if root_key=='hair_region':
+            if 'hair' not in allowed:
+                raise ValueError('hair_region edits require --redo hair: '+edit)
+            parts=field.split('.')
+            if len(parts)!=3:
+                raise ValueError('Expected hair_region.<region>.<param>=<value>: '+edit)
+            _,reg,param=parts
+            hr_edits.setdefault(reg,{})[param]=json.loads(value)
+            continue
+        if root_key=='hair_material':
+            if 'hair' not in allowed:
+                raise ValueError('hair_material edits require --redo hair: '+edit)
+            if '.' not in field:
+                hm_edits['preset']=parse_material_override('preset',value)
+            else:
+                _,key=field.split('.',1)
+                hm_edits[key]=parse_material_override(key,value)
+            continue
+        if root_key.removesuffix('_color') not in allowed:
             raise ValueError('Edits must stay inside --redo: '+edit)
         if '.' in field:
             slot,key=field.split('.',1)
@@ -170,6 +215,11 @@ def local_change(base,source,groups,cut,art,locks,edits,regenerate=True):
             style_cut[slot][key]=json.loads(value)
         elif field=='hair_color' and 'hair' in allowed:
             spec['dyes']['hair']=value
+            if spec['outfit']['hair']==PIECE:
+                style_cut['hair']['recolor']=1
+                if 'hair_material' in spec and spec['hair_material'] is not None:
+                    hm_edits.setdefault('colorMode','dye')
+                    hm_edits.setdefault('baseColor',parse_material_override('baseColor',value))
         elif field in spec['outfit']:
             spec['outfit'][field]=value
         elif field in ('iris','skin','fabric','gold'):
@@ -178,9 +228,44 @@ def local_change(base,source,groups,cut,art,locks,edits,regenerate=True):
             spec['proportions'][field]=float(value)
         else:
             raise ValueError('Unknown field '+field)
+    if hm_edits:
+        if spec['outfit']['hair']!=PIECE:
+            raise ValueError('hair_material is only supported on anime-hairdeck hairstyles')
+        if 'preset' in hm_edits:
+            merged=dict(hm_edits)
+        else:
+            merged=dict(spec.get('hair_material') or {'preset':'anime-silk'})
+            merged.update(hm_edits)
+            if any(k in hm_edits for k in ('rootColor','baseColor','tipColor')) and 'colorMode' not in hm_edits:
+                if merged.get('colorMode')=='source':
+                    merged['colorMode']='gradient'
+        spec['hair_material']=resolve_hair_material(
+            merged, dye=spec['dyes'].get('hair'), recolor=style_cut['hair'].get('recolor',0)
+        )
+    if hs_edits:
+        if spec['outfit']['hair']!=PIECE:
+            raise ValueError('hair_style is only supported on anime-hairdeck hairstyles')
+        from hairdeck_library import STYLE_FIELDS, resolve_hair_style, style_to_hair_controls
+        cur=spec.get('hair_style') or {}
+        merged={k:cur[k] for k in STYLE_FIELDS if k in cur}
+        merged.update(hs_edits)
+        resolved=resolve_hair_style(merged)
+        spec['hair_style']=resolved
+        spec['hair_controls']=style_to_hair_controls(resolved,spec.get('hair_controls'))
+    if hr_edits:
+        if spec['outfit']['hair']!=PIECE:
+            raise ValueError('hair_region is only supported on anime-hairdeck hairstyles')
+        from hairdeck_groups import validate_region_controls
+        hc=deepcopy(spec.get('hair_controls') or {'version':1,'regions':{}})
+        hc.setdefault('version',1)
+        hc.setdefault('regions',{})
+        for reg,vals in hr_edits.items():
+            hc['regions'].setdefault(reg,{}).update(vals)
+        hc['regions']=validate_region_controls(hc['regions'])
+        spec['hair_controls']=hc
     if spec['dyes'].get('hair')!=base['dyes'].get('hair'):
         style_art['tips']=tips(spec['dyes'])
-    verify_cut(style_cut)
+    verify_cut(style_cut,spec['outfit']['hair'])
     return spec,style_cut,style_art
 
 
@@ -196,6 +281,8 @@ def propose(spec,cut,locks,frame,ordinal,seed):
         choices=[{'arms':'bells','shoulders':'','belt':'belt','train':'anime-streamers'},
                  {'arms':'sleeves','shoulders':'','belt':'sash','train':''},
                  {'arms':'bracers','shoulders':'','belt':'','train':'train'}]
+    elif frame=='bust' and spec['outfit']['top']=='ink-top-suon-xam':
+        choices=[{'skirt':'ink-gown','boots':'slippers'},{'skirt':'slacks','boots':'riders'}]
     else:
         choices=[{'train':'anime-streamers'},{'train':'train'},{'train':''}]
     for slot,items in [('belt',['belt','sash','']),('arms',['sleeves','bells','bracers']),
@@ -225,6 +312,10 @@ def brief(folder,info,raw,text,reference):
                f"Tròng #{c['colors'].get('iris','chưa thấy')}, độ xếch mắt {f['EyeTilt']:+.2f}.",
                f"Hàm {f['Jaw']:+.2f}, cằm {f['Chin']:+.2f}. Phụ kiện gần {c['jewels'] or 'chưa rõ'}. "
                f"Dáng áo {c.get('top','chưa rõ')}, râu {c.get('facewear') or 'chưa rõ'}."]
+        if 'brow_strokes' in info:
+            stroke=info['brow_strokes']
+            form='rất ngắn' if stroke['span']<.18 else 'rộng và đậm' if stroke['weight']>.052 else 'mảnh, dài'
+            signs[1]+=f' Chân mày {form}.'
         source=f"{c['frame']} · phát hiện mặt {info['detector_confidence']:.2f}. {camera}"
         note='Suy đoán hoặc chưa thấy — '+', '.join(c['uncertain'])+'.'
         if c['frame']=='portrait':
@@ -235,7 +326,8 @@ def brief(folder,info,raw,text,reference):
         label='Quan sát và ước lượng'
     else:
         gear=raw['outfit']
-        signs=[f"Tóc {gear['hair']}", f"Áo {gear['top']}", f"Phụ kiện {gear['jewels']} / {gear['train']}"]
+        extras=' / '.join(v for v in (gear['jewels'],gear['train'],gear['weapon']) if v) or 'chưa chỉ định'
+        signs=[f"Tóc {gear['hair']}", f"Áo {gear['top']}, váy {gear['skirt']}", f"Phụ kiện / cầm tay: {extras}"]
         source='Yêu cầu người dùng — '+(text or 'chọn lại công thức đã lưu')
         note='Suy đoán — các chi tiết ngoài mô tả, tỷ lệ và mặt sau. Phần chưa hỗ trợ phải duyệt riêng.'
         label='Diễn giải, cần đối chiếu yêu cầu'

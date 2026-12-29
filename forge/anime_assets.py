@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 import anime_atelier
 import anime_maps
 from anime_hair import STYLES
+from hairdeck_source import PIECE, read_cards
 from glb import Part
 from verify import read
 
@@ -19,27 +20,30 @@ RUNTIME=ROOT/'godot'/'character'/'designs'
 MAKERS={'anime-pin':anime_atelier.pin,'anime-flare':anime_atelier.flare,
         'anime-coat':anime_atelier.coat,'anime-streamers':anime_atelier.streamer,
         **dict.fromkeys(STYLES,anime_atelier.tailored_hair)}
-SLOTS={'hair':STYLES,'jewels':('anime-pin',),'top':('anime-coat',),
+SLOTS={'hair':(*STYLES,PIECE),'jewels':('anime-pin',),'top':('anime-coat',),
        'skirt':('anime-flare',),'train':('anime-streamers',)}
 LIMITS={'hair':{'sweep':(-1.,1.),'clearance':(0.,2.6),'plait':(31.,58.),'spread':(.25,1.7),'forehead':(0.,1.),
-                'knot':(0.,1.),'tendrils':(0.,1.)},
+                'knot':(0.,1.),'tendrils':(0.,1.),'wrap':(-1.,1.),'flow':(0.,1.)},
         'jewels':{'petals':(4,9),'width':(2.,4.4),'high':(-2.,3.),'side':(-1,1),'thickness':(.18,.73)},
         'top':{'bias':(-1.,1.),'ease':(.75,2.1),'folds':(3,9)},
         'skirt':{'bias':(-1.,1.),'ease':(.52,1.9),'folds':(7,13),'length':(31.,49.)},
         'train':{'length':(42.,80.),'wave':(.32,1.6)}}
+DECK_LIMITS={'clearance':(0.,2.6),'length':(.5,1.5),'spread':(.5,1.7),'recolor':(0,1),
+             'fringe_left':(.55,1.4),'fringe_right':(.55,1.4),'sidelocks':(.55,1.4)}
 
 
-def verify_cut(cut):
+def verify_cut(cut, hair=None):
     if not isinstance(cut,dict):
         raise ValueError('Expected cut by slot')
     for slot,fields in cut.items():
         if slot not in LIMITS or not isinstance(fields,dict):
             raise ValueError('Invalid piece')
+        limits=DECK_LIMITS if slot=='hair' and hair==PIECE else LIMITS[slot]
         for k,value in fields.items():
-            if k not in LIMITS[slot] or type(value) not in (int,float):
+            if k not in limits or type(value) not in (int,float):
                 raise ValueError(f'Invalid parameter {slot}.{k}')
-            low,high=LIMITS[slot][k]
-            if not low<=value<=high or (k in ('side','petals','folds') and type(value)!=int) or (k=='side' and not value):
+            low,high=limits[k]
+            if not low<=value<=high or (k in ('side','petals','folds','recolor') and type(value)!=int) or (k=='side' and not value):
                 raise ValueError(f'Out of bounds {slot}.{k}')
 
 
@@ -92,7 +96,10 @@ def silhouette(obj):
 
 
 def face_settings(spec):
-    return {k:spec['proportions'].get(k,0.) for k in ('Bridge','Sockets','Cheeks','Taper','Jaw','Chin','Spacing')}
+    profile=spec['proportions']
+    data={k:profile.get(k,0.) for k in ('Bridge','Sockets','Cheeks','Taper','Jaw','Chin','Spacing')}
+    data.update({k:profile[k] for k in ('JawArc','ChinPoint','FaceLength','NoseDrop') if k in profile})
+    return data
 
 
 def publish(files,expected=None):
@@ -116,9 +123,19 @@ def publish(files,expected=None):
     return rev
 
 
+def cache_key(name,settings,deck,dyes,hair_controls=None):
+    key=[name,settings]
+    if name==PIECE:
+        if deck is None:
+            raise ValueError('Supply HairDeck cards or a saved design with its source cards')
+        key.extend([deck.origin['cards_sha256'],dyes.get('hair'),hair_controls])
+    return json.dumps(key,sort_keys=True)
+
+
 def inherit(parent,folder,metrics,cache):
     """Reuse the approved bytes when the personal cut and its dependencies did not change."""
     saved=parent['design']
+    deck=None
     for slot,record in saved['assets'].items():
         name,rev=record['id'],record['rev']
         if not isinstance(rev,str) or not re.fullmatch('[0-9a-f]{24}',rev):
@@ -141,17 +158,26 @@ def inherit(parent,folder,metrics,cache):
                or not p.is_file() or p.stat().st_size>48*1024*1024 for p in files):
             raise ValueError('Unsafe asset path')
         publish(files,rev)
-        cache[json.dumps([name,settings],sort_keys=True)]=(record,metrics.get(slot,{}))
+        if name==PIECE:
+            cards=local/'cards.json'
+            if not cards.resolve().is_relative_to(folder.resolve()):
+                raise ValueError('HairDeck source outside saved design')
+            deck=read_cards(cards)
+            if deck.origin['cards_sha256']!=record.get('cards_sha256'):
+                raise ValueError('Changed HairDeck source in saved design')
+        cache[cache_key(name,settings,deck,parent['dyes'],parent.get('hair_controls') if name==PIECE else None)]=(record,metrics.get(slot,{}))
+    return deck
 
 
-def bake_assets(spec,cut,pattern_seed,art,locks,seed,stage,cache):
-    verify_cut(cut)
+def bake_assets(spec,cut,pattern_seed,art,locks,seed,stage,cache,deck=None):
+    verify_cut(cut,spec['outfit']['hair'])
     target=stage/'assets'
     target.mkdir(exist_ok=True,parents=True)
     assets={}
     details={}
     def build(slot,name,settings):
-        key=json.dumps([name,settings],sort_keys=True)
+        hc=spec.get('hair_controls') if name==PIECE else None
+        key=cache_key(name,settings,deck,spec['dyes'],hc)
         if key not in cache:
             dest=target/name
             dest.mkdir(exist_ok=True)
@@ -164,23 +190,43 @@ def bake_assets(spec,cut,pattern_seed,art,locks,seed,stage,cache):
                 files=[dest/'brocade.png']
             else:
                 part=Part(name)
-                MAKERS[name](part,**settings)
+                if name==PIECE:
+                    from hairdeck_mesh import make
+                    active_deck=deck
+                    gmap=None
+                    if hc:
+                        from hairdeck_groups import analyze_deck, apply_region_controls, save_group_map
+                        gmap=analyze_deck(deck,proportions=spec.get('proportions'),
+                                          locks=hc.get('locks'),overrides=hc.get('overrides'))
+                        if hc.get('regions'):
+                            active_deck=apply_region_controls(deck,gmap,hc['regions'],
+                                                              proportions=spec.get('proportions'))
+                        save_group_map(dest/'hair-groups.json',gmap)
+                    make(part,active_deck,dye=spec['dyes'].get('hair','49375e'),
+                         hair_controls=hc,group_map=gmap,**settings)
+                else:
+                    MAKERS[name](part,**settings)
                 outline=silhouette(part)
                 outline.save(dest/'outline.png')
                 files=[dest/(name+'.glb')]
                 metrics=part.save(files[0])
                 read(files[0])
                 if slot=='hair':
-                    anime_maps.fringe(dest,part)
+                    anime_maps.fringe(dest,part,exclude_scalp=bool(hc))
                     files.append(dest/(name+'-shadow.png'))
             rev=publish(files)
-            cache[key]=({'id':name,'rev':rev},metrics)
+            record={'id':name,'rev':rev}
+            if name==PIECE:
+                record['cards_sha256']=deck.origin['cards_sha256']
+            cache[key]=(record,metrics)
             logging.info('personal %s %s %s',slot,rev,metrics)
         assets[slot],details[slot]=cache[key]
         # A picked variant must remain portable after drafts and staging caches disappear.
         if not stage.name.startswith('try'):
             folder=target/name
             folder.mkdir(exist_ok=True)
+            if name==PIECE:
+                deck.save(folder)
             source=STAGE/assets[slot]['rev']
             suffixes=['.glb'] if slot in SLOTS else ['.png']
             if slot=='hair':

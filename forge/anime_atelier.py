@@ -181,10 +181,11 @@ def braid(obj, length=49., spread=.68, turns=4.1):
                   (9.1*s,y-5.,z0+.63,.83,.72),(10.3*s,y-7.,z0+.79,.02,.02)],bind=bind,m=14,n=8)
 
 
-def tailored_hair(obj, sweep=.35, clearance=.0, plait=49., spread=.68, forehead=0., knot=.61, tendrils=0.):
+def tailored_hair(obj, sweep=.35, clearance=.0, plait=49., spread=.68, forehead=0., knot=.61,
+                  tendrils=0., wrap=0., flow=0.):
     from anime_hair import make, gathered
     if obj.name=='anime-swept':
-        gathered(obj,knot,tendrils,min(1.,forehead+.04*clearance),sweep)
+        gathered(obj,knot,tendrils,min(1.,forehead+.04*clearance),sweep,wrap,flow)
         sweep=forehead=clearance=0.
     else:
         make(obj)

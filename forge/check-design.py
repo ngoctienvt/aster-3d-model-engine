@@ -8,7 +8,7 @@ import numpy as np
 
 from anime_assets import ROOT, bake_assets, inherit, verify_cut
 from anime_input import describe, validate
-from anime_options import initial, local_change, propose, style, tips, variation, restrict_reference
+from anime_options import initial, local_change, propose, style, tips, variation, restrict_reference, brief
 from anime_run import safe_name
 from anime_fit import fit, landmarks
 from anime_vision import read_image
@@ -157,6 +157,13 @@ class DesignTests(unittest.TestCase):
         self.assertIsNone(result['normalizer_px'])
         self.assertIsNone(result['nme'])
         self.assertEqual(result['outcome'],'missing view')
+
+    def test_text_brief_has_no_empty_accessory_slash(self):
+        spec=initial(describe('Người dẫn đường tóc ngắn, áo khoác bất đối xứng'),None,2026)
+        signs=brief(self.folder/'brief-check',None,spec,'Người dẫn đường tóc ngắn',False)
+        self.assertEqual(len(signs),3)
+        self.assertNotIn(' / ',signs[2].split(':',1)[-1])
+        self.assertIn('chưa chỉ định',signs[2])
 
 
 if __name__=='__main__':

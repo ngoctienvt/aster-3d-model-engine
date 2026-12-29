@@ -16,6 +16,7 @@ class Part:
         self.hand = 'skin'                     # The material that holds the fingers.
         self.surfaces = defaultdict(list)
         self.secondary_uv = defaultdict(list)
+        self.extra_uv = defaultdict(lambda: defaultdict(list))
 
     def add(self, p, n, c, uv, tris, bind, mat):
         v = p.reshape(-1,3)
@@ -71,7 +72,7 @@ class Part:
             attrs = dict(POSITION=array(v,'VEC3',bounds=True),NORMAL=array(n,'VEC3'),
                          COLOR_0=array(c,'VEC4' if c.shape[1]==4 else 'VEC3'),TEXCOORD_0=array(uv,'VEC2'),
                          JOINTS_0=array(j,'VEC4',5121),WEIGHTS_0=array(w,'VEC4'))
-            if name in ('hair','anime-hair'):
+            if name in ('hair','anime-hair') and name not in self.secondary_uv:
                 attrs['TEXCOORD_1'] = array(v[:,:2],'VEC2')
             elif name in self.secondary_uv:
                 detail = np.concatenate(self.secondary_uv[name])
@@ -83,6 +84,11 @@ class Part:
                 planar = (v[:,:2]-[0,1.5954])/[.26,.26]+.5
                 planar[:,1] -= np.clip(-v[:,2]*22,0,1)*2
                 attrs['TEXCOORD_1'] = array(planar,'VEC2')
+            for attr_name, chunks in sorted(self.extra_uv.get(name, {}).items()):
+                extra = np.concatenate(chunks)
+                if extra.shape != uv.shape or not np.isfinite(extra).all():
+                    raise ValueError(f'Invalid {attr_name}: {name}')
+                attrs[attr_name] = array(extra, 'VEC2')
             fingers = []
             if name==self.hand:
                 for side,digit,idx in self.fingers:

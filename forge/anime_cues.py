@@ -72,3 +72,21 @@ def garment(rgb,x,y,fg,hsv,pigment,silhouette):
     robe={'top':'ink-robe','arms':'ink-sleeves','skirt':'ink-gown','belt':'ink-sash',
           'boots':'ink-boots','shoulders':'ink-coat'}
     return robe,pigment(rgb,swatch,bright=.59)
+
+
+def neckline(rgb,x,y,fg,hsv,pigment,cues):
+    """Look for a narrow dark standing collar over a lighter cloth panel."""
+    if cues['frame']!='bust':
+        return
+    hue,sat,val=hsv.transpose(2,0,1)
+    collar=fg&(y>1.86)&(y<2.97)&(abs(x)<1.63)
+    chest=fg&(y>3.25)&(y<5.8)&(abs(x)<2.5)
+    dark=collar&(val<122)&(sat>34)
+    light=chest&(val>158)&(sat<105)
+    if dark.sum()<max(28,.18*collar.sum()) or light.sum()<max(42,.41*chest.sum()):
+        return
+    top=pigment(rgb,light,bright=.72)
+    accent=pigment(rgb,dark,bright=.69)
+    cues['colors'].update(fabric=top,gold=accent)
+    cues.update(top='ink-top-suon-xam',arms='ink-arms-suon-xam')
+    cues['uncertain'].extend(['waist','skirt','boots'])

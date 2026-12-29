@@ -94,7 +94,41 @@ def temples(obj):
                     (9.31,155.49,3.66,1.44,1.),(8.74,152.83,4.01,1.15,.61),(6.81,150.12,5.68,.02,.02)],.37)
 
 
-def gathered(obj, knot=.61, tendrils=0., forehead=.85, sweep=0.):
+def hair_rolls(obj,wrap,flow):
+    from ink_hair import lock as comb, leaf
+    if flow>.05:
+        from ink_hair_lib import _drape_sway
+        import numpy as np
+        for i in range(-6,7):
+            a=i*.235
+            x,z=np.sin(a),np.cos(a)
+            path=[(7*x,166.,-7.3*z),(8.1*x,159.,-9.5*z-.86),
+                  (8.6*x,150.,-8.6*z-2.),(11.6*x,143.,-7.*z-6.3),
+                  (13.8*x,133.,-6.*z-8.),(13*x,143.-31.*flow+abs(i)*1.9,-5.*z-10.)]
+            comb(obj,path,2.38,1.18,(x,0.,-z),m=28,n=10,bind=_drape_sway,
+                 tone=.045*(i%3-1),w=lambda t:leaf(t,.43,.57,1.37))
+        for s in (-1,1):
+            path=[(s*7.1,164.,3.),(s*7.15,159.,3.6),(s*7.4,150.,4.1),
+                  (s*9.4,144.,5.1),(s*11.5,135.,8.2),(s*12.7,120.,10.4)]
+            comb(obj,path,1.36,.66,(s*.56,0.,1.),m=34,n=12,w=lambda t:leaf(t,.46,.47,1.2))
+    if abs(wrap)<.05:
+        return
+    # Overlapping rolled temple sections carried around the cap to the nape.
+    for s in (1,-1):
+        broad=s*wrap>0.
+        start=-s*2.68 if broad else s*2.68
+        for i in range(2):
+            row=[(start,169.7+1.7*i,7.2-.7*i),(s*1.4 if broad else s*5.1,168.9+1.45*i,9.3 if broad else 7.5),
+                 (s*6.,165.52+1.2*i,8.55),(s*8.55,162.1+1.36*i,5.85),
+                 (s*9.48,159.85+1.42*i,.71),(s*8.43,160.4+1.62*i,-5.6),
+                 (s*4.1,162.2,-9.12),(0.,165.,-9.67)]
+            out=lambda p,_:p-[0,160,0]
+            width=(2.95 if broad else 2.27)*(1.-.33*i)*abs(wrap)
+            comb(obj,row,width,1.91-.25*i,out,m=36,n=14,tone=.04-.18*i,
+                 w=lambda t:leaf(t,.39,.48,1.9),ridge=.29*s)
+
+
+def gathered(obj, knot=.61, tendrils=0., forehead=.85, sweep=0., wrap=0., flow=0.):
     """Hairline follows the rounded forehead. The unseen nape can be revised separately."""
     from ink_hair import cap
     from ink_hair_lib import _crown_combed, _bun, _side_locks
@@ -111,12 +145,13 @@ def gathered(obj, knot=.61, tendrils=0., forehead=.85, sweep=0.):
         slope=np.clip((z-.035)/.047,0.,1.)*np.clip((1.713-y)/.043,0.,1.)
         y+=(forehead-.85)*.018*slope
         z+=(.85-forehead)*.009*slope
-    radius=3.03+3.71*knot
+    radius=(3.03+3.71*knot)*(1.-.39*flow)
     _bun(obj,goal,radius,radius*.82,radius*.82,tone=-.03)
     if knot>.32:
         _bun(obj,(goal[0],goal[1]+.69*radius,goal[2]),radius*.91,radius*.92,radius*.87,tone=.065)
     if tendrils>.05:
-        _side_locks(obj,153.-14.*tendrils,.31+.57*tendrils)
+        _side_locks(obj,153.-14.*tendrils+6.*abs(wrap),.31+.57*tendrils+.62*abs(wrap))
+    hair_rolls(obj,wrap,flow)
     obj.surfaces['anime-hair']=obj.surfaces.pop('ink-hair')
     # Bring the original ink vertex tones into the linear anime hair ramp.
     for i,(_,normals,colors,uv,_,_,faces) in enumerate(obj.surfaces['anime-hair']):
