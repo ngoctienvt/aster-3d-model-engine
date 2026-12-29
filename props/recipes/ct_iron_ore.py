@@ -1,3 +1,4 @@
+from math import sin
 from recipes.ct_botany import grow
 
 NAME = 'ct_iron_ore'
@@ -14,13 +15,19 @@ MAX_EAVE_OVERHANG = 0
 def build(kit):
     for variant, alias in enumerate('abc'):
         kit.begin(alias)
-        kit.crag((0,0,0),(1.04,.92,.51),'ql_stone_dark',sides=7,tiers=3,seed=17+variant,wobble=.002)
-        for piece in range(4+variant):
-            angle = variant+piece*6.283/(4+variant)
-            base = grow((0,0,.038),angle,.325,0)
-            height = .43+.11*((piece+variant)%4)
-            top = grow(base,angle,.083,height)
-            kit.tube([base,grow(base,angle,.05,height*.71),top],[.18,.224,.145],'ql_ore',5,5,subdiv_hi=1)
-            seam = grow(top,angle,.018,.016)
-            kit.tube([grow(seam,angle,-.15,-.038),seam,grow(seam,angle+.36,.14,-.034)],
-                     [.019,.087,.036],'ql_wood',4,4,subdiv_hi=1)
+        kit.crag((0,0,0),(1.24,1.04,.34),'ql_stone_dark',sides=8,tiers=3,seed=17+variant,wobble=.002)
+        for index, (east,north,width,depth,height) in enumerate([
+                (-.13,.09,.94,.79,.79),(.28,-.13,.67,.75,.51),(-.29,-.28,.51,.55,.33),
+                (.12,.38,.73,.45,.39),(-.48,.17,.38,.47,.23)]):
+            angle = .47+variant*1.95+index*.29
+            peak = grow((east,north,0),angle,.14,height*(1+.13*sin(angle*4)))
+            kit.crag((east,north,0),(width,depth,peak.z),'ql_ore' if index!=2 else 'ql_stone_dark',
+                     sides=7,tiers=4,seed=13+index+variant,lean=(peak.x-east,peak.y-north),tilt_top=.68,wobble=.002)
+            if index < 3:
+                for step in range(3):
+                    point = grow(peak,angle+2.8,.09+step*.089,-peak.z*(.17+step*.22))
+                    kit.crag(point,(width*(.49-.08*step),depth*.31,.151-.027*step),
+                             'ql_soil' if step!=1 else 'ql_iron',sides=5,tiers=2,seed=index+step,lean=(.072,-.041),tilt_top=.73,wobble=.001)
+        for chip in range(7):
+            kit.crag(grow((0,0,0),chip*2.4,.536,0),(.28,.23,.106+.043*(chip%3)),
+                     'ql_ore' if chip%3 else 'ql_soil',sides=5,tiers=2,seed=chip,wobble=.001)
