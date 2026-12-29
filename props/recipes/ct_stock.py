@@ -17,7 +17,7 @@ def build(kit):
         for count in (1, 2, 3):
             kit.begin(f'{item}_{count}')
             for row in range(count):
-                piece(kit, item, (row-(count-1)/2)*.44)
+                piece(kit, item, (row-(count-1)/2)*.51)
 
 
 def piece(kit, item, depth):
@@ -34,10 +34,10 @@ def piece(kit, item, depth):
             kit.tube([(east-.03, depth, .176), (east+.03, depth, .176)], .21, 'ql_sack', segs_lo=7)
     elif item in ('stone', 'ore', 'crystal'):
         material = dict(stone='stone', ore='ore', crystal='jade')[item]
-        for east, height in [(-.16, .27), (.12, .43)]:
+        for east, height in [(-.21, .27), (.18, .52)]:
             vessel([(.132, 0), (.175, height*.58), (.018 if item == 'crystal' else .107, height if item != 'crystal' else height*1.6)], material, east, 5)
         if item == 'ore':
-            block(.12, .44, (.12, .09, .064), 'iron', .35)
+            block(.18, .53, (.16, .12, .064), 'iron', .35)
     elif item == 'pill':
         vessel([(.16, 0), (.21, .16), (.19, .21)], 'wood_dark')
         vessel([(.1, .21), (.138, .29), (.078, .38)], 'cinnabar')
@@ -61,7 +61,7 @@ def piece(kit, item, depth):
         for east in (-.12, 0, .12):
             block(east, .1, (.034, .18, .02), 'cinnabar', .54)
     elif item.endswith('sword'):
-        block(.105, .062, (.79, .113, .09), 'wood_light' if item == 'wood_sword' else 'iron')
+        block(.105, .062, (.89, .17, .115), 'wood_light' if item == 'wood_sword' else 'iron')
         block(-.32, .08, (.08, .37, .16), 'gold')
         block(-.47, .06, (.22, .095, .12), 'wood_dark')
     elif item in ('coat', 'armor'):

@@ -387,7 +387,7 @@ class Kit:
             for vertex in mesh.vertices:
                 across, along = divmod(vertex.index // 2, rows + 1)
                 coords.data[vertex.index].vector = (across * tile_cols / columns,
-                                                    abs(along - rows / 2) * .5, 0.)
+                                                    abs(along - rows / 2) * .5, 1.)
         elif self.hi:
             # Sculpted ceramic pan-and-cover tile ridges seated proportionally to roof thickness so bakes stay silhouette-accurate at any scale.
             rmat = ridge_mat or mat
@@ -664,7 +664,7 @@ class Kit:
                 points = [(px + math.cos(angle) * reach * spread,
                            py + math.sin(angle) * reach * spread, top + height * rise)
                           for spread, rise in ((.32, -.15), (.57, .62), (1., 1.))]
-                self.tube(points, [.024, .034, .005], 'ql_grass', segs_hi=4, segs_lo=4)
+                self.tube(points, [.027, .045, .006], 'ql_grass', segs_hi=4, segs_lo=4)
 
     def sack(self, center, size, mat, turn=None, wobble=0.008, tie_mat=None):
         """Plump cinched grain/rice sack resting cleanly at center.z."""

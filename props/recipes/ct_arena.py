@@ -50,6 +50,12 @@ def arena(kit, beast):
         return radius*math.cos(angle), radius*math.sin(angle)
     kit.begin('floor', cull=False)
     block(kit, [point(step, 3) for step in range(96)], field)
+    for step in range(0, 96, 12):
+        reach = {'deer': 6.4, 'crane': 5.7, 'tiger': 6.8}[beast]
+        block(kit, [point(step, 3.35), point(step+2, 4.6), point(step, reach),
+                    point(step-2, 4.6)], ink, bottom=-.012, top=.008)
+        block(kit, [point(step, 3.75), point(step+1, 4.6), point(step, reach-.48),
+                    point(step-1, 4.6)], accent, bottom=-.006, top=.014)
     for band, (inner, outer, material) in enumerate([(3, 3.18, ink), (3.18, 7, field), (7, 11, field),
             (11, 14, field), (14, 14.24, ink), (14.24, 16.4, field), (16.4, 16.62, accent),
             (16.62, 17.72, ink), (17.72, 18, 'stone_dark')]):

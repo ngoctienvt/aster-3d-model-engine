@@ -301,6 +301,9 @@ def material_ink(name, maps, size, folder, ao_strength=.42):
     t = np.clip((ao - .12) / .82, 0., 1.)
     t = t * t * (3. - 2. * t)
     shade = (1. - ao_strength) + ao_strength * t
+    if name.startswith('ct_'):
+        foliage = (col[:, 1:2] > col[:, 0:1] * 1.08) & (col[:, 1:2] > col[:, 2:3] * 1.28)
+        shade = np.where(foliage, .65 + .35 * shade, shade)
     tint = np.array([[.82, .81, .86]], dtype=np.float32)
     col[:, :3] = np.clip(col[:, :3] * (tint + (1. - tint) * t) * shade, 0., 1.)
     out = image(name + '_color', size, linear=False)
