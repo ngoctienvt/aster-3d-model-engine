@@ -4,7 +4,7 @@ Reads `recipes/<collection>/kit.json`, optimizes all Marmor & Blender GLBs (opaq
 Normal/ORM -> optimized lossless PNG, 4-byte aligned BIN), copies into `--dest`, and emits `manifest.json`.
 
 Usage:
-  python props/sync_environment.py <collection> --dest <target_dir> [--budget-mb 25]
+  python props/sync_environment.py <collection> --dest <target_dir> [--only id1,id2] [--budget-mb 25]
 """
 import argparse
 import hashlib
@@ -118,8 +118,10 @@ def main():
     p = argparse.ArgumentParser(description='Sync & optimize Marmor + Blender environment pack into target game folder')
     p.add_argument('collection', help='Collection folder under recipes/ (e.g. ice-cathedral)')
     p.add_argument('--dest', type=Path, required=True)
+    p.add_argument('--only', help='Comma-separated asset IDs to sync')
     p.add_argument('--budget-mb', type=float, default=25.0)
     args = p.parse_args()
+    only = set(args.only.split(',')) if args.only else None
 
     kit_path = ENGINE_ROOT / 'recipes' / args.collection / 'kit.json'
     kit = json.loads(kit_path.read_text(encoding='utf-8'))
@@ -130,6 +132,8 @@ def main():
     assets = []
     if marmor_out.exists():
         for rep_path in sorted(marmor_out.glob('*/*.json')):
+            if only is not None and rep_path.stem not in only:
+                continue
             if rep_path.name == 'collection-report.json':
                 continue
             glb_src = rep_path.with_suffix('.glb')
@@ -146,6 +150,8 @@ def main():
 
     for entry in kit.get('blenderProps', []):
         aid = entry['id']
+        if only is not None and aid not in only:
+            continue
         folder = blender_out / aid
         glb_src, rep_src = folder / f'{aid}.glb', folder / 'report.json'
         if not glb_src.exists() or not rep_src.exists():

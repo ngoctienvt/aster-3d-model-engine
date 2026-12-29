@@ -221,5 +221,7 @@ python props/build_environment.py ice-cathedral --only glacier_peak_vista,frozen
 python props/sync_environment.py ice-cathedral --dest "E:\Coop-rpg-threejs\public\models\levels\ice-cathedral" --budget-mb 25
 ```
 
+Với `props/sync_environment.py`, thêm `--only ct_well,ct_stove,ct_store` để chỉ đồng bộ và liệt kê các ID này trong `manifest.json`. Bỏ `--only` để đồng bộ toàn bộ như trước.
+
 - **Thư viện vật liệu Semi-PBR (`props/materials.py`):** Dùng `stylized_pbr_library()` (cho map băng) hoặc `pbr_biome_library('forest' | 'volcanic' | 'desert')` kèm `_painterly_brush()` (nét cọ hội họa thay cho noise đều) và `_top_coat()` (tuyết/rêu/tro phủ theo mặt phẳng hướng lên). Bật `STYLIZED_PBR_MODE = True` trong recipe Blender để bake đủ Color + Normal + ORM.
 - **Quy tắc dựng hình Marmor:** Luôn đặt `rot(...)` trước `move(...)` (tránh `box(..., at=...) | rot(...)` gây xoay quanh gốc tọa độ). Giữ `LOD0` đạt `0 degenerate_faces` và kiểm tra cuối bằng `gltf-validator` đạt `0 errors / 0 warnings`.
