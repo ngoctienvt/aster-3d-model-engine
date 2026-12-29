@@ -1,31 +1,26 @@
-"""Cultivation Together — Iron Ore Vein Node (1x1 tile, MultiMesh-ready).
-
-Dark faceted slate boulder interlaced with warm bronze-ochre metallic ore veins and nuggets.
-"""
-import math
-from mathutils import Matrix
+from recipes.ct_botany import grow
 
 NAME = 'ct_iron_ore'
 TEXTURE = 512
 INK_MODE = True
-SMOOTH_NORMALS = True
-CAGE = .045
-AO_DISTANCE = .50
-AO_STRENGTH = .46
+SMOOTH_NORMALS = False
+CAGE = 0.018
+AO_DISTANCE = .32
+AO_STRENGTH = .39
 FOOTPRINT = (1, 1)
-TILE_SPAN = 1.5
+MAX_EAVE_OVERHANG = 0
 
 
-def build(k):
-    k.begin('body')
-    # Heavy dark-slate host rock with warm bronze-ochre veins.
-    k.crag((0.0, 0.0, 0.0), (1.08, 0.96, 0.78), 'ql_ore',
-           sides=7, tiers=3, seed=17, lean=(-0.06, 0.04), tilt_top=0.18, wobble=.012)
-    k.crag((-0.34, -0.20, 0.0), (0.56, 0.50, 0.44), 'ql_iron',
-           sides=6, tiers=2, seed=31, lean=(0.04, -0.04), tilt_top=0.14, wobble=.008)
-    # Protruding faceted warm-bronze ore seams readable at 32-64 tile zoom!
-    k.crystal_cluster((0.06, -0.04, 0.46), [
-        (0.0, 0.0, 0.0, 0.16, 0.36, 0.18, -0.14, 0.4),
-        (0.18, -0.10, -0.12, 0.13, 0.30, -0.24, 0.22, 1.7),
-        (-0.16, 0.12, -0.08, 0.12, 0.28, 0.20, 0.26, 2.8),
-    ], 'ql_gold', sides=5, wobble=.006)
+def build(kit):
+    for variant, alias in enumerate('abc'):
+        kit.begin(alias)
+        kit.crag((0,0,0),(1.04,.92,.51),'ql_ore',sides=7,tiers=3,seed=17+variant,wobble=.002)
+        for piece in range(4+variant):
+            angle = variant+piece*6.283/(4+variant)
+            base = grow((0,0,.038),angle,.325,0)
+            height = .43+.11*((piece+variant)%4)
+            top = grow(base,angle,.083,height)
+            kit.tube([base,grow(base,angle,.05,height*.71),top],[.18,.224,.145],'ql_ore',5,5,subdiv_hi=1)
+            seam = grow(top,angle,.018,.016)
+            kit.tube([grow(seam,angle,-.15,-.038),seam,grow(seam,angle+.36,.14,-.034)],
+                     [.016,.068,.031],'ql_wood',4,4,subdiv_hi=1)
