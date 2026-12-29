@@ -95,7 +95,7 @@ func inspect(path):
         reject(path + " missing hide_map")
     print("CHECK ",path.trim_prefix(BASE)," ",hash(signature)," ",player.get_animation_list().size()," ",meshes," ",hash(shaders)," ",maps)
     if changed and mode == "pack" and not failed:
-        if ResourceSaver.save(packed, path, ResourceSaver.FLAG_COMPRESS) != OK:
+        if ResourceSaver.save(packed, path) != OK:
             reject(path)
     actor.free()
 

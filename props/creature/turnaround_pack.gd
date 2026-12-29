@@ -237,7 +237,7 @@ func bake(id,lod,texture_folder):
     var packed=PackedScene.new()
     var result=packed.pack(actor)
     assert(result==OK)
-    result=ResourceSaver.save(packed,prefix+lod+'.scn',ResourceSaver.FLAG_COMPRESS)
+    result=ResourceSaver.save(packed,prefix+lod+'.scn')
     assert(result==OK)
     actor.free()
     var sample=ResourceLoader.load(prefix+lod+'.scn','',ResourceLoader.CACHE_MODE_IGNORE).instantiate()

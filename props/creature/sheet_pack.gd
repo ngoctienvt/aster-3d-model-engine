@@ -145,7 +145,7 @@ func bake(id,lod):
     player.pause()
     var packed = PackedScene.new()
     assert(packed.pack(actor)==OK)
-    assert(ResourceSaver.save(packed,prefix+lod+'.scn',ResourceSaver.FLAG_COMPRESS)==OK)
+    assert(ResourceSaver.save(packed,prefix+lod+'.scn')==OK)
     actor.free()
     var sample = ResourceLoader.load(prefix+lod+'.scn','',ResourceLoader.CACHE_MODE_IGNORE).instantiate()
     root.add_child(sample)
