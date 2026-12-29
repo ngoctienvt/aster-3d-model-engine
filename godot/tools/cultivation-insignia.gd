@@ -65,10 +65,28 @@ func scroll() -> void:
         segment(center+axis*.544*signum,axis*.078,.042,.042,INK)
     segment(center+Vector3(-.075,0,-.056),Vector3(-.15,0,-.112),.024,.024,INK)
 
+func wicker(rig: Skeleton3D, skin: Skin) -> void:
+    attach(rig,skin,"Chest")
+    var center := Vector3(-.112,1.015,.261)
+    sides = 12
+    for index in 3:
+        var rise := .24 + .37 * index
+        var radius := (.085 + .042 * rise) * 1.42 * (.78 + .29 * sin(rise * 2.05))
+        segment(center + Vector3.UP * (-.146 + rise * .224),Vector3.UP*.014,radius+.009,radius+.012,"d19855")
+    sides = 3
+    for offset in [Vector3(.053,.166,.089),Vector3(-.024,.196,.106)]:
+        for petal in 5:
+            var angle := TAU * petal / 5.
+            var axis := Vector3(sin(angle),cos(angle),0.)*.026
+            segment(center + offset + axis*.5,axis,.006,.012,"fff0ce")
+        segment(center+offset,Vector3.BACK*.024,.013,.011,"e99932")
+
 func equip(actor: Node3D, rig: Skeleton3D, skin: Skin, job: String, level: String) -> void:
     if job.begins_with("npc_"):
         sides = 5 if level == "far" else 12
         npc(rig, skin, job)
+    elif job == "disciple_herbalist" and level == "near" and actor.has_meta("field_style"):
+        wicker(rig,skin)
     elif job not in ["disciple_carpenter","disciple_healer","disciple_scholar"]:
         return
     sides = 7 if level == "far" else 16
