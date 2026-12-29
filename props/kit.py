@@ -11,6 +11,31 @@ from mathutils import Matrix, Vector, noise
 
 
 class Kit:
+    def static(self, points, faces, material):
+        mesh = bmesh.new()
+        vertices = [mesh.verts.new(tuple(point)) for point in points]
+        for face in faces:
+            mesh.faces.new([vertices[index] for index in face])
+        if any(not edge.is_manifold for edge in mesh.edges):
+            mesh.free()
+            raise ValueError(f'Non-manifold static mesh: {self.part}')
+        return self._finish(mesh, material)
+
+    def relief_loft(self, rings, material, sides=16, flutes=0, depth=0.0):
+        points, faces = [], []
+        for level, (height, lateral, forward, width, radius) in enumerate(rings):
+            for step in range(sides):
+                angle = math.tau * step / sides
+                ripple = 1 + depth * math.cos(flutes * angle + level * .18)
+                points.append((lateral + width * ripple * math.cos(angle),
+                               forward + radius * ripple * math.sin(angle), height))
+                if level:
+                    start = (level - 1) * sides + step
+                    end = (level - 1) * sides + (step + 1) % sides
+                    faces.append((start, end, end + sides, start + sides))
+        faces.extend([tuple(reversed(range(sides))), tuple(range(len(points) - sides, len(points)))])
+        return self.static(points, faces, material)
+
     def __init__(self, detailed):
         self.hi = detailed
         self.parts = {}
