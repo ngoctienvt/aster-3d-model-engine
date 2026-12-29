@@ -369,9 +369,17 @@ class Kit:
             z = cz + hz * curve + corner
             return (x, y, z)
 
-        shell = self.cloth(surface, mat, nu_hi=max(24, tile_cols * 2), nv_hi=28,
+        columns, rows = max(24, tile_cols * 2), 28
+        shell = self.cloth(surface, mat, nu_hi=columns, nv_hi=rows,
                            nu_lo=nu_lo, nv_lo=max(nv_lo, 12), thick=thick)
-        if self.hi:
+        if self.hi and mat == 'ql_tile':
+            mesh = shell.data
+            coords = mesh.attributes.new('tile_grid', 'FLOAT_VECTOR', 'POINT')
+            for vertex in mesh.vertices:
+                across, along = divmod(vertex.index // 2, rows + 1)
+                coords.data[vertex.index].vector = (across * tile_cols / columns,
+                                                    abs(along - rows / 2) * .5, 0.)
+        elif self.hi:
             # Sculpted ceramic pan-and-cover tile ridges seated proportionally to roof thickness so bakes stay silhouette-accurate at any scale.
             rmat = ridge_mat or mat
             r_tile = min(0.026, thick * 0.22)

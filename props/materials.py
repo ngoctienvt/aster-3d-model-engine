@@ -225,7 +225,17 @@ def ink_tile(name, dark=(.028, .058, .062), mid=(.068, .132, .130), light=(.128,
     color = g.ramp(fac, [(.26, dark), (.50, mid), (.75, light)])
     tint = g.math('ADD', g.math('MULTIPLY', g.piece(), .20), .90)
     color = g.node('HueSaturation', {'Color': color, 'Value': tint, 'Saturation': .96}).outputs[0]
-    # Subtle pale dusty celadon on tile crowns + crisp dark ink in tile valleys.
+    if name == 'ql_tile':
+        grid = g.node('Attribute', attribute_name='tile_grid').outputs['Vector']
+        axes = g.node('SeparateXYZ', {'Vector': grid}).outputs
+        phase = g.math('FRACT', axes['X'])
+        course = g.math('FRACT', axes['Y'])
+        glaze = g.ramp(phase, [(0., light), (.08, (.23, .33, .30)), (.20, dark),
+                               (.30, dark), (.56, mid), (.78, light), (.88, dark), (1., light)])
+        color = g.mix(.88, color, glaze)
+        color = g.mix(g.math('MULTIPLY', g.math('LESS_THAN', course, .23), .30), color, (*light, 1.))
+        color = g.mix(g.math('LESS_THAN', course, .14), color, (.008, .015, .016, 1.))
+        return _ink_grade(g, color, top_lift=.005, edge_amt=.24, ao_amt=.35)
     return _ink_grade(g, color, edge_r=.018, edge_amt=.42, ao_dist=.16, ao_amt=.68, top_lift=.08, bot_shade=.22)
 
 
