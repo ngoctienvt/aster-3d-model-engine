@@ -45,7 +45,13 @@ func pack_model(id,lod):
                 var local = vec(part[2][face[corner]])-pivot
                 var world = local+pivot
                 var uv = origin+[Vector2(.1,.1),Vector2(.88,.1),Vector2(.1,.88)][corner]/80.0
-                surface.set_color(Color(part[1]))
+                var pigment = Color(part[1])
+                if not part[4]:
+                    var height = float(world.y) / recipe.size
+                    var grain = sin(world.x*39.0 + world.z*23.0 + height*17.0)
+                    var shade = clampf(.81 + .16*height + .046*grain, .72, 1.06)
+                    pigment = Color(pigment.r*shade,pigment.g*shade,pigment.b*shade)
+                surface.set_color(pigment)
                 surface.set_uv(uv)
                 surface.add_vertex(local)
                 tri.append(offset+int(face[corner]))
@@ -61,7 +67,16 @@ func pack_model(id,lod):
     var material = StandardMaterial3D.new()
     material.vertex_color_use_as_albedo = true
     material.vertex_color_is_srgb = true
-    material.roughness = .86
+    material.roughness = .94
+    material.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
+    material.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+    var contour = StandardMaterial3D.new()
+    contour.cull_mode = BaseMaterial3D.CULL_FRONT
+    contour.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    contour.albedo_color = Color('263334')
+    contour.grow = true
+    contour.grow_amount = .004 * recipe.size
+    material.next_pass = contour
     for key in builders:
         var mesh_node = MeshInstance3D.new()
         var mask = key=='PhongMask'

@@ -14,7 +14,7 @@ def shell_builder(parts,size,far):
         side/=np.linalg.norm(side)
         up=np.cross(axis,side)
         count=5 if far else 8
-        rings=[(.08,.56),(.36,1),(.68,.91),(.92,.52)] if not far else [(.17,.78),(.55,1),(.88,.62)]
+        rings=[(.08,.56),(.32,1),(.67,.94),(.91,.46)] if not far else [(.17,.78),(.55,1),(.88,.62)]
         if tip is not None:rings=[(.02,1),(.72,tip+.18),(.97,tip)] if not far else [(.04,1),(.94,tip)]
         verts=[start];faces=[]
         for index,(along,width) in enumerate(rings):
@@ -66,15 +66,19 @@ def build(deer,far,out):
         if deer:
             chain=[(.095,1.22,.704),(.27,1.45,.61),(.54,1.55,.49),(.66,1.78,.39),(.7,1.935,.43)]
             for index,(base,top) in enumerate(zip(chain,chain[1:])):
-                part('head',point(*base),point(*top),[.092,.082,.068,.046][index],sand if index<2 else ivory,.78 if index<3 else .09)
+                part('head',point(*base),point(*top),[.106,.093,.078,.052][index],ivory,.78 if index<3 else .09)
             for base,top in [(chain[1],(.23,1.784,.755)),(chain[2],(.448,1.871,.574)),(chain[2],(.84,1.694,.58)),(chain[3],(.893,1.932,.335))]:
-                part('head',point(*base),point(*top),.057,sand,.065)
+                part('head',point(*base),point(*top),.066,ivory,.065)
+            for base,top in zip(chain[1:3],chain[2:4]):
+                start=np.array(point(*base))
+                end=np.array(point(*top))
+                part('head',start+[0,.068,.037],end+[0,.058,.032],.014,'DCB568',.35)
             for index in range(3):
                 part('chest',point(.187,.96-index*.072,.375),point(.365,.78-index*.062,.204),.112,[jade,foam,slate][index],.18)
             for index in range(3):part('hips',point(.193,.811,-.22-index*.11),point(.247,.814,-.22-index*.11),.046,foam)
         else:
             for index in range(4):
-                part('neck',point(.122,.961+index*.052,.53+index*.043),point(.29,.753+index*.068,.158+index*.043),.096,[ivory,sand,reed,sand][index],.065)
+                part('neck',point(.122,.961+index*.052,.53+index*.043),point(.316,.739+index*.068,.158+index*.043),.096,[ivory,clay,reed,sand][index],.065)
             part('head',point(.104,1.079,.774),point(.244,.973,.585),.081,ivory,.06)
     if deer:
         part('head',(0,1.138,.891),(0,1.353,.703),.066,jade,.28)

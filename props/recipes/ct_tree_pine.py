@@ -41,17 +41,17 @@ def crown(k, index):
     k.tube([(-0.03, 0.03, 1.16), (-0.34, 0.22, 1.38)], [0.058, 0.032], 'ql_wood_dark', segs_hi=10, segs_lo=5)
 
     # 4 tiered shanshui pine canopy pads (Thanh Luc mineral-teal foliage clouds).
-    k.pine_pad((0.29, -0.18, 1.04), 0.43, 0.42, 0.30, 'ql_pine', seed=11, sides=9, wobble=.003)
-    k.pine_pad((-0.30, 0.20, 1.32), 0.44, 0.40, 0.28, 'ql_pine', seed=23, sides=9, wobble=.003)
-    k.pine_pad((-0.14, -0.22, 1.56), 0.38, 0.36, 0.26, 'ql_pine', seed=37, sides=9, wobble=.003)
-    k.pine_pad((0.05, 0.04, 1.76), 0.42, 0.40, 0.30, 'ql_pine', seed=51, sides=9, wobble=.003)
+    k.pine_pad((0.29, -0.18, 1.04), 0.46, 0.36, 0.155, 'ql_pine', seed=11, sides=9, wobble=.003)
+    k.pine_pad((-0.30, 0.20, 1.32), 0.45, 0.35, 0.145, 'ql_pine', seed=23, sides=9, wobble=.003)
+    k.pine_pad((-0.14, -0.22, 1.56), 0.42, 0.32, 0.137, 'ql_pine', seed=37, sides=9, wobble=.003)
+    k.pine_pad((0.05, 0.04, 1.76), 0.44, 0.35, 0.175, 'ql_pine', seed=51, sides=9, wobble=.003)
 
     if index:
         k.tube([(0,0,1.3),(.23,.26,1.48)],[.06,.03],'ql_wood_dark',8,5)
-        k.pine_pad((.25,.28,1.45),.39,.36,.27,'ql_pine',67,9,.003)
+        k.pine_pad((.25,.28,1.45),.41,.33,.15,'ql_pine',67,9,.003)
     for side in range(3):
         yaw = side*2.08+index*.8
-        k.pine_pad((.29*math.cos(yaw),.29*math.sin(yaw),1.72+.056*side),.27,.24,.19,'ql_pine',73+side,7,.002)
+        k.pine_pad((.29*math.cos(yaw),.29*math.sin(yaw),1.69+.075*side),.30,.21,.112,'ql_pine',73+side,7,.002)
     for obj in k.parts[k.part]['objects']:
         for vert in obj.data.vertices:
             point = vert.co
